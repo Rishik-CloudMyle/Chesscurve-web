@@ -1,0 +1,65 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+type RevealProps = {
+  children: React.ReactNode;
+  className?: string;
+  as?: "div" | "section";
+  /** Stagger direct children instead of animating the wrapper as one block. */
+  stagger?: boolean;
+  delay?: number;
+  y?: number;
+};
+
+/**
+ * Fades/slides content up as it enters the viewport. Used across every
+ * section so a 20,000px page reads as considered rather than just long.
+ */
+export default function Reveal({
+  children,
+  className,
+  as = "div",
+  stagger = false,
+  delay = 0,
+  y = 28,
+}: RevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const targets = stagger ? Array.from(el.children) : el;
+    gsap.set(targets, { opacity: 0, y });
+
+    const ctx = gsap.context(() => {
+      gsap.to(targets, {
+        opacity: 1,
+        y: 0,
+        duration: 0.9,
+        delay,
+        ease: "power3.out",
+        stagger: stagger ? 0.12 : 0,
+        scrollTrigger: {
+          trigger: el,
+          start: "top 85%",
+          once: true,
+        },
+      });
+    }, el);
+
+    return () => ctx.revert();
+  }, [stagger, delay, y]);
+
+  const Comp = as;
+  return (
+    <Comp ref={ref as never} className={className}>
+      {children}
+    </Comp>
+  );
+}

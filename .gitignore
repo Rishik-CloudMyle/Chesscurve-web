@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local verification screenshots / scratch files (not project assets)
+/.playwright-mcp/
+.tmp_ecosystem_screenshot.png
+*.png
+!public/**/*.png
+readmd.md.bak
