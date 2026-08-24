@@ -1,24 +1,63 @@
 @import "tailwindcss";
 
 :root {
-  --color-navy: #00053c;
-  --color-navy-soft: #0b1045;
-  --color-ink: #101828;
-  --color-ink-soft: #4b4f63;
-  --color-ink-faint: #737373;
-  --color-paper: #ffffff;
-  --color-paper-muted: #f7f6f3;
-  --color-orange: #f97316;
-  --color-orange-bright: #ff7a1f;
-  --color-purple: #7e22ce;
-  --color-purple-bright: #a855f7;
-  --color-purple-soft: #e9d5ff;
-  --color-mint: #a2e3c9;
-  --color-mint-deep: #1f9d7c;
-  --color-peach: #ffede0;
-  --color-sand: #fcc057;
-  --color-line: #e7e4dc;
-  --color-line-strong: #d4cdbf;
+  /* Semantic tokens — repointed to the new Figma variable system (file
+     qqTjYKoG3bSrRly3ckbpaT). Names like "navy"/"orange" are kept stable so
+     every existing text-navy/bg-orange/etc. class across the codebase picks
+     up the new palette automatically; --color-navy no longer means a navy
+     hue, it now resolves to Gray/1000, the new design's primary text color. */
+  --color-navy: #0b0b0b; /* Gray/1000 — was #00053c */
+  --color-navy-soft: #272727; /* Gray/800 — was #0b1045 */
+  --color-ink: #101828; /* Gray/900 — unchanged, already matched */
+  --color-ink-soft: #535353; /* Gray/600 — was #4b4f63 */
+  --color-ink-faint: #a3a3a3; /* Gray/500 — was #737373 */
+  --color-paper: #ffffff; /* White/1000 */
+  --color-paper-muted: #fafafa; /* Gray/100 — was #f7f6f3 */
+  --color-orange: #ff6800; /* Brand/600 — was #f97316 */
+  --color-orange-bright: #ff8633; /* Brand/500 — was #ff7a1f */
+  --color-purple: #9c33ff; /* Secondary/600 — was #7e22ce */
+  --color-purple-bright: #b976ff; /* Secondary/500 — was #a855f7 */
+  --color-purple-soft: #e6d0ff; /* Secondary/300 — was #e9d5ff */
+  --color-mint: #adedcb; /* Green/300 — was #a2e3c9 */
+  --color-mint-deep: #0e6e4b; /* Green/700 — was #1f9d7c */
+  --color-peach: #ffede0; /* no direct equivalent in the new scale, kept as-is */
+  --color-sand: #fb9d05; /* Yellow/500 — was #fcc057 */
+  --color-line: #e6e6e6; /* Gray/300 — was #e7e4dc */
+  --color-line-strong: #d3d3d3; /* Gray/400 — was #d4cdbf */
+
+  /* Full new-system scale, for new work that wants exact tokens instead of
+     the semantic aliases above. */
+  --color-gray-100: #fafafa;
+  --color-gray-200: #f5f5f5;
+  --color-gray-300: #e6e6e6;
+  --color-gray-400: #d3d3d3;
+  --color-gray-500: #a3a3a3;
+  --color-gray-600: #535353;
+  --color-gray-700: #404040;
+  --color-gray-800: #272727;
+  --color-gray-900: #101828;
+  --color-gray-1000: #0b0b0b;
+  --color-brand-400: #ffc16d;
+  --color-brand-500: #ff8633;
+  --color-brand-600: #ff6800;
+  --color-secondary-300: #e6d0ff;
+  --color-secondary-400: #d4acff;
+  --color-secondary-500: #b976ff;
+  --color-secondary-600: #9c33ff;
+  --color-pink-200: #fee5f5;
+  --color-pink-300: #ffcbec;
+  --color-pink-400: #ff65be;
+  --color-pink-500: #fc38a4;
+  --color-pink-600: #ec1380;
+  --color-blue-600: #1b38f5;
+  --color-sky-500: #1c85db;
+  --color-green-300: #adedcb;
+  --color-green-500: #1eab71;
+  --color-green-600: #16a34a;
+  --color-green-700: #0e6e4b;
+  --color-yellow-200: #fff3c6;
+  --color-yellow-500: #fb9d05;
+  --color-black-1000: #1a1a1a;
 }
 
 @theme inline {
@@ -40,9 +79,78 @@
   --color-sand: var(--color-sand);
   --color-line: var(--color-line);
   --color-line-strong: var(--color-line-strong);
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-inter);
+  --color-gray-100: var(--color-gray-100);
+  --color-gray-200: var(--color-gray-200);
+  --color-gray-300: var(--color-gray-300);
+  --color-gray-400: var(--color-gray-400);
+  --color-gray-500: var(--color-gray-500);
+  --color-gray-600: var(--color-gray-600);
+  --color-gray-700: var(--color-gray-700);
+  --color-gray-800: var(--color-gray-800);
+  --color-gray-900: var(--color-gray-900);
+  --color-gray-1000: var(--color-gray-1000);
+  --color-brand-400: var(--color-brand-400);
+  --color-brand-500: var(--color-brand-500);
+  --color-brand-600: var(--color-brand-600);
+  --color-secondary-300: var(--color-secondary-300);
+  --color-secondary-400: var(--color-secondary-400);
+  --color-secondary-500: var(--color-secondary-500);
+  --color-secondary-600: var(--color-secondary-600);
+  --color-pink-200: var(--color-pink-200);
+  --color-pink-300: var(--color-pink-300);
+  --color-pink-400: var(--color-pink-400);
+  --color-pink-500: var(--color-pink-500);
+  --color-pink-600: var(--color-pink-600);
+  --color-blue-600: var(--color-blue-600);
+  --color-sky-500: var(--color-sky-500);
+  --color-green-300: var(--color-green-300);
+  --color-green-500: var(--color-green-500);
+  --color-green-600: var(--color-green-600);
+  --color-green-700: var(--color-green-700);
+  --color-yellow-200: var(--color-yellow-200);
+  --color-yellow-500: var(--color-yellow-500);
+  --color-black-1000: var(--color-black-1000);
+  --font-sans: var(--font-geist);
+  --font-display: var(--font-geist);
   --font-hand: var(--font-shantell);
+
+  /* Type scale from the Figma variable system (Font Size/Heading and
+     Font Size/Body), exposed as text-heading-... and text-body-... utilities. */
+  --text-heading-xlarge: 64px;
+  --text-heading-xlarge--line-height: 70px;
+  --text-heading-xlarge--letter-spacing: -3px;
+  --text-heading-large: 48px;
+  --text-heading-large--line-height: 54px;
+  --text-heading-large--letter-spacing: -3px;
+  --text-heading-medium: 40px;
+  --text-heading-medium--line-height: 44px;
+  --text-heading-medium--letter-spacing: -3px;
+  --text-heading-small: 32px;
+  --text-heading-small--line-height: 36px;
+  --text-heading-small--letter-spacing: -3px;
+  --text-heading-xsmall: 24px;
+  --text-heading-xsmall--line-height: 30px;
+  --text-heading-xsmall--letter-spacing: -1px;
+  --text-heading-2xsmall: 20px;
+  --text-heading-2xsmall--line-height: 22px;
+  --text-heading-2xsmall--letter-spacing: -3px;
+  --text-body-large: 20px;
+  --text-body-large--line-height: 30px;
+  --text-body-large--letter-spacing: -1px;
+  --text-body-medium: 18px;
+  --text-body-medium--line-height: 28px;
+  --text-body-medium--letter-spacing: -1px;
+  --text-body-base: 16px;
+  --text-body-base--line-height: 24px;
+  --text-body-small: 15px;
+  --text-body-small--line-height: 20px;
+  --text-body-xsmall: 14px;
+  --text-body-xsmall--line-height: 20px;
+  --text-body-2xsmall: 12px;
+  --text-body-2xsmall--line-height: 12px;
+  --text-body-2xsmall-cap: 12px;
+  --text-body-2xsmall-cap--line-height: 12px;
+  --text-body-2xsmall-cap--letter-spacing: 4px;
 }
 
 body {
@@ -57,6 +165,14 @@ html {
 
 .balance {
   text-wrap: balance;
+}
+
+h2 em {
+  font-style: italic;
+  background: linear-gradient(100deg, #ff8633 5%, #ff6800 96%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
 }
 
 @keyframes arrow-wiggle {
@@ -87,6 +203,16 @@ html {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+@keyframes modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-pop {
+  from { opacity: 0; transform: scale(0.94) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
 @keyframes bot-float {
   0%, 100% { transform: translateY(0) rotate(-3deg); }
   50% { transform: translateY(-8px) rotate(3deg); }
@@ -99,7 +225,9 @@ html {
   .animate-arrow-wiggle,
   .animate-arrow-spin-in,
   .animate-bot-float,
-  [class*="card-in"] {
+  [class*="card-in"],
+  [class*="modal-fade"],
+  [class*="modal-pop"] {
     animation: none;
   }
   [style*="letter-in"] {

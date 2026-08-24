@@ -70,11 +70,15 @@ export default function AIChatMock() {
         </div>
       </div>
 
-      {/* exact Figma mascot asset — leaning pose, orbit dots, and sparkle are baked into the artwork itself */}
+      {/* Real Figma export of node 5070:6720 (image 2426, flipped/rotated/cropped in the
+          source design) — downloaded and background-stripped rather than re-guessed, since
+          the raw layer data is a rotated+flipped+zoomed crop that can't be replicated by eye.
+          It stands on the white input box below the purple bar (not on the purple bar itself),
+          with a cast shadow grounding its tilted pose against that surface. */}
       <img
-        src="/assets/ecosystem/cards/mascots/ai-card-bot.png"
+        src="/assets/ecosystem/cards/mascots/ai-card-bot-v3.webp"
         alt=""
-        className="pointer-events-none absolute right-0 top-14 z-20 w-[62%] max-w-[280px] animate-bot-float object-contain sm:top-16"
+        className="pointer-events-none absolute right-[2%] top-[21%] z-20 w-[38%] object-contain drop-shadow-[0_14px_10px_rgba(0,0,0,0.28)]"
       />
 
       <div className="flex items-center gap-2 bg-gradient-to-r from-[#b56dff] to-[#a547ff] px-6 py-2.5 sm:px-8">

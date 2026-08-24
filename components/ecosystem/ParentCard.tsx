@@ -23,8 +23,6 @@ export default function ParentCard() {
 
   return (
     <div className="relative h-[314px] overflow-hidden bg-white">
-      <div className="absolute -left-16 -top-24 h-56 w-56 rounded-full border border-navy bg-orange transition-transform duration-500 group-hover:scale-110" />
-
       {/* chart panel — exact Figma placement: left 3%, top 5.4%, width 39.5%, height 88.8% */}
       <div className="absolute left-[3%] top-[5.4%] flex h-[88.8%] w-[39.5%] min-w-[220px] flex-col gap-3 rounded-2xl border border-line bg-white p-3 shadow-lg">
         <p className="text-xs font-semibold text-ink">Overall Learning Score Trend</p>
@@ -79,14 +77,15 @@ export default function ParentCard() {
         </div>
       </div>
 
-      {/* main video photo — left 47.1%, top 7.6%, width 46.1%, height 68.2% */}
+      {/* main video photo — left 47.1%, top 7.6%, width 46.1%, height 68.2%.
+          Figma uses two distinct photos here (image 2566 vs Frame2147235273), not one reused. */}
       <div className="absolute left-[47.1%] top-[7.6%] h-[68.2%] w-[46.1%] min-w-[240px] overflow-hidden rounded-xl bg-[#656565]">
-        <img src="/assets/ecosystem/cards/coach-video-call.png" alt="" className="h-full w-full object-cover" />
+        <img src="/assets/ecosystem/cards/parent-video-main.webp" alt="" className="h-full w-full object-cover" />
       </div>
 
       {/* Sarah PiP thumbnail — right 3%, top 56.4%, width 15.4%, height 28% */}
       <div className="absolute right-[3%] top-[56.4%] h-[28%] w-[15.4%] min-w-[90px] overflow-hidden rounded-lg border-2 border-white shadow-lg">
-        <img src="/assets/ecosystem/cards/coach-video-call.png" alt="" className="h-full w-full object-cover" />
+        <img src="/assets/ecosystem/cards/parent-video-sarah.webp" alt="" className="h-full w-full object-cover" />
         <span className="absolute bottom-1 left-1 text-[9px] font-medium text-white drop-shadow">Sarah</span>
         <span className="absolute right-1 top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-blue-500 text-white">
           <svg width="7" height="7" viewBox="0 0 24 24" fill="none">
@@ -110,7 +109,7 @@ export default function ParentCard() {
         </div>
         <div className="mt-2 flex gap-1.5">
           {STATS.map((s) => (
-            <div key={s.label} className="flex flex-1 flex-col items-center gap-0.5 rounded-lg bg-paper-muted py-1.5 transition-colors hover:bg-orange/10">
+            <div key={s.label} className="flex flex-1 flex-col items-start gap-0.5 rounded-lg bg-paper-muted px-2 py-1.5 transition-colors hover:bg-orange/10">
               <p className="text-[8px] text-ink-faint">{s.label}</p>
               <p className="text-[10px] font-semibold text-navy">{s.value}</p>
             </div>

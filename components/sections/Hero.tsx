@@ -5,6 +5,7 @@ import Image from "next/image";
 import Reveal from "@/lib/Reveal";
 import WordCycle from "../WordCycle";
 import { Container, Eyebrow, PrimaryButton, SecondaryButton } from "../ui";
+import MentorModal, { type MentorData } from "../hero/MentorModal";
 
 const SLIDE_MS = 5000;
 
@@ -60,17 +61,15 @@ function BadgeIcon({ icon, tone }: { icon: IconKind; tone: Tone }) {
 
 function CurvedArrow({ className = "" }: { className?: string }) {
   return (
-    <svg
-      width="72" height="56" viewBox="0 0 72 56" fill="none"
-      className={className}
-      aria-hidden
-    >
-      <path
-        d="M64 6C46 4 22 14 10 40"
-        stroke="#211d2e" strokeWidth="2" strokeLinecap="round" strokeDasharray="1 7"
+    <span className={className} style={{ display: "inline-block", transform: "rotate(157.34deg)" }}>
+      <img
+        src="/assets/hero/arrow-curved.svg"
+        alt=""
+        aria-hidden
+        className="block animate-arrow-spin-in animate-arrow-wiggle"
+        style={{ width: 92, height: 30 }}
       />
-      <path d="M4 44l6 8 8-4" stroke="#211d2e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-    </svg>
+    </span>
   );
 }
 
@@ -111,9 +110,48 @@ const COACHES: CoachSlide[] = [
   },
 ];
 
+const MENTOR_DETAILS: Record<string, MentorData> = {
+  "Abhijeet Gupta": {
+    name: "Abhijeet Gupta",
+    title: "Grand Master",
+    titleColor: "#ff8633",
+    blobColor: "#89f0c7",
+    photo: "/assets/hero/modal/abhijeet-photo.png",
+    bio: "For over two decades, Abhijeet Gupta hasn't just built champions — he's built the coaches and systems that produce them.",
+    bullets: [
+      { bold: "World Junior Champion", text: "(2008)" },
+      { bold: "Arjuna Award Recipient", text: "— India's 2nd Highest Sporting Honour" },
+      { bold: "5× Commonwealth Chess Champion", text: "— A historic World record" },
+      { bold: "Former Indian Champion", text: "" },
+      { bold: "Olympiad Silver", text: "Medallist" },
+      { bold: "Champion of elite international tournaments", text: "across 5 Continents" },
+      { text: "Multiple National & International Tournament Winner" },
+    ],
+  },
+  "Vishal Sareen": {
+    name: "Vishal Sareen",
+    title: "International Master",
+    titleColor: "#9c33ff",
+    blobColor: "#b199e0",
+    photo: "/assets/hero/modal/vishal-photo.png",
+    bio: "For over two decades, Vishal Sareen hasn't just built champions — he's built the coaches and systems that produce them.",
+    bullets: [
+      { bold: "FIDE Senior Trainer (FST)", text: "" },
+      { bold: "20+ years", text: "of Elite Coaching — has guided India's National Cadet, Youth, Sub-Junior, Junior and Women's teams, along with international teams at World and Asian Championships." },
+      { bold: "FIDE Trainers' Commission Councillor", text: "" },
+      { text: "Chief Curriculum Architect — ChessCurve" },
+      {
+        bold: "Mentor Behind Champions",
+        text: "Has coached players including GM Abhijeet Gupta, GM Parimarjan Negi, GM Sahaj Grover and WGM/IM Tania Sachdev.",
+      },
+    ],
+  },
+};
+
 export default function Hero() {
   const [active, setActive] = useState(0);
   const [cycleKey, setCycleKey] = useState(0);
+  const [modalOpen, setModalOpen] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
@@ -247,23 +285,25 @@ export default function Hero() {
           Know More
         </a>
 
-        {/* coach photo — crossfades between slides */}
+        {/* coach photo — crossfades between slides; click to see mentor detail */}
         <div className="absolute bottom-0 left-1/2 z-10 h-[520px] w-[300px] -translate-x-1/2 md:w-[360px]">
           {COACHES.map((c, i) => (
-            <div
+            <button
               key={c.name}
-              className="absolute inset-0 flex items-end justify-center transition-opacity duration-700 ease-out"
-              style={{ opacity: i === active ? 1 : 0 }}
+              aria-label={`View ${c.name}'s profile`}
+              onClick={() => setModalOpen(true)}
+              className="absolute inset-0 flex cursor-pointer items-end justify-center transition-opacity duration-700 ease-out"
+              style={{ opacity: i === active ? 1 : 0, pointerEvents: i === active ? "auto" : "none" }}
             >
               <Image
                 src={c.photo}
                 alt={c.photoAlt}
                 width={1024}
                 height={1536}
-                className="w-full object-contain"
+                className="w-full object-contain transition-transform duration-300 hover:scale-[1.03]"
                 priority={i === 0}
               />
-            </div>
+            </button>
           ))}
         </div>
 
@@ -294,11 +334,13 @@ export default function Hero() {
 
         {/* name tag + rotating connector arrow — crossfade, arrow replays on each change */}
         <div className="absolute right-4 top-[30%] z-20 hidden sm:block md:right-[9%]">
-          <CurvedArrow key={cycleKey} className="animate-arrow-spin-in animate-arrow-wiggle absolute -left-16 -top-2 text-ink" />
+          <CurvedArrow key={cycleKey} className="absolute -left-[109px] top-[21px]" />
           {COACHES.map((c, i) => (
-            <div
+            <button
               key={c.name}
-              className="absolute right-0 top-0 flex flex-col items-start gap-1 transition-all duration-500 ease-out"
+              onClick={() => setModalOpen(true)}
+              aria-label={`View ${c.name}'s profile`}
+              className="absolute right-0 top-0 flex cursor-pointer flex-col items-start gap-1 transition-all duration-500 ease-out"
               style={{
                 opacity: i === active ? 1 : 0,
                 transform: i === active ? "translateY(0)" : "translateY(10px)",
@@ -313,13 +355,13 @@ export default function Hero() {
                 {c.role}
               </span>
               <span
-                className={`whitespace-nowrap rounded-lg rounded-tl-none px-4 py-2 text-base font-bold text-white shadow-md ${
+                className={`whitespace-nowrap rounded-lg rounded-tl-none px-4 py-2 text-base font-bold text-white shadow-md transition-transform hover:scale-105 ${
                   c.tagTone === "purple" ? "bg-purple-bright" : "bg-[#3b82f6]"
                 }`}
               >
                 {c.name}
               </span>
-            </div>
+            </button>
           ))}
           {/* spacer to reserve layout height since siblings are absolutely positioned */}
           <div className="invisible flex flex-col items-start gap-1">
@@ -328,18 +370,24 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* decorative flat chess pieces, real Figma-exported illustrations */}
-        <div className="pointer-events-none absolute bottom-0 left-0 z-0 hidden items-end gap-2 pl-4 opacity-95 lg:flex">
-          <img src="/assets/hero/piece-1.svg" alt="" className="h-[150px] w-auto translate-y-2" />
-          <img src="/assets/hero/piece-2.svg" alt="" className="h-[185px] w-auto" />
-          <img src="/assets/hero/piece-3.svg" alt="" className="h-[178px] w-auto translate-y-1" />
+        {/* decorative chess pieces — real flattened Figma exports (pedestal + figure
+            composited together). The exported PNGs carry opaque content across their
+            full width (not an isolated figure on transparent margins), so any negative
+            margin causes visible rectangular overlap between images — that was the bug.
+            The real design has the pieces edge-adjacent with a small gap, not overlapping. */}
+        <div className="pointer-events-none absolute bottom-0 left-0 z-0 hidden items-end gap-1 pl-4 opacity-95 lg:flex">
+          <img src="/assets/hero/pieces/left-a.png" alt="" className="w-[89px]" />
+          <img src="/assets/hero/pieces/left-b.png" alt="" className="w-[89px]" />
+          <img src="/assets/hero/pieces/left-c.png" alt="" className="w-[89px]" />
         </div>
-        <div className="pointer-events-none absolute bottom-0 right-0 z-0 hidden items-end gap-2 pr-4 opacity-95 lg:flex">
-          <img src="/assets/hero/piece-4.svg" alt="" className="h-[115px] w-auto translate-y-3" />
-          <img src="/assets/hero/piece-5.svg" alt="" className="h-[135px] w-auto translate-y-1" />
-          <img src="/assets/hero/piece-6.svg" alt="" className="h-[132px] w-auto" />
+        <div className="pointer-events-none absolute bottom-0 right-0 z-0 hidden items-end gap-1 pr-4 opacity-95 lg:flex">
+          <img src="/assets/hero/pieces/right-f.png" alt="" className="w-[89px]" />
+          <img src="/assets/hero/pieces/right-e.png" alt="" className="w-[89px]" />
+          <img src="/assets/hero/pieces/right-d.png" alt="" className="w-[89px]" />
         </div>
       </div>
+
+      <MentorModal mentor={modalOpen ? MENTOR_DETAILS[coach.name] : null} onClose={() => setModalOpen(false)} />
     </section>
   );
 }

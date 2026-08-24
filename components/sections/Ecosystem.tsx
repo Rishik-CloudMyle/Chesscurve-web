@@ -79,18 +79,18 @@ function Card({ f, className = "" }: { f: Feature; className?: string }) {
 
 export default function Ecosystem() {
   return (
-    <section id="journey" className="bg-paper-muted py-20">
+    <section id="ecosystem" className="bg-paper-muted py-20">
       <Container className="flex flex-col items-center text-center">
         <Reveal className="flex flex-col items-center gap-4">
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-1.5 pr-4 shadow-sm">
             <img src="/assets/ecosystem/eyebrow-graduation-cap.png" alt="" className="h-6 w-6" />
-            <span className="text-[15px] text-navy">Why ChessCurve</span>
+            <span className="text-[15px] text-navy">Twelve promises. Zero compromises.</span>
           </span>
           <Heading>
             More than classes. <em>A complete chess ecosystem.</em>
           </Heading>
           <p className="max-w-xl text-ink-soft">
-            Everything your child needs to learn, grow, compare, and succeed — all in one place.
+            Everything your child needs to learn, grow, compete, and succeed — all in one place.
           </p>
         </Reveal>
 

@@ -1,16 +1,16 @@
 const GRID: (string | null)[] = [
-  "/assets/faculty/coach-arjun-mehta.png",
+  "/assets/faculty/coach-arjun-mehta.webp",
   null,
-  "/assets/faculty/coach-nisha-verma.png",
+  "/assets/faculty/coach-nisha-verma.webp",
   null,
-  "/assets/faculty/coach-rohan-singh.png",
+  "/assets/faculty/coach-rohan-singh.webp",
   null,
 ];
 
 export default function CoachesCard() {
   return (
     <div className="relative h-[314px] overflow-hidden bg-white">
-      <div className="absolute -left-16 -top-24 h-64 w-64 rounded-full border border-navy bg-orange transition-transform duration-500 group-hover:scale-110" />
+      <div className="absolute -left-14 -top-24 h-64 w-72 rounded-[45%_55%_60%_40%/55%_45%_55%_45%] bg-orange transition-transform duration-500 group-hover:scale-110" />
 
       <div className="absolute inset-4 overflow-hidden rounded-2xl border border-line bg-white p-4 shadow-lg">
         <p className="text-[9px] font-medium uppercase tracking-wide text-ink-soft">Expert coaches</p>

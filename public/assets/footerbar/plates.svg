@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1279" height="80" viewBox="0 0 1279 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Plates">
+<g id="Union">
+<path d="M79 80H0V0H79V80Z" fill="white"/>
+<path d="M239 80H160V0H239V80Z" fill="white"/>
+<path d="M399 80H320V0H399V80Z" fill="white"/>
+<path d="M559 80H480V0H559V80Z" fill="white"/>
+<path d="M719 80H640V0H719V80Z" fill="white"/>
+<path d="M879 80H800V0H879V80Z" fill="white"/>
+<path d="M1039 80H960V0H1039V80Z" fill="white"/>
+<path d="M1199 80H1120V0H1199V80Z" fill="white"/>
+</g>
+<g id="Union_2">
+<path d="M159 80H80V0H159V80Z" fill="#FAFAFA"/>
+<path d="M319 80H240V0H319V80Z" fill="#FAFAFA"/>
+<path d="M479 80H400V0H479V80Z" fill="#FAFAFA"/>
+<path d="M639 80H560V0H639V80Z" fill="#FAFAFA"/>
+<path d="M799 80H720V0H799V80Z" fill="#FAFAFA"/>
+<path d="M959 80H880V0H959V80Z" fill="#FAFAFA"/>
+<path d="M1119 80H1040V0H1119V80Z" fill="#FAFAFA"/>
+<path d="M1279 80H1200V0H1279V80Z" fill="#FAFAFA"/>
+</g>
+</g>
+</svg>

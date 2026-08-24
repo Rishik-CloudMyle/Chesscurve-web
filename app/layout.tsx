@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Shantell_Sans } from "next/font/google";
+import { Geist, Shantell_Sans } from "next/font/google";
 import SmoothScroll from "@/lib/SmoothScroll";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
 });
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${shantellSans.variable} antialiased`}>
+    <html lang="en" className={`${geist.variable} ${shantellSans.variable} antialiased`}>
       <body>
         <SmoothScroll>{children}</SmoothScroll>
       </body>

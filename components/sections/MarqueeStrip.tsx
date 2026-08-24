@@ -13,11 +13,11 @@ export default function MarqueeStrip({ dark = false }: { dark?: boolean }) {
   const loop = [...ITEMS, ...ITEMS];
   return (
     <div
-      className={`overflow-hidden border-y py-3 ${
+      className={`overflow-hidden border-y py-6 ${
         dark ? "border-white/10 bg-navy" : "border-line/70 bg-paper-muted"
       }`}
     >
-      <div className="marquee-track flex w-max items-center gap-10">
+      <div className="marquee-track flex h-11 w-max items-center gap-10">
         {loop.map((item, i) => (
           <span
             key={i}
@@ -28,7 +28,7 @@ export default function MarqueeStrip({ dark = false }: { dark?: boolean }) {
             <img
               src={item.icon}
               alt=""
-              className="h-4 w-4"
+              className="h-5 w-5"
               style={dark ? { filter: "invert(1) brightness(2)" } : undefined}
             />
             {item.label}

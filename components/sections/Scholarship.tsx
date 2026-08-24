@@ -5,28 +5,28 @@ export default function Scholarship() {
   return (
     <section className="bg-white px-6 py-4">
       <Container>
-        <Reveal className="flex flex-col items-center gap-8 overflow-hidden rounded-[32px] bg-peach md:flex-row md:justify-between">
-          <div className="max-w-lg px-8 py-12 text-center md:py-16 md:pl-12 md:text-left">
-            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-1.5 pr-4 shadow-sm">
+        <Reveal className="flex flex-col items-center overflow-hidden rounded-[32px] bg-peach md:flex-row md:justify-between">
+          <div className="max-w-[440px] px-8 py-12 text-center md:py-16 md:pl-16 md:pr-8 md:text-left">
+            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-2 pr-4 shadow-sm">
               <img src="/assets/scholarship/graduation-cap.png" alt="" className="h-6 w-6" />
               <span className="text-[15px] text-navy">Scholarship</span>
             </span>
-            <Heading className="mt-4 text-[clamp(24px,3vw,32px)]">
+            <Heading className="mt-5">
               Need financial <em>Assistance?</em>
             </Heading>
-            <p className="mt-3 text-base leading-relaxed text-ink-soft">
-              We reserve every semester for exceptional players on our Scholarship Program. Ask
-              our team if you qualify.
+            <p className="mt-4 text-lg leading-7 tracking-[-0.18px] text-ink-soft">
+              We reserve seats every semester for exceptional students on our Scholarship Program.
+              Ask our team — no child should miss chess.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap justify-center gap-3 md:justify-start">
               <PrimaryButton href="#final-cta">Apply for scholarship</PrimaryButton>
-              <SecondaryButton href="#final-cta">Check eligibility</SecondaryButton>
+              <SecondaryButton href="#final-cta">Check guild</SecondaryButton>
             </div>
           </div>
           <img
             src="/assets/scholarship/graduate-illustration.png"
             alt="ChessCurve scholarship award"
-            className="w-full max-w-md shrink-0 md:w-[46%]"
+            className="h-[300px] w-full max-w-md shrink-0 object-cover md:h-[508px] md:w-[640px] md:max-w-none"
           />
         </Reveal>
       </Container>

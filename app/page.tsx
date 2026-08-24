@@ -3,7 +3,7 @@ import Hero from "@/components/sections/Hero";
 import MarqueeStrip from "@/components/sections/MarqueeStrip";
 import PainPoints from "@/components/sections/PainPoints";
 import Solution from "@/components/sections/Solution";
-import JourneyPath from "@/components/sections/JourneyPath";
+import Journey from "@/components/sections/Journey";
 import Programs from "@/components/sections/Programs";
 import CountryBadges from "@/components/sections/CountryBadges";
 import Faculty from "@/components/sections/Faculty";
@@ -19,7 +19,7 @@ import CSRImpact from "@/components/sections/CSRImpact";
 import FAQ from "@/components/sections/FAQ";
 import FinalCTA from "@/components/sections/FinalCTA";
 import Footer from "@/components/sections/Footer";
-import FooterBar from "@/components/sections/FooterBar";
+import CopyRights from "@/components/sections/CopyRights";
 
 export default function Home() {
   return (
@@ -30,7 +30,7 @@ export default function Home() {
         <MarqueeStrip />
         <PainPoints />
         <Solution />
-        <JourneyPath />
+        <Journey />
         <Programs />
         <CountryBadges />
         <Faculty />
@@ -48,8 +48,7 @@ export default function Home() {
         <FinalCTA />
       </main>
       <Footer />
-      <FooterBar />
-      <MarqueeStrip />
+      <CopyRights />
     </>
   );
 }

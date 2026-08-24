@@ -9,6 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 type RevealProps = {
   children: React.ReactNode;
   className?: string;
+  id?: string;
   as?: "div" | "section";
   /** Stagger direct children instead of animating the wrapper as one block. */
   stagger?: boolean;
@@ -23,6 +24,7 @@ type RevealProps = {
 export default function Reveal({
   children,
   className,
+  id,
   as = "div",
   stagger = false,
   delay = 0,
@@ -58,7 +60,7 @@ export default function Reveal({
 
   const Comp = as;
   return (
-    <Comp ref={ref as never} className={className}>
+    <Comp ref={ref as never} id={id} className={className}>
       {children}
     </Comp>
   );

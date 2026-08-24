@@ -3,12 +3,12 @@ import { Container, Heading } from "../ui";
 
 const TIERS = [
   {
+    variant: "purple" as const,
     badgeBg: "#9c33ff",
     badgeIcon: "/assets/programs/icon-purple-badge.svg",
     badgeLabel: "GRADUATION",
     badgeText: "text-[#9c33ff]",
     panelBg: "bg-purple-soft",
-    blob: "/assets/programs/blob-purple-1.svg",
     checkIcon: "/assets/programs/icon-checkmark-purple.svg",
     title: "Build a strong foundation. Graduate with confidence.",
     desc: "A 6-semester program for students aged 4+, taking them from beginner to advanced competitive chess through a structured, engaging curriculum.",
@@ -27,12 +27,12 @@ const TIERS = [
     ],
   },
   {
+    variant: "pink" as const,
     badgeBg: "#ec1380",
     badgeIcon: "/assets/programs/icon-pink-badge.svg",
     badgeLabel: "POST GRADUATION",
     badgeText: "text-[#ec1380]",
     panelBg: "bg-[#fce4f0]",
-    blob: "/assets/programs/blob-pink-1.svg",
     checkIcon: "/assets/programs/icon-checkmark-pink.svg",
     title: "For players ready to compete at the highest level.",
     desc: "A 4-semester high-performance program for ambitious players preparing for National Championships, International Events, and FIDE titles.",
@@ -52,6 +52,70 @@ const TIERS = [
     reversed: true,
   },
 ];
+
+function PanelDecoration({ variant }: { variant: "purple" | "pink" }) {
+  if (variant === "purple") {
+    return (
+      <>
+        <div
+          className="pointer-events-none absolute flex items-center justify-center"
+          style={{ left: -163, top: -178, width: 331, height: 331 }}
+        >
+          <img
+            src="/assets/programs/blob-purple-1.svg"
+            alt=""
+            className="rotate-[-135deg]"
+            style={{ width: 232, height: 236 }}
+          />
+        </div>
+        <div
+          className="pointer-events-none absolute flex items-center justify-center"
+          style={{ left: 200, top: 121, width: 561, height: 561 }}
+        >
+          <img
+            src="/assets/programs/blob-purple-2.svg"
+            alt=""
+            className="rotate-[-135deg]"
+            style={{ width: 394, height: 400 }}
+          />
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <div
+        className="pointer-events-none absolute flex items-center justify-center"
+        style={{ left: -132, top: -155, width: 331, height: 331 }}
+      >
+        <img
+          src="/assets/programs/blob-pink-1.svg"
+          alt=""
+          className="rotate-[-135deg]"
+          style={{ width: 232, height: 236 }}
+        />
+      </div>
+      <img
+        src="/assets/programs/blob-pink-2.svg"
+        alt=""
+        className="pointer-events-none absolute opacity-50"
+        style={{ left: 362, top: 67, width: 286, height: 277 }}
+      />
+      <div
+        className="pointer-events-none absolute flex items-center justify-center"
+        style={{ right: 302, top: 258, width: 406, height: 389 }}
+      >
+        <img
+          src="/assets/programs/blob-pink-3.svg"
+          alt=""
+          className="rotate-[-110.65deg] opacity-50"
+          style={{ width: 294, height: 323 }}
+        />
+      </div>
+    </>
+  );
+}
 
 export default function Programs() {
   return (
@@ -110,19 +174,20 @@ export default function Programs() {
                   </ul>
                 </div>
 
-                <div className="flex w-full items-center p-2 lg:w-[560px] lg:shrink-0">
-                  <div className={`relative flex w-full flex-1 flex-col justify-center gap-4 overflow-hidden rounded-lg p-6 ${tier.panelBg}`}>
-                    <img
-                      src={tier.blob}
-                      alt=""
-                      className={`pointer-events-none absolute h-64 w-64 opacity-60 ${
-                        tier.reversed ? "-bottom-16 -right-16" : "-top-16 -left-16 rotate-180"
-                      }`}
-                    />
+                <div className="flex w-full items-stretch p-2 lg:w-[560px] lg:shrink-0">
+                  <div
+                    className={`relative flex w-full flex-1 flex-col justify-center gap-4 overflow-hidden rounded-lg p-6 ${tier.panelBg}`}
+                  >
+                    <PanelDecoration variant={tier.variant} />
                     {tier.stages.map((s) => (
-                      <div key={s.label} className="relative flex w-full items-start gap-5 rounded-xl bg-white p-5 shadow-[0_14px_7px_rgba(0,0,0,0.02),0_3px_4px_rgba(0,0,0,0.02)]">
+                      <div
+                        key={s.label}
+                        className="relative flex w-full items-start gap-5 rounded-xl bg-white p-5 shadow-[0_14px_7px_rgba(0,0,0,0.02),0_3px_4px_rgba(0,0,0,0.02)]"
+                      >
                         <div className="flex flex-1 flex-col gap-1">
-                          <p className="text-base font-medium leading-[1.2] tracking-[-0.32px] text-navy">{s.label}</p>
+                          <p className="text-base font-medium leading-[1.2] tracking-[-0.32px] text-navy">
+                            {s.label}
+                          </p>
                           <p className="text-sm leading-5 tracking-[-0.14px] text-ink-soft">{s.range}</p>
                         </div>
                         <span className="flex shrink-0 items-center gap-1 rounded-lg bg-[#ffd91f]/20 px-2 py-1.5">
@@ -138,7 +203,7 @@ export default function Programs() {
           </div>
 
           <Reveal delay={0.1}>
-            <p className="text-center font-serif text-base italic leading-[1.2] text-navy">
+            <p className="font-hand text-center text-base leading-[1.2] text-navy">
               &ldquo;Every semester is a milestone. Every milestone brings you closer to the player
               you aspire to be.&rdquo;
             </p>
