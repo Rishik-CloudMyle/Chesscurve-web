@@ -1,18 +1,21 @@
 import { forwardRef } from "react";
 
 /**
- * Sprite + ground shadow. Pure markup — GSAP's MotionPathPlugin owns all
- * position/rotation transforms on the wrapper this is rendered inside.
+ * The walking boy — the standalone "Boy" layer from the Figma roadmap
+ * (qqTjYKoG3bSrRly3ckbpaT, node 5172:3960). A single illustrated pose; the
+ * sense of walking comes from a procedural gait (vertical bob + forward lean
+ * + step squash) applied to `ref` by Journey.tsx, while MotionPathPlugin
+ * drives the wrapper this sits inside along the road.
  */
 const JourneyWalker = forwardRef<HTMLDivElement>(function JourneyWalker(_, ref) {
   return (
-    <div ref={ref} className="relative flex flex-col items-center">
+    <div ref={ref} className="relative flex flex-col items-center will-change-transform">
       <img
         src="/assets/journey/boy-sprite.png"
         alt=""
-        className="h-[136px] w-auto drop-shadow-[0_8px_10px_rgba(0,0,0,0.25)]"
+        className="h-[168px] w-auto drop-shadow-[0_12px_14px_rgba(0,0,0,0.28)]"
       />
-      <div className="-mt-2 h-[14px] w-[64px] rounded-full bg-black/20 blur-[2px]" />
+      <div className="-mt-3 h-[16px] w-[70px] rounded-[50%] bg-black/25 blur-[3px]" />
     </div>
   );
 });

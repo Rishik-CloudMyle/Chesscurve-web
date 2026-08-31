@@ -9,13 +9,20 @@ import MentorModal, { type MentorData } from "../hero/MentorModal";
 
 const SLIDE_MS = 5000;
 
+// Subtle film grain inside the circle behind the coach photo — mirrors the
+// Figma "Rectangle 10" noise overlay (mix-blend-overlay, ~50% opacity).
+const BLOB_GRAIN =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E";
+
 type IconKind = "medal" | "trophy" | "crown" | "shield";
 type Tone = "orange" | "blue" | "pink";
 
+// Figma badge icon tiles: 48px, 12px radius, 1.2px navy outline with a hard
+// 2.4px navy drop, filled with a 92° two-stop gradient per accent.
 const TONE_BG: Record<Tone, string> = {
-  orange: "bg-orange",
-  blue: "bg-[#3b82f6]",
-  pink: "bg-[#ec4899]",
+  orange: "linear-gradient(92deg, #ff8633 5%, #ff6800 96%)",
+  blue: "linear-gradient(92deg, #50a1e2 5%, #2489db 96%)",
+  pink: "linear-gradient(92deg, #f04299 5%, #ec1380 96%)",
 };
 
 function BadgeIcon({ icon, tone }: { icon: IconKind; tone: Tone }) {
@@ -51,8 +58,11 @@ function BadgeIcon({ icon, tone }: { icon: IconKind; tone: Tone }) {
     ),
   };
   return (
-    <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${TONE_BG[tone]}`}>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+    <div
+      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] border-[1.2px] border-[#00063d] shadow-[0px_2.4px_0px_0px_#00063d]"
+      style={{ backgroundImage: TONE_BG[tone] }}
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         {paths[icon]}
       </svg>
     </div>
@@ -76,6 +86,8 @@ function CurvedArrow({ className = "" }: { className?: string }) {
 type CoachSlide = {
   name: string;
   role: string;
+  /** Exact label shown in the small tab above the name tag (per Figma). */
+  roleLabel: string;
   tagTone: "purple" | "blue";
   photo: string;
   photoAlt: string;
@@ -87,10 +99,11 @@ const COACHES: CoachSlide[] = [
   {
     name: "Abhijeet Gupta",
     role: "Grand Master",
+    roleLabel: "GRAND MASTER",
     tagTone: "purple",
     photo: "/assets/hero/founder-abhijeet-gupta.png",
     photoAlt: "GM Abhijeet Gupta, ChessCurve founder",
-    blob: "bg-mint/70",
+    blob: "#89f0c7",
     badges: [
       { icon: "medal", tone: "orange", title: "World Junior Champion" },
       { icon: "trophy", tone: "blue", title: "Arjuna Award", subtitle: "India's 2nd Highest Sporting Honour" },
@@ -99,10 +112,11 @@ const COACHES: CoachSlide[] = [
   {
     name: "Vishal Sareen",
     role: "International Master",
+    roleLabel: "International Master",
     tagTone: "blue",
     photo: "/assets/hero/founder-vishal-sareen.png",
     photoAlt: "IM Vishal Sareen, ChessCurve Chief Curriculum Architect",
-    blob: "bg-purple-bright/35",
+    blob: "#b199e0",
     badges: [
       { icon: "crown", tone: "orange", title: "GrandMaster Maker" },
       { icon: "shield", tone: "pink", title: "20+ years", subtitle: "Coaching experience" },
@@ -267,16 +281,32 @@ export default function Hero() {
           }}
         />
 
-        {/* blob behind the coach photo — color crossfades per slide */}
-        <div className="absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[2px]">
+        {/* solid circle behind the coach photo — Figma "Frame 2147235319":
+            634px round, centred on the photo, sitting low so only its top arc
+            frames the shoulders and the rest runs off the stage. Colour
+            crossfades per slide (#89f0c7 mint / #b199e0 lilac). */}
+        <div className="absolute bottom-[-150px] left-1/2 h-[540px] w-[540px] -translate-x-1/2 overflow-hidden rounded-full md:bottom-[-190px] md:h-[600px] md:w-[600px]">
           {COACHES.map((c, i) => (
             <div
               key={c.name}
-              className={`absolute inset-0 rounded-full transition-opacity duration-700 ease-out ${c.blob}`}
-              style={{ opacity: i === active ? 1 : 0 }}
+              className="absolute inset-0 rounded-full transition-opacity duration-700 ease-out"
+              style={{ backgroundColor: c.blob, opacity: i === active ? 1 : 0 }}
             />
           ))}
+          <div
+            aria-hidden
+            className="absolute inset-0 opacity-50 mix-blend-overlay"
+            style={{ backgroundImage: `url("${BLOB_GRAIN}")`, backgroundSize: "260px 260px" }}
+          />
         </div>
+
+        {/* starburst accent — Figma "Vector 279", to the left of the photo */}
+        <img
+          src="/assets/hero/starburst.svg"
+          alt=""
+          aria-hidden
+          className="absolute left-[calc(50%-275px)] top-[41%] z-10 hidden w-[70px] sm:block"
+        />
 
         <a
           href="#faculty"
@@ -320,11 +350,20 @@ export default function Hero() {
               }}
             >
               {c.badges.map((b) => (
-                <div key={b.title} className="flex items-center gap-3 rounded-2xl border border-line bg-white p-3 shadow-lg">
+                <div
+                  key={b.title}
+                  className="flex items-center gap-4 rounded-[16px] border border-[#e5e6ec] bg-white p-5 shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)]"
+                >
                   <BadgeIcon icon={b.icon} tone={b.tone} />
                   <div className="text-left">
-                    <p className="text-sm font-bold leading-tight text-ink">{b.title}</p>
-                    {b.subtitle && <p className="text-xs text-ink-faint">{b.subtitle}</p>}
+                    <p className="text-[20px] font-semibold leading-[1.1] tracking-[-0.6px] text-[#00063d]">
+                      {b.title}
+                    </p>
+                    {b.subtitle && (
+                      <p className="mt-1 text-[12px] tracking-[-0.36px] text-[#4d5177]">
+                        {b.subtitle}
+                      </p>
+                    )}
                   </div>
                 </div>
               ))}
@@ -335,39 +374,44 @@ export default function Hero() {
         {/* name tag + rotating connector arrow — crossfade, arrow replays on each change */}
         <div className="absolute right-4 top-[30%] z-20 hidden sm:block md:right-[9%]">
           <CurvedArrow key={cycleKey} className="absolute -left-[109px] top-[21px]" />
-          {COACHES.map((c, i) => (
-            <button
-              key={c.name}
-              onClick={() => setModalOpen(true)}
-              aria-label={`View ${c.name}'s profile`}
-              className="absolute right-0 top-0 flex cursor-pointer flex-col items-start gap-1 transition-all duration-500 ease-out"
-              style={{
-                opacity: i === active ? 1 : 0,
-                transform: i === active ? "translateY(0)" : "translateY(10px)",
-                pointerEvents: i === active ? "auto" : "none",
-              }}
-            >
-              <span
-                className={`whitespace-nowrap rounded-t-lg px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-white ${
-                  c.tagTone === "purple" ? "bg-purple" : "bg-[#1d4ed8]"
-                }`}
+          {COACHES.map((c, i) => {
+            const box = c.tagTone === "purple" ? "#9c33ff" : "#335cff";
+            const pill = c.tagTone === "purple" ? "#39006e" : "#335cff";
+            return (
+              <button
+                key={c.name}
+                onClick={() => setModalOpen(true)}
+                aria-label={`View ${c.name}'s profile`}
+                className="absolute right-0 top-0 block cursor-pointer transition-all duration-500 ease-out"
+                style={{
+                  opacity: i === active ? 1 : 0,
+                  transform: i === active ? "translateY(0)" : "translateY(10px)",
+                  pointerEvents: i === active ? "auto" : "none",
+                }}
               >
-                {c.role}
-              </span>
-              <span
-                className={`whitespace-nowrap rounded-lg rounded-tl-none px-4 py-2 text-base font-bold text-white shadow-md transition-transform hover:scale-105 ${
-                  c.tagTone === "purple" ? "bg-purple-bright" : "bg-[#3b82f6]"
-                }`}
-              >
-                {c.name}
-              </span>
-            </button>
-          ))}
+                <span className="relative block">
+                  <span
+                    className="absolute bottom-full left-0 mb-px inline-flex h-7 items-center whitespace-nowrap rounded-t-[12px] border border-white/[0.12] px-2 text-[12px] font-semibold leading-4 tracking-[-0.36px] text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_2px_#00063d]"
+                    style={{
+                      backgroundImage: `linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%), linear-gradient(90deg, ${pill}, ${pill})`,
+                    }}
+                  >
+                    {c.roleLabel}
+                  </span>
+                  <span
+                    className="block whitespace-nowrap rounded-bl-[16px] rounded-br-[16px] rounded-tr-[16px] border-2 border-[#00063d] py-5 pl-6 pr-8 text-[20px] font-semibold leading-[1.1] tracking-[-0.6px] text-white transition-transform hover:scale-[1.03]"
+                    style={{ backgroundColor: box }}
+                  >
+                    {c.name}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
           {/* spacer to reserve layout height since siblings are absolutely positioned */}
-          <div className="invisible flex flex-col items-start gap-1">
-            <span className="rounded-t-lg px-3 py-1 text-[10px] font-bold uppercase tracking-wide">Grand Master</span>
-            <span className="rounded-lg px-4 py-2 text-base font-bold">Abhijeet Gupta</span>
-          </div>
+          <span className="invisible block whitespace-nowrap border-2 py-5 pl-6 pr-8 text-[20px] font-semibold leading-[1.1] tracking-[-0.6px]">
+            Abhijeet Gupta
+          </span>
         </div>
 
         {/* decorative chess pieces — real flattened Figma exports (pedestal + figure
