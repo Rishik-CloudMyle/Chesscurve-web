@@ -20,7 +20,15 @@ export default function MarqueeStrip({ dark = false }: { dark?: boolean }) {
     <section className={`relative py-6 ${dark ? "bg-[#00063d]" : "bg-[#fcfcfc]"}`}>
       {!dark && <PageGrid chessboard={false} bottomRule />}
 
-      <div className="relative mx-auto w-full max-w-[1328px] overflow-hidden px-6">
+      <div
+        className="relative mx-auto w-full max-w-[1328px] overflow-hidden px-6"
+        style={{
+          maskImage:
+            "linear-gradient(to right, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%)",
+        }}
+      >
         <div className="marquee-track flex w-max items-stretch">
           {loop.map((it, i) => (
             <span

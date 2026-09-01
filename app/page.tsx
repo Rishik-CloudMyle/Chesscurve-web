@@ -21,6 +21,7 @@ import FAQ from "@/components/sections/FAQ";
 import FinalCTA from "@/components/sections/FinalCTA";
 import Footer from "@/components/sections/Footer";
 import CopyRights from "@/components/sections/CopyRights";
+import SectionSpacer from "@/components/SectionSpacer";
 
 export default function Home() {
   return (
@@ -31,21 +32,32 @@ export default function Home() {
         <MarqueeStrip />
         <PainPoints />
         <Solution />
+        <SectionSpacer />
         <Journey />
+        <SectionSpacer />
         <Programs />
+        <SectionSpacer />
         <CountryBadges />
+        <SectionSpacer />
         <Faculty />
         <Ecosystem />
+        <SectionSpacer />
         <ComparisonTable />
         <AIClassroom />
         <FutureCTA />
+        <SectionSpacer />
         <PricingPlans />
         <OffersStrip />
         <Scholarship />
+        <SectionSpacer />
         <Testimonials />
+        <SectionSpacer />
         <StudentPride />
+        <SectionSpacer />
         <CSRImpact />
+        <SectionSpacer />
         <FAQ />
+        <SectionSpacer />
         <FinalCTA />
       </main>
       <Footer />

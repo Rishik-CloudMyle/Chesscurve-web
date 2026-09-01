@@ -10,6 +10,51 @@ import MentorModal, { type MentorData } from "../hero/MentorModal";
 
 const SLIDE_MS = 5000;
 
+/* Headline last word cycles every 2s with a smooth blur+slide swap. */
+const HERO_WORDS = ["Graduation.", "Victory.", "Mastery.", "Greatness.", "Excellence."] as const;
+const HERO_WORD_MS = 2000;
+const HERO_SERIF = { fontFamily: "var(--font-dm-serif), Georgia, serif" } as const;
+
+function CyclingHeadword() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const id = setInterval(
+      () => setI((n) => (n + 1) % HERO_WORDS.length),
+      HERO_WORD_MS,
+    );
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <span className="relative inline-grid align-baseline">
+      <span className="sr-only">Graduation.</span>
+      {HERO_WORDS.map((w, idx) => {
+        const active = idx === i;
+        const exiting = idx === (i - 1 + HERO_WORDS.length) % HERO_WORDS.length;
+        return (
+          <span
+            key={w}
+            aria-hidden
+            className="col-start-1 row-start-1 whitespace-nowrap bg-[linear-gradient(99deg,#ff8633_5%,#ff6800_96%)] bg-clip-text text-center italic tracking-[-0.32px] text-transparent transition-[opacity,transform,filter] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] motion-reduce:transition-none"
+            style={{
+              ...HERO_SERIF,
+              opacity: active ? 1 : 0,
+              transform: active
+                ? "translateY(0)"
+                : exiting
+                  ? "translateY(-0.45em)"
+                  : "translateY(0.45em)",
+              filter: active ? "blur(0px)" : "blur(3px)",
+            }}
+          >
+            {w}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
 const CHESS =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='80' width='80' height='80' fill='%23f5f5f5'/%3E%3Crect y='80' width='80' height='80' fill='%23f5f5f5'/%3E%3C/svg%3E\")";
 
@@ -237,13 +282,7 @@ export default function Hero() {
 
             <div className="flex w-full flex-col items-center gap-4 px-8">
               <h1 className="text-[64px] font-medium leading-[1.1] tracking-[-1.92px] text-[#00063d]">
-                From your first move to{" "}
-                <em
-                  className="bg-[linear-gradient(99deg,#ff8633_5%,#ff6800_96%)] bg-clip-text not-italic italic tracking-[-0.32px] text-transparent"
-                  style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
-                >
-                  Graduation.
-                </em>
+                From your first move to <CyclingHeadword />
               </h1>
               <p className="w-full text-[18px] leading-7 tracking-[-0.18px] text-[#4d5177]">
                 World&apos;s first structured, semester-based chess program. Learn step by step with

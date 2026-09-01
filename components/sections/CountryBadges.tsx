@@ -69,7 +69,15 @@ export default function CountryBadges() {
             </Reveal>
 
             {/* carousel — every country scrolls past (Figma "Slider" 1269:824) */}
-            <div className="relative w-full overflow-hidden">
+            <div
+              className="relative w-full overflow-hidden"
+              style={{
+                maskImage:
+                  "linear-gradient(to right, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%)",
+              }}
+            >
               <div className="cc-flags flex w-max">
                 {loop.map((c, i) => (
                   <div
