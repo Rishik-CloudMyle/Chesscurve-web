@@ -12,11 +12,12 @@ const FILES16 = [...FILES, ...FILES];
 const RANKS_L = Array.from({ length: 16 }, (_, i) => (i % 8) + 1);
 const RANKS_R = Array.from({ length: 16 }, (_, i) => 8 - (i % 8));
 
-/* Figma "BG Pattern": 80px chessboard + A–H / 1–8 labels + rails, behind the
-   billing toggle and plan cards. */
+/* Figma "BG Pattern" (node 891:3624): 80px chessboard + A–H / 1–8 labels +
+   rails, behind the billing toggle and plan cards. It starts at section-y 369
+   in Figma — i.e. a clear gap below the header text, never under it. */
 function GridBackdrop() {
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-[8px] top-[300px]" aria-hidden>
+    <div className="pointer-events-none absolute inset-x-0 bottom-[8px] top-[369px]" aria-hidden>
       <PageGrid chessboard bottomRule />
       <div className="absolute inset-y-0 left-1/2 w-[1280px] -translate-x-1/2 text-[15px] font-medium leading-5 tracking-[-0.15px] text-[#dddddd]">
         <div className="absolute inset-x-0 top-[2px]">
@@ -182,7 +183,7 @@ export default function PricingPlans() {
           </div>
         </Reveal>
 
-        <Reveal className="relative mt-12 inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white p-1 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
+        <Reveal className="relative mt-[104px] inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white p-1 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
           {BILLING.map((b) => (
             <button
               key={b}

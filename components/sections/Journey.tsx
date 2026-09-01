@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
@@ -49,11 +49,16 @@ const ESCAPE_DELTA = 480; // wheel px during a hold that skips it early
 const BIG_JUMP = 0.14; // realP delta that counts as a fling (snap to nearest, not first)
 /** Approx height of the sticky navbar, so pinned content never renders under it. */
 const NAV_OFFSET = 96;
+/** Clear white band between the navbar and the top of the chessboard, so the
+ *  coordinate labels / grid never look welded to the header. */
+const NAV_GAP = 34;
+/** Top of the pinned board stage inside the sticky viewport. */
+const BOARD_TOP = NAV_OFFSET + NAV_GAP;
 /** Empty chessboard runway above / below the painted path, so the camera can
  *  always keep the boy parked at a comfortable height (clear of the navbar)
  *  from the very first milestone through the last. */
 const LEAD = 200;
-const TRAIL = 720;
+const TRAIL = 120;
 const STAGE_HEIGHT = ROAD_HEIGHT + LEAD + TRAIL;
 /** Where the boy sits within the visible viewport area (0 = under navbar,
  *  1 = bottom of screen). Camera pans the road to hold him here. */
@@ -64,9 +69,6 @@ const CHESS_PATTERN =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='80' height='80' fill='%23f5f5f5'/%3E%3Crect x='80' y='80' width='80' height='80' fill='%23f5f5f5'/%3E%3C/svg%3E\")";
 
 const FILES = ["A", "B", "C", "D", "E", "F", "G", "H"] as const;
-/** Rank rows rendered down each edge of the fixed board frame — enough to
- *  cover any desktop viewport height (16 * 80px = 1280px). */
-const RANK_ROWS = 16;
 
 function clamp01(v: number) {
   return Math.max(0, Math.min(1, v));
@@ -170,14 +172,19 @@ function Header() {
 }
 
 /* ---------------------------------------------------------------------------
- * Faint chessboard + coordinate labels — Figma "BG Pattern" / "Text" layers
+ * Faint 80px chessboard + coordinate labels — Figma "BG Pattern" / "Text".
+ * Lives INSIDE the camera-panned roadRef, so the A–H / 1–8 labels scroll with
+ * the board (top row leaves as you set off; side numbers ride past on the
+ * grid) instead of hovering under the navbar.
  * ------------------------------------------------------------------------- */
 
-/** Faint 80px chessboard texture that scrolls with the road. */
+const BOARD_COLS = [...FILES, ...FILES]; // A–H twice across the 1280 column
+const RANK_ROWS = Math.ceil(STAGE_HEIGHT / SQUARE) + 1;
+
 function BoardBackdrop() {
   return (
     <div
-      className="pointer-events-none absolute inset-0 border-x border-[#e5e5e5]"
+      className="pointer-events-none absolute inset-0 border-x border-[#e5e5e5] text-[15px] font-medium tracking-[-0.15px] text-[#dddddd]"
       aria-hidden
     >
       <div
@@ -188,66 +195,36 @@ function BoardBackdrop() {
           backgroundSize: `${SQUARE * 2}px ${SQUARE * 2}px`,
         }}
       />
-    </div>
-  );
-}
 
-/* ---------------------------------------------------------------------------
- * Fixed coordinate frame — Figma "Text" layer (A–H top & bottom, 1–8 down
- * both edges, #dddddd, 80px grid). Anchored to the viewport so nothing is
- * ever clipped; the rank column is phase-locked to the scrolling board via
- * `rankRef` so the numbers track the checker rows.
- * ------------------------------------------------------------------------- */
-
-function BoardFrame({ rankRef }: { rankRef: RefObject<HTMLDivElement | null> }) {
-  const cols = [...FILES, ...FILES]; // A–H twice across the 1280 column
-  return (
-    <div
-      className="pointer-events-none absolute left-1/2 z-0 -translate-x-1/2"
-      style={{ width: COL_WIDTH, top: NAV_OFFSET, bottom: 0 }}
-      aria-hidden
-    >
-      <div className="absolute inset-x-0 top-0 h-px bg-[#ececec]" />
-      <div className="absolute inset-x-0 bottom-0 h-px bg-[#ececec]" />
-
-      {/* file letters along the top & bottom edges, one per column centre */}
-      {(["top", "bottom"] as const).map((edge) => (
-        <div
-          key={edge}
-          className="absolute inset-x-0 text-[15px] font-medium tracking-[-0.15px] text-[#dddddd]"
-          style={{ [edge]: 6 }}
-        >
-          {cols.map((f, i) => (
+      {/* file letters — top edge (A–H) and bottom edge (reversed) of the board */}
+      {[8, STAGE_HEIGHT - 26].map((y, row) => (
+        <div key={row} className="absolute inset-x-0" style={{ top: y }}>
+          {BOARD_COLS.map((f, i) => (
             <span
               key={i}
               className="absolute -translate-x-1/2"
               style={{ left: SQUARE / 2 + i * SQUARE }}
             >
-              {f}
+              {row === 0 ? f : BOARD_COLS[BOARD_COLS.length - 1 - i]}
             </span>
           ))}
         </div>
       ))}
 
-      {/* rank numbers down both edges — the wrapper is nudged by `camY % SQUARE`
-          each frame so the ruler scrolls in lock-step with the board rows */}
-      <div ref={rankRef} className="absolute inset-0" style={{ willChange: "transform" }}>
-        {(["left", "right"] as const).map((edge) => (
-          <div key={edge} className="absolute inset-y-0 w-0" style={{ [edge]: -14 }}>
-            {Array.from({ length: RANK_ROWS + 2 }).map((_, i) => (
-              <span
-                key={i}
-                className={`absolute text-[15px] font-medium tracking-[-0.15px] text-[#dddddd] ${
-                  edge === "left" ? "-translate-x-1/2" : "translate-x-1/2"
-                }`}
-                style={{ [edge]: 0, top: -SQUARE / 2 + i * SQUARE }}
-              >
-                {edge === "left" ? (i % 8) + 1 : 8 - (i % 8)}
-              </span>
-            ))}
-          </div>
-        ))}
-      </div>
+      {/* rank numbers — 1–8 repeating down both edges, on the 80px grid */}
+      {(["left", "right"] as const).map((edge) => (
+        <div key={edge} className="absolute inset-y-0" style={{ [edge]: -14, width: 0 }}>
+          {Array.from({ length: RANK_ROWS }).map((_, i) => (
+            <span
+              key={i}
+              className={`absolute ${edge === "left" ? "-translate-x-1/2" : "translate-x-1/2"}`}
+              style={{ [edge]: 0, top: SQUARE / 2 + i * SQUARE }}
+            >
+              {edge === "left" ? (i % 8) + 1 : 8 - (i % 8)}
+            </span>
+          ))}
+        </div>
+      ))}
     </div>
   );
 }
@@ -400,7 +377,6 @@ function PinnedJourney() {
   const roadRef = useRef<HTMLDivElement>(null);
   const walkerRef = useRef<HTMLDivElement>(null);
   const archRef = useRef<HTMLImageElement>(null);
-  const rankRef = useRef<HTMLDivElement>(null);
   const gaitRef = useRef<HTMLDivElement>(null);
   const svgPathRef = useRef<SVGPathElement>(null);
   const stopRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -443,16 +419,13 @@ function PinnedJourney() {
         rawPath,
         clamp01(p)
       );
-      const vis = window.innerHeight - NAV_OFFSET;
+      const vis = window.innerHeight - BOARD_TOP;
       const minCam = -(STAGE_HEIGHT - vis);
       const follow = Math.min(0, vis * FOLLOW_FRAC - LEAD - walkerY);
       // hold the world still through the intro, then ease the follow-camera in
       const ease = clamp01((p - introHold) / 0.05);
       const camY = Math.max(minCam, follow * ease);
       road.style.transform = `translateY(${camY}px)`;
-      // keep the fixed rank ruler scrolling in step with the board rows
-      const rf = rankRef.current;
-      if (rf) rf.style.transform = `translateY(${camY % SQUARE}px)`;
     };
 
     // Gate — Figma node 1118:3103 "image 2557". Fixed just beneath the navbar,
@@ -731,7 +704,7 @@ function PinnedJourney() {
       ref={sectionRef}
       id="journey"
       className="relative bg-white"
-      style={{ height: "560vh" }}
+      style={{ height: "440vh" }}
     >
       <div className="relative z-10 bg-white pt-28" data-hdr>
         <Header />
@@ -740,7 +713,7 @@ function PinnedJourney() {
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-white">
         <div
           className="absolute inset-x-0 bottom-0 flex justify-center"
-          style={{ top: NAV_OFFSET }}
+          style={{ top: BOARD_TOP }}
         >
           <div
             ref={roadRef}
@@ -813,9 +786,6 @@ function PinnedJourney() {
             ))}
           </div>
         </div>
-
-        {/* Fixed coordinate ruler framing the scrolling board */}
-        <BoardFrame rankRef={rankRef} />
 
         {/* Gate — Figma node 1118:3103 "image 2557". Fixed just beneath the
             navbar, centred over the mouth of the path. Not parented to the
