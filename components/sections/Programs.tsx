@@ -1,5 +1,11 @@
 import Reveal from "@/lib/Reveal";
-import { Container, Heading } from "../ui";
+import PageGrid from "../PageGrid";
+
+/* Figma "Programs" section (node 816:5965), 1512 × 1621.
+   Page background #fcfcfc, column rails + a bottom hairline (no chessboard).
+   A centred header, two full-width program cards (white, #e5e6ec border,
+   16px radius) each pairing a text column with a tinted stat panel, and a
+   handwritten epigraph. */
 
 const TIERS = [
   {
@@ -7,8 +13,8 @@ const TIERS = [
     badgeBg: "#9c33ff",
     badgeIcon: "/assets/programs/icon-purple-badge.svg",
     badgeLabel: "GRADUATION",
-    badgeText: "text-[#9c33ff]",
-    panelBg: "bg-purple-soft",
+    badgeColor: "#9c33ff",
+    panelBg: "#ecd7ff",
     checkIcon: "/assets/programs/icon-checkmark-purple.svg",
     title: "Build a strong foundation. Graduate with confidence.",
     desc: "A 6-semester program for students aged 4+, taking them from beginner to advanced competitive chess through a structured, engaging curriculum.",
@@ -31,8 +37,8 @@ const TIERS = [
     badgeBg: "#ec1380",
     badgeIcon: "/assets/programs/icon-pink-badge.svg",
     badgeLabel: "POST GRADUATION",
-    badgeText: "text-[#ec1380]",
-    panelBg: "bg-[#fce4f0]",
+    badgeColor: "#ec1380",
+    panelBg: "#fcdaeb",
     checkIcon: "/assets/programs/icon-checkmark-pink.svg",
     title: "For players ready to compete at the highest level.",
     desc: "A 4-semester high-performance program for ambitious players preparing for National Championships, International Events, and FIDE titles.",
@@ -53,6 +59,9 @@ const TIERS = [
   },
 ];
 
+/* Figma "Frame 2147235766" decoration — sharp #BF7AFF / #F584BD star + blob
+   shapes clipped by the panel's rounded corners (nodes 1327:1614 / 1327:1616
+   for purple, 816:7178 / 816:7172 / 816:7162 for pink). */
 function PanelDecoration({ variant }: { variant: "purple" | "pink" }) {
   if (variant === "purple") {
     return (
@@ -99,7 +108,7 @@ function PanelDecoration({ variant }: { variant: "purple" | "pink" }) {
       <img
         src="/assets/programs/blob-pink-2.svg"
         alt=""
-        className="pointer-events-none absolute opacity-50"
+        className="pointer-events-none absolute"
         style={{ left: 362, top: 67, width: 286, height: 277 }}
       />
       <div
@@ -109,7 +118,7 @@ function PanelDecoration({ variant }: { variant: "purple" | "pink" }) {
         <img
           src="/assets/programs/blob-pink-3.svg"
           alt=""
-          className="rotate-[-110.65deg] opacity-50"
+          className="rotate-[-110.65deg]"
           style={{ width: 294, height: 323 }}
         />
       </div>
@@ -119,97 +128,126 @@ function PanelDecoration({ variant }: { variant: "purple" | "pink" }) {
 
 export default function Programs() {
   return (
-    <section id="program" className="bg-white px-6 py-4">
-      <Container>
-        <div className="flex flex-col items-center gap-14 rounded-2xl bg-paper-muted p-8 md:p-16">
-          <Reveal className="flex max-w-[540px] flex-col items-center gap-5 text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-1.5 pr-4 shadow-sm">
-              <img src="/assets/programs/graduation-cap.png" alt="" className="h-6 w-6" />
-              <span className="text-[15px] text-navy">Programs</span>
-            </span>
-            <Heading className="!leading-[1.1] !tracking-[-1.44px]">
-              From first move to <em>Grandmaster.</em>
-            </Heading>
-            <p className="text-lg leading-[28px] tracking-[-0.18px] text-ink-soft">
-              Two structured programs. One complete chess journey — designed for every stage of
-              your development.
-            </p>
-          </Reveal>
+    <section id="program" className="relative bg-[#fcfcfc]">
+      <PageGrid chessboard={false} bottomRule />
 
-          <div className="flex w-full flex-col gap-8">
-            {TIERS.map((tier) => (
-              <Reveal
-                key={tier.badgeLabel}
-                className={`flex w-full flex-col overflow-hidden rounded-2xl border border-[#e5e6ec] bg-white ${
-                  tier.reversed ? "lg:flex-row-reverse" : "lg:flex-row"
-                }`}
-              >
-                <div className="flex flex-1 flex-col gap-6 p-8 text-left md:p-10">
-                  <div className="flex flex-col items-start gap-5">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-1.5 pr-3 shadow-sm">
-                      <span
-                        className="flex h-7 w-7 items-center justify-center rounded-full border-[0.7px] border-navy shadow-[0_1.4px_0_0_var(--color-navy)]"
-                        style={{ backgroundColor: tier.badgeBg }}
-                      >
-                        <img src={tier.badgeIcon} alt="" className="h-[17.5px] w-[17.5px]" />
+      <div className="relative mx-auto w-full max-w-[1328px] px-6">
+        <div className="p-4">
+          <div className="pb-16 pt-16">
+            {/* header */}
+            <Reveal className="mx-auto flex w-[540px] max-w-full flex-col items-center gap-5 px-10 text-center">
+              <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white py-1.5 pl-1.5 pr-4 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
+                <img src="/assets/programs/graduation-cap.png" alt="" className="size-6 object-contain" />
+                <span className="text-[15px] leading-5 text-[#00063d]">Programs</span>
+              </span>
+
+              <div className="flex flex-col items-center gap-4">
+                <h2 className="flex flex-col text-[48px] leading-[1.1]">
+                  <span className="font-medium tracking-[-1.44px] text-[#00063d]">
+                    From first move to
+                  </span>
+                  <span
+                    className="bg-[linear-gradient(100.28deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.96px] text-transparent"
+                    style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
+                  >
+                    Grandmaster.
+                  </span>
+                </h2>
+                <p className="text-[18px] leading-7 tracking-[-0.18px] text-[#4d5177]">
+                  Two structured programs. One complete chess journey — designed for every stage of
+                  your development.
+                </p>
+              </div>
+            </Reveal>
+
+            {/* program cards */}
+            <div className="mx-auto mt-14 flex w-[1120px] max-w-full flex-col gap-8">
+              {TIERS.map((tier) => (
+                <Reveal
+                  key={tier.badgeLabel}
+                  className={`flex w-full overflow-hidden rounded-[16px] border border-[#e5e6ec] bg-white max-lg:flex-col ${
+                    tier.reversed ? "lg:flex-row-reverse" : "lg:flex-row"
+                  }`}
+                >
+                  <div className="flex flex-1 flex-col gap-6 p-10 text-left">
+                    <div className="flex flex-col items-start gap-5">
+                      <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white py-1.5 pl-1.5 pr-3 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
+                        <span
+                          className="flex size-7 items-center justify-center overflow-hidden rounded-[150px] border-[0.7px] border-[#00063d] shadow-[0px_1.4px_0px_0px_#00063d]"
+                          style={{ backgroundColor: tier.badgeBg }}
+                        >
+                          <img src={tier.badgeIcon} alt="" className="size-[17.5px]" />
+                        </span>
+                        <span
+                          className="text-[12px] font-semibold leading-[1.1] tracking-[-0.36px]"
+                          style={{ color: tier.badgeColor }}
+                        >
+                          {tier.badgeLabel}
+                        </span>
                       </span>
-                      <span className={`text-xs font-semibold tracking-[-0.36px] ${tier.badgeText}`}>
-                        {tier.badgeLabel}
-                      </span>
-                    </span>
-                    <div className="flex flex-col gap-3">
-                      <p className="max-w-[320px] text-2xl font-medium leading-[1.3] tracking-[-0.24px] text-navy">
-                        {tier.title}
-                      </p>
-                      <p className="text-base leading-6 tracking-[-0.16px] text-ink-soft">{tier.desc}</p>
+                      <div className="flex flex-col gap-3">
+                        <p className="max-w-[320px] text-[24px] font-medium leading-[1.3] tracking-[-0.24px] text-[#00063d]">
+                          {tier.title}
+                        </p>
+                        <p className="text-[16px] leading-6 tracking-[-0.16px] text-[#4d5177]">
+                          {tier.desc}
+                        </p>
+                      </div>
+                    </div>
+                    <ul className="flex flex-col gap-2 pt-5">
+                      {tier.checklist.map((item) => (
+                        <li key={item} className="flex items-center gap-3">
+                          <img src={tier.checkIcon} alt="" className="size-6 shrink-0" />
+                          <span className="text-[16px] leading-6 tracking-[-0.16px] text-[#00063d]">
+                            {item}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="flex shrink-0 items-stretch p-2 lg:w-[560px]">
+                    <div
+                      className="relative flex w-full flex-1 flex-col items-center justify-center gap-[27px] overflow-hidden rounded-[8px] px-8 py-10"
+                      style={{ backgroundColor: tier.panelBg }}
+                    >
+                      <PanelDecoration variant={tier.variant} />
+                      {tier.stages.map((s) => (
+                        <div
+                          key={s.label}
+                          className="relative z-10 flex w-[438px] max-w-full items-start gap-5 rounded-[12px] bg-white p-5 shadow-[0px_14px_7px_rgba(0,0,0,0.02),0px_3px_4px_rgba(0,0,0,0.02)]"
+                        >
+                          <div className="flex flex-1 flex-col gap-1">
+                            <p className="text-[16px] font-medium leading-[1.2] tracking-[-0.32px] text-[#00063d]">
+                              {s.label}
+                            </p>
+                            <p className="text-[14px] leading-5 tracking-[-0.14px] text-[#4d5177]">
+                              {s.range}
+                            </p>
+                          </div>
+                          <span className="flex shrink-0 items-center gap-1 rounded-[8px] bg-[#ffd91f]/20 px-2 py-1.5">
+                            <img src="/assets/programs/icon-star.svg" alt="" className="size-5" />
+                            <span className="text-[13px] font-semibold leading-4 text-[#00063d]">
+                              {s.rating}
+                            </span>
+                          </span>
+                        </div>
+                      ))}
                     </div>
                   </div>
-                  <ul className="flex flex-col gap-2 pt-2">
-                    {tier.checklist.map((item) => (
-                      <li key={item} className="flex items-center gap-3">
-                        <img src={tier.checkIcon} alt="" className="h-6 w-6 shrink-0" />
-                        <span className="text-base tracking-[-0.16px] text-navy">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                </Reveal>
+              ))}
+            </div>
 
-                <div className="flex w-full items-stretch p-2 lg:w-[560px] lg:shrink-0">
-                  <div
-                    className={`relative flex w-full flex-1 flex-col justify-center gap-4 overflow-hidden rounded-lg p-6 ${tier.panelBg}`}
-                  >
-                    <PanelDecoration variant={tier.variant} />
-                    {tier.stages.map((s) => (
-                      <div
-                        key={s.label}
-                        className="relative flex w-full items-start gap-5 rounded-xl bg-white p-5 shadow-[0_14px_7px_rgba(0,0,0,0.02),0_3px_4px_rgba(0,0,0,0.02)]"
-                      >
-                        <div className="flex flex-1 flex-col gap-1">
-                          <p className="text-base font-medium leading-[1.2] tracking-[-0.32px] text-navy">
-                            {s.label}
-                          </p>
-                          <p className="text-sm leading-5 tracking-[-0.14px] text-ink-soft">{s.range}</p>
-                        </div>
-                        <span className="flex shrink-0 items-center gap-1 rounded-lg bg-[#ffd91f]/20 px-2 py-1.5">
-                          <img src="/assets/programs/icon-star.svg" alt="" className="h-5 w-5" />
-                          <span className="text-[13px] font-semibold text-navy">{s.rating}</span>
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
+            <Reveal delay={0.1}>
+              <p className="mx-auto mt-14 max-w-[1120px] text-center font-hand text-[16px] leading-[1.2] text-[#00063d]">
+                &ldquo;Every semester is a milestone. Every milestone brings you closer to the player
+                you aspire to be.&rdquo;
+              </p>
+            </Reveal>
           </div>
-
-          <Reveal delay={0.1}>
-            <p className="font-hand text-center text-base leading-[1.2] text-navy">
-              &ldquo;Every semester is a milestone. Every milestone brings you closer to the player
-              you aspire to be.&rdquo;
-            </p>
-          </Reveal>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

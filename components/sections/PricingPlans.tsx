@@ -2,9 +2,47 @@
 
 import { useState } from "react";
 import Reveal from "@/lib/Reveal";
-import { Container, Heading } from "../ui";
+import PageGrid from "../PageGrid";
+import { Container } from "../ui";
 
 const BILLING = ["Monthly", "Quarterly", "Yearly"] as const;
+
+const FILES = ["A", "B", "C", "D", "E", "F", "G", "H"];
+const FILES16 = [...FILES, ...FILES];
+const RANKS_L = Array.from({ length: 16 }, (_, i) => (i % 8) + 1);
+const RANKS_R = Array.from({ length: 16 }, (_, i) => 8 - (i % 8));
+
+/* Figma "BG Pattern": 80px chessboard + A–H / 1–8 labels + rails, behind the
+   billing toggle and plan cards. */
+function GridBackdrop() {
+  return (
+    <div className="pointer-events-none absolute inset-x-0 bottom-[8px] top-[300px]" aria-hidden>
+      <PageGrid chessboard bottomRule />
+      <div className="absolute inset-y-0 left-1/2 w-[1280px] -translate-x-1/2 text-[15px] font-medium leading-5 tracking-[-0.15px] text-[#dddddd]">
+        <div className="absolute inset-x-0 top-[2px]">
+          {FILES16.map((f, i) => (
+            <span key={i} className="absolute -translate-x-1/2 text-center" style={{ left: 40 + i * 80, width: 16 }}>{f}</span>
+          ))}
+        </div>
+        <div className="absolute inset-x-0 bottom-[2px]">
+          {[...FILES16].reverse().map((f, i) => (
+            <span key={i} className="absolute -translate-x-1/2 text-center" style={{ left: 40 + i * 80, width: 16 }}>{f}</span>
+          ))}
+        </div>
+        <div className="absolute left-[-10px] top-0">
+          {RANKS_L.map((n, i) => (
+            <span key={i} className="absolute -translate-x-1/2 text-center" style={{ top: 30 + i * 80, width: 16 }}>{n}</span>
+          ))}
+        </div>
+        <div className="absolute left-[1290px] top-0">
+          {RANKS_R.map((n, i) => (
+            <span key={i} className="absolute -translate-x-1/2 text-center" style={{ top: 30 + i * 80, width: 16 }}>{n}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 const PLANS = [
   {
@@ -14,7 +52,7 @@ const PLANS = [
     price: "₹1,999",
     was: "₹2,400",
     checkIcon: "/assets/pricing/check-pink.svg",
-    panelClass: "bg-[#fce4f0]",
+    panelClass: "bg-[#fcdaeb]",
     panelStyle: undefined,
     textClass: "text-navy",
     features: [
@@ -34,7 +72,7 @@ const PLANS = [
     price: "₹3,499",
     was: "₹3750",
     checkIcon: "/assets/pricing/check-purple.svg",
-    panelClass: "bg-purple-soft",
+    panelClass: "bg-[#ecd7ff]",
     panelStyle: undefined,
     textClass: "text-navy",
     features: [
@@ -119,32 +157,50 @@ export default function PricingPlans() {
   const [billing, setBilling] = useState<(typeof BILLING)[number]>("Monthly");
 
   return (
-    <section id="pricing" className="bg-white py-20">
-      <Container className="flex flex-col items-center text-center">
-        <Reveal className="flex max-w-[540px] flex-col items-center gap-5">
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-1.5 pr-4 shadow-sm">
-            <img src="/assets/pricing/graduation-cap.png" alt="" className="h-6 w-6" />
-            <span className="text-[15px] text-navy">Our pricing</span>
+    <section id="pricing" className="relative overflow-hidden bg-[#fcfcfc] py-20">
+      <GridBackdrop />
+      <Container className="relative flex flex-col items-center text-center">
+        <Reveal className="flex max-w-[540px] flex-col items-center gap-5 px-10">
+          <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white py-1.5 pl-1.5 pr-4 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
+            <img src="/assets/pricing/graduation-cap.png" alt="" className="size-6 object-contain" />
+            <span className="text-[15px] leading-5 text-[#00063d]">Our pricing</span>
           </span>
-          <Heading className="!leading-[1.1] !tracking-[-1.44px]">
-            World-class chess education. <em>Surprisingly affordable.</em>
-          </Heading>
-          <p className="text-lg leading-[28px] tracking-[-0.18px] text-ink-soft">
-            Premium coaching, advanced technology, and a structured graduation system — at a
-            price every family can access.
-          </p>
+          <div className="flex flex-col items-center gap-4">
+            <h2 className="flex flex-col whitespace-nowrap text-[48px] leading-[1.1]">
+              <span className="font-medium tracking-[-1.44px] text-[#00063d]">World-class chess education.</span>
+              <span
+                className="bg-[linear-gradient(107deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.96px] text-transparent"
+                style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
+              >
+                Surprisingly affordable.
+              </span>
+            </h2>
+            <p className="text-[18px] leading-7 tracking-[-0.18px] text-[#4d5177]">
+              Premium coaching, advanced technology, and a structured graduation system — at a
+              price every family can access.
+            </p>
+          </div>
         </Reveal>
 
-        <Reveal className="relative mt-12 inline-flex items-center gap-1 rounded-full border border-[#e5e5e5] bg-white p-1 shadow-sm">
+        <Reveal className="relative mt-12 inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white p-1 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
           {BILLING.map((b) => (
             <button
               key={b}
+              type="button"
               onClick={() => setBilling(b)}
-              className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
+              className={`px-3 py-1.5 text-[14px] font-medium leading-5 transition-colors ${
                 billing === b
-                  ? "bg-[#9c33ff] text-white shadow-[0_1px_2px_0_rgba(14,18,27,0.24),0_0_0_1px_#9c33ff]"
-                  : "text-[#80839e] hover:text-navy"
+                  ? "rounded-[120px] border border-white/[0.12] text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff]"
+                  : "rounded-[10px] text-[#80839e] hover:text-[#00063d]"
               }`}
+              style={
+                billing === b
+                  ? {
+                      backgroundImage:
+                        "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)",
+                    }
+                  : undefined
+              }
             >
               {b}
             </button>
@@ -178,16 +234,20 @@ export default function PricingPlans() {
           </p>
         </Reveal>
 
-        <Reveal stagger className="mt-16 grid w-full gap-6 md:grid-cols-3">
+        <Reveal stagger className="mt-8 grid w-full gap-6 md:grid-cols-3">
           {PLANS.map((p) => (
             <div
               key={p.key}
-              className={`relative flex flex-col rounded-2xl border p-1 text-left ${
-                p.recommended ? "border-[#ff7414]" : "border-[#e5e6ec]"
-              } bg-white`}
+              className="relative flex h-full flex-col gap-5 overflow-hidden rounded-[16px] border border-[#e5e6ec] bg-white px-1 pb-5 pt-1 text-left"
             >
               {p.recommended && (
-                <span className="absolute -top-[21px] right-4 rounded-t-xl bg-[#1a1a1a] px-2 py-1.5 text-[10px] font-semibold tracking-[-0.3px] text-white shadow-[0_1px_2px_0_rgba(14,18,27,0.24)]">
+                <span
+                  className="absolute right-4 top-0 z-10 rounded-b-[8px] px-2 py-1 text-[10px] font-semibold leading-3 tracking-[-0.3px] text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)]"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#1a1a1a,#1a1a1a)",
+                  }}
+                >
                   RECOMMENDED
                 </span>
               )}
@@ -228,11 +288,11 @@ export default function PricingPlans() {
                 </a>
               </div>
 
-              <ul className="flex flex-col gap-4 px-4 py-5">
+              <ul className="flex flex-col gap-4 px-4">
                 {p.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2">
-                    <img src={p.checkIcon} alt="" className="mt-0.5 h-5 w-5 shrink-0" />
-                    <span className="text-sm leading-5 tracking-[-0.14px] text-ink-soft">{f}</span>
+                  <li key={f} className="flex items-center gap-2">
+                    <img src={p.checkIcon} alt="" className="size-5 shrink-0" />
+                    <span className="text-[14px] leading-5 tracking-[-0.14px] text-[#4d5177]">{f}</span>
                   </li>
                 ))}
               </ul>

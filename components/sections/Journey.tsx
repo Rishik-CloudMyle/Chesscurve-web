@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
@@ -52,18 +52,21 @@ const NAV_OFFSET = 96;
 /** Empty chessboard runway above / below the painted path, so the camera can
  *  always keep the boy parked at a comfortable height (clear of the navbar)
  *  from the very first milestone through the last. */
-const LEAD = 720;
+const LEAD = 200;
 const TRAIL = 720;
 const STAGE_HEIGHT = ROAD_HEIGHT + LEAD + TRAIL;
 /** Where the boy sits within the visible viewport area (0 = under navbar,
  *  1 = bottom of screen). Camera pans the road to hold him here. */
-const FOLLOW_FRAC = 0.56;
+const FOLLOW_FRAC = 0.35;
 
-/** Faint chessboard, 80px squares — matches the "BG Pattern" layer. */
+/** Chessboard, 80px squares — matches the "BG Pattern" layer (#fff / #f5f5f5). */
 const CHESS_PATTERN =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='80' height='80' fill='%230f172a' fill-opacity='0.035'/%3E%3Crect x='80' y='80' width='80' height='80' fill='%230f172a' fill-opacity='0.035'/%3E%3C/svg%3E\")";
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='80' height='80' fill='%23f5f5f5'/%3E%3Crect x='80' y='80' width='80' height='80' fill='%23f5f5f5'/%3E%3C/svg%3E\")";
 
 const FILES = ["A", "B", "C", "D", "E", "F", "G", "H"] as const;
+/** Rank rows rendered down each edge of the fixed board frame — enough to
+ *  cover any desktop viewport height (16 * 80px = 1280px). */
+const RANK_ROWS = 16;
 
 function clamp01(v: number) {
   return Math.max(0, Math.min(1, v));
@@ -120,9 +123,13 @@ const RESOLVED_MILESTONES = JOURNEY_MILESTONES.map((m) => {
 });
 
 const ARCH_ABS_Y = JOURNEY_ARCH.y * ROAD_HEIGHT;
-const ARCH_X = roadXAt(ARCH_ABS_Y);
 const ARCH_T = tAtY(ARCH_ABS_Y);
 const MILESTONE_T = RESOLVED_MILESTONES.map((m) => m.t);
+/** Horizontal offset (px) of the road's opening from the centre of the road
+ *  strip — so the fixed gateway can sit exactly over where the path begins
+ *  rather than dead-centre (Figma node 1118:3103 has the gate framing the
+ *  path mouth). */
+const ARCH_OFFSET_X = roadXAt(0) - ROAD_WIDTH / 2;
 
 /* ---------------------------------------------------------------------------
  * Header — Figma "Content Box" (1118:3181)
@@ -131,7 +138,7 @@ const MILESTONE_T = RESOLVED_MILESTONES.map((m) => m.t);
 function Header() {
   return (
     <Reveal className="mx-auto flex max-w-[768px] flex-col items-center gap-5 px-10 text-center">
-      <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white py-1.5 pl-1.5 pr-4 shadow-[0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
+      <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white py-1.5 pl-1.5 pr-4 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
         <img
           src="/assets/journey/graduation-cap.png"
           alt=""
@@ -143,12 +150,12 @@ function Header() {
       </span>
 
       <div className="flex flex-col items-center gap-4">
-        <h2 className="flex flex-col text-[clamp(32px,5vw,48px)] leading-[1.1]">
+        <h2 className="flex flex-col text-[48px] leading-[1.1]">
           <span className="font-medium tracking-[-1.44px] text-[#00063d]">
             Learn with purpose.
           </span>
           <span
-            className="bg-[linear-gradient(105deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.96px] text-transparent"
+            className="bg-[linear-gradient(105.23deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.96px] text-transparent"
             style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
           >
             Graduate with pride.
@@ -166,58 +173,76 @@ function Header() {
  * Faint chessboard + coordinate labels — Figma "BG Pattern" / "Text" layers
  * ------------------------------------------------------------------------- */
 
+/** Faint 80px chessboard texture that scrolls with the road. */
 function BoardBackdrop() {
   return (
     <div
-      className="pointer-events-none absolute inset-0 border-x border-[#ececec]"
+      className="pointer-events-none absolute inset-0 border-x border-[#e5e5e5]"
       aria-hidden
     >
       <div
         className="absolute inset-0"
         style={{
+          backgroundColor: "#ffffff",
           backgroundImage: CHESS_PATTERN,
           backgroundSize: `${SQUARE * 2}px ${SQUARE * 2}px`,
         }}
       />
+    </div>
+  );
+}
 
-      {/* labels + top rule align with the painted path, not the runway above it */}
-      <div className="absolute inset-x-0" style={{ top: LEAD }}>
-        {/* top rule, broken where the arch sits */}
-        <div className="absolute inset-x-0 top-6 flex justify-between">
-          <span className="h-px w-[38%] bg-[#ececec]" />
-          <span className="h-px w-[44%] bg-[#ececec]" />
-        </div>
+/* ---------------------------------------------------------------------------
+ * Fixed coordinate frame — Figma "Text" layer (A–H top & bottom, 1–8 down
+ * both edges, #dddddd, 80px grid). Anchored to the viewport so nothing is
+ * ever clipped; the rank column is phase-locked to the scrolling board via
+ * `rankRef` so the numbers track the checker rows.
+ * ------------------------------------------------------------------------- */
 
-        {/* file letters, twice across */}
-        <div className="absolute inset-x-0 top-1.5 text-[15px] font-medium tracking-[-0.15px] text-[#dddddd]">
-          {[...FILES, ...FILES].map((f, i) => (
+function BoardFrame({ rankRef }: { rankRef: RefObject<HTMLDivElement | null> }) {
+  const cols = [...FILES, ...FILES]; // A–H twice across the 1280 column
+  return (
+    <div
+      className="pointer-events-none absolute left-1/2 z-0 -translate-x-1/2"
+      style={{ width: COL_WIDTH, top: NAV_OFFSET, bottom: 0 }}
+      aria-hidden
+    >
+      <div className="absolute inset-x-0 top-0 h-px bg-[#ececec]" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-[#ececec]" />
+
+      {/* file letters along the top & bottom edges, one per column centre */}
+      {(["top", "bottom"] as const).map((edge) => (
+        <div
+          key={edge}
+          className="absolute inset-x-0 text-[15px] font-medium tracking-[-0.15px] text-[#dddddd]"
+          style={{ [edge]: 6 }}
+        >
+          {cols.map((f, i) => (
             <span
               key={i}
               className="absolute -translate-x-1/2"
-              style={{ left: 40 + i * SQUARE }}
+              style={{ left: SQUARE / 2 + i * SQUARE }}
             >
               {f}
             </span>
           ))}
         </div>
+      ))}
 
-        {/* rank numbers down both edges */}
-        {[
-          { side: "left" as const, order: [1, 2, 3, 4, 5, 6, 7, 8] },
-          { side: "right" as const, order: [8, 7, 6, 5, 4, 3, 2, 1] },
-        ].map(({ side, order }) => (
-          <div
-            key={side}
-            className="absolute top-20 text-[15px] font-medium tracking-[-0.15px] text-[#dddddd]"
-            style={side === "left" ? { left: -10 } : { right: -10 }}
-          >
-            {order.map((n, i) => (
+      {/* rank numbers down both edges — the wrapper is nudged by `camY % SQUARE`
+          each frame so the ruler scrolls in lock-step with the board rows */}
+      <div ref={rankRef} className="absolute inset-0" style={{ willChange: "transform" }}>
+        {(["left", "right"] as const).map((edge) => (
+          <div key={edge} className="absolute inset-y-0 w-0" style={{ [edge]: -14 }}>
+            {Array.from({ length: RANK_ROWS + 2 }).map((_, i) => (
               <span
-                key={n}
-                className="absolute -translate-x-1/2"
-                style={{ top: i * 122.34 }}
+                key={i}
+                className={`absolute text-[15px] font-medium tracking-[-0.15px] text-[#dddddd] ${
+                  edge === "left" ? "-translate-x-1/2" : "translate-x-1/2"
+                }`}
+                style={{ [edge]: 0, top: -SQUARE / 2 + i * SQUARE }}
               >
-                {n}
+                {edge === "left" ? (i % 8) + 1 : 8 - (i % 8)}
               </span>
             ))}
           </div>
@@ -263,7 +288,7 @@ function MilestoneStop({
       {sceneFirst && scene}
 
       <div
-        className={`relative flex w-[400px] max-w-[38%] flex-col gap-3 rounded-[14px] border-[1.5px] border-dashed border-[#d4d4d4] bg-white p-4 text-left shadow-[0px_2px_13px_-2px_rgba(0,0,0,0.25)] transition-shadow ${
+        className={`relative flex w-[400px] max-w-[38%] flex-col gap-4 rounded-[16px] border-[1.5px] border-dashed border-[#d4d4d4] bg-white p-6 text-left shadow-[0px_2px_13px_-2px_rgba(0,0,0,0.25)] transition-shadow ${
           speaking ? "ring-2 ring-[#ff8633]/45" : ""
         }`}
       >
@@ -280,7 +305,7 @@ function MilestoneStop({
         />
 
         <span
-          className="pointer-events-none absolute inset-0 overflow-hidden rounded-[14px] opacity-30 mix-blend-soft-light"
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-[16px] opacity-30 mix-blend-soft-light"
           style={{
             backgroundImage:
               "linear-gradient(#0f172a1a 1px,transparent 1px),linear-gradient(90deg,#0f172a1a 1px,transparent 1px)",
@@ -345,7 +370,7 @@ function StaticJourney() {
         {JOURNEY_MILESTONES.map((m) => (
           <Reveal
             key={m.tag}
-            className="flex flex-col items-center gap-5 rounded-[14px] border-[1.5px] border-dashed border-[#d4d4d4] bg-white p-6 shadow-[0px_2px_13px_-2px_rgba(0,0,0,0.12)] sm:flex-row sm:text-left"
+            className="flex flex-col items-center gap-5 rounded-[16px] border-[1.5px] border-dashed border-[#d4d4d4] bg-white p-6 shadow-[0px_2px_13px_-2px_rgba(0,0,0,0.12)] sm:flex-row sm:text-left"
           >
             <img src={m.scene} alt="" className="h-auto w-full max-w-[220px] shrink-0" />
             <div className="flex flex-col gap-2">
@@ -374,6 +399,8 @@ function PinnedJourney() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const roadRef = useRef<HTMLDivElement>(null);
   const walkerRef = useRef<HTMLDivElement>(null);
+  const archRef = useRef<HTMLImageElement>(null);
+  const rankRef = useRef<HTMLDivElement>(null);
   const gaitRef = useRef<HTMLDivElement>(null);
   const svgPathRef = useRef<SVGPathElement>(null);
   const stopRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -394,10 +421,22 @@ function PinnedJourney() {
     const road = roadRef.current;
     const walker = walkerRef.current;
     const svgPath = svgPathRef.current;
+    const archEl = archRef.current;
     if (!section || !road || !walker || !svgPath) return;
 
     const rawPath = MotionPathPlugin.getRawPath(svgPath);
     MotionPathPlugin.cacheRawPathMeasurements(rawPath);
+
+    // Progress fraction at which the CSS-sticky stage actually pins (i.e. the
+    // non-sticky header block above it has finished scrolling past). Recomputed
+    // on every ScrollTrigger refresh. Until this point the world is held still
+    // so the fixed gateway frames the start of the road.
+    let introHold = 0.08;
+    const recalcHold = (st: ScrollTrigger) => {
+      const span = st.end - st.start;
+      const hdr = section.querySelector<HTMLElement>("[data-hdr]");
+      if (span > 0 && hdr) introHold = clamp01(hdr.offsetHeight / span);
+    };
 
     const applyCamera = (p: number) => {
       const { y: walkerY } = MotionPathPlugin.getPositionOnPath(
@@ -406,17 +445,32 @@ function PinnedJourney() {
       );
       const vis = window.innerHeight - NAV_OFFSET;
       const minCam = -(STAGE_HEIGHT - vis);
-      const camY = Math.max(
-        minCam,
-        Math.min(0, vis * FOLLOW_FRAC - LEAD - walkerY)
-      );
+      const follow = Math.min(0, vis * FOLLOW_FRAC - LEAD - walkerY);
+      // hold the world still through the intro, then ease the follow-camera in
+      const ease = clamp01((p - introHold) / 0.05);
+      const camY = Math.max(minCam, follow * ease);
       road.style.transform = `translateY(${camY}px)`;
+      // keep the fixed rank ruler scrolling in step with the board rows
+      const rf = rankRef.current;
+      if (rf) rf.style.transform = `translateY(${camY % SQUARE}px)`;
+    };
+
+    // Gate — Figma node 1118:3103 "image 2557". Fixed just beneath the navbar,
+    // aligned over the mouth of the path (NOT parented to the panned road, so
+    // its crown is never clipped). It stays dead still through the intro and
+    // the pin, then fades once the boy is clearly on his way.
+    const archAt = (p: number) => {
+      if (!archEl) return;
+      const fade = clamp01((p - introHold) / 0.05);
+      archEl.style.opacity = `${1 - fade}`;
     };
 
     const gaitAt = (p: number) => {
       const gait = gaitRef.current;
       if (!gait) return;
-      const afoot = clamp01((p - ARCH_T) / 0.03);
+      // the boy is already standing under the gate when the section pins, then
+      // walks out from beneath it (Figma node 1152:746)
+      const afoot = clamp01((p - ARCH_T) / 0.02 + 0.85);
       walker.style.opacity = `${afoot}`;
       const phase = p * GAIT_STEPS * Math.PI * 2;
       const step = Math.abs(Math.sin(phase));
@@ -588,6 +642,7 @@ function PinnedJourney() {
         end: "bottom bottom",
         scrub: SCRUB,
         invalidateOnRefresh: true,
+        onRefresh: (self) => recalcHold(self),
         onToggle: (self) => {
           setSectionOn(self.isActive);
           audioRef.current?.setSectionActive(self.isActive);
@@ -597,6 +652,7 @@ function PinnedJourney() {
           const p = self.progress;
           applyCamera(p);
           revealAt(p);
+          archAt(p);
           if (holding) return; // idle animation owns the walker during a stop
           gaitAt(p);
           if (capturing) return;
@@ -655,7 +711,9 @@ function PinnedJourney() {
       0
     );
 
+    if (tl.scrollTrigger) recalcHold(tl.scrollTrigger);
     applyCamera(tl.scrollTrigger?.progress ?? 0);
+    archAt(tl.scrollTrigger?.progress ?? 0);
 
     return () => {
       audioRef.current?.setSectionActive(false);
@@ -675,7 +733,7 @@ function PinnedJourney() {
       className="relative bg-white"
       style={{ height: "560vh" }}
     >
-      <div className="relative z-10 pt-28">
+      <div className="relative z-10 bg-white pt-28" data-hdr>
         <Header />
       </div>
 
@@ -704,17 +762,6 @@ function PinnedJourney() {
                   backgroundRepeat: "no-repeat",
                   backgroundSize: `${ROAD_WIDTH}px ${ROAD_HEIGHT}px`,
                   backgroundPosition: "top center",
-                }}
-              />
-
-              <img
-                src={JOURNEY_ARCH.src}
-                alt=""
-                className="absolute w-[420px] max-w-none drop-shadow-[0_20px_30px_rgba(0,0,0,0.18)]"
-                style={{
-                  left: ARCH_X,
-                  top: ARCH_ABS_Y,
-                  transform: "translate(-50%, -62%)",
                 }}
               />
 
@@ -766,6 +813,27 @@ function PinnedJourney() {
             ))}
           </div>
         </div>
+
+        {/* Fixed coordinate ruler framing the scrolling board */}
+        <BoardFrame rankRef={rankRef} />
+
+        {/* Gate — Figma node 1118:3103 "image 2557". Fixed just beneath the
+            navbar, centred over the mouth of the path. Not parented to the
+            panned road, so the crown is never clipped by the sticky frame or
+            the navbar; it holds dead still through the intro + pin, then fades
+            once the boy is on his way (see archAt). */}
+        <img
+          ref={archRef}
+          src={JOURNEY_ARCH.src}
+          alt=""
+          aria-hidden
+          className="pointer-events-none absolute z-0 w-auto -translate-x-1/2 drop-shadow-[0_20px_30px_rgba(0,0,0,0.18)]"
+          style={{
+            left: `calc(50% + ${ARCH_OFFSET_X}px)`,
+            top: NAV_OFFSET + 8,
+            height: "min(304px, 42vh)",
+          }}
+        />
 
         {heldMilestone !== null && (
           <div className="pointer-events-none absolute bottom-8 left-1/2 z-30 -translate-x-1/2">

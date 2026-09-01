@@ -12,6 +12,20 @@ const TYPE_MS = 45;
 const DELETE_MS = 22;
 const HOLD_MS = 1400;
 
+/** ChessCurve "C" pawn mark. */
+function ChessCurveMark({ size = 12, fill = "white" }: { size?: number; fill?: string }) {
+  return (
+    <svg width={(size * 11) / 12} height={size} viewBox="0 0 11 12" fill="none" aria-hidden>
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M6.84051 6.425C5.58609 6.425 4.33167 6.425 3.07724 6.425C2.67884 6.42769 2.64116 6.46807 2.7919 6.84762C3.26837 8.0509 4.16208 8.72657 5.44611 8.84501C6.55248 8.9473 7.53771 8.65927 8.34797 7.85708C8.69523 7.51252 8.70331 7.52598 9.05863 7.85439C9.48575 8.2492 9.91735 8.63773 10.3534 9.01998C10.5311 9.17342 10.5499 9.2811 10.375 9.46684C9.3009 10.6109 7.96572 11.1358 6.42057 11.2785C3.94672 11.5019 1.70707 10.4225 0.678769 8.34432C-0.31454 6.33886 -0.231093 4.31724 1.01795 2.45176C2.28044 0.562051 4.14862 -0.188987 6.38289 0.0398241C8.74099 0.282095 10.5311 2.0749 10.8837 4.45184C10.9591 4.96868 11.0103 5.48552 11.0049 6.01314C10.9995 6.31194 10.908 6.41692 10.6011 6.41423C9.34666 6.40077 8.09224 6.40884 6.84051 6.40884C6.84051 6.41423 6.84051 6.41961 6.84051 6.425ZM5.55648 4.40608C5.55648 4.40428 5.55648 4.40338 5.55648 4.40338C6.33354 4.40518 7.1106 4.40518 7.88766 4.40338C8.36951 4.40069 8.39912 4.35493 8.20261 3.91346C7.74229 2.87439 6.70861 2.24987 5.5161 2.29025C4.36397 2.33063 3.20915 3.12742 2.84574 4.11804C2.76498 4.34147 2.82421 4.40877 3.05033 4.40877C3.88481 4.40518 4.7202 4.40428 5.55648 4.40608Z"
+        fill={fill}
+      />
+    </svg>
+  );
+}
+
 /**
  * Live re-creation of the AI classroom chat mockup — not a static export —
  * with the input bar auto-typing through a rotating set of example
@@ -58,12 +72,7 @@ export default function AIChatMock() {
       />
       <div className="relative flex flex-1 flex-col gap-4 px-6 pb-16 pt-10 sm:px-8 sm:pt-14">
         <div className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#a547ff] shadow-md">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path
-              d="M12 2l1.8 5.6L19.4 9l-5.6 1.8L12 16.4l-1.8-5.6L4.6 9l5.6-1.4L12 2z"
-              fill="white"
-            />
-          </svg>
+          <ChessCurveMark size={20} />
         </div>
         <div className="relative z-10 inline-flex w-fit items-center gap-2 rounded-2xl bg-[#fbf7ff] px-5 py-3.5">
           <span className="text-base text-navy sm:text-lg">Hello! 👋 How can I help you today?</span>
@@ -82,9 +91,7 @@ export default function AIChatMock() {
       />
 
       <div className="flex items-center gap-2 bg-gradient-to-r from-[#b56dff] to-[#a547ff] px-6 py-2.5 sm:px-8">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-          <path d="M12 2l1.8 5.6L19.4 9l-5.6 1.8L12 16.4l-1.8-5.6L4.6 9l5.6-1.4L12 2z" fill="white" />
-        </svg>
+        <ChessCurveMark size={15} />
         <span className="text-sm font-medium text-white">Powered by ChessCurve AI</span>
       </div>
 
@@ -107,9 +114,7 @@ export default function AIChatMock() {
               </svg>
             </span>
             <span className="flex h-9 items-center gap-1.5 rounded-lg bg-paper-muted px-3 text-sm font-semibold text-navy">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2l1.8 5.6L19.4 9l-5.6 1.8L12 16.4l-1.8-5.6L4.6 9l5.6-1.4L12 2z" fill="#a547ff" />
-              </svg>
+              <ChessCurveMark size={13} fill="#a547ff" />
               ChessCurve(1.1)
             </span>
           </div>

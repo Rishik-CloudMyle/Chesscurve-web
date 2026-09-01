@@ -1,3 +1,8 @@
+import PageGrid from "../PageGrid";
+
+// Figma "Slider section" (node 699:346), 1512 × 92. A marquee of segmented
+// feature chips: alternating transparent (top+bottom rule) / #f5f5f5 (full
+// border) cells, 14px Geist label + 20px colour icon.
 const ITEMS = [
   { label: "Online Class", icon: "/assets/marquee/online-class.svg" },
   { label: "AI Learning Platform", icon: "/assets/marquee/ai-learning.svg" },
@@ -6,47 +11,46 @@ const ITEMS = [
   { label: "Parent Dashboard", icon: "/assets/marquee/parent-dashboard.svg" },
   { label: "Tournament Pathway", icon: "/assets/marquee/tournament-pathway.svg" },
   { label: "Regional Languages", icon: "/assets/marquee/regional-languages.svg" },
-  { label: "Live Classroom", icon: "/assets/marquee/chesscurve-foundation-1.svg" },
+  { label: "ChessCurve Foundation", icon: "/assets/marquee/chesscurve-foundation-1.svg" },
 ];
 
 export default function MarqueeStrip({ dark = false }: { dark?: boolean }) {
-  const loop = [...ITEMS, ...ITEMS];
+  const loop = [...ITEMS, ...ITEMS, ...ITEMS];
   return (
-    <div
-      className={`overflow-hidden border-y py-6 ${
-        dark ? "border-white/10 bg-navy" : "border-line/70 bg-paper-muted"
-      }`}
-    >
-      <div className="marquee-track flex h-11 w-max items-center gap-10">
-        {loop.map((item, i) => (
-          <span
-            key={i}
-            className={`flex items-center gap-2 whitespace-nowrap text-xs font-semibold uppercase tracking-wide ${
-              dark ? "text-white/70" : "text-navy/70"
-            }`}
-          >
-            <img
-              src={item.icon}
-              alt=""
-              className="h-5 w-5"
-              style={dark ? { filter: "invert(1) brightness(2)" } : undefined}
-            />
-            {item.label}
-          </span>
-        ))}
+    <section className={`relative py-6 ${dark ? "bg-[#00063d]" : "bg-[#fcfcfc]"}`}>
+      {!dark && <PageGrid chessboard={false} bottomRule />}
+
+      <div className="relative mx-auto w-full max-w-[1328px] overflow-hidden px-6">
+        <div className="marquee-track flex w-max items-stretch">
+          {loop.map((it, i) => (
+            <span
+              key={i}
+              className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap px-4 py-3 text-[14px] leading-5 tracking-[-0.14px] ${
+                dark
+                  ? `text-white ${i % 2 === 0 ? "border-y border-white/10" : "border border-white/10 bg-white/[0.04]"}`
+                  : `text-[#00063d] ${i % 2 === 0 ? "border-y border-[#e5e5e5]" : "border border-[#e5e5e5] bg-[#f5f5f5]"}`
+              }`}
+            >
+              <img
+                src={it.icon}
+                alt=""
+                className="h-5 w-5 object-contain"
+                style={dark ? { filter: "brightness(0) invert(1)" } : undefined}
+              />
+              {it.label}
+            </span>
+          ))}
+        </div>
       </div>
+
       <style>{`
-        .marquee-track {
-          animation: marquee 32s linear infinite;
-        }
-        @keyframes marquee {
+        .marquee-track { animation: cc-marquee 44s linear infinite; }
+        @keyframes cc-marquee {
           from { transform: translateX(0); }
-          to { transform: translateX(-50%); }
+          to { transform: translateX(-33.333%); }
         }
-        @media (prefers-reduced-motion: reduce) {
-          .marquee-track { animation: none; }
-        }
+        @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
       `}</style>
-    </div>
+    </section>
   );
 }

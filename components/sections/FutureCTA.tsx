@@ -1,38 +1,83 @@
 import Reveal from "@/lib/Reveal";
-import { Container, Heading, PrimaryButton, SecondaryButton } from "../ui";
+import PageGrid from "../PageGrid";
+
+/* Figma "Struggle Section" / future CTA (node 869:4200), 1512 × 424.
+   A #f5f5f5 inset panel (16px) with a faint chessboard, a 40px centred
+   headline, a supporting line, two buttons, and a knocked-over king on the
+   left / a standing king on the right. */
+
+const CHECKER =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='80' width='80' height='80' fill='%23efefef'/%3E%3Crect y='80' width='80' height='80' fill='%23efefef'/%3E%3C/svg%3E\")";
+
+const SHEEN_ORANGE =
+  "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)";
+const SHEEN_WHITE =
+  "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#fff,#fff)";
 
 export default function FutureCTA() {
   return (
-    <section className="bg-white py-4">
-      <Container>
-        <Reveal
-          className="relative flex flex-col items-center overflow-hidden rounded-[32px] bg-[#f5f5f5] px-6 py-14 text-center md:px-16 md:py-20"
-        >
-          <img
-            src="/assets/future/cta-piece-left.webp"
-            alt=""
-            className="pointer-events-none absolute bottom-0 left-0 hidden h-auto w-[212px] md:block"
-          />
-          <img
-            src="/assets/future/cta-piece-right.webp"
-            alt=""
-            className="pointer-events-none absolute bottom-0 right-[3%] hidden h-auto w-[100px] md:block"
-          />
-          <div className="relative z-10 mx-auto max-w-[600px] px-2 md:px-10">
-            <Heading>
-              More than classes. <em>A complete chess ecosystem.</em>
-            </Heading>
-            <p className="mt-4 text-base leading-6 tracking-[-0.16px] text-ink-soft">
-              See how structured learning, AI guidance, live classes, and measurable progress
-              come together in one digital classroom.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-              <PrimaryButton href="#final-cta">Start a free trial</PrimaryButton>
-              <SecondaryButton href="#all-classroom">Explore platform</SecondaryButton>
+    <section className="relative bg-[#fcfcfc]">
+      <PageGrid chessboard={false} bottomRule />
+
+      <div className="relative mx-auto w-full max-w-[1328px] px-6">
+        <div className="p-4">
+          <Reveal className="relative flex flex-col items-center justify-center gap-14 overflow-hidden bg-[#f5f5f5] px-16 py-20 text-center">
+            {/* faint chessboard, solid toward the top */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0"
+              style={{
+                backgroundColor: "#f5f5f5",
+                backgroundImage: `linear-gradient(to bottom, #f5f5f5 0%, rgba(245,245,245,0) 100%), ${CHECKER}`,
+                backgroundSize: "auto, 160px 160px",
+              }}
+            />
+
+            {/* decorative pieces — Figma <Group> 1204:2305 / 1204:2180 */}
+            <div
+              className="pointer-events-none absolute"
+              style={{ left: "2.24%", right: "72.12%", top: "29.13%", bottom: "7.46%" }}
+            >
+              <img src="/assets/future/cta-piece-left.webp" alt="" className="h-full w-full object-contain object-bottom" />
             </div>
-          </div>
-        </Reveal>
-      </Container>
+            <div
+              className="pointer-events-none absolute"
+              style={{ left: "82.69%", right: "5.14%", top: "20.41%", bottom: "8.56%" }}
+            >
+              <img src="/assets/future/cta-piece-right.webp" alt="" className="h-full w-full object-contain object-bottom" />
+            </div>
+
+            <div className="relative z-10 flex w-full max-w-[572px] flex-col items-center gap-5 px-10">
+              <div className="flex flex-col items-center gap-4">
+                <h2 className="text-[40px] font-medium leading-[1.1] tracking-[-1.2px] text-[#00063d]">
+                  Experience the future of chess learning.
+                </h2>
+                <p className="text-[16px] leading-6 tracking-[-0.16px] text-[#4d5177]">
+                  See how structured learning, AI guidance, live classes, and measurable progress
+                  come together in one digital classroom.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
+                <a
+                  href="#final-cta"
+                  className="rounded-[10px] border border-white/[0.12] px-4 py-3 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
+                  style={{ backgroundImage: SHEEN_ORANGE }}
+                >
+                  Start a free trial
+                </a>
+                <a
+                  href="#ai-classroom"
+                  className="rounded-[10px] border border-[#cccdd8] px-4 py-3 text-[16px] font-semibold leading-6 text-[#00063d] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa]"
+                  style={{ backgroundImage: SHEEN_WHITE }}
+                >
+                  Explore platform
+                </a>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </div>
     </section>
   );
 }

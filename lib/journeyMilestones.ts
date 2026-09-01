@@ -9,11 +9,12 @@ export type JourneyMilestone = {
   marker: string;
 };
 
-// Positioned near the very top of the road (not the Figma-original 8.6%
-// offset) so the arch is fully visible the instant the section pins, even
-// on short viewports — Figma's flat canvas had headroom above it that
-// doesn't exist in this pinned-viewport layout.
-export const JOURNEY_ARCH = { y: 0.036, src: "/assets/journey/arch.webp" };
+// Figma "Journey section" (node 1152:746): the gate/arch (image 2557) is
+// 383px wide, centred on the content column, and its base sits right at the
+// first pixel of the road — the boy starts the walk standing underneath it.
+// A tiny fraction keeps the arch anchored to the road start while leaving the
+// walker's fade-in math (ARCH_T) intact.
+export const JOURNEY_ARCH = { y: 0.004, src: "/assets/journey/arch.webp" };
 
 export const JOURNEY_MILESTONES: JourneyMilestone[] = [
   {

@@ -1,88 +1,108 @@
 import Reveal from "@/lib/Reveal";
-import { Container, Heading } from "../ui";
+import PageGrid from "../PageGrid";
 
-const BASE = "/assets/country-badges/v2";
+/* Figma "Client" section (node 816:7519), 1512 × 448.
+   Eyebrow + 48px headline, then a full-width auto-scrolling carousel of
+   country cells with alternating transparent / #f5f5f5 backgrounds. */
 
-// The real Figma design is an 8×5 grid of flag chips with the heading
-// overlaid across the center 4×3 cells (many chips repeat the same country —
-// that's how the source file has it, not a mistake introduced here).
-const GRID: ({ flag: string; name: string } | null)[] = [
-  { flag: `${BASE}/india.png`, name: "India" },
-  { flag: `${BASE}/us.png`, name: "United States" },
-  { flag: `${BASE}/uk.png`, name: "United Kingdom" },
-  { flag: `${BASE}/uae.png`, name: "UAE" },
-  { flag: `${BASE}/canada.png`, name: "Canada" },
-  { flag: `${BASE}/australia.png`, name: "Australia" },
-  { flag: `${BASE}/germany.png`, name: "Germany" },
-  { flag: `${BASE}/france.png`, name: "France" },
+const SVG = "/assets/countries";
+const PNG = "/assets/country-badges/v2";
 
-  { flag: `${BASE}/anguilla.png`, name: "Anguilla" },
-  { flag: `${BASE}/antigua.png`, name: "Antigua" },
-  null,
-  null,
-  null,
-  null,
-  { flag: `${BASE}/uk.png`, name: "United Kingdom" },
-  { flag: `${BASE}/scotland.png`, name: "Scotland" },
-
-  { flag: `${BASE}/angola.png`, name: "Angola" },
-  { flag: `${BASE}/bonaire.png`, name: "Bonaire" },
-  null,
-  null,
-  null,
-  null,
-  { flag: `${BASE}/spain.png`, name: "Spain" },
-  { flag: `${BASE}/wales.png`, name: "Wales" },
-
-  { flag: `${BASE}/malaysia.png`, name: "Malaysia" },
-  { flag: `${BASE}/cook-islands.png`, name: "Cook Islands" },
-  null,
-  null,
-  null,
-  null,
-  { flag: `${BASE}/curacao.png`, name: "Curaçao" },
-  { flag: `${BASE}/korea.png`, name: "Korea" },
-
-  { flag: `${BASE}/kenya.png`, name: "Kenya" },
-  { flag: `${BASE}/vatican.png`, name: "Vatican City" },
-  { flag: `${BASE}/ghana.png`, name: "Ghana" },
-  { flag: `${BASE}/argentina.png`, name: "Argentina" },
-  { flag: `${BASE}/northern-ireland.png`, name: "N. Ireland" },
-  { flag: `${BASE}/uk.png`, name: "Australia" },
-  { flag: `${BASE}/guinea-bissau.png`, name: "Guinea" },
-  { flag: `${BASE}/gabon.png`, name: "Gabon" },
+const COUNTRIES = [
+  { name: "India", flag: `${SVG}/india.svg` },
+  { name: "United States", flag: `${SVG}/us.svg` },
+  { name: "United Kingdom", flag: `${SVG}/uk.svg` },
+  { name: "UAE", flag: `${SVG}/uae.svg` },
+  { name: "Canada", flag: `${SVG}/canada.svg` },
+  { name: "Australia", flag: `${SVG}/australia.svg` },
+  { name: "Germany", flag: `${SVG}/germany.svg` },
+  { name: "France", flag: `${SVG}/france.svg` },
+  { name: "Spain", flag: `${SVG}/spain.svg` },
+  { name: "Singapore", flag: `${SVG}/singapore.svg` },
+  { name: "Anguilla", flag: `${PNG}/anguilla.png` },
+  { name: "Antigua", flag: `${PNG}/antigua.png` },
+  { name: "Angola", flag: `${PNG}/angola.png` },
+  { name: "Bonaire", flag: `${PNG}/bonaire.png` },
+  { name: "Malaysia", flag: `${PNG}/malaysia.png` },
+  { name: "Cook Islands", flag: `${PNG}/cook-islands.png` },
+  { name: "Curaçao", flag: `${PNG}/curacao.png` },
+  { name: "Korea", flag: `${PNG}/korea.png` },
+  { name: "Kenya", flag: `${PNG}/kenya.png` },
+  { name: "Vatican City", flag: `${PNG}/vatican.png` },
+  { name: "Ghana", flag: `${PNG}/ghana.png` },
+  { name: "Argentina", flag: `${PNG}/argentina.png` },
+  { name: "N. Ireland", flag: `${PNG}/northern-ireland.png` },
+  { name: "Guinea", flag: `${PNG}/guinea-bissau.png` },
+  { name: "Gabon", flag: `${PNG}/gabon.png` },
+  { name: "Wales", flag: `${PNG}/wales.png` },
+  { name: "Scotland", flag: `${PNG}/scotland.png` },
 ];
 
 export default function CountryBadges() {
-  return (
-    <section className="bg-white px-6 py-4">
-      <Container>
-        <div className="relative overflow-hidden rounded-2xl border border-line bg-white">
-          <Reveal stagger className="grid grid-cols-4 divide-x divide-y divide-line sm:grid-cols-8">
-            {GRID.map((c, i) =>
-              c ? (
-                <div
-                  key={i}
-                  className="flex aspect-[158.5/80] flex-col items-center justify-center gap-1.5 bg-white"
-                >
-                  <img src={c.flag} alt="" className="h-5 w-5 rounded-full object-cover" />
-                  <p className="whitespace-nowrap text-sm tracking-[-0.14px] text-navy">{c.name}</p>
-                </div>
-              ) : (
-                <div key={i} className="hidden bg-paper-muted sm:block" />
-              )
-            )}
-          </Reveal>
+  const loop = [...COUNTRIES, ...COUNTRIES, ...COUNTRIES];
 
-          <div className="pointer-events-none absolute inset-0 hidden items-center justify-center sm:flex">
-            <Reveal className="flex max-w-[540px] flex-col items-center gap-2 bg-white px-10 py-6 text-center">
-              <Heading className="!leading-[1.1] !tracking-[-1.44px]">
-                Empowering mind across <em>50+ Countries</em>
-              </Heading>
+  return (
+    <section className="relative bg-[#fcfcfc]">
+      <PageGrid chessboard={false} bottomRule />
+
+      <div className="relative mx-auto w-full max-w-[1328px] px-6">
+        <div className="py-4">
+          <div className="flex flex-col items-center gap-14 py-16">
+            {/* content box — Figma "Content Box" 824:7724 */}
+            <Reveal className="flex w-full max-w-[540px] flex-col items-center gap-5 px-10 text-center">
+              <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white py-1.5 pl-1.5 pr-4 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
+                <img src="/assets/programs/graduation-cap.png" alt="" className="size-6 object-contain" />
+                <span className="text-[15px] leading-5 text-[#00063d]">Trusted by</span>
+              </span>
+
+              <h2 className="flex flex-col whitespace-nowrap text-[48px] leading-[1.1]">
+                <span className="font-medium tracking-[-1.44px] text-[#00063d]">
+                  Empowering mind across
+                </span>
+                <span
+                  className="bg-[linear-gradient(100.24deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.96px] text-transparent"
+                  style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
+                >
+                  50+ Countries
+                </span>
+              </h2>
             </Reveal>
+
+            {/* carousel — every country scrolls past (Figma "Slider" 1269:824) */}
+            <div className="relative w-full overflow-hidden">
+              <div className="cc-flags flex w-max">
+                {loop.map((c, i) => (
+                  <div
+                    key={i}
+                    className={`flex w-[128px] shrink-0 flex-col items-center justify-center gap-1.5 border-[#e5e5e5] px-4 py-3 ${
+                      i % 2 === 0 ? "border-y" : "border bg-[#f5f5f5]"
+                    }`}
+                  >
+                    <img
+                      src={c.flag}
+                      alt=""
+                      className="size-5 shrink-0 rounded-full object-cover"
+                    />
+                    <p className="whitespace-nowrap text-center text-[14px] leading-5 tracking-[-0.14px] text-[#00063d]">
+                      {c.name}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
-      </Container>
+      </div>
+
+      <style>{`
+        .cc-flags { animation: cc-flags-scroll 55s linear infinite; }
+        @keyframes cc-flags-scroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-33.333%); }
+        }
+        .cc-flags:hover { animation-play-state: paused; }
+        @media (prefers-reduced-motion: reduce) { .cc-flags { animation: none; } }
+      `}</style>
     </section>
   );
 }

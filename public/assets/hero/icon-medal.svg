@@ -1,0 +1,39 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="38.6629" height="53.6" viewBox="0 0 38.6629 53.6" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame" filter="url(#filter0_dddd_0_186)">
+<g clip-path="url(#clip0_0_186)">
+<circle id="Ellipse 13423" cx="21.1979" cy="24.5333" r="7.33333" fill="#FF7A1F"/>
+<g id="Group">
+<path id="Vector" d="M21.4246 12.5733C21.1312 12.5467 20.8246 12.5333 20.5312 12.5333C20.3446 12.5333 20.1712 12.5333 19.9846 12.5467C17.7996 12.6502 15.6918 13.3867 13.9179 14.6667L7.3179 2.68C7.23825 2.52729 7.19777 2.3572 7.20009 2.18498C7.20242 2.01277 7.24748 1.84383 7.33123 1.69333C7.5179 1.38667 7.8379 1.2 8.1979 1.2H14.1979C14.5579 1.2 14.8779 1.38667 15.0646 1.69333L20.6779 11.2933L21.4246 12.5733ZM33.7446 2.68L27.1446 14.6667C26.2112 13.9867 25.1712 13.4533 24.0512 13.0933L21.8112 9.25333L25.9846 1.72C26.0731 1.56402 26.2009 1.43393 26.3553 1.3427C26.5096 1.25147 26.6852 1.20227 26.8646 1.2H32.8646C33.2246 1.2 33.5446 1.38667 33.7312 1.69333C33.9046 2 33.9046 2.37333 33.7446 2.68ZM20.5312 14.5333C15.3846 14.5333 11.1979 18.72 11.1979 23.8667C11.1979 29.0133 15.3846 33.2 20.5312 33.2C25.6779 33.2 29.8646 29.0133 29.8646 23.8667C29.8646 18.72 25.6779 14.5333 20.5312 14.5333ZM25.5806 23.5427L23.7659 25.4027L24.1966 28.04C24.2264 28.2251 24.2037 28.4149 24.1308 28.5877C24.058 28.7604 23.9381 28.9093 23.7847 29.0172C23.6314 29.125 23.4508 29.1876 23.2636 29.1978C23.0763 29.208 22.89 29.1653 22.7259 29.0747L20.5312 27.8627L18.3366 29.076C18.1724 29.1677 17.9856 29.2112 17.7978 29.2014C17.6099 29.1916 17.4287 29.129 17.2749 29.0207C17.1211 28.9125 17.001 28.763 16.9284 28.5895C16.8558 28.416 16.8337 28.2255 16.8646 28.04L17.2952 25.4027L15.4806 23.5427C15.3522 23.411 15.2627 23.2466 15.2217 23.0674C15.1808 22.8881 15.19 22.7011 15.2484 22.5268C15.3068 22.3525 15.4122 22.1976 15.5529 22.0793C15.6936 21.961 15.8642 21.8837 16.0459 21.856L18.5139 21.4787L19.6259 19.1093C19.9539 18.4067 21.1072 18.4067 21.4352 19.1093L22.5472 21.4787L25.0152 21.856C25.197 21.8837 25.3676 21.961 25.5082 22.0793C25.6489 22.1976 25.7543 22.3525 25.8127 22.5268C25.8711 22.7011 25.8804 22.8881 25.8394 23.0674C25.7985 23.2466 25.7089 23.411 25.5806 23.5427Z" fill="white"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_dddd_0_186" x="-2.66877" y="0" width="44" height="53.6" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1.2"/>
+<feGaussianBlur stdDeviation="1.2"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_186"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="3.6"/>
+<feGaussianBlur stdDeviation="1.8"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_186" result="effect2_dropShadow_0_186"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="8.4"/>
+<feGaussianBlur stdDeviation="2.4"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0"/>
+<feBlend mode="normal" in2="effect2_dropShadow_0_186" result="effect3_dropShadow_0_186"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="-1.2" dy="14.4"/>
+<feGaussianBlur stdDeviation="3"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.01 0"/>
+<feBlend mode="normal" in2="effect3_dropShadow_0_186" result="effect4_dropShadow_0_186"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect4_dropShadow_0_186" result="shape"/>
+</filter>
+<clipPath id="clip0_0_186">
+<rect width="32" height="32" fill="white" transform="translate(4.53123 1.2)"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,49 @@
+import PageGrid from "../PageGrid";
+
+/* Figma "Slider section" (node 891:3914), 1512 × 92. An auto-scrolling
+   carousel of guarantee chips: alternating transparent (top+bottom rule) /
+   #f5f5f5 (full border) cells, 20px icon + 14px Geist label. */
+const ITEMS = [
+  { label: "100% Risk free", icon: "/assets/offers/risk-free.svg" },
+  { label: "First demo class free", icon: "/assets/offers/demo-free.svg" },
+  { label: "14-days money back guarantee", icon: "/assets/offers/money-back.svg" },
+  { label: "Holiday pause up to 3 months", icon: "/assets/offers/holiday-pause.svg" },
+  { label: "No hidden charges", icon: "/assets/offers/no-hidden.svg" },
+];
+
+export default function OffersStrip() {
+  const loop = [...ITEMS, ...ITEMS, ...ITEMS, ...ITEMS];
+  return (
+    <section className="relative bg-[#fcfcfc] py-6">
+      <PageGrid chessboard={false} bottomRule />
+
+      <div className="relative mx-auto w-full max-w-[1328px] overflow-hidden px-6">
+        <div className="cc-offers flex w-max items-stretch">
+          {loop.map((it, i) => (
+            <span
+              key={i}
+              className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap px-4 py-3 text-center text-[14px] leading-5 tracking-[-0.14px] text-[#00063d] ${
+                i % 2 === 0
+                  ? "border-y border-[#e5e5e5]"
+                  : "border border-[#e5e5e5] bg-[#f5f5f5]"
+              }`}
+            >
+              <img src={it.icon} alt="" className="h-5 w-5 object-contain" />
+              {it.label}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <style>{`
+        .cc-offers { animation: cc-offers-scroll 40s linear infinite; }
+        @keyframes cc-offers-scroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        .cc-offers:hover { animation-play-state: paused; }
+        @media (prefers-reduced-motion: reduce) { .cc-offers { animation: none; } }
+      `}</style>
+    </section>
+  );
+}

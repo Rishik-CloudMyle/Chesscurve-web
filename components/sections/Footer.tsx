@@ -1,5 +1,7 @@
 import { Container } from "../ui";
 
+const SERIF = { fontFamily: "var(--font-dm-serif), Georgia, serif" } as const;
+
 const FILES = ["A", "B", "C", "D", "E", "F", "G", "H"];
 const RANKS = ["1", "2", "3", "4", "5", "6", "7", "8"];
 
@@ -33,33 +35,37 @@ export default function Footer() {
         <div className="flex flex-col border-b border-line lg:h-[516px] lg:flex-row lg:divide-x lg:divide-line">
           <div className="flex flex-col lg:w-[420px] lg:shrink-0">
             <div className="flex flex-col gap-5 px-6 pb-[80px] pt-16 lg:px-[24px]">
-              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-1.5 pr-4 shadow-sm">
+              <span className="inline-flex w-fit items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white py-1.5 pl-1.5 pr-4 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
                 <img
                   src="/assets/footer/promise-badge.png"
                   alt=""
-                  className="h-6 w-6 shrink-0 rounded-full object-cover"
+                  className="size-6 shrink-0 object-contain"
                 />
-                <span className="text-[15px] text-navy">Our Promise</span>
+                <span className="text-[15px] leading-5 text-[#00063d]">Our Promise</span>
               </span>
-              <p className="max-w-[380px] font-serif text-2xl italic leading-[1.3] tracking-[-0.24px] text-navy">
+              <p
+                className="text-[24px] italic leading-[1.3] tracking-[-0.24px] text-[#00063d]"
+                style={SERIF}
+              >
                 &ldquo;Building a future where every child learns with purpose, grows with
                 confidence, and makes every parent proud.&rdquo;
               </p>
             </div>
             <div className="h-px w-full bg-line" />
             <div className="flex flex-col gap-3 px-6 py-10 lg:px-[24px]">
-              <p className="text-sm tracking-[-0.14px] text-ink-faint">NEWSLETTER</p>
+              <p className="text-[14px] leading-5 tracking-[-0.14px] text-[#80839e]">NEWSLETTER</p>
               <form className="flex gap-2">
-                <div className="flex flex-1 items-center rounded-[10px] border border-line px-3 py-2">
+                <div className="flex flex-1 items-center rounded-[10px] border border-[#e5e5e5] px-3 py-2">
                   <input
                     type="email"
                     placeholder="Your email address"
-                    className="w-full bg-transparent text-sm tracking-[-0.14px] text-ink-faint outline-none placeholder:text-ink-faint"
+                    className="w-full bg-transparent text-[14px] leading-5 tracking-[-0.14px] text-[#00063d] outline-none placeholder:text-[#80839e]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex h-auto shrink-0 items-center justify-center rounded-[10px] bg-orange px-4 py-2.5 text-[15px] font-semibold text-white shadow-[0_1px_2px_0_rgba(14,18,27,0.24)] transition-transform hover:scale-[1.02] active:scale-[0.99]"
+                  className="inline-flex shrink-0 items-center justify-center rounded-[10px] border border-white/[0.12] px-4 py-2.5 text-[15px] font-semibold leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
+                  style={{ backgroundImage: "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)" }}
                 >
                   Subscribe
                 </button>
@@ -71,8 +77,10 @@ export default function Footer() {
             <div className="grid flex-1 grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               {COLUMNS.map((col) => (
                 <div key={col.title} className="flex flex-col gap-6 px-6 pb-10 pt-20 lg:px-10">
-                  <p className="text-sm tracking-[-0.14px] text-ink-faint">{col.title.toUpperCase()}</p>
-                  <ul className="flex flex-col gap-4 text-base tracking-[-0.16px] text-navy">
+                  <p className="text-[14px] leading-5 tracking-[-0.14px] text-[#80839e]">
+                    {col.title.toUpperCase()}
+                  </p>
+                  <ul className="flex flex-col gap-4 text-[16px] leading-6 tracking-[-0.16px] text-[#00063d]">
                     {col.links.map((l) => (
                       <li key={l}>
                         <a href="#" className="transition-colors hover:text-orange">
@@ -85,20 +93,22 @@ export default function Footer() {
               ))}
             </div>
 
-            <div className="h-px w-full bg-line" />
-            <div className="flex items-center gap-24 py-5 pl-10 pr-5">
-              <p className="flex-1 font-serif text-xl italic tracking-[-0.6px] text-navy">Follow us on</p>
-              <div className="flex items-center overflow-hidden rounded-lg border border-line">
+            <div className="h-px w-full bg-[#e5e5e5]" />
+            <div className="flex items-center gap-3 py-6 pl-10 pr-5">
+              <p className="flex-1 text-[16px] italic leading-[1.3] tracking-[-0.16px] text-[#00063d]" style={SERIF}>
+                Follow us on
+              </p>
+              <div className="flex items-center overflow-hidden rounded-[8px] border border-[#e5e5e5]">
                 {SOCIALS.map((s, i) => (
                   <a
                     key={s.name}
                     href="#"
                     aria-label={s.name}
-                    className={`flex h-12 w-12 items-center justify-center border-line transition-colors hover:bg-paper-muted ${
+                    className={`flex size-12 items-center justify-center border-[#e5e5e5] transition-colors hover:bg-[#fafafa] ${
                       i > 0 ? "border-l" : ""
-                    } ${i % 2 === 1 ? "bg-paper-muted" : ""}`}
+                    } ${i % 2 === 1 ? "bg-[#f5f5f5]" : ""}`}
                   >
-                    <img src={s.icon} alt="" className="h-5 w-5" />
+                    <img src={s.icon} alt="" className="size-5" />
                   </a>
                 ))}
               </div>
@@ -106,21 +116,26 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-center gap-8 border-b border-line py-12 lg:h-[237px] lg:flex-row lg:items-center lg:divide-x lg:divide-line">
-          <p className="font-sans text-[56px] font-medium leading-[0.95] tracking-[-0.03em] text-navy sm:text-7xl">
+        <div className="flex flex-col items-start justify-center gap-8 border-b border-[#e5e5e5] py-14 lg:flex-row lg:items-stretch lg:divide-x lg:divide-[#e5e5e5]">
+          <p className="w-[452px] max-w-full text-[64px] font-medium leading-none tracking-[-2.16px] text-[#00063d] sm:text-[72px]">
             Let&rsquo;s
             <br />
-            <span className="bg-gradient-to-r from-orange to-orange-bright bg-clip-text font-serif not-italic text-transparent">
+            <span
+              className="bg-[linear-gradient(96deg,#ff8633_5%,#ff6800_96%)] bg-clip-text text-transparent"
+              style={SERIF}
+            >
               Connect
             </span>
           </p>
-          <div className="flex flex-1 flex-col items-end gap-3 py-14 pl-10 text-right">
-            <p className="text-sm tracking-[-0.14px] text-ink-faint">INDIA</p>
-            <p className="text-base tracking-[-0.16px] text-navy">
-              21-B, Sri Ramnagar - Block C
-              <br />
-              Kondapur, Telangana 500084
-            </p>
+          <div className="flex flex-1 flex-col items-end justify-center gap-3 pl-10">
+            <div className="flex w-[215px] flex-col gap-3">
+              <p className="text-[14px] leading-5 tracking-[-0.14px] text-[#80839e]">INDIA</p>
+              <p className="text-[16px] leading-6 tracking-[-0.16px] text-[#00063d]">
+                21-B, Sri Ramnagar - Block C
+                <br />
+                Kondapur, Telangana 500084
+              </p>
+            </div>
           </div>
         </div>
 

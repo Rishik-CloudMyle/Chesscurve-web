@@ -1,68 +1,89 @@
 import Reveal from "@/lib/Reveal";
-import { Container, Eyebrow, PrimaryButton } from "../ui";
+
+
+const SHEEN_ORANGE =
+  "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)";
+const SHEEN_WHITE =
+  "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#fff,#fff)";
 
 export default function FinalCTA() {
   return (
-    <section id="final-cta" className="relative overflow-hidden bg-navy py-20 text-white">
-      <div className="absolute inset-0">
-        <img
-          src="/assets/final-cta/background.png"
-          alt=""
-          className="h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-navy/50 mix-blend-multiply" />
-      </div>
-      <Container className="relative flex flex-col items-center gap-6 text-center">
-        <Reveal className="flex flex-col items-center gap-5">
-          <Eyebrow tone="dark">
-            Start today
-            <span
-              className="inline-flex items-center gap-1 rounded-full border border-white/10 py-0.5 pl-1 pr-2 text-sm font-medium text-white shadow-[0_0_0_1px_var(--color-purple-bright)]"
-              style={{
-                backgroundImage:
-                  "linear-gradient(180deg, rgba(255,255,255,0.2), rgba(255,255,255,0)), linear-gradient(90deg, var(--color-purple), var(--color-purple))",
-              }}
-            >
-              <span className="relative inline-block h-5 w-5">
-                <img
-                  src="/assets/final-cta/badge-piece.svg"
-                  alt=""
-                  className="absolute"
-                  style={{ left: "4.61px", top: "4.31px", width: "10.39px", height: "14.17px" }}
-                />
-                <img
-                  src="/assets/final-cta/badge-crown.svg"
-                  alt=""
-                  className="absolute"
-                  style={{ left: "5.48px", top: "1.53px", width: "7.56px", height: "4.72px" }}
-                />
+    <section id="final-cta" className="relative bg-[#fcfcfc] text-white">
+      <div className="relative mx-auto w-full max-w-[1328px] px-6">
+        <div className="p-4">
+          <div className="relative flex items-center justify-center overflow-hidden bg-[#00063d]">
+            <img
+              src="/assets/final-cta/background.png"
+              alt=""
+              aria-hidden
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-[rgba(0,6,61,0.5)] mix-blend-multiply" />
+
+            <Reveal className="relative flex w-full max-w-[768px] flex-col items-center gap-5 px-10 py-20 text-center">
+              <span className="inline-flex items-center gap-2.5 rounded-[120px] border border-[#e5e5e5]/10 bg-white/10 py-1.5 pl-4 pr-1.5 drop-shadow-[0px_2px_2px_rgba(0,0,0,0.05)]">
+                <span className="text-[15px] leading-5 text-white">Start today</span>
+                <span
+                  className="inline-flex items-center gap-0.5 rounded-[120px] border border-white/[0.12] py-0.5 pl-1 pr-2 shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff]"
+                  style={{ backgroundImage: "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)" }}
+                >
+                  <span className="relative block size-5">
+                    <img
+                      src="/assets/final-cta/badge-piece.svg"
+                      alt=""
+                      className="absolute"
+                      style={{ left: "4.61px", top: "4.31px", width: "10.39px", height: "14.17px" }}
+                    />
+                    <img
+                      src="/assets/final-cta/badge-crown.svg"
+                      alt=""
+                      className="absolute"
+                      style={{ left: "5.48px", top: "1.53px", width: "7.56px", height: "4.72px" }}
+                    />
+                  </span>
+                  <span className="text-[15px] font-medium leading-5 tracking-[-0.15px] text-white">
+                    Chesscurve
+                  </span>
+                </span>
               </span>
-              Chesscurve
-            </span>
-          </Eyebrow>
 
-          <div className="flex flex-col items-center gap-4 px-4 sm:px-8">
-            <h2 className="balance max-w-2xl font-display text-[clamp(32px,6vw,64px)] font-bold leading-[1.1] tracking-tight">
-              Start your child&apos;s
-              <br />
-              <em className="font-serif italic text-orange-bright">chess journey today.</em>
-            </h2>
-            <p className="max-w-[499px] text-lg leading-relaxed text-white/70">
-              Book a free demo. Experience the ChessCurve difference.
-            </p>
-          </div>
+              <div className="flex w-full flex-col items-center gap-4 px-8">
+                <h2 className="flex flex-col text-[64px] leading-[1.1]">
+                  <span className="font-medium tracking-[-1.92px] text-white">
+                    Start your child&apos;s
+                  </span>
+                  <span
+                    className="bg-[linear-gradient(106deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.64px] text-transparent"
+                    style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
+                  >
+                    chess journey today.
+                  </span>
+                </h2>
+                <p className="w-[499px] max-w-full text-[18px] leading-7 tracking-[-0.18px] text-white/70">
+                  Book a free demo. Experience the ChessCurve difference.
+                </p>
+              </div>
 
-          <div className="flex flex-wrap justify-center gap-3 pt-3">
-            <PrimaryButton href="#top">Book a free Demo</PrimaryButton>
-            <a
-              href="#top"
-              className="inline-flex h-12 items-center justify-center rounded-xl border border-line-strong bg-white px-6 text-sm font-semibold text-navy shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.99]"
-            >
-              Talk to our team
-            </a>
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
+                <a
+                  href="#top"
+                  className="rounded-[10px] border border-white/[0.12] px-4 py-3 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
+                  style={{ backgroundImage: SHEEN_ORANGE }}
+                >
+                  Book a free Demo
+                </a>
+                <a
+                  href="#top"
+                  className="rounded-[10px] border border-[#cccdd8] px-4 py-3 text-[16px] font-semibold leading-6 text-[#00063d] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-transform hover:scale-[1.02] active:scale-[0.99]"
+                  style={{ backgroundImage: SHEEN_WHITE }}
+                >
+                  Talk to our team
+                </a>
+              </div>
+            </Reveal>
           </div>
-        </Reveal>
-      </Container>
+        </div>
+      </div>
     </section>
   );
 }

@@ -1,7 +1,14 @@
 "use client";
 
 import Reveal from "@/lib/Reveal";
-import { Container, Eyebrow, Heading } from "../ui";
+
+
+/* Figma "Struggle Section" / student pride (node 984:12062), 1512 × 684.
+   A #00063d inset panel with a faint dark chessboard, a 48px headline, and a
+   horizontal carousel of white student-achievement cards. */
+
+const DARK_CHESS =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='156' height='156'%3E%3Crect x='78' width='78' height='78' fill='%230e1547'/%3E%3Crect y='78' width='78' height='78' fill='%230e1547'/%3E%3C/svg%3E\")";
 
 const STUDENTS = [
   {
@@ -9,21 +16,21 @@ const STUDENTS = [
     age: 10,
     win: "Winner of the State Elementary Chess Championship 2024",
     photo: "/assets/student-pride/student-1.png",
-    iconBg: "linear-gradient(90deg, #118a5b 0%, #118a5b 100%)",
+    iconBg: "linear-gradient(92deg,#ff8633 5%,#ff6800 96%)",
   },
   {
     name: "Rohani Singh",
     age: 20,
     win: "Champion of the National Junior Chess Tournament 2024",
     photo: "/assets/student-pride/student-2.png",
-    iconBg: "linear-gradient(90deg, #9c33ff 0%, #9c33ff 100%)",
+    iconBg: "linear-gradient(102deg,#9c33ff 7%,#6900cc 88%)",
   },
   {
-    name: "Rohani Singh",
+    name: "Arjun Mehta",
     age: 20,
-    win: "Champion of the National Junior Chess Tournament 2024",
+    win: "Winner of the State Elementary Chess Championship 2024",
     photo: "/assets/student-pride/student-3.png",
-    iconBg: "linear-gradient(90deg, #9c33ff 0%, #9c33ff 100%)",
+    iconBg: "linear-gradient(92deg,#ff8633 5%,#ff6800 96%)",
   },
 ];
 
@@ -37,103 +44,113 @@ export default function StudentPride() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#0b0b0b] py-16 text-white">
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[711px] w-full max-w-[1280px] -translate-x-1/2 overflow-hidden">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: "url(/assets/student-pride/pattern-dark.png)",
-            backgroundSize: "160px 160px",
-            backgroundPosition: "top left",
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{ background: "linear-gradient(to bottom, transparent 0%, #0b0b0b 45%, #0b0b0b 100%)" }}
-        />
-      </div>
-
-      <Container className="relative flex flex-col items-center text-center">
-        <Reveal className="flex max-w-[572px] flex-col items-center gap-5 px-6">
-          <Eyebrow tone="dark">
-            <img src="/assets/student-pride/graduation-cap.png" alt="" className="h-6 w-6" />
-            Why Chesscurve Wins
-          </Eyebrow>
-          <Heading tone="dark">
-            Our students <em>Our pride</em>
-          </Heading>
-          <p className="max-w-[460px] text-lg leading-7 tracking-[-0.18px] text-white/60">
-            A faculty of titled trainers — FIDE-rated, tournament-tested, and hand-selected for
-            their teaching craft.
-          </p>
-        </Reveal>
-
-        <Reveal
-          id="student-pride-track"
-          stagger
-          className="mt-14 flex w-full snap-x snap-mandatory gap-6 overflow-x-auto border-y border-white/10 px-1 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {STUDENTS.map((s, i) => (
+    <section className="relative bg-[#fcfcfc]">
+      <div className="relative mx-auto w-full max-w-[1328px] px-6">
+        <div className="p-4">
+          <div className="relative overflow-hidden bg-[#00063d] px-4 pb-4 pt-16 text-white">
             <div
-              key={`${s.name}-${i}`}
-              data-card
-              className="flex w-[300px] shrink-0 snap-start gap-0 rounded-2xl border border-white/20 bg-[#272727] p-1 text-left sm:w-[420px] md:w-[540px]"
-            >
-              <div className="h-[248px] w-[150px] shrink-0 overflow-hidden rounded-xl bg-[#272727] sm:w-[170px] md:w-[190px]">
-                <img src={s.photo} alt={s.name} className="h-full w-full object-cover" />
-              </div>
-              <div className="relative flex flex-1 flex-col gap-5 p-4">
-                <div className="flex flex-col items-start gap-4">
-                  <div
-                    className="flex h-12 w-12 items-center justify-center rounded-[10px] border-[1.5px] border-white/10 shadow-[0_2.4px_0_0_rgba(255,255,255,0.1)]"
-                    style={{ backgroundImage: s.iconBg }}
+              aria-hidden
+              className="absolute inset-0"
+              style={{
+                backgroundColor: "#00063d",
+                backgroundImage: `linear-gradient(180deg, rgba(0,6,61,0) 0%, #00063d 46%, #00063d 100%), ${DARK_CHESS}`,
+                backgroundSize: "auto, 156px 156px",
+              }}
+            />
+
+            <div className="relative flex flex-col items-center gap-14">
+              <Reveal className="flex w-full max-w-[572px] flex-col items-center gap-5 px-10 text-center">
+                <span className="inline-flex items-center gap-2.5 rounded-[120px] border border-[#e5e5e5]/10 bg-white/10 py-1.5 pl-1.5 pr-4 drop-shadow-[0px_2px_2px_rgba(0,0,0,0.05)]">
+                  <img src="/assets/student-pride/graduation-cap.png" alt="" className="size-6 object-contain" />
+                  <span className="text-[15px] leading-5 text-white">Victory</span>
+                </span>
+                <h2 className="flex flex-col whitespace-nowrap text-[48px] leading-[1.1]">
+                  <span className="font-medium tracking-[-1.44px] text-white">Our students</span>
+                  <span
+                    className="bg-[linear-gradient(108deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.96px] text-transparent"
+                    style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
                   >
-                    <img src="/assets/student-pride/trophy-icon.svg" alt="" className="h-6 w-6" />
-                  </div>
-                  <div>
-                    <p className="text-lg font-semibold tracking-tight text-white">{s.name}</p>
-                    <p className="text-sm text-white/60">Age {s.age}</p>
-                  </div>
-                  <div className="absolute right-0 top-0 flex items-center gap-1.5 rounded-lg border border-white/20 bg-[#1a1a1a] px-1.5 py-1 shadow-sm">
-                    <img
-                      src="/assets/student-pride/flag-india.svg"
-                      alt=""
-                      className="h-[18px] w-6 rounded-sm"
-                    />
-                    <span className="text-xs font-semibold uppercase tracking-wide text-white">INDIA</span>
-                  </div>
-                </div>
-                <div className="h-px w-full bg-white/10" />
-                <p
-                  className="bg-clip-text text-lg font-medium leading-relaxed tracking-[-0.18px] text-transparent"
-                  style={{ backgroundImage: "linear-gradient(136deg, #ff8633 0%, #ff6800 100%)" }}
+                    Our Pride
+                  </span>
+                </h2>
+              </Reveal>
+
+              <div className="w-full border-y border-white/10">
+                <div
+                  id="student-pride-track"
+                  className="flex snap-x snap-mandatory gap-6 overflow-x-auto py-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 >
-                  {s.win}
-                </p>
+                  {STUDENTS.map((s, i) => (
+                    <div
+                      key={`${s.name}-${i}`}
+                      data-card
+                      className="flex w-[300px] shrink-0 snap-start items-start gap-0 rounded-[16px] border border-[#e5e6ec] bg-white p-1 text-left sm:w-[420px] md:w-[540px]"
+                    >
+                      <div
+                        className="h-[248px] w-[150px] shrink-0 overflow-hidden rounded-[12px] md:w-[190px]"
+                        style={{ backgroundColor: "#ffe0cc" }}
+                      >
+                        <img src={s.photo} alt={s.name} className="h-full w-full object-cover" />
+                      </div>
+                      <div className="relative flex flex-1 flex-col gap-5 p-4">
+                        <div className="flex flex-col items-start gap-4">
+                          <div
+                            className="flex size-12 items-center justify-center overflow-hidden rounded-[10px] border-[1.2px] border-[#00063d] shadow-[0px_2.4px_0px_0px_#00063d]"
+                            style={{ backgroundImage: s.iconBg }}
+                          >
+                            <img src="/assets/student-pride/trophy-icon.svg" alt="" className="size-6" />
+                          </div>
+                          <div className="flex flex-col gap-0.5">
+                            <p className="text-[18px] font-semibold leading-7 tracking-[-0.54px] text-[#00063d]">
+                              {s.name}
+                            </p>
+                            <p className="text-[14px] leading-5 tracking-[-0.14px] text-[#4d5177]">
+                              Age {s.age}
+                            </p>
+                          </div>
+                          <div className="absolute right-0 top-0 flex items-center gap-1.5 rounded-[8px] border border-[#e5e5e5] bg-white py-1 pl-1 pr-1.5 drop-shadow-[0px_3px_1.5px_rgba(0,0,0,0.04)]">
+                            <img
+                              src="/assets/student-pride/flag-india.svg"
+                              alt=""
+                              className="h-[18px] w-6 rounded-[2px]"
+                            />
+                            <span className="text-[12px] font-medium leading-4 tracking-[-0.12px] text-[#4d5177]">
+                              INDIA
+                            </span>
+                          </div>
+                        </div>
+                        <div className="h-px w-full bg-[#e5e5e5]" />
+                        <p className="text-[18px] leading-7 tracking-[-0.18px] text-[#00063d]">
+                          {s.win}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-center gap-3">
+                <button
+                  type="button"
+                  aria-label="Previous student"
+                  onClick={() => scrollByCard(-1)}
+                  className="flex items-center justify-center rounded-[10px] border border-white/10 bg-white/10 p-3 shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-white/20"
+                >
+                  <img src="/assets/student-pride/arrow-right.svg" alt="" className="size-6 rotate-180 invert" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next student"
+                  onClick={() => scrollByCard(1)}
+                  className="flex items-center justify-center rounded-[10px] border border-white/10 bg-white/10 p-3 shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-white/20"
+                >
+                  <img src="/assets/student-pride/arrow-right.svg" alt="" className="size-6 invert" />
+                </button>
               </div>
             </div>
-          ))}
-        </Reveal>
-
-        <div className="mt-4 flex items-center justify-center gap-3">
-          <button
-            type="button"
-            aria-label="Previous student"
-            onClick={() => scrollByCard(-1)}
-            className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-white/20 bg-white/10 shadow-[0_1px_2px_0_rgba(14,18,27,0.24)] transition-colors hover:bg-white/20"
-          >
-            <img src="/assets/student-pride/arrow-right.svg" alt="" className="h-6 w-6 rotate-180 invert" />
-          </button>
-          <button
-            type="button"
-            aria-label="Next student"
-            onClick={() => scrollByCard(1)}
-            className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-white/20 bg-white/10 shadow-[0_1px_2px_0_rgba(14,18,27,0.24)] transition-colors hover:bg-white/20"
-          >
-            <img src="/assets/student-pride/arrow-right.svg" alt="" className="h-6 w-6 invert" />
-          </button>
+          </div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

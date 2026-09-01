@@ -1,25 +1,37 @@
 import type { Metadata } from "next";
-import { Geist, Shantell_Sans, DM_Serif_Display } from "next/font/google";
+import localFont from "next/font/local";
 import SmoothScroll from "@/lib/SmoothScroll";
 import "./globals.css";
 
-const geist = Geist({
+// Self-hosted to exactly match the Figma type (fonts.googleapis.com is
+// unreachable from the build env). Geist + DM Serif Display + Shantell Sans.
+const geist = localFont({
   variable: "--font-geist",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  src: [
+    { path: "./fonts/Geist-Variable.woff2", weight: "100 900", style: "normal" },
+    { path: "./fonts/Geist-Italic-Variable.woff2", weight: "100 900", style: "italic" },
+  ],
 });
 
-const shantellSans = Shantell_Sans({
-  variable: "--font-shantell",
-  subsets: ["latin"],
-  weight: ["500", "600"],
-});
-
-const dmSerifDisplay = DM_Serif_Display({
+const dmSerif = localFont({
   variable: "--font-dm-serif",
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["italic", "normal"],
+  display: "swap",
+  src: [
+    { path: "./fonts/DMSerifDisplay-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/DMSerifDisplay-Italic.woff2", weight: "400", style: "italic" },
+  ],
+});
+
+const shantell = localFont({
+  variable: "--font-shantell",
+  display: "swap",
+  src: [
+    { path: "./fonts/ShantellSans-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/ShantellSans-500i.woff2", weight: "500", style: "italic" },
+    { path: "./fonts/ShantellSans-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/ShantellSans-600i.woff2", weight: "600", style: "italic" },
+  ],
 });
 
 export const metadata: Metadata = {
@@ -32,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${shantellSans.variable} ${dmSerifDisplay.variable} antialiased`}
+      className={`${geist.variable} ${dmSerif.variable} ${shantell.variable} antialiased`}
     >
       <body>
         <SmoothScroll>{children}</SmoothScroll>

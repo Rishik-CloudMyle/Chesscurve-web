@@ -12,6 +12,7 @@ import ComparisonTable from "@/components/sections/ComparisonTable";
 import AIClassroom from "@/components/sections/AIClassroom";
 import FutureCTA from "@/components/sections/FutureCTA";
 import PricingPlans from "@/components/sections/PricingPlans";
+import OffersStrip from "@/components/sections/OffersStrip";
 import Scholarship from "@/components/sections/Scholarship";
 import Testimonials from "@/components/sections/Testimonials";
 import StudentPride from "@/components/sections/StudentPride";
@@ -39,7 +40,7 @@ export default function Home() {
         <AIClassroom />
         <FutureCTA />
         <PricingPlans />
-        <MarqueeStrip dark />
+        <OffersStrip />
         <Scholarship />
         <Testimonials />
         <StudentPride />

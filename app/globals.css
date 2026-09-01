@@ -113,6 +113,7 @@
   --font-sans: var(--font-geist);
   --font-display: var(--font-geist);
   --font-hand: var(--font-shantell);
+  --font-serif: var(--font-dm-serif), Georgia, "Times New Roman", serif;
 
   /* Type scale from the Figma variable system (Font Size/Heading and
      Font Size/Body), exposed as text-heading-... and text-body-... utilities. */
@@ -154,7 +155,7 @@
 }
 
 body {
-  background: var(--color-paper);
+  background: #fcfcfc; /* Figma "Landing Page" frame fill */
   color: var(--color-ink);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
