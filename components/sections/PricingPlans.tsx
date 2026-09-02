@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
+import SectionEyebrow from "../SectionEyebrow";
 import { Container } from "../ui";
 
 const BILLING = ["Monthly", "Quarterly", "Yearly"] as const;
@@ -47,22 +48,49 @@ function GridBackdrop() {
 
 const PLANS = [
   {
+    key: "foundation",
+    name: "Foundation Plan",
+    tag: "Collaborative learning",
+    price: "₹399",
+    save: "Save 10%",
+    saveClass: "bg-[#1b38f5]",
+    checkIcon: "/assets/pricing/check-blue.svg",
+    panelClass: "border border-white/[0.12]",
+    panelStyle: {
+      backgroundImage:
+        "linear-gradient(90deg,rgba(255,255,255,0.7) 0%,rgba(255,255,255,0.7) 100%),linear-gradient(90deg,#3a67ff,#3a67ff)",
+    },
+    textClass: "text-navy",
+    features: [
+      "Small Batch",
+      "2 Live Classes/Week",
+      "AI digital classroom",
+      "Chess Fundamentals",
+      "Homework Assessments",
+      "Signed Certificate by GM",
+      "Parent Progress Reports",
+    ],
+    cta: "Choose plan",
+  },
+  {
     key: "group",
     name: "Group Plan",
     tag: "Collaborative learning",
     price: "₹1,999",
-    was: "₹2,400",
+    save: "Save 10%",
+    saveClass: "bg-[#ec1380]",
     checkIcon: "/assets/pricing/check-pink.svg",
-    panelClass: "bg-[#fcdaeb]",
+    panelClass: "bg-[#ffcbec] border border-white/[0.12]",
     panelStyle: undefined,
     textClass: "text-navy",
     features: [
       "Small Interactive Batches",
+      "2 Live Classes/Week",
       "AI Digital Classroom",
       "Semester Curriculum",
-      "Homework & Assessments",
       "Parent Progress Reports",
       "Graduation Ceremony",
+      "7 day Money Back Guarantee",
     ],
     cta: "Choose group plan",
   },
@@ -71,17 +99,20 @@ const PLANS = [
     name: "Buddy Plan",
     tag: "Learn together. Grow together.",
     price: "₹3,499",
-    was: "₹3750",
+    save: "Save 10%",
+    saveClass: "bg-[#9c33ff]",
     checkIcon: "/assets/pricing/check-purple.svg",
-    panelClass: "bg-[#ecd7ff]",
+    panelClass: "bg-[#e6d0ff] border border-white/[0.12]",
     panelStyle: undefined,
     textClass: "text-navy",
     features: [
-      "Learn with Friend or Sibling",
       "Everything in Group +",
+      "Learn with Friend or Sibling",
+      "2 Live Classes/Week",
       "Monthly Parent–Mentor Meetings",
       "Dedicated Relationship Manager",
       "Graduation Pathway",
+      "14 day Money Back Guarantee",
     ],
     cta: "Choose buddy plan",
   },
@@ -90,26 +121,46 @@ const PLANS = [
     name: "Individual Plan",
     tag: "Fastest, most personal path",
     price: "₹4,999",
-    was: "₹5,500",
+    save: "Save 10%",
+    saveClass: "bg-[#0b0b0b]",
     checkIcon: "/assets/pricing/check-orange.svg",
-    panelClass: "",
+    panelClass:
+      "border border-white/[0.12] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316]",
     panelStyle: {
-      backgroundImage: "linear-gradient(93.29deg, rgb(255, 134, 51) 5.3%, rgb(255, 104, 0) 96.27%)",
+      backgroundImage:
+        "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)",
     },
     textClass: "text-white",
     features: [
-      "1-on-1 Live Coaching",
-      "Personalised Learning Plan",
       "Everything in Buddy +",
+      "1-on-1 Live Coaching",
+      "2 Live Classes/Week",
+      "Personalised Learning Plan",
       "Dedicated Relationship Manager",
       "Graduation Ceremony",
+      "14 day Money Back Guarantee",
     ],
     cta: "Choose individual plan",
     recommended: true,
   },
 ];
 
-function PanelDecoration({ variant }: { variant: "group" | "buddy" | "individual" }) {
+function PanelDecoration({ variant }: { variant: "foundation" | "group" | "buddy" | "individual" }) {
+  if (variant === "foundation") {
+    return (
+      <div
+        className="pointer-events-none absolute flex items-center justify-center"
+        style={{ left: 185, top: -54, width: 209, height: 210 }}
+      >
+        <img
+          src="/assets/pricing/blob-blue.svg"
+          alt=""
+          className="opacity-50"
+          style={{ width: 153, height: 148, transform: "rotate(-55.56deg)" }}
+        />
+      </div>
+    );
+  }
   if (variant === "group") {
     return (
       <div
@@ -158,32 +209,28 @@ export default function PricingPlans() {
   const [billing, setBilling] = useState<(typeof BILLING)[number]>("Monthly");
 
   return (
-    <section id="pricing" className="relative overflow-hidden bg-[#fcfcfc] py-20">
+    <section id="pricing" className="relative overflow-hidden bg-[#fcfcfc] py-12 sm:py-16 lg:py-20">
       <GridBackdrop />
       <Container className="relative flex flex-col items-center text-center">
-        <Reveal className="flex max-w-[540px] flex-col items-center gap-5 px-10">
-          <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white py-1.5 pl-1.5 pr-4 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
-            <img src="/assets/pricing/graduation-cap.png" alt="" className="size-6 object-contain" />
-            <span className="text-[15px] leading-5 text-[#00063d]">Our pricing</span>
-          </span>
+        <Reveal className="flex max-w-[540px] flex-col items-center gap-5 px-2 sm:px-10">
+          <SectionEyebrow tone="purple">ChessCurve Launch Offer</SectionEyebrow>
           <div className="flex flex-col items-center gap-4">
-            <h2 className="flex flex-col whitespace-nowrap text-[48px] leading-[1.1]">
-              <span className="font-medium tracking-[-1.44px] text-[#00063d]">World-class chess education.</span>
+            <h2 className="flex flex-col text-[30px] leading-[1.15] sm:text-[40px] lg:text-[48px] lg:leading-[1.1]">
+              <span className="font-medium tracking-[-1.44px] text-[#00063d]">Your First Move Comes</span>
               <span
                 className="bg-[linear-gradient(107deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.96px] text-transparent"
                 style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
               >
-                Surprisingly affordable.
+                with 60% OFF.
               </span>
             </h2>
             <p className="text-[18px] leading-7 tracking-[-0.18px] text-[#4d5177]">
-              Premium coaching, advanced technology, and a structured graduation system — at a
-              price every family can access.
+              Limited slots. No payment required to pre-register.
             </p>
           </div>
         </Reveal>
 
-        <Reveal className="relative mt-[104px] inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white p-1 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
+        <Reveal className="relative mt-12 inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white p-1 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)] sm:mt-[104px]">
           {BILLING.map((b) => (
             <button
               key={b}
@@ -235,15 +282,15 @@ export default function PricingPlans() {
           </p>
         </Reveal>
 
-        <Reveal stagger className="mt-8 grid w-full gap-6 md:grid-cols-3">
+        <Reveal stagger className="mt-8 grid w-full gap-6 md:grid-cols-2 lg:grid-cols-4">
           {PLANS.map((p) => (
             <div
               key={p.key}
-              className="relative flex h-full flex-col gap-5 overflow-hidden rounded-[16px] border border-[#e5e6ec] bg-white px-1 pb-5 pt-1 text-left"
+              className="relative flex h-full flex-col gap-5 rounded-[16px] border border-[#e5e6ec] bg-white px-1 pb-5 pt-1 text-left"
             >
               {p.recommended && (
                 <span
-                  className="absolute right-4 top-0 z-10 rounded-b-[8px] px-2 py-1 text-[10px] font-semibold leading-3 tracking-[-0.3px] text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)]"
+                  className="absolute right-4 top-[-21px] z-10 rounded-t-[12px] border border-white/[0.12] px-2 py-[6px] text-[10px] font-semibold leading-3 tracking-[-0.3px] text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#1a1a1a]"
                   style={{
                     backgroundImage:
                       "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#1a1a1a,#1a1a1a)",
@@ -257,29 +304,31 @@ export default function PricingPlans() {
                 className={`relative flex flex-col gap-5 overflow-hidden rounded-xl p-5 ${p.panelClass}`}
                 style={p.panelStyle}
               >
-                <PanelDecoration variant={p.key as "group" | "buddy" | "individual"} />
+                <PanelDecoration variant={p.key as "foundation" | "group" | "buddy" | "individual"} />
                 <div className="flex flex-col gap-1">
                   <p className={`text-lg font-semibold leading-7 tracking-[-0.54px] ${p.textClass}`}>{p.name}</p>
-                  <p className={`text-sm leading-5 tracking-[-0.14px] ${p.recommended ? "text-white/70" : "text-ink-soft"}`}>
+                  <p className={`text-sm leading-5 tracking-[-0.14px] ${p.recommended ? "text-white/80" : "text-ink-soft"}`}>
                     {p.tag}
                   </p>
                 </div>
-                <div className="flex flex-col gap-1">
-                  <div className="flex items-center gap-2">
+                <div className="flex flex-col items-start gap-2">
+                  <div className="flex items-end gap-1">
                     <span className={`text-[32px] font-medium leading-[1.1] tracking-[-0.96px] ${p.textClass}`}>
                       {p.price}
                     </span>
                     <span
-                      className={`text-lg leading-5 tracking-[-0.18px] line-through ${
-                        p.recommended ? "text-white/70" : "text-[#80839e]"
+                      className={`pb-1 text-sm leading-5 tracking-[-0.14px] ${
+                        p.recommended ? "text-white/70" : "text-[#404040]"
                       }`}
                     >
-                      {p.was}
+                      /month
                     </span>
                   </div>
-                  <p className={`text-sm leading-5 tracking-[-0.14px] ${p.recommended ? "text-white/70" : "text-[#80839e]"}`}>
-                    /month
-                  </p>
+                  <span
+                    className={`rounded-[120px] border border-white/[0.12] px-1.5 py-1 text-[12px] font-medium uppercase leading-3 tracking-[0.48px] text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] ${p.saveClass}`}
+                  >
+                    {p.save}
+                  </span>
                 </div>
                 <a
                   href="#final-cta"
@@ -293,7 +342,7 @@ export default function PricingPlans() {
                 {p.features.map((f) => (
                   <li key={f} className="flex items-center gap-2">
                     <img src={p.checkIcon} alt="" className="size-5 shrink-0" />
-                    <span className="text-[14px] leading-5 tracking-[-0.14px] text-[#4d5177]">{f}</span>
+                    <span className="text-[14px] leading-5 tracking-[-0.14px] text-[#404040]">{f}</span>
                   </li>
                 ))}
               </ul>

@@ -1,16 +1,16 @@
-"use client";
-
-import { useEffect, useState } from "react";
-
-const PROMPTS = [
-  "How is my child progressing this week?",
-  "Show me today's puzzle set",
-  "What's next in the curriculum?",
-];
-
-const TYPE_MS = 45;
-const DELETE_MS = 22;
-const HOLD_MS = 1400;
+/** Sparkles mark — Figma "AI-Powered Learning" chat mock uses `Icon / Sparkles`
+ *  for the greeting badge and the "Powered by" bar (nodes 5317:5632 / 5317:5639). */
+function Sparkles({ size = 16, fill = "white" }: { size?: number; fill?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M12 2.5l1.9 5.7a4 4 0 0 0 2.4 2.4l5.7 1.9-5.7 1.9a4 4 0 0 0-2.4 2.4L12 22.5l-1.9-5.7a4 4 0 0 0-2.4-2.4L2 12.5l5.7-1.9a4 4 0 0 0 2.4-2.4z"
+        fill={fill}
+      />
+      <path d="M19 3l.7 2 2 .7-2 .7L19 8l-.7-1.9-2-.7 2-.7z" fill={fill} />
+    </svg>
+  );
+}
 
 /** ChessCurve "C" pawn mark. */
 function ChessCurveMark({ size = 12, fill = "white" }: { size?: number; fill?: string }) {
@@ -26,115 +26,104 @@ function ChessCurveMark({ size = 12, fill = "white" }: { size?: number; fill?: s
   );
 }
 
+const PURPLE_GRADIENT =
+  "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)";
+
 /**
- * Live re-creation of the AI classroom chat mockup — not a static export —
- * with the input bar auto-typing through a rotating set of example
- * questions, and the real bot-mascot illustration floating in the corner.
+ * Re-creation of the Figma "AI-Powered Learning" card mock (node 5317:5622):
+ * a floating white greeting card, the bot mascot leaning in from the right,
+ * and a separate purple "chat composer" pill resting near the bottom — all
+ * over a purple starburst, with a white fade grounding the composer.
  */
 export default function AIChatMock() {
-  const [promptIndex, setPromptIndex] = useState(0);
-  const [text, setText] = useState("");
-  const [phase, setPhase] = useState<"typing" | "holding" | "deleting">("typing");
-
-  useEffect(() => {
-    const current = PROMPTS[promptIndex];
-
-    if (phase === "typing") {
-      if (text.length < current.length) {
-        const id = setTimeout(() => setText(current.slice(0, text.length + 1)), TYPE_MS);
-        return () => clearTimeout(id);
-      }
-      const id = setTimeout(() => setPhase("holding"), HOLD_MS);
-      return () => clearTimeout(id);
-    }
-
-    if (phase === "holding") {
-      const id = setTimeout(() => setPhase("deleting"), 200);
-      return () => clearTimeout(id);
-    }
-
-    if (phase === "deleting") {
-      if (text.length > 0) {
-        const id = setTimeout(() => setText(text.slice(0, -1)), DELETE_MS);
-        return () => clearTimeout(id);
-      }
-      setPromptIndex((i) => (i + 1) % PROMPTS.length);
-      setPhase("typing");
-    }
-  }, [text, phase, promptIndex]);
-
   return (
-    <div className="relative flex flex-col overflow-hidden rounded-2xl border border-line bg-white">
+    <div className="relative h-[314px] overflow-hidden bg-white">
+      {/* purple starburst behind the top-left corner */}
       <img
         src="/assets/ecosystem/cards/blobs/language-blob.svg"
         alt=""
-        className="pointer-events-none absolute -left-10 -top-10 z-0 h-40 w-40 transition-transform duration-500 group-hover:scale-110"
+        className="pointer-events-none absolute -left-14 -top-16 z-0 h-44 w-44 transition-transform duration-500 group-hover:scale-110"
       />
-      <div className="relative flex flex-1 flex-col gap-4 px-6 pb-16 pt-10 sm:px-8 sm:pt-14">
-        <div className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#a547ff] shadow-md">
-          <ChessCurveMark size={20} />
-        </div>
-        <div className="relative z-10 inline-flex w-fit items-center gap-2 rounded-2xl bg-[#fbf7ff] px-5 py-3.5">
-          <span className="text-base text-navy sm:text-lg">Hello! 👋 How can I help you today?</span>
+
+      {/* floating greeting card */}
+      <div className="absolute left-1/2 top-8 z-10 w-[86%] max-w-[392px] -translate-x-1/2 overflow-hidden rounded-2xl border border-[#e5e5e5] bg-white shadow-[0_12px_29px_rgba(0,0,0,0.1),0_47px_52px_rgba(0,0,0,0.09),0_107px_70px_rgba(0,0,0,0.05)]">
+        <div className="flex flex-col gap-4 p-5">
+          <span
+            className="flex size-10 items-center justify-center rounded-[10px] border border-white/[0.12] shadow-[0_1px_2px_rgba(14,18,27,0.24),0_0_0_1px_#9c33ff]"
+            style={{ backgroundImage: PURPLE_GRADIENT }}
+          >
+            <Sparkles size={20} />
+          </span>
+          <span className="w-fit rounded-[10px] bg-[#f4e9ff] px-3 py-2 text-[13px] leading-5 text-[#00063d]">
+            Hello! 👋 How can I help you today?
+          </span>
         </div>
       </div>
 
-      {/* Real Figma export of node 5070:6720 (image 2426, flipped/rotated/cropped in the
-          source design) — downloaded and background-stripped rather than re-guessed, since
-          the raw layer data is a rotated+flipped+zoomed crop that can't be replicated by eye.
-          It stands on the white input box below the purple bar (not on the purple bar itself),
-          with a cast shadow grounding its tilted pose against that surface. */}
+      {/* bot mascot leaning in from the right */}
       <img
         src="/assets/ecosystem/cards/mascots/ai-card-bot-v3.webp"
         alt=""
-        className="pointer-events-none absolute right-[2%] top-[21%] z-20 w-[38%] object-contain drop-shadow-[0_14px_10px_rgba(0,0,0,0.28)]"
+        className="pointer-events-none absolute right-[1%] top-[8%] z-20 w-[37%] max-w-[220px] object-contain drop-shadow-[0_14px_10px_rgba(0,0,0,0.22)] transition-transform duration-500 group-hover:-translate-y-1"
       />
 
-      <div className="flex items-center gap-2 bg-gradient-to-r from-[#b56dff] to-[#a547ff] px-6 py-2.5 sm:px-8">
-        <ChessCurveMark size={15} />
-        <span className="text-sm font-medium text-white">Powered by ChessCurve AI</span>
-      </div>
+      {/* white fade grounding the composer */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[100px] bg-gradient-to-b from-transparent to-white" />
 
-      <div className="flex flex-col gap-4 border-2 border-t-0 border-[#a547ff] px-6 py-5 sm:px-8">
-        <p className="min-h-[24px] text-base text-ink">
-          {text}
-          <span className="ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[2px] animate-pulse bg-ink align-middle" />
-        </p>
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-paper-muted">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M21.44 11.05l-9.19 9.19a5.5 5.5 0 01-7.78-7.78l9.19-9.19a3.67 3.67 0 015.19 5.19l-9.2 9.19a1.83 1.83 0 01-2.59-2.59l8.49-8.48"
-                  stroke="#4b4f63"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-            <span className="flex h-9 items-center gap-1.5 rounded-lg bg-paper-muted px-3 text-sm font-semibold text-navy">
-              <ChessCurveMark size={13} fill="#a547ff" />
-              ChessCurve(1.1)
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-paper-muted">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M12 15a3 3 0 003-3V6a3 3 0 00-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0M12 19v3"
-                  stroke="#4b4f63"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#a547ff]">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                <path d="M3 11l18-8-8 18-2-8-8-2z" fill="white" />
-              </svg>
-            </span>
+      {/* purple chat composer pill */}
+      <div
+        className="absolute bottom-4 left-1/2 z-30 w-[88%] max-w-[440px] -translate-x-1/2 rounded-[14px] p-[3px] shadow-[0_12px_7px_rgba(0,0,0,0.03),0_5px_5px_rgba(0,0,0,0.04),0_1px_3px_rgba(0,0,0,0.05)]"
+        style={{ backgroundColor: "#bf7aff" }}
+      >
+        <div className="flex items-center gap-1.5 px-2.5 py-1.5">
+          <Sparkles size={12} />
+          <span className="text-[12px] font-medium text-white">Powered by Chess Curve AI</span>
+        </div>
+
+        <div className="flex flex-col gap-5 rounded-[12px] border border-[#e5e5e5] bg-white p-2.5">
+          <p className="text-[12px] leading-5 text-[#80839e]">Type your message...</p>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="flex size-[26px] items-center justify-center rounded-md border border-[#e5e5e5] bg-white shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M21.44 11.05l-9.19 9.19a5.5 5.5 0 01-7.78-7.78l9.19-9.19a3.67 3.67 0 015.19 5.19l-9.2 9.19a1.83 1.83 0 01-2.59-2.59l8.49-8.48"
+                    stroke="#80839e"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+              <span className="flex h-[26px] items-center gap-1.5 rounded-md border border-[#e5e5e5] bg-white px-2.5 text-[11px] font-semibold text-[#00063d] shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
+                <ChessCurveMark size={12} fill="#9c33ff" />
+                ChessCurve(1.1)
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+                  <path d="M6 9l6 6 6-6" stroke="#80839e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="flex size-[26px] items-center justify-center rounded-md bg-[#f5f5f5]">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 15a3 3 0 003-3V6a3 3 0 00-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0M12 19v3"
+                    stroke="#80839e"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+              <span
+                className="flex size-[26px] items-center justify-center rounded-md border border-white/[0.12] shadow-[0_1px_2px_rgba(14,18,27,0.24),0_0_0_1px_#9c33ff]"
+                style={{ backgroundImage: PURPLE_GRADIENT }}
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="M3 11l18-8-8 18-2-8-8-2z" fill="white" />
+                </svg>
+              </span>
+            </div>
           </div>
         </div>
       </div>

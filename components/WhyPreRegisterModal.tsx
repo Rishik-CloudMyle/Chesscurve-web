@@ -1,0 +1,165 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import SectionEyebrow from "./SectionEyebrow";
+
+/* Figma "Feature section on click" (node 5343:1287) — the founding-student
+   benefits overlay that opens when the "Tap Me" button is pressed. Rendered
+   through a portal on <body> and marked data-lenis-prevent so the Lenis
+   smooth-scroll wrapper doesn't swallow the overlay's own scrolling. */
+
+const CHESS =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='80' width='80' height='80' fill='%23f0f0f0'/%3E%3Crect y='80' width='80' height='80' fill='%23f0f0f0'/%3E%3C/svg%3E\")";
+
+type Benefit = {
+  title: string;
+  body: string;
+  img: string;
+  imgClass?: string;
+};
+
+const FOUNDING_TAG: Benefit = {
+  title: "Founding student tag",
+  body: "15+ exclusive benefits throughout your ChessCurve journey",
+  img: "/assets/prereg/benefit-founding-tag.png",
+  imgClass: "object-contain",
+};
+
+const PRIORITY: Benefit = {
+  title: "Priority access",
+  body: "First access to the ChessCurve Graduation Program",
+  img: "/assets/prereg/benefit-priority.png",
+  imgClass: "object-contain",
+};
+
+const DISCOUNT: Benefit = {
+  title: "60% launch discount",
+  body: "Exclusive 60% launch discount across all semesters",
+  img: "/assets/prereg/benefit-discount.png",
+  imgClass: "object-cover",
+};
+
+const WELCOME_KIT: Benefit = {
+  title: "Founding welcome kit",
+  body: "A special welcome gift to begin your ChessCurve journey",
+  img: "/assets/prereg/benefit-welcome-kit.png",
+  imgClass: "object-contain",
+};
+
+function BenefitCard({
+  b,
+  className = "",
+  imageMinH = "min-h-[240px]",
+}: {
+  b: Benefit;
+  className?: string;
+  imageMinH?: string;
+}) {
+  return (
+    <div className={`flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white ${className}`}>
+      <div className="flex flex-col gap-1 p-6">
+        <h3 className="text-[18px] font-medium leading-7 tracking-[-0.18px] text-navy">{b.title}</h3>
+        <p className="max-w-[340px] text-[16px] leading-6 text-ink-soft">{b.body}</p>
+      </div>
+      <div className={`relative w-full flex-1 ${imageMinH}`}>
+        <img src={b.img} alt="" className={`absolute inset-0 h-full w-full ${b.imgClass ?? "object-cover"}`} />
+      </div>
+    </div>
+  );
+}
+
+export default function WhyPreRegisterModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const [mounted, setMounted] = useState(false);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const raf = requestAnimationFrame(() => setVisible(true));
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+      setVisible(false);
+    };
+  }, [open, onClose]);
+
+  if (!mounted || !open) return null;
+
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Why Pre-Register?"
+      data-lenis-prevent
+      className={`fixed inset-0 z-[100] overflow-y-auto overscroll-contain bg-[#fafafa] transition-opacity duration-300 ${
+        visible ? "opacity-100" : "opacity-0"
+      }`}
+    >
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close"
+        className="fixed right-4 top-4 z-10 flex size-12 items-center justify-center rounded-[10px] bg-[#fafafa]/80 text-navy backdrop-blur transition-colors hover:bg-black/5 sm:right-6"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      </button>
+
+      <div
+        className={`mx-auto flex w-full max-w-[1328px] flex-col items-center px-6 pb-16 transition-transform duration-300 ${
+          visible ? "translate-y-0" : "translate-y-2"
+        }`}
+      >
+        <div className="flex max-w-[768px] flex-col items-center gap-5 px-4 pt-10 text-center sm:px-10">
+          <SectionEyebrow tone="purple">Founding student benefits</SectionEyebrow>
+          <h2 className="text-[30px] font-medium leading-[1.15] tracking-[-1.2px] text-navy sm:text-[40px] lg:text-[48px] lg:leading-[54px] lg:tracking-[-1.44px]">
+            Why Pre-Register?
+          </h2>
+          <p className="max-w-[460px] text-[16px] leading-7 tracking-[-0.18px] text-[#404040] sm:text-[18px]">
+            <span className="font-medium text-navy">Early access.</span> Exclusive benefits. A place in ChessCurve&apos;s
+            first chapter.
+          </p>
+        </div>
+
+        <div className="mt-14 w-full border-t border-[#e5e5e5]" />
+
+        <div className="relative w-full">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage: `linear-gradient(to bottom, rgba(250,250,250,0) 0%, #fafafa 90%), ${CHESS}`,
+              backgroundSize: "auto, 160px 160px",
+            }}
+          />
+          <div className="relative grid gap-6 py-6 lg:min-h-[720px] lg:grid-cols-3 lg:grid-rows-[repeat(2,minmax(0,1fr))]">
+            <BenefitCard b={FOUNDING_TAG} className="lg:row-span-2" imageMinH="min-h-[420px] lg:min-h-0" />
+            <BenefitCard b={DISCOUNT} imageMinH="min-h-[200px]" />
+            <BenefitCard b={WELCOME_KIT} imageMinH="min-h-[200px]" />
+            <BenefitCard
+              b={PRIORITY}
+              className="lg:col-start-3 lg:row-span-2 lg:row-start-1"
+              imageMinH="min-h-[420px] lg:min-h-0"
+            />
+          </div>
+        </div>
+
+        <div className="w-full border-t border-[#e5e5e5]" />
+      </div>
+    </div>,
+    document.body,
+  );
+}

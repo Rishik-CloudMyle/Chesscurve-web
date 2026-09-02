@@ -1,5 +1,6 @@
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
+import SectionEyebrow from "../SectionEyebrow";
 
 /* Figma "Struggle Section" / scholarship (node 891:4180), 1512 × 540.
    A peach (#ffe0cc) inset panel: text content box on the left, the
@@ -18,14 +19,11 @@ export default function Scholarship() {
       <div className="relative mx-auto w-full max-w-[1328px] px-6">
         <div className="p-4">
           <Reveal className="flex flex-col items-center gap-14 overflow-hidden bg-[#ffe0cc] md:flex-row">
-            <div className="flex max-w-[768px] flex-col items-center gap-5 p-10 text-center md:items-start md:p-16 md:text-left">
-              <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white py-1.5 pl-1.5 pr-4 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
-                <img src="/assets/scholarship/graduation-cap.png" alt="" className="size-6 object-contain" />
-                <span className="text-[15px] leading-5 text-[#00063d]">Scholarship</span>
-              </span>
+            <div className="flex max-w-[768px] flex-col items-center gap-5 p-6 text-center sm:p-10 md:items-start md:p-16 md:text-left">
+              <SectionEyebrow tone="purple">Scholarship</SectionEyebrow>
 
               <div className="flex flex-col items-center gap-4 md:w-[417px] md:items-start">
-                <h2 className="flex flex-col whitespace-nowrap text-[40px] leading-[1.1] md:items-start">
+                <h2 className="flex flex-col text-[30px] leading-[1.15] sm:text-[36px] md:items-start lg:text-[40px] lg:leading-[1.1]">
                   <span className="font-medium tracking-[-1.2px] text-[#00063d]">Need financial </span>
                   <span
                     className="bg-[linear-gradient(98.54deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.8px] text-transparent"
@@ -62,7 +60,7 @@ export default function Scholarship() {
               <img
                 src="/assets/scholarship/graduate-illustration.png"
                 alt="ChessCurve scholarship award"
-                className="absolute left-1/2 top-1/2 h-[547px] w-[684px] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain"
+                className="absolute left-1/2 top-1/2 h-[360px] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 object-contain md:h-[547px] md:w-[684px]"
               />
             </div>
           </Reveal>

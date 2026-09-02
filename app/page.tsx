@@ -2,21 +2,18 @@ import Navbar from "@/components/sections/Navbar";
 import Hero from "@/components/sections/Hero";
 import MarqueeStrip from "@/components/sections/MarqueeStrip";
 import PainPoints from "@/components/sections/PainPoints";
-import Solution from "@/components/sections/Solution";
+import Countdown from "@/components/sections/Countdown";
+import WhyPreRegister from "@/components/sections/WhyPreRegister";
 import Journey from "@/components/sections/Journey";
 import Programs from "@/components/sections/Programs";
-import CountryBadges from "@/components/sections/CountryBadges";
-import Faculty from "@/components/sections/Faculty";
+import PricingPlans from "@/components/sections/PricingPlans";
+import ReserveForm from "@/components/sections/ReserveForm";
 import Ecosystem from "@/components/sections/Ecosystem";
 import ComparisonTable from "@/components/sections/ComparisonTable";
 import AIClassroom from "@/components/sections/AIClassroom";
 import FutureCTA from "@/components/sections/FutureCTA";
-import PricingPlans from "@/components/sections/PricingPlans";
 import OffersStrip from "@/components/sections/OffersStrip";
 import Scholarship from "@/components/sections/Scholarship";
-import Testimonials from "@/components/sections/Testimonials";
-import StudentPride from "@/components/sections/StudentPride";
-import CSRImpact from "@/components/sections/CSRImpact";
 import FAQ from "@/components/sections/FAQ";
 import FinalCTA from "@/components/sections/FinalCTA";
 import Footer from "@/components/sections/Footer";
@@ -31,30 +28,26 @@ export default function Home() {
         <Hero />
         <MarqueeStrip />
         <PainPoints />
-        <Solution />
+        <Countdown />
+        <SectionSpacer />
+        <WhyPreRegister />
         <SectionSpacer />
         <Journey />
         <SectionSpacer />
         <Programs />
         <SectionSpacer />
-        <CountryBadges />
+        <PricingPlans />
         <SectionSpacer />
-        <Faculty />
+        <ReserveForm />
+        <SectionSpacer />
         <Ecosystem />
         <SectionSpacer />
         <ComparisonTable />
+        <SectionSpacer />
         <AIClassroom />
         <FutureCTA />
-        <SectionSpacer />
-        <PricingPlans />
         <OffersStrip />
         <Scholarship />
-        <SectionSpacer />
-        <Testimonials />
-        <SectionSpacer />
-        <StudentPride />
-        <SectionSpacer />
-        <CSRImpact />
         <SectionSpacer />
         <FAQ />
         <SectionSpacer />

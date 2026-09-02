@@ -1,5 +1,6 @@
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
+import SectionEyebrow from "../SectionEyebrow";
 
 /* Figma "Programs" section (node 816:5965), 1512 × 1621.
    Page background #fcfcfc, column rails + a bottom hairline (no chessboard).
@@ -135,14 +136,11 @@ export default function Programs() {
         <div className="p-4">
           <div className="pb-16 pt-16">
             {/* header */}
-            <Reveal className="mx-auto flex w-[540px] max-w-full flex-col items-center gap-5 px-10 text-center">
-              <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white py-1.5 pl-1.5 pr-4 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
-                <img src="/assets/programs/graduation-cap.png" alt="" className="size-6 object-contain" />
-                <span className="text-[15px] leading-5 text-[#00063d]">Programs</span>
-              </span>
+            <Reveal className="mx-auto flex w-[540px] max-w-full flex-col items-center gap-5 px-2 text-center sm:px-10">
+              <SectionEyebrow tone="purple">Programs</SectionEyebrow>
 
               <div className="flex flex-col items-center gap-4">
-                <h2 className="flex flex-col text-[48px] leading-[1.1]">
+                <h2 className="flex flex-col text-[32px] leading-[1.15] sm:text-[40px] lg:text-[48px] lg:leading-[1.1]">
                   <span className="font-medium tracking-[-1.44px] text-[#00063d]">
                     From first move to
                   </span>
@@ -169,7 +167,7 @@ export default function Programs() {
                     tier.reversed ? "lg:flex-row-reverse" : "lg:flex-row"
                   }`}
                 >
-                  <div className="flex flex-1 flex-col gap-6 p-10 text-left">
+                  <div className="flex flex-1 flex-col gap-6 p-6 text-left sm:p-10">
                     <div className="flex flex-col items-start gap-5">
                       <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white py-1.5 pl-1.5 pr-3 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
                         <span
@@ -208,7 +206,7 @@ export default function Programs() {
 
                   <div className="flex shrink-0 items-stretch p-2 lg:w-[560px]">
                     <div
-                      className="relative flex w-full flex-1 flex-col items-center justify-center gap-[27px] overflow-hidden rounded-[8px] px-8 py-10"
+                      className="relative flex w-full flex-1 flex-col items-center justify-center gap-[27px] overflow-hidden rounded-[8px] px-4 py-8 sm:px-8 sm:py-10"
                       style={{ backgroundColor: tier.panelBg }}
                     >
                       <PanelDecoration variant={tier.variant} />

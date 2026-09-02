@@ -117,7 +117,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col items-start justify-center gap-8 border-b border-[#e5e5e5] py-14 lg:flex-row lg:items-stretch lg:divide-x lg:divide-[#e5e5e5]">
-          <p className="w-[452px] max-w-full text-[64px] font-medium leading-none tracking-[-2.16px] text-[#00063d] sm:text-[72px]">
+          <p className="w-[452px] max-w-full text-[40px] font-medium leading-none tracking-[-1.5px] text-[#00063d] sm:text-[56px] sm:tracking-[-2.16px] lg:text-[72px]">
             Let&rsquo;s
             <br />
             <span

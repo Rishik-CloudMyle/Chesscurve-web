@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
+import SectionEyebrow from "../SectionEyebrow";
 
 /* Figma "Journey section" / AI classroom (node 863:3315) + its five tab
    states. Eyebrow + 48px headline + description, a pill tab switcher, and a
@@ -30,14 +31,12 @@ export default function AIClassroom() {
       <div className="relative mx-auto w-full max-w-[1328px] px-6">
         <div className="px-4 pt-4">
           {/* header */}
-          <div className="flex flex-col items-center pb-8 pt-16">
-            <Reveal className="flex w-full max-w-[572px] flex-col items-center gap-5 px-10 text-center">
-              <span className="inline-flex items-center rounded-[120px] border border-[#e5e5e5] bg-white px-4 py-1.5 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
-                <span className="text-[15px] leading-5 text-[#00063d]">Power AI Classroom</span>
-              </span>
+          <div className="flex flex-col items-center pb-8 pt-12 sm:pt-16">
+            <Reveal className="flex w-full max-w-[572px] flex-col items-center gap-5 px-2 text-center sm:px-10">
+              <SectionEyebrow tone="purple">Power AI Classroom</SectionEyebrow>
 
               <div className="flex flex-col items-center gap-4">
-                <h2 className="flex flex-col whitespace-nowrap text-[48px] leading-[1.1]">
+                <h2 className="flex flex-col text-[32px] leading-[1.15] sm:text-[40px] lg:text-[48px] lg:leading-[1.1]">
                   <span className="font-medium tracking-[-1.44px] text-[#00063d]">The most advanced</span>
                   <span
                     className="bg-[linear-gradient(109deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.96px] text-transparent"
@@ -74,31 +73,31 @@ export default function AIClassroom() {
               ))}
             </div>
 
-            <div className="relative w-full" style={{ aspectRatio: "1280 / 560" }}>
+            <div className="relative w-full sm:aspect-[1280/560]">
               <img
                 src="/assets/ai-classroom/deco/blob-left.svg"
                 alt=""
                 aria-hidden
-                className="pointer-events-none absolute -rotate-[18.7deg]"
+                className="pointer-events-none absolute hidden -rotate-[18.7deg] sm:block"
                 style={{ left: "1%", top: "-6%", width: "22%" }}
               />
               <img
                 src="/assets/ai-classroom/deco/blob-right.svg"
                 alt=""
                 aria-hidden
-                className="pointer-events-none absolute"
+                className="pointer-events-none absolute hidden sm:block"
                 style={{ left: "74.1%", top: "18.75%", width: "18%" }}
               />
               <img
                 src="/assets/ai-classroom/deco/star-small.svg"
                 alt=""
                 aria-hidden
-                className="pointer-events-none absolute"
+                className="pointer-events-none absolute hidden sm:block"
                 style={{ left: "12.6%", top: "50%", width: "4.9%" }}
               />
 
               {/* browser-framed mockup */}
-              <div className="absolute left-1/2 top-[24px] flex w-full max-w-[888px] -translate-x-1/2 flex-col overflow-hidden rounded-[12px] border border-[#e5e5e5] bg-white shadow-[0px_24px_48px_-16px_rgba(0,0,0,0.18)]">
+              <div className="relative mx-auto mt-6 flex w-full max-w-[888px] flex-col overflow-hidden rounded-[12px] border border-[#e5e5e5] bg-white shadow-[0px_24px_48px_-16px_rgba(0,0,0,0.18)] sm:absolute sm:left-1/2 sm:top-[24px] sm:mt-0 sm:-translate-x-1/2">
                 <div className="flex items-center gap-3 border-b border-[#e5e5e5] bg-white/60 px-3 py-2 backdrop-blur">
                   <span className="flex gap-1.5">
                     <span className="size-2 rounded-full border border-[#c7493e] bg-[#ee6a5f]" />

@@ -1,5 +1,6 @@
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
+import SectionEyebrow from "../SectionEyebrow";
 
 /* Figma "Struggle Section" / comparison (node 852:2227), 1512 × 1260.
    #fcfcfc page, an inset #0a0a0a panel (1248, 16px inset) carrying a faint
@@ -78,15 +79,12 @@ export default function ComparisonTable() {
               }}
             />
 
-            <div className="relative flex flex-col items-center gap-10 px-16 py-16">
-              <Reveal className="flex w-full max-w-[540px] flex-col items-center gap-5 px-10 text-center">
-                <span className="inline-flex items-center gap-2.5 rounded-[120px] border border-[#e5e5e5]/10 bg-white/10 py-1.5 pl-1.5 pr-4 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
-                  <img src="/assets/comparison-table/eyebrow-graduation-cap.png" alt="" className="size-6 object-contain" />
-                  <span className="text-[15px] leading-5 text-white">Why Chesscurve Wins</span>
-                </span>
+            <div className="relative flex flex-col items-center gap-10 px-5 py-12 sm:px-10 sm:py-14 lg:px-16 lg:py-16">
+              <Reveal className="flex w-full max-w-[540px] flex-col items-center gap-5 px-2 text-center sm:px-10">
+                <SectionEyebrow tone="purple">Why ChessCurve Wins</SectionEyebrow>
 
                 <div className="flex flex-col items-center gap-4">
-                  <h2 className="flex flex-col whitespace-nowrap text-[48px] leading-[1.1]">
+                  <h2 className="flex flex-col text-[30px] leading-[1.15] sm:text-[40px] lg:text-[48px] lg:leading-[1.1]">
                     <span className="font-medium tracking-[-1.44px] text-white">Industry firsts that</span>
                     <span
                       className="bg-[linear-gradient(108deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.96px] text-transparent"

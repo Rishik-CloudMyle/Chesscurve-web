@@ -1,0 +1,44 @@
+import type { ReactNode } from "react";
+
+/**
+ * Figma "Pre-Register v2" section eyebrow — the `Button` component
+ * (nodes 5327:10389 / 5317:5093). A solid brand-colour pill with a top white
+ * sheen, a white 15px Geist-Medium label, NO icon, and the soft 5-stop float
+ * shadow. Replaces the old white `bg-white` + graduation-cap pill.
+ *
+ * tone "pink"   → #ec1380 fill, #ce0866 border  (Struggle / pain-point sections)
+ * tone "purple" → #9c33ff fill, white border    (everything else)
+ */
+
+type Tone = "pink" | "purple";
+
+const TONE: Record<Tone, { fill: string; border: string }> = {
+  pink: { fill: "#ec1380", border: "#ce0866" },
+  purple: { fill: "#9c33ff", border: "#ffffff" },
+};
+
+const SHADOW =
+  "drop-shadow-[0px_49px_14px_rgba(0,0,0,0),0px_31px_13px_rgba(0,0,0,0.01),0px_18px_11px_rgba(0,0,0,0.03),0px_8px_8px_rgba(0,0,0,0.04),0px_2px_4px_rgba(0,0,0,0.05)]";
+
+export default function SectionEyebrow({
+  children,
+  tone = "purple",
+  className = "",
+}: {
+  children: ReactNode;
+  tone?: Tone;
+  className?: string;
+}) {
+  const t = TONE[tone];
+  return (
+    <span
+      className={`inline-flex items-center justify-center rounded-[999px] border px-3 py-1.5 text-center text-[15px] font-medium leading-5 text-white ${SHADOW} ${className}`}
+      style={{
+        borderColor: t.border,
+        backgroundImage: `linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%), linear-gradient(90deg, ${t.fill}, ${t.fill})`,
+      }}
+    >
+      {children}
+    </span>
+  );
+}

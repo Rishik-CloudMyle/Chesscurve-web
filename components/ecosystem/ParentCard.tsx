@@ -23,6 +23,9 @@ export default function ParentCard() {
 
   return (
     <div className="relative h-[314px] overflow-hidden bg-white">
+      {/* decorative blob peeking from the top-right, matching the other ecosystem cards */}
+      <div className="pointer-events-none absolute -right-12 -top-16 h-52 w-52 rounded-[45%_55%_58%_42%/52%_46%_54%_48%] bg-[#ec1380] transition-transform duration-500 group-hover:scale-110" />
+
       {/* chart panel — exact Figma placement: left 3%, top 5.4%, width 39.5%, height 88.8% */}
       <div className="absolute left-[3%] top-[5.4%] flex h-[88.8%] w-[39.5%] min-w-[220px] flex-col gap-3 rounded-2xl border border-line bg-white p-3 shadow-lg">
         <p className="text-xs font-semibold text-ink">Overall Learning Score Trend</p>

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import PageGrid from "../PageGrid";
+import SectionEyebrow from "../SectionEyebrow";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -228,10 +229,7 @@ export default function PainPoints() {
                 style={{ top: CONTENT_TOP_LOW }}
               >
                 <div className="flex flex-col items-center gap-5 text-center">
-                  <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white py-1.5 pl-1.5 pr-4 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
-                    <img src="/assets/pain-points/exploding-head.png" alt="" className="size-6" />
-                    <span className="text-[15px] leading-5 text-[#00063d]">The common struggle</span>
-                  </span>
+                  <SectionEyebrow tone="pink">The common struggle</SectionEyebrow>
 
                   <div className="flex w-full flex-col items-center gap-4">
                     <p className="text-[40px] leading-[1.3] tracking-[-1.2px]" style={{ color: INK_SOFT }}>

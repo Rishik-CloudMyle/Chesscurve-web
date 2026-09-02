@@ -1,5 +1,6 @@
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
+import SectionEyebrow from "../SectionEyebrow";
 import AIChatMock from "../AIChatMock";
 import CoachesCard from "../ecosystem/CoachesCard";
 import GraduationCard from "../ecosystem/GraduationCard";
@@ -65,14 +66,14 @@ const ROW3: Feature[] = [
 function Card({ f, className = "" }: { f: Feature; className?: string }) {
   return (
     <div
-      className={`group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-white text-left shadow-sm transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-orange/40 hover:shadow-[0_20px_40px_-16px_rgba(249,115,22,0.28)] ${className}`}
+      className={`group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-white text-left shadow-[0_1px_3px_rgba(0,0,0,0.04),0_12px_28px_-14px_rgba(0,0,0,0.12)] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:border-orange/50 hover:shadow-[0_28px_50px_-20px_rgba(255,104,0,0.35)] ${className}`}
     >
       {f.render()}
       <div className="flex flex-col gap-2 p-6">
-        <h3 className="text-[20px] font-medium leading-7 tracking-[-0.6px] text-[#00063d] transition-colors group-hover:text-orange">
+        <h3 className="text-[20px] font-medium leading-7 tracking-[-0.2px] text-navy transition-colors group-hover:text-orange">
           {f.title}
         </h3>
-        <p className="max-w-[340px] text-[16px] leading-6 tracking-[-0.16px] text-[#4d5177]">
+        <p className="max-w-[340px] text-[16px] leading-6 text-ink-soft">
           {f.body}
         </p>
       </div>
@@ -133,16 +134,13 @@ function GridBackdrop() {
 
 export default function Ecosystem() {
   return (
-    <section id="ecosystem" className="relative overflow-hidden bg-[#fcfcfc] py-20">
+    <section id="ecosystem" className="relative overflow-hidden bg-[#fcfcfc] py-12 sm:py-16 lg:py-20">
       <GridBackdrop />
       <Container className="relative flex flex-col items-center text-center">
-        <Reveal className="flex max-w-[540px] flex-col items-center gap-5 px-10">
-          <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white py-1.5 pl-1.5 pr-4 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
-            <img src="/assets/ecosystem/eyebrow-graduation-cap.png" alt="" className="size-6 object-contain" />
-            <span className="text-[15px] leading-5 text-[#00063d]">Twelve promises. Zero compromises.</span>
-          </span>
+        <Reveal className="flex max-w-[540px] flex-col items-center gap-5 px-2 sm:px-10">
+          <SectionEyebrow tone="purple">Twelve promises. Zero compromises.</SectionEyebrow>
           <div className="flex flex-col items-center gap-4">
-            <h2 className="flex flex-col whitespace-nowrap text-[48px] leading-[1.1]">
+            <h2 className="flex flex-col text-[30px] leading-[1.15] sm:text-[40px] lg:text-[48px] lg:leading-[1.1]">
               <span className="font-medium tracking-[-1.44px] text-[#00063d]">More than classes.</span>
               <span
                 className="bg-[linear-gradient(110deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.96px] text-transparent"
@@ -157,18 +155,18 @@ export default function Ecosystem() {
           </div>
         </Reveal>
 
-        <Reveal stagger className="mt-12 flex w-full flex-col gap-4">
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <Reveal stagger className="mt-12 flex w-full flex-col gap-6">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {ROW1.map((f) => (
               <Card key={f.title} f={f} />
             ))}
           </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {ROW2.map((f) => (
               <Card key={f.title} f={f} />
             ))}
           </div>
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <Card f={ROW3[0]} />
             <Card f={ROW3[1]} className="lg:col-span-2" />
           </div>

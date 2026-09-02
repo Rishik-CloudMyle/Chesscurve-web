@@ -20,7 +20,7 @@ export default function FinalCTA() {
             />
             <div className="absolute inset-0 bg-[rgba(0,6,61,0.5)] mix-blend-multiply" />
 
-            <Reveal className="relative flex w-full max-w-[768px] flex-col items-center gap-5 px-10 py-20 text-center">
+            <Reveal className="relative flex w-full max-w-[768px] flex-col items-center gap-5 px-5 py-14 text-center sm:px-10 sm:py-20">
               <span className="inline-flex items-center gap-2.5 rounded-[120px] border border-[#e5e5e5]/10 bg-white/10 py-1.5 pl-4 pr-1.5 drop-shadow-[0px_2px_2px_rgba(0,0,0,0.05)]">
                 <span className="text-[15px] leading-5 text-white">Start today</span>
                 <span
@@ -47,8 +47,8 @@ export default function FinalCTA() {
                 </span>
               </span>
 
-              <div className="flex w-full flex-col items-center gap-4 px-8">
-                <h2 className="flex flex-col text-[64px] leading-[1.1]">
+              <div className="flex w-full flex-col items-center gap-4 px-2 sm:px-8">
+                <h2 className="flex flex-col text-[34px] leading-[1.12] sm:text-[48px] lg:text-[64px] lg:leading-[1.1]">
                   <span className="font-medium tracking-[-1.92px] text-white">
                     Start your child&apos;s
                   </span>

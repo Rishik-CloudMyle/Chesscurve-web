@@ -1,0 +1,189 @@
+"use client";
+
+import { useState } from "react";
+import Reveal from "@/lib/Reveal";
+import PageGrid from "../PageGrid";
+import SectionEyebrow from "../SectionEyebrow";
+
+/* Figma "Pre-Register v2" / "Reserve your child's place" (node 5317:8868).
+   Grey panel: centred eyebrow + two-tone 48px headline + supporting line, then
+   a two-column row — the parent/student lead form on the left and the
+   founding-student illustration on the right. */
+
+const SHEEN_ORANGE =
+  "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)";
+
+const INPUT =
+  "h-12 w-full rounded-[10px] border border-[#e6e6e6] bg-white px-3 text-[14px] text-[#0b0b0b] shadow-[0px_1px_2px_rgba(0,0,0,0.05)] outline-none placeholder:text-[#404040] focus:border-[#9c33ff]";
+
+function Field({
+  label,
+  className = "",
+  children,
+}: {
+  label: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <label className={`flex flex-col gap-2 ${className}`}>
+      <span className="text-[14px] font-medium text-[#0b0b0b]">{label}</span>
+      {children}
+    </label>
+  );
+}
+
+function Select({ placeholder, options }: { placeholder: string; options: string[] }) {
+  return (
+    <div className="relative">
+      <select defaultValue="" className={`${INPUT} appearance-none pr-9`}>
+        <option value="" disabled>
+          {placeholder}
+        </option>
+        {options.map((o) => (
+          <option key={o}>{o}</option>
+        ))}
+      </select>
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden
+        className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#404040]"
+      >
+        <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </div>
+  );
+}
+
+export default function ReserveForm() {
+  const [sent, setSent] = useState(false);
+
+  return (
+    <section id="reserve" className="relative bg-[#fcfcfc]">
+      <PageGrid chessboard={false} bottomRule />
+
+      <div className="relative mx-auto w-full max-w-[1328px] px-6">
+        <div className="p-4">
+          <Reveal className="flex flex-col items-center gap-12 bg-[#f5f5f5] p-6 sm:gap-14 sm:p-10 lg:p-16">
+            {/* header */}
+            <div className="flex max-w-[768px] flex-col items-center gap-5 px-2 text-center sm:px-10">
+              <SectionEyebrow tone="purple">Pre-registration</SectionEyebrow>
+              <h2 className="text-[30px] font-medium leading-[1.15] tracking-[-1.2px] text-[#00063d] sm:text-[40px] lg:text-[48px] lg:leading-[54px] lg:tracking-[-1.44px]">
+                Reserve your{" "}
+                <span
+                  className="bg-[linear-gradient(153deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic text-transparent"
+                  style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
+                >
+                  child&apos;s place
+                </span>
+              </h2>
+              <p className="max-w-[460px] text-[16px] leading-7 tracking-[-0.18px] text-[#535353] sm:text-[18px]">
+                Takes about a minute. Our mentors use these details to prepare your child&apos;s early
+                evaluation.
+              </p>
+            </div>
+
+            {/* form + illustration */}
+            <div className="flex w-full flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-6">
+              <form
+                className="flex w-full flex-1 flex-col items-center gap-8 lg:max-w-[798px]"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setSent(true);
+                }}
+              >
+                {sent ? (
+                  <p className="w-full rounded-[12px] border border-[#adedcb] bg-[#edfcf4] px-5 py-4 text-center text-[15px] font-medium text-[#118a5b]">
+                    Thanks! Your place is reserved — our team will reach out on WhatsApp shortly.
+                  </p>
+                ) : (
+                  <>
+                    <div className="flex w-full flex-col gap-5">
+                      <p className="text-[12px] font-semibold uppercase tracking-[0.48px] text-[#ec1380]">
+                        Parent details
+                      </p>
+                      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                        <Field label="Parent Name">
+                          <input className={INPUT} placeholder="Enter your name" required />
+                        </Field>
+                        <Field label="WhatsApp Number">
+                          <input
+                            className={INPUT}
+                            inputMode="numeric"
+                            placeholder="10 digit number"
+                            required
+                          />
+                        </Field>
+                        <Field label="Email Address" className="sm:col-span-2">
+                          <input className={INPUT} type="email" placeholder="your@email.com" required />
+                        </Field>
+                      </div>
+                    </div>
+
+                    <div className="flex w-full flex-col gap-5">
+                      <p className="text-[12px] font-semibold uppercase tracking-[0.48px] text-[#ec1380]">
+                        Student details
+                      </p>
+                      <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+                        <Field label="Child's Name">
+                          <input className={INPUT} placeholder="Child's full name" required />
+                        </Field>
+                        <Field label="Child's Age">
+                          <input className={INPUT} inputMode="numeric" placeholder="e.g. 9 years" required />
+                        </Field>
+                        <Field label="Current Chess Level">
+                          <Select
+                            placeholder="Select level"
+                            options={["Beginner", "Intermediate", "Advanced", "Competitive"]}
+                          />
+                        </Field>
+                        <Field label="Current FIDE Rating (Optional)">
+                          <input className={INPUT} inputMode="numeric" placeholder="Leave blank if unrated" />
+                          <span className="text-[12px] text-[#737373]">
+                            Only if your child has an official FIDE rating.
+                          </span>
+                        </Field>
+                        <Field label="Preferred Language">
+                          <Select
+                            placeholder="Select language"
+                            options={["English", "Hindi", "Telugu", "Tamil", "Kannada", "Malayalam"]}
+                          />
+                        </Field>
+                        <Field label="Interested Program">
+                          <Select
+                            placeholder="Select program"
+                            options={["Graduation", "Post Graduation"]}
+                          />
+                        </Field>
+                      </div>
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="mt-2 rounded-[10px] border border-white/[0.12] px-6 py-3 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
+                      style={{ backgroundImage: SHEEN_ORANGE }}
+                    >
+                      Reserve my place
+                    </button>
+                  </>
+                )}
+              </form>
+
+              <div className="flex w-full flex-1 justify-center">
+                <img
+                  src="/assets/prereg/reserve-boy.png"
+                  alt=""
+                  aria-hidden
+                  className="w-[280px] max-w-full object-contain sm:w-[360px] lg:w-[420px]"
+                />
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}

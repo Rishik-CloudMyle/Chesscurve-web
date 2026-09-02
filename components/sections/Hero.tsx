@@ -266,8 +266,8 @@ export default function Hero() {
     <section id="top" className="relative overflow-hidden bg-[#fcfcfc] pb-6">
       {/* ---------- text hero ---------- */}
       <div className="mx-auto w-full max-w-[1328px] px-6">
-        <div className="px-4">
-          <div className="mx-auto flex w-full max-w-[768px] flex-col items-center gap-5 px-10 py-16 text-center">
+        <div className="px-0 sm:px-4">
+          <div className="mx-auto flex w-full max-w-[768px] flex-col items-center gap-5 px-2 py-12 text-center sm:px-10 sm:py-16">
             <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white py-1.5 pl-1.5 pr-4 shadow-[0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
               <span
                 className="inline-flex items-center rounded-[120px] border border-white/[0.12] px-2 py-0.5 text-[15px] font-medium leading-5 tracking-[-0.15px] text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff]"
@@ -280,8 +280,8 @@ export default function Hero() {
               </span>
             </span>
 
-            <div className="flex w-full flex-col items-center gap-4 px-8">
-              <h1 className="text-[64px] font-medium leading-[1.1] tracking-[-1.92px] text-[#00063d]">
+            <div className="flex w-full flex-col items-center gap-4 px-2 sm:px-8">
+              <h1 className="text-[34px] font-medium leading-[1.12] tracking-[-1.2px] text-[#00063d] sm:text-[48px] sm:tracking-[-1.5px] lg:text-[64px] lg:tracking-[-1.92px]">
                 From your first move to <CyclingHeadword />
               </h1>
               <p className="w-full text-[18px] leading-7 tracking-[-0.18px] text-[#4d5177]">
@@ -290,7 +290,7 @@ export default function Hero() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3 pt-3">
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
               <a
                 href="#final-cta"
                 className="rounded-[10px] border border-white/[0.12] px-4 py-3 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"

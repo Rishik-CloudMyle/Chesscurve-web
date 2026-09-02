@@ -21,7 +21,7 @@ export default function FutureCTA() {
 
       <div className="relative mx-auto w-full max-w-[1328px] px-6">
         <div className="p-4">
-          <Reveal className="relative flex flex-col items-center justify-center gap-14 overflow-hidden bg-[#f5f5f5] px-16 py-20 text-center">
+          <Reveal className="relative flex flex-col items-center justify-center gap-10 overflow-hidden bg-[#f5f5f5] px-6 py-14 text-center sm:gap-14 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
             {/* faint chessboard, solid toward the top */}
             <div
               aria-hidden
@@ -47,10 +47,16 @@ export default function FutureCTA() {
               <img src="/assets/future/cta-piece-right.webp" alt="" className="h-full w-full object-contain object-bottom" />
             </div>
 
-            <div className="relative z-10 flex w-full max-w-[572px] flex-col items-center gap-5 px-10">
+            <div className="relative z-10 flex w-full max-w-[572px] flex-col items-center gap-5 px-2 sm:px-10">
               <div className="flex flex-col items-center gap-4">
-                <h2 className="text-[40px] font-medium leading-[1.1] tracking-[-1.2px] text-[#00063d]">
-                  Experience the future of chess learning.
+                <h2 className="flex flex-col text-[28px] leading-[1.15] tracking-[-1.2px] sm:text-[34px] lg:text-[40px] lg:leading-[1.1]">
+                  <span className="font-medium text-[#00063d]">More than classes.</span>
+                  <span
+                    className="bg-[linear-gradient(107deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic text-transparent"
+                    style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
+                  >
+                    A complete chess ecosystem.
+                  </span>
                 </h2>
                 <p className="text-[16px] leading-6 tracking-[-0.16px] text-[#4d5177]">
                   See how structured learning, AI guidance, live classes, and measurable progress

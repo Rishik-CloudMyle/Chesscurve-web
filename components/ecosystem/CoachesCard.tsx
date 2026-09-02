@@ -1,9 +1,9 @@
 const GRID: (string | null)[] = [
-  "/assets/faculty/coach-arjun-mehta.webp",
+  "/assets/ecosystem/cards/coach-arjun-mehta.webp",
   null,
-  "/assets/faculty/coach-nisha-verma.webp",
+  "/assets/ecosystem/cards/coach-nisha-verma.webp",
   null,
-  "/assets/faculty/coach-rohan-singh.webp",
+  "/assets/ecosystem/cards/coach-rohan-singh.webp",
   null,
 ];
 
@@ -21,7 +21,7 @@ export default function CoachesCard() {
                 <img
                   src={photo}
                   alt=""
-                  className={`h-full w-full object-cover transition-all duration-300 hover:scale-105 ${
+                  className={`h-full w-full object-cover object-top transition-all duration-300 hover:scale-105 ${
                     i === 0 ? "" : "grayscale hover:grayscale-0"
                   }`}
                 />

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
+import SectionEyebrow from "../SectionEyebrow";
 import { Container } from "../ui";
 
 const FAQS = [
@@ -46,31 +47,29 @@ export default function FAQ() {
   return (
     <section id="faqs" className="relative bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule />
-      <Container className="relative flex flex-col items-center pt-16 text-center">
-        <Reveal className="flex max-w-[768px] flex-col items-center gap-5 px-10">
-          <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white py-1.5 pl-1.5 pr-4 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
-            <img src="/assets/faq/graduation-cap.png" alt="" className="size-6 object-contain" />
-            <span className="text-[15px] leading-5 text-[#00063d]">FAQs</span>
-          </span>
+      <Container className="relative flex flex-col items-center pt-12 text-center sm:pt-16">
+        <Reveal className="flex max-w-[768px] flex-col items-center gap-5 px-2 sm:px-10">
+          <SectionEyebrow tone="purple">FAQs</SectionEyebrow>
           <div className="flex flex-col items-center gap-4">
-            <h2 className="flex flex-col whitespace-nowrap text-[48px] leading-[1.1]">
+            <h2 className="flex flex-col text-[32px] leading-[1.15] sm:text-[40px] lg:text-[48px] lg:leading-[1.1]">
               <span className="font-medium tracking-[-1.44px] text-[#00063d]">Everything you</span>
               <span
                 className="bg-[linear-gradient(100deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.96px] text-transparent"
                 style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
               >
-                need to know.
+                Need to know.
               </span>
             </h2>
             <p className="w-[622px] max-w-full text-[18px] leading-7 tracking-[-0.18px] text-[#4d5177]">
-              Have a question that needs a human to answer? No problem.
+              Premium coaching, advanced technology, and a structured graduation system — at a
+              price every family can access.
             </p>
           </div>
         </Reveal>
 
         <Reveal
           delay={0.1}
-          className="mt-14 flex w-full max-w-[798px] flex-col gap-4 bg-[#f5f5f5] p-6 text-left"
+          className="mt-10 flex w-full max-w-[798px] flex-col gap-4 bg-[#f5f5f5] p-3 text-left sm:mt-14 sm:p-6"
         >
           {FAQS.map((f, i) => {
             const isOpen = open === i;
@@ -81,8 +80,8 @@ export default function FAQ() {
               >
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className={`flex w-full justify-between gap-6 px-6 text-left ${
-                    isOpen ? "items-start p-5" : "items-center py-4"
+                  className={`flex w-full justify-between gap-6 px-6 py-4 text-left ${
+                    isOpen ? "items-start" : "items-center"
                   }`}
                   aria-expanded={isOpen}
                 >
@@ -96,11 +95,19 @@ export default function FAQ() {
                       </span>
                     )}
                   </span>
-                  <img
-                    src={isOpen ? "/assets/faq/icon-minus.svg" : "/assets/faq/icon-plus.svg"}
-                    alt=""
-                    className="size-6 shrink-0"
-                  />
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden
+                    className="mt-0.5 shrink-0 text-[#00063d]"
+                  >
+                    <path d="M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    {!isOpen && (
+                      <path d="M12 5v14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    )}
+                  </svg>
                 </button>
               </div>
             );
