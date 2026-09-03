@@ -8,12 +8,13 @@ import PageGrid from "../PageGrid";
 // (node 5452:1030) is a compact pill: logo left, hamburger right, links behind
 // a dropdown.
 const LINKS = [
-  { label: "Leaders", href: "#leaders" },
-  { label: "Program", href: "#programs" },
-  { label: "Coaches", href: "#coaches" },
+  { label: "About Us", href: "#comparison" },
+  { label: "Journey", href: "#struggle" },
+  { label: "Program", href: "#program" },
+  { label: "Coaches", href: "#top" },
   { label: "AI class room", href: "#ai-classroom" },
   { label: "Pricing", href: "#pricing" },
-  { label: "FAQs", href: "#faq" },
+  { label: "FAQs", href: "#faqs" },
 ];
 
 const CTA_BG =

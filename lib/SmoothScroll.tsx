@@ -22,7 +22,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       smoothWheel: true,
       syncTouch: false,
       wheelMultiplier: 1,
-      anchors: true,
+      anchors: { offset: -92 }, // clear the sticky navbar on #hash jumps
     });
 
     lenis.on("scroll", ScrollTrigger.update);

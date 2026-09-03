@@ -45,7 +45,10 @@ export default function PageGrid({
               backgroundColor: "#ffffff",
               backgroundImage: CHESSBOARD,
               backgroundSize: "160px 160px",
-              backgroundPosition: "left top",
+              // viewport-anchored so every section's squares line up into one
+              // continuous grid down the page (falls back to scroll on iOS)
+              backgroundAttachment: "fixed",
+              backgroundPosition: "center top",
             }}
           />
         )}

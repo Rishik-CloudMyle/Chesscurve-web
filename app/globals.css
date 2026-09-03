@@ -158,15 +158,22 @@ body {
   background: #fcfcfc; /* Figma "Landing Page" frame fill */
   color: var(--color-ink);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  /* The layout viewport is pinned to 1512px on small screens (see the
-     viewport-fit script in layout.tsx). Clip any stray sub-pixel / decorative
-     overflow so the pinned width stays exact and the page can't drift left. */
+  /* Clip stray sub-pixel / decorative overflow so the page can't drift left. */
   overflow-x: clip;
 }
 
 html {
   scroll-behavior: auto;
   overflow-x: clip;
+}
+
+/* anchor jumps (navbar links) land below the sticky header */
+:target,
+section[id],
+[id^="ai-"],
+#top,
+#faqs {
+  scroll-margin-top: 92px;
 }
 
 .balance {

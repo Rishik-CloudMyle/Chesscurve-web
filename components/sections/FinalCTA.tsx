@@ -64,17 +64,17 @@ export default function FinalCTA() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
+              <div className="flex w-full max-w-[360px] flex-col items-stretch justify-center gap-3 pt-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
                 <a
-                  href="#top"
-                  className="rounded-[10px] border border-white/[0.12] px-4 py-3 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
+                  href="#reserve"
+                  className="rounded-[10px] border border-white/[0.12] px-4 py-3 text-center text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
                   style={{ backgroundImage: SHEEN_ORANGE }}
                 >
-                  Book a free Demo
+                  Reserve my place
                 </a>
                 <a
-                  href="#top"
-                  className="rounded-[10px] border border-[#cccdd8] px-4 py-3 text-[16px] font-semibold leading-6 text-[#00063d] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-transform hover:scale-[1.02] active:scale-[0.99]"
+                  href="#reserve"
+                  className="rounded-[10px] border border-[#cccdd8] px-4 py-3 text-center text-[16px] font-semibold leading-6 text-[#00063d] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-transform hover:scale-[1.02] active:scale-[0.99]"
                   style={{ backgroundImage: SHEEN_WHITE }}
                 >
                   Talk to our team

@@ -12,37 +12,12 @@ import SectionEyebrow from "../SectionEyebrow";
    Foundation shows one blue card; each semester shows Group / Buddy /
    Individual with the semester's 60%-off pricing. */
 
-const FILES = ["A", "B", "C", "D", "E", "F", "G", "H"];
-const FILES16 = [...FILES, ...FILES];
-const RANKS_L = Array.from({ length: 16 }, (_, i) => (i % 8) + 1);
-const RANKS_R = Array.from({ length: 16 }, (_, i) => 8 - (i % 8));
-
 function GridBackdrop() {
+  // faint chessboard + rule only — the A–H / 1–8 coordinate labels drifted out
+  // of alignment after the redesign, so they're dropped here.
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-[8px] top-[430px]" aria-hidden>
       <PageGrid chessboard bottomRule />
-      <div className="absolute inset-y-0 left-1/2 w-[1280px] -translate-x-1/2 text-[15px] font-medium leading-5 tracking-[-0.15px] text-[#dddddd]">
-        <div className="absolute inset-x-0 top-[2px]">
-          {FILES16.map((f, i) => (
-            <span key={i} className="absolute -translate-x-1/2 text-center" style={{ left: 40 + i * 80, width: 16 }}>{f}</span>
-          ))}
-        </div>
-        <div className="absolute inset-x-0 bottom-[2px]">
-          {[...FILES16].reverse().map((f, i) => (
-            <span key={i} className="absolute -translate-x-1/2 text-center" style={{ left: 40 + i * 80, width: 16 }}>{f}</span>
-          ))}
-        </div>
-        <div className="absolute left-[-10px] top-0">
-          {RANKS_L.map((n, i) => (
-            <span key={i} className="absolute -translate-x-1/2 text-center" style={{ top: 30 + i * 80, width: 16 }}>{n}</span>
-          ))}
-        </div>
-        <div className="absolute left-[1290px] top-0">
-          {RANKS_R.map((n, i) => (
-            <span key={i} className="absolute -translate-x-1/2 text-center" style={{ top: 30 + i * 80, width: 16 }}>{n}</span>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }

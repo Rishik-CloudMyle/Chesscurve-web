@@ -172,12 +172,14 @@ export default function MentorModal({
               </ul>
             </div>
 
-            <button
+            <a
+              href="#ai-classroom"
+              onClick={onClose}
               className="w-fit rounded-[10px] border border-[#cccdd8] px-4 py-3 text-[16px] font-semibold leading-6 text-[#00063d] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa]"
               style={{ backgroundImage: sheen }}
             >
               Watch video
-            </button>
+            </a>
           </div>
 
           {/* close — Figma "Button" 1159:1971 */}
