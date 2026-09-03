@@ -1,20 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Logo from "../Logo";
 import PageGrid from "../PageGrid";
 
 // Figma "Navbar" — desktop is a 1328-max pill with centred links; mobile
 // (node 5452:1030) is a compact pill: logo left, hamburger right, links behind
-// a dropdown.
+// a dropdown. Section links are root-anchored (`/#id`) so they resolve to the
+// landing page from any route; "Program" is its own page.
 const LINKS = [
-  { label: "About Us", href: "#comparison" },
-  { label: "Journey", href: "#struggle" },
-  { label: "Program", href: "#program" },
-  { label: "Coaches", href: "#top" },
-  { label: "AI class room", href: "#ai-classroom" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQs", href: "#faqs" },
+  { label: "About Us", href: "/#comparison" },
+  { label: "Journey", href: "/#struggle" },
+  { label: "Program", href: "/program" },
+  { label: "Coaches", href: "/#top" },
+  { label: "AI class room", href: "/#ai-classroom" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "FAQs", href: "/#faqs" },
 ];
 
 const CTA_BG =
@@ -22,6 +24,8 @@ const CTA_BG =
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const isActive = (href: string) => href.startsWith("/") && !href.includes("#") && pathname === href;
 
   useEffect(() => {
     if (!open) return;
@@ -51,7 +55,10 @@ export default function Navbar() {
                   <a
                     key={l.label}
                     href={l.href}
-                    className="whitespace-nowrap px-3 text-[15px] font-medium leading-5 tracking-[-0.15px] text-[#00063d] transition-colors hover:text-[#ff6800]"
+                    aria-current={isActive(l.href) ? "page" : undefined}
+                    className={`whitespace-nowrap px-3 text-[15px] font-medium leading-5 tracking-[-0.15px] transition-colors hover:text-[#ff6800] ${
+                      isActive(l.href) ? "text-[#ff6800]" : "text-[#00063d]"
+                    }`}
                   >
                     {l.label}
                   </a>
@@ -91,7 +98,10 @@ export default function Navbar() {
                       key={l.label}
                       href={l.href}
                       onClick={() => setOpen(false)}
-                      className="rounded-[10px] px-3 py-2.5 text-[15px] font-medium leading-5 tracking-[-0.15px] text-[#00063d] transition-colors hover:bg-[#fafafa] hover:text-[#ff6800]"
+                      aria-current={isActive(l.href) ? "page" : undefined}
+                      className={`rounded-[10px] px-3 py-2.5 text-[15px] font-medium leading-5 tracking-[-0.15px] transition-colors hover:bg-[#fafafa] hover:text-[#ff6800] ${
+                        isActive(l.href) ? "text-[#ff6800]" : "text-[#00063d]"
+                      }`}
                     >
                       {l.label}
                     </a>
