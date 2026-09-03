@@ -25,7 +25,7 @@ export default function Certification() {
     <section className="relative bg-[#fcfcfc]">
       <PageGrid chessboard bottomRule />
 
-      <div className="relative mx-auto grid w-full max-w-[1200px] items-center gap-12 px-6 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16">
+      <div className="relative mx-auto grid w-full max-w-[1328px] items-center gap-12 px-6 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16">
         <Reveal className="flex flex-col gap-5">
           <SectionEyebrow tone="purple" className="self-start">
             Certification

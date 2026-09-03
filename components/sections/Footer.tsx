@@ -1,4 +1,5 @@
 import { Container } from "../ui";
+import PageGrid from "../PageGrid";
 
 const SERIF = { fontFamily: "var(--font-dm-serif), Georgia, serif" } as const;
 
@@ -30,7 +31,8 @@ const SOCIALS = [
 
 export default function Footer() {
   return (
-    <footer className="bg-white">
+    <footer className="relative bg-white">
+      <PageGrid chessboard={false} bottomRule />
       <Container>
         <div className="flex flex-col border-b border-line lg:h-[516px] lg:flex-row lg:divide-x lg:divide-line">
           <div className="flex flex-col lg:w-[420px] lg:shrink-0">
@@ -140,8 +142,8 @@ export default function Footer() {
         </div>
 
         <div className="relative hidden py-6 md:block">
-          <div className="absolute inset-x-0 top-0 h-px bg-line" />
-          <div className="absolute inset-x-0 bottom-0 h-px bg-line" />
+          <div className="absolute inset-x-0 top-0 h-px bg-[#e5e5e5]" />
+          <div className="absolute inset-x-0 bottom-0 h-px bg-[#e5e5e5]" />
 
           <div className="flex flex-col">
             {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (

@@ -31,7 +31,19 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
+    // Landing on `/#id` (e.g. a section link followed from /program): Lenis'
+    // `anchors` only intercepts in-page clicks, so scroll to the target here
+    // once, with the same 92px sticky-navbar offset.
+    let hashTimer: ReturnType<typeof setTimeout> | undefined;
+    if (window.location.hash.length > 1) {
+      hashTimer = setTimeout(() => {
+        const el = document.querySelector(window.location.hash);
+        if (el) lenis.scrollTo(el as HTMLElement, { offset: -92, immediate: false });
+      }, 120);
+    }
+
     return () => {
+      if (hashTimer) clearTimeout(hashTimer);
       gsap.ticker.remove(raf);
       lenis.destroy();
     };

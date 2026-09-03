@@ -167,13 +167,17 @@ html {
   overflow-x: clip;
 }
 
-/* anchor jumps (navbar links) land below the sticky header */
-:target,
-section[id],
-[id^="ai-"],
-#top,
-#faqs {
-  scroll-margin-top: 92px;
+/* Anchor jumps (navbar links) land below the sticky header. When Lenis is
+   running it applies the −92px offset itself, so the CSS margin would stack —
+   keep it only for the reduced-motion / no-JS path where Lenis is disabled. */
+@media (prefers-reduced-motion: reduce) {
+  :target,
+  section[id],
+  [id^="ai-"],
+  #top,
+  #faqs {
+    scroll-margin-top: 100px;
+  }
 }
 
 .balance {

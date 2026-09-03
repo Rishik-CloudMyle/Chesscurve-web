@@ -13,13 +13,9 @@ import SectionEyebrow from "../SectionEyebrow";
    Individual with the semester's 60%-off pricing. */
 
 function GridBackdrop() {
-  // faint chessboard + rule only — the A–H / 1–8 coordinate labels drifted out
-  // of alignment after the redesign, so they're dropped here.
-  return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-[8px] top-[430px]" aria-hidden>
-      <PageGrid chessboard bottomRule />
-    </div>
-  );
+  // faint chessboard + rails, spanning the whole section so the rails connect to
+  // the SectionSpacer rails above and below (no A–H / 1–8 coordinate labels).
+  return <PageGrid chessboard bottomRule />;
 }
 
 type Variant = "blue" | "pink" | "purple" | "orange";
@@ -262,7 +258,7 @@ export default function PricingPlans() {
     <section id="pricing" className="relative overflow-hidden bg-[#fcfcfc] py-12 sm:py-16 lg:py-20">
       <GridBackdrop />
 
-      <div className="relative mx-auto flex w-[90%] max-w-[1328px] flex-col items-center px-4 text-center sm:px-6">
+      <div className="relative mx-auto flex w-full max-w-[1328px] flex-col items-center px-6 text-center">
         <Reveal className="flex max-w-[600px] flex-col items-center gap-5 px-2 pt-8 sm:px-10">
           <SectionEyebrow tone="purple">ChessCurve Launch Offer</SectionEyebrow>
           <div className="flex flex-col items-center gap-4">

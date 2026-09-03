@@ -70,7 +70,7 @@ export default function FinalCTA() {
                   className="rounded-[10px] border border-white/[0.12] px-4 py-3 text-center text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
                   style={{ backgroundImage: SHEEN_ORANGE }}
                 >
-                  Reserve my place
+                  Book a free Demo
                 </a>
                 <a
                   href="#reserve"

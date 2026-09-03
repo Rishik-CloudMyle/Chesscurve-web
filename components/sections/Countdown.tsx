@@ -83,7 +83,7 @@ export default function Countdown() {
     <section className="relative flex min-h-screen items-center bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule />
 
-      <div className="relative mx-auto w-[90%] max-w-[1328px] px-4 sm:px-6">
+      <div className="relative mx-auto w-full max-w-[1328px] px-6">
         <Reveal className="flex flex-col items-center gap-12 py-16 text-center sm:gap-14">
           <div className="flex max-w-[768px] flex-col items-center gap-5">
             <SectionEyebrow tone="purple">Pre-Registration</SectionEyebrow>

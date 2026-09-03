@@ -7,16 +7,16 @@ import PageGrid from "../PageGrid";
 
 // Figma "Navbar" — desktop is a 1328-max pill with centred links; mobile
 // (node 5452:1030) is a compact pill: logo left, hamburger right, links behind
-// a dropdown. Section links are root-anchored (`/#id`) so they resolve to the
-// landing page from any route; "Program" is its own page.
-const LINKS = [
-  { label: "About Us", href: "/#comparison" },
-  { label: "Journey", href: "/#struggle" },
-  { label: "Program", href: "/program" },
-  { label: "Coaches", href: "/#top" },
-  { label: "AI class room", href: "/#ai-classroom" },
-  { label: "Pricing", href: "/#pricing" },
-  { label: "FAQs", href: "/#faqs" },
+// a dropdown. Section links are bare `#id` so Lenis' anchor handler gives them a
+// smooth scroll and the −92px sticky offset on the landing page; from `/program`
+// they become `/#id` (see below). "Program" is its own page.
+const SECTION_LINKS = [
+  { label: "About Us", hash: "comparison" },
+  { label: "Journey", hash: "struggle" },
+  { label: "Coaches", hash: "top" },
+  { label: "AI class room", hash: "ai-classroom" },
+  { label: "Pricing", hash: "pricing" },
+  { label: "FAQs", hash: "faqs" },
 ];
 
 const CTA_BG =
@@ -25,7 +25,18 @@ const CTA_BG =
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const isActive = (href: string) => href.startsWith("/") && !href.includes("#") && pathname === href;
+  const onLanding = pathname === "/";
+
+  // On `/` keep bare `#id` (Lenis handles the smooth scroll + offset); elsewhere
+  // point back at the landing page. "Program" is inserted as its own route.
+  const LINKS = [
+    ...SECTION_LINKS.slice(0, 2),
+    { label: "Program", href: "/program" },
+    ...SECTION_LINKS.slice(2),
+  ].map((l) =>
+    "href" in l ? l : { label: l.label, href: `${onLanding ? "" : "/"}#${l.hash}` },
+  );
+  const isActive = (href: string) => href === "/program" && pathname === "/program";
 
   useEffect(() => {
     if (!open) return;
