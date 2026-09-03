@@ -284,7 +284,7 @@ export default function PainPoints() {
                     </p>
 
                     <p className="text-[18px] leading-7 tracking-[-0.18px] text-[#4d5177]">
-                      Yet traditional chess learning leaves too many questions answered.
+                      Yet traditional chess learning leaves too many questions unanswered.
                     </p>
                   </div>
                 </div>
