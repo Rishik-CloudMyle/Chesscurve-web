@@ -26,11 +26,11 @@ const OUTCOME = [
   "Pathway toward FIDE title aspirations",
 ];
 
-function Check({ color = "#16a34a" }: { color?: string }) {
+function Check({ color = "#16a34a", tick = "#fff" }: { color?: string; tick?: string }) {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="shrink-0" aria-hidden>
       <circle cx="12" cy="12" r="10" fill={color} />
-      <path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M7 12.5l3.2 3.2L17 9" stroke={tick} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -120,8 +120,8 @@ export default function BeyondGraduation() {
                 <ul className="mt-4 flex flex-col gap-3 border-t border-white/25 pt-4">
                   {OUTCOME.map((o) => (
                     <li key={o} className="flex items-center gap-2 text-[14px] text-white/90">
-                      <Check color="#ffffff" />
-                      <span className="[&_svg_path]:stroke-[#ff6800]">{o}</span>
+                      <Check color="#ffffff" tick="#ff6800" />
+                      {o}
                     </li>
                   ))}
                 </ul>
