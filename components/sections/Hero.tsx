@@ -4,56 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import MentorModal, { type MentorData } from "../hero/MentorModal";
 
-/* Figma "Hero Section" (node 647:1512), 1512 × 1138.
-   Top: eyebrow + 64px headline + subheading + two buttons.
+/* Figma "Hero Section" redesign (node 5317:4444).
+   Top: "Hurry!!" eyebrow + 64px headline w/ 3D "1st" badge + subheading +
+   purple/white buttons + slots line.
    Bottom: 1280 × 640 chessboard stage with the mentor showcase. */
 
 const SLIDE_MS = 5000;
-
-/* Headline last word cycles every 2s with a smooth blur+slide swap. */
-const HERO_WORDS = ["Graduation.", "Victory.", "Mastery.", "Greatness.", "Excellence."] as const;
-const HERO_WORD_MS = 2000;
 const HERO_SERIF = { fontFamily: "var(--font-dm-serif), Georgia, serif" } as const;
-
-function CyclingHeadword() {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const id = setInterval(
-      () => setI((n) => (n + 1) % HERO_WORDS.length),
-      HERO_WORD_MS,
-    );
-    return () => clearInterval(id);
-  }, []);
-
-  return (
-    <span className="relative inline-grid align-baseline">
-      <span className="sr-only">Graduation.</span>
-      {HERO_WORDS.map((w, idx) => {
-        const active = idx === i;
-        const exiting = idx === (i - 1 + HERO_WORDS.length) % HERO_WORDS.length;
-        return (
-          <span
-            key={w}
-            aria-hidden
-            className="col-start-1 row-start-1 whitespace-nowrap bg-[linear-gradient(99deg,#ff8633_5%,#ff6800_96%)] bg-clip-text text-center italic tracking-[-0.32px] text-transparent transition-[opacity,transform,filter] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] motion-reduce:transition-none"
-            style={{
-              ...HERO_SERIF,
-              opacity: active ? 1 : 0,
-              transform: active
-                ? "translateY(0)"
-                : exiting
-                  ? "translateY(-0.45em)"
-                  : "translateY(0.45em)",
-              filter: active ? "blur(0px)" : "blur(3px)",
-            }}
-          >
-            {w}
-          </span>
-        );
-      })}
-    </span>
-  );
-}
 
 const CHESS =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='80' width='80' height='80' fill='%23f5f5f5'/%3E%3Crect y='80' width='80' height='80' fill='%23f5f5f5'/%3E%3C/svg%3E\")";
@@ -248,6 +205,7 @@ export default function Hero() {
   const [active, setActive] = useState(0);
   const [cycleKey, setCycleKey] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
+  const [modalFounder, setModalFounder] = useState(false); // mobile always opens the founder
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
@@ -263,49 +221,73 @@ export default function Hero() {
   const coach = COACHES[active];
 
   return (
-    <section id="top" className="relative overflow-hidden bg-[#fcfcfc] pb-6">
+    <section id="top" className="relative flex min-h-screen flex-col overflow-hidden bg-[#fcfcfc] pb-6">
+      {/* faint chessboard behind the mobile hero (desktop uses BoardBackdrop) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 lg:hidden"
+        style={{
+          backgroundImage:
+            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='80' width='80' height='80' fill='%23f2f2f2'/%3E%3Crect y='80' width='80' height='80' fill='%23f2f2f2'/%3E%3C/svg%3E\")",
+          backgroundSize: "160px 160px",
+        }}
+      />
       {/* ---------- text hero ---------- */}
-      <div className="mx-auto w-full max-w-[1328px] px-6">
-        <div className="px-0 sm:px-4">
-          <div className="mx-auto flex w-full max-w-[768px] flex-col items-center gap-5 px-2 py-12 text-center sm:px-10 sm:py-16">
-            <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white py-1.5 pl-1.5 pr-4 shadow-[0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
-              <span
-                className="inline-flex items-center rounded-[120px] border border-white/[0.12] px-2 py-0.5 text-[15px] font-medium leading-5 tracking-[-0.15px] text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff]"
-                style={{ backgroundImage: "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)" }}
-              >
-                New
-              </span>
-              <span className="text-[15px] leading-5 text-[#00063d]">
-                The world&apos;s first digital chess university
-              </span>
+      <div className="relative mx-auto w-[92%] max-w-[1328px] px-2 sm:px-6">
+        <div className="mx-auto flex w-full max-w-[820px] flex-col items-center gap-5 px-2 py-12 text-center sm:px-10 sm:py-16">
+          <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e6e6e6] bg-white py-1.5 pl-1.5 pr-4 drop-shadow-[0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
+            <span
+              className="inline-flex items-center rounded-[120px] border border-white/[0.12] px-1.5 py-0.5 text-[15px] font-medium leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#ec1782]"
+              style={{ backgroundImage: "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ec1380,#ec1380)" }}
+            >
+              Hurry!!
             </span>
+            <span className="text-[15px] leading-5 text-[#0b0b0b]">Pre-Registration now open</span>
+          </span>
 
-            <div className="flex w-full flex-col items-center gap-4 px-2 sm:px-8">
-              <h1 className="text-[34px] font-medium leading-[1.12] tracking-[-1.2px] text-[#00063d] sm:text-[48px] sm:tracking-[-1.5px] lg:text-[64px] lg:tracking-[-1.92px]">
-                From your first move to <CyclingHeadword />
-              </h1>
-              <p className="w-full text-[18px] leading-7 tracking-[-0.18px] text-[#4d5177]">
-                World&apos;s first structured, semester-based chess program. Learn step by step with
-                expert FIDE, coaches, smart technology, and measurable progress.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
-              <a
-                href="#final-cta"
-                className="rounded-[10px] border border-white/[0.12] px-4 py-3 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
-                style={{ backgroundImage: "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)" }}
+          <div className="flex w-full flex-col items-center gap-4">
+            <h1 className="text-[30px] font-medium leading-[1.15] tracking-[-1px] text-[#0b0b0b] sm:text-[48px] sm:tracking-[-1.5px] lg:text-[64px] lg:leading-[70px] lg:tracking-[-1.92px]">
+              <span className="lg:whitespace-nowrap">
+                Be Among the{" "}
+                <img
+                  src="/assets/hero/badge-1st.png"
+                  alt="1st"
+                  className="anim-hero-badge inline-block h-[0.92em] w-auto align-middle drop-shadow-[0px_11px_11px_rgba(0,0,0,0.09)]"
+                />{" "}
+                to Join
+              </span>{" "}
+              <span
+                className="bg-[linear-gradient(135deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic text-transparent"
+                style={HERO_SERIF}
               >
-                Book a free Demo
-              </a>
-              <a
-                href="#journey"
-                className="rounded-[10px] border border-[#cccdd8] bg-white px-4 py-3 text-[16px] font-semibold leading-6 text-[#00063d] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa]"
-              >
-                View Graduation Path
-              </a>
-            </div>
+                ChessCurve University
+              </span>
+            </h1>
+            <p className="max-w-[576px] text-[18px] leading-7 tracking-[-0.18px] text-[#535353]">
+              <span className="text-[#404040]">The world&apos;s first Digital Chess University</span> is opening its
+              doors to a limited number of founding students.
+            </p>
           </div>
+
+          <div className="flex w-full max-w-[360px] flex-col items-stretch justify-center gap-3 pb-2 pt-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
+            <a
+              href="#reserve"
+              className="rounded-[10px] border border-white/[0.12] px-4 py-3 text-center text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff] transition-transform hover:scale-[1.02] active:scale-[0.99] sm:py-2.5"
+              style={{ backgroundImage: "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)" }}
+            >
+              Reserve my place
+            </a>
+            <a
+              href="#programs"
+              className="rounded-[10px] border border-[#d3d3d3] bg-white px-4 py-3 text-center text-[16px] font-semibold leading-6 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa] sm:py-2.5"
+            >
+              Explore graduation
+            </a>
+          </div>
+
+          <p className="text-[14px] font-medium text-[#404040]/70">
+            No payment required • No commitment • Limited founding slots
+          </p>
         </div>
       </div>
 
@@ -349,8 +331,11 @@ export default function Hero() {
                 priority={i === 0}
                 className="h-full w-full object-contain object-bottom"
                 style={{
+                  // 4 cardinal white "stickers" + one soft shadow — a lighter
+                  // filter stack than the old 9-layer version, cheaper to paint
+                  // during the crossfade.
                   filter:
-                    "drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(3px 3px 0 #fff) drop-shadow(-3px 3px 0 #fff) drop-shadow(3px -3px 0 #fff) drop-shadow(-3px -3px 0 #fff) drop-shadow(0 24px 30px rgba(0,0,0,0.18))",
+                    "drop-shadow(3.5px 0 0 #fff) drop-shadow(-3.5px 0 0 #fff) drop-shadow(0 3.5px 0 #fff) drop-shadow(0 -3.5px 0 #fff) drop-shadow(0 24px 30px rgba(0,0,0,0.18))",
                 }}
               />
             </button>
@@ -445,15 +430,53 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* ---------- stage fallback (< lg) ---------- */}
-      <div className="relative mx-auto mt-4 flex w-full max-w-[520px] justify-center px-6 lg:hidden">
-        <div className="relative w-full">
-          <div className="absolute inset-x-8 bottom-0 top-16 rounded-full" style={{ backgroundColor: coach.blob }} />
-          <Image src={coach.photo} alt={coach.photoAlt} width={924} height={1386} className="relative mx-auto w-[80%] object-contain" priority />
+      {/* ---------- stage (< lg): green disc + founder + name tag ----------
+          Mobile shows only the founder (Abhijeet) — no crossfade cycling. */}
+      <div className="relative z-10 mx-auto mt-6 flex w-full max-w-[340px] flex-col items-center px-6 pb-4 lg:hidden">
+        <div className="relative w-full pb-14">
+          {/* green disc, centred behind the torso */}
+          <div
+            className="absolute left-1/2 top-[16%] aspect-square w-[104%] -translate-x-1/2 rounded-full"
+            style={{ backgroundColor: COACHES[0].blob }}
+          />
+          <Image
+            src={COACHES[0].photo}
+            alt={COACHES[0].photoAlt}
+            width={924}
+            height={1386}
+            priority
+            className="relative z-10 mx-auto block w-[88%] object-contain object-bottom"
+            style={{
+              filter:
+                "drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 18px 22px rgba(0,0,0,0.18))",
+            }}
+          />
+          {/* name tag — centred pill straddling the photo's base */}
+          <button
+            type="button"
+            onClick={() => {
+              setModalFounder(true);
+              setModalOpen(true);
+            }}
+            aria-label={`View ${COACHES[0].name}'s profile`}
+            className="absolute bottom-0 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-[14px] border-2 border-[#00063d] px-4 py-2.5 text-[14px] font-semibold text-white shadow-[0px_4px_10px_rgba(14,18,27,0.28)] transition-transform hover:scale-[1.03] active:scale-[0.98]"
+            style={{ backgroundColor: COACHES[0].tagBox }}
+          >
+            GM {COACHES[0].name}
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
         </div>
       </div>
 
-      <MentorModal mentor={modalOpen ? MENTOR_DETAILS[coach.name] : null} onClose={() => setModalOpen(false)} />
+      <MentorModal
+        mentor={modalOpen ? MENTOR_DETAILS[modalFounder ? COACHES[0].name : coach.name] : null}
+        onClose={() => {
+          setModalOpen(false);
+          setModalFounder(false);
+        }}
+      />
     </section>
   );
 }

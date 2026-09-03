@@ -93,6 +93,8 @@ export default function PainPoints() {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
+    // the pinned scroll choreography is a desktop-only treatment
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
 
     const apply = (p: number) => {
       // content box lift
@@ -157,8 +159,26 @@ export default function PainPoints() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="struggle" className="relative bg-[#fcfcfc]" style={{ height: "360vh" }}>
-      <div className="sticky top-0 z-10 flex h-screen w-full items-center justify-center overflow-hidden bg-[#fcfcfc]">
+    <section ref={sectionRef} id="struggle" className="relative bg-[#fcfcfc] lg:h-[360vh]">
+      {/* ---------- mobile: header only (cards hidden on phones) ---------- */}
+      <div className="relative overflow-hidden bg-[#fcfcfc] lg:hidden">
+        <PageGrid chessboard={false} bottomRule />
+        <div className="relative mx-auto flex max-w-[420px] flex-col items-center gap-5 px-6 py-14 text-center">
+          <SectionEyebrow tone="pink">The common struggle</SectionEyebrow>
+          <p className="text-[26px] font-medium leading-[1.25] tracking-[-0.6px]" style={{ color: INK_SOFT }}>
+            <span style={{ color: NAVY }}>In every chess journey,</span> parents want{" "}
+            <span style={{ color: CARDS[0].accent }}>proof</span>, students want{" "}
+            <span style={{ color: CARDS[1].accent }}>progress</span>, and coaches want{" "}
+            <span style={{ color: CARDS[2].accent }}>better results.</span>
+          </p>
+          <p className="text-[15px] leading-6 tracking-[-0.15px] text-[#4d5177]">
+            Yet traditional chess learning leaves too many questions unanswered.
+          </p>
+        </div>
+      </div>
+
+      {/* ---------- desktop: pinned scroll choreography ---------- */}
+      <div className="sticky top-0 z-10 hidden h-screen w-full items-center justify-center overflow-hidden bg-[#fcfcfc] lg:flex">
         <PageGrid chessboard={false} bottomRule />
 
         {/* authored at 1328 × 780; scaled to always fit the viewport */}

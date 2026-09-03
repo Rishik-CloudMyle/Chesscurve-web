@@ -227,6 +227,100 @@ h2 em {
   animation: bot-float 3.4s ease-in-out infinite;
 }
 
+/* Hero "1st" badge — springy pop-in, then a lazy tilting float */
+@keyframes hero-badge-in {
+  0% { opacity: 0; transform: rotate(-38deg) scale(0.4); }
+  60% { opacity: 1; transform: rotate(12deg) scale(1.12); }
+  100% { opacity: 1; transform: rotate(8deg) scale(1); }
+}
+@keyframes hero-badge-float {
+  0%, 100% { transform: rotate(8deg) translateY(0); }
+  30% { transform: rotate(11deg) translateY(-6px); }
+  60% { transform: rotate(5deg) translateY(2px); }
+}
+.anim-hero-badge {
+  animation: hero-badge-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    hero-badge-float 3.4s ease-in-out 0.7s infinite;
+  transform-origin: 50% 80%;
+}
+
+/* Countdown headline — the padlock "locks shut", the 12 flips over */
+@keyframes emoji-lock {
+  0%, 55%, 100% { transform: rotate(-12deg) scale(1); }
+  62% { transform: rotate(-3deg) scale(1.05); }
+  68% { transform: rotate(-18deg) scale(1.05); }
+  74% { transform: rotate(-12deg) scale(1.16); }
+  82% { transform: rotate(-12deg) scale(1); }
+}
+.anim-emoji-lock { animation: emoji-lock 3.6s ease-in-out infinite; transform-origin: 50% 60%; }
+
+@keyframes emoji-flip {
+  0%, 52%, 100% { transform: rotate(-14deg) rotateY(0deg); }
+  66% { transform: rotate(-14deg) rotateY(180deg); }
+  80% { transform: rotate(-14deg) rotateY(360deg); }
+}
+.anim-emoji-flip { animation: emoji-flip 3.6s ease-in-out infinite; }
+
+/* Why Pre-Register — the mascot + gift box flies and bounces */
+@keyframes prereg-float {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  25% { transform: translateY(-14px) rotate(1deg); }
+  50% { transform: translateY(-4px) rotate(2.5deg); }
+  75% { transform: translateY(-22px) rotate(-0.5deg); }
+}
+.anim-prereg-float { animation: prereg-float 4.6s ease-in-out infinite; }
+
+/* "Tap Me" button — attention pulse + an expanding ring (pseudo-element so the
+   ring is a transform/opacity animation = compositor-only, no per-frame paint) */
+@keyframes tap-me {
+  0%, 55%, 100% { transform: scale(1) rotate(0deg); }
+  8% { transform: scale(1.06) rotate(-1.2deg); }
+  16% { transform: scale(1) rotate(0deg); }
+  24% { transform: scale(1.035) rotate(1deg); }
+  32% { transform: scale(1) rotate(0deg); }
+}
+@keyframes tap-me-ring {
+  0%, 45%, 100% { opacity: 0; transform: scale(1); }
+  8% { opacity: 0.55; transform: scale(1); }
+  30% { opacity: 0; transform: scale(1.35); }
+}
+.anim-tap-me {
+  position: relative;
+  animation: tap-me 2.8s ease-in-out infinite;
+}
+.anim-tap-me::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid rgba(255, 104, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  animation: tap-me-ring 2.8s ease-in-out infinite;
+}
+.anim-tap-me:hover,
+.anim-tap-me:hover::after { animation-play-state: paused; }
+
+/* Floating mascot — rockets in from the bottom-right corner, then idles */
+@keyframes mascot-fly-in {
+  0% { opacity: 0; transform: translate(180px, 180px) scale(0.45) rotate(22deg); }
+  55% { opacity: 1; transform: translate(-16px, -20px) scale(1.1) rotate(-7deg); }
+  78% { transform: translate(7px, 7px) scale(0.97) rotate(3deg); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+}
+@keyframes mascot-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+@keyframes mascot-bubble-in {
+  0% { opacity: 0; transform: scale(0.4) translateY(6px); }
+  70% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.anim-mascot-fly-in { animation: mascot-fly-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-mascot-float { animation: mascot-float 3.6s ease-in-out infinite; }
+.anim-mascot-bubble { animation: mascot-bubble-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
 /* speaking-indicator equaliser bars on a Journey milestone card */
 @keyframes eq {
   0%, 100% { transform: scaleY(0.4); }
@@ -243,6 +337,14 @@ h2 em {
   .animate-arrow-wiggle,
   .animate-arrow-spin-in,
   .animate-bot-float,
+  .anim-hero-badge,
+  .anim-emoji-lock,
+  .anim-emoji-flip,
+  .anim-prereg-float,
+  .anim-tap-me,
+  .anim-mascot-fly-in,
+  .anim-mascot-float,
+  .anim-mascot-bubble,
   [class*="card-in"],
   [class*="modal-fade"],
   [class*="modal-pop"] {

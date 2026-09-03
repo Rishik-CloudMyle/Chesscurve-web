@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "optimize:images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "@fontsource/dm-serif-display": "^5.3.0",
@@ -27,6 +28,7 @@
     "@types/react-dom": "^19",
     "@types/three": "^0.185.4",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "sharp": "^0.35.3"
   }
 }

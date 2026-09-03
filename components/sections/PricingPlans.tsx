@@ -4,21 +4,22 @@ import { useState } from "react";
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
 import SectionEyebrow from "../SectionEyebrow";
-import { Container } from "../ui";
 
-const BILLING = ["Monthly", "Quarterly", "Yearly"] as const;
+/* Figma "Pricing section" redesign (nodes 5416:1841 / 5416:2148 / 5416:2699 /
+   5416:3004): eyebrow + two-tone headline + FIDE ribbon, then a chessboard
+   band holding a tab switcher (Foundation / Semester 1–2 / 3-4 / 5-6), a
+   per-tab blurb and the plan card(s), closing with "* No Extra Charges".
+   Foundation shows one blue card; each semester shows Group / Buddy /
+   Individual with the semester's 60%-off pricing. */
 
 const FILES = ["A", "B", "C", "D", "E", "F", "G", "H"];
 const FILES16 = [...FILES, ...FILES];
 const RANKS_L = Array.from({ length: 16 }, (_, i) => (i % 8) + 1);
 const RANKS_R = Array.from({ length: 16 }, (_, i) => 8 - (i % 8));
 
-/* Figma "BG Pattern" (node 891:3624): 80px chessboard + A–H / 1–8 labels +
-   rails, behind the billing toggle and plan cards. It starts at section-y 369
-   in Figma — i.e. a clear gap below the header text, never under it. */
 function GridBackdrop() {
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-[8px] top-[369px]" aria-hidden>
+    <div className="pointer-events-none absolute inset-x-0 bottom-[8px] top-[430px]" aria-hidden>
       <PageGrid chessboard bottomRule />
       <div className="absolute inset-y-0 left-1/2 w-[1280px] -translate-x-1/2 text-[15px] font-medium leading-5 tracking-[-0.15px] text-[#dddddd]">
         <div className="absolute inset-x-0 top-[2px]">
@@ -46,310 +47,333 @@ function GridBackdrop() {
   );
 }
 
-const PLANS = [
+type Variant = "blue" | "pink" | "purple" | "orange";
+
+type Plan = {
+  name: string;
+  tag: string;
+  price: string;
+  was: string;
+  period: string;
+  cta: string;
+  variant: Variant;
+  recommended?: boolean;
+  features: string[];
+};
+
+const VARIANT: Record<
+  Variant,
   {
-    key: "foundation",
-    name: "Foundation Plan",
-    tag: "Collaborative learning",
-    price: "₹399",
-    save: "Save 10%",
-    saveClass: "bg-[#1b38f5]",
-    checkIcon: "/assets/pricing/check-blue.svg",
-    panelClass: "border border-white/[0.12]",
+    panelStyle: React.CSSProperties;
+    panelClass: string;
+    text: string;
+    sub: string;
+    price: string;
+    was: string;
+    badge: string;
+    blob: string;
+    blobRot: number;
+    check: string;
+  }
+> = {
+  blue: {
     panelStyle: {
       backgroundImage:
         "linear-gradient(90deg,rgba(255,255,255,0.7) 0%,rgba(255,255,255,0.7) 100%),linear-gradient(90deg,#3a67ff,#3a67ff)",
     },
-    textClass: "text-navy",
-    features: [
-      "Small Batch",
-      "2 Live Classes/Week",
-      "AI digital classroom",
-      "Chess Fundamentals",
-      "Homework Assessments",
-      "Signed Certificate by GM",
-      "Parent Progress Reports",
-    ],
-    cta: "Choose plan",
+    panelClass: "border border-white/[0.12]",
+    text: "text-[#0b0b0b]",
+    sub: "text-[#535353]",
+    price: "text-[#00063d]",
+    was: "text-[#404040]",
+    badge: "bg-[#1b38f5]",
+    blob: "/assets/pricing/blob-blue.svg",
+    blobRot: -55.56,
+    check: "/assets/pricing/check-blue.svg",
   },
-  {
-    key: "group",
-    name: "Group Plan",
-    tag: "Collaborative learning",
-    price: "₹1,999",
-    save: "Save 10%",
-    saveClass: "bg-[#ec1380]",
-    checkIcon: "/assets/pricing/check-pink.svg",
-    panelClass: "bg-[#ffcbec] border border-white/[0.12]",
-    panelStyle: undefined,
-    textClass: "text-navy",
-    features: [
-      "Small Interactive Batches",
-      "2 Live Classes/Week",
-      "AI Digital Classroom",
-      "Semester Curriculum",
-      "Parent Progress Reports",
-      "Graduation Ceremony",
-      "7 day Money Back Guarantee",
-    ],
-    cta: "Choose group plan",
+  pink: {
+    panelStyle: { backgroundColor: "#ffcbec" },
+    panelClass: "border border-white/[0.12]",
+    text: "text-[#0b0b0b]",
+    sub: "text-[#535353]",
+    price: "text-[#00063d]",
+    was: "text-[#404040]",
+    badge: "bg-[#ec1380]",
+    blob: "/assets/pricing/blob-pink.svg",
+    blobRot: -110.65,
+    check: "/assets/pricing/check-pink.svg",
   },
-  {
-    key: "buddy",
-    name: "Buddy Plan",
-    tag: "Learn together. Grow together.",
-    price: "₹3,499",
-    save: "Save 10%",
-    saveClass: "bg-[#9c33ff]",
-    checkIcon: "/assets/pricing/check-purple.svg",
-    panelClass: "bg-[#e6d0ff] border border-white/[0.12]",
-    panelStyle: undefined,
-    textClass: "text-navy",
-    features: [
-      "Everything in Group +",
-      "Learn with Friend or Sibling",
-      "2 Live Classes/Week",
-      "Monthly Parent–Mentor Meetings",
-      "Dedicated Relationship Manager",
-      "Graduation Pathway",
-      "14 day Money Back Guarantee",
-    ],
-    cta: "Choose buddy plan",
+  purple: {
+    panelStyle: { backgroundColor: "#e6d0ff" },
+    panelClass: "border border-white/[0.12]",
+    text: "text-[#0b0b0b]",
+    sub: "text-[#535353]",
+    price: "text-[#00063d]",
+    was: "text-[#404040]",
+    badge: "bg-[#9c33ff]",
+    blob: "/assets/pricing/blob-purple.svg",
+    blobRot: -135,
+    check: "/assets/pricing/check-purple.svg",
   },
-  {
-    key: "individual",
-    name: "Individual Plan",
-    tag: "Fastest, most personal path",
-    price: "₹4,999",
-    save: "Save 10%",
-    saveClass: "bg-[#0b0b0b]",
-    checkIcon: "/assets/pricing/check-orange.svg",
-    panelClass:
-      "border border-white/[0.12] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316]",
+  orange: {
     panelStyle: {
       backgroundImage:
         "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)",
     },
-    textClass: "text-white",
-    features: [
-      "Everything in Buddy +",
-      "1-on-1 Live Coaching",
-      "2 Live Classes/Week",
-      "Personalised Learning Plan",
-      "Dedicated Relationship Manager",
-      "Graduation Ceremony",
-      "14 day Money Back Guarantee",
-    ],
-    cta: "Choose individual plan",
-    recommended: true,
+    panelClass: "border border-white/[0.12] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316]",
+    text: "text-white",
+    sub: "text-white/80",
+    price: "text-white",
+    was: "text-white/70",
+    badge: "bg-[#0b0b0b]",
+    blob: "/assets/pricing/blob-orange.svg",
+    blobRot: 38.36,
+    check: "/assets/pricing/check-orange.svg",
+  },
+};
+
+const FOUNDATION: Plan = {
+  name: "Foundation Plan",
+  tag: "Collaborative learning",
+  price: "₹499",
+  was: "₹1,249",
+  period: "/month",
+  cta: "Choose plan",
+  variant: "blue",
+  features: [
+    "Small Batch",
+    "2 Live Classes/Week",
+    "AI digital classroom",
+    "Chess Fundamentals",
+    "Homework Assessments",
+    "Signed Certificate by GM",
+    "Parent Progress Reports",
+  ],
+};
+
+const GROUP_FEATURES = [
+  "Small Interactive Batches",
+  "2 Live Classes/Week",
+  "AI Digital Classroom",
+  "Semester Curriculum",
+  "Parent Progress Reports",
+  "Graduation Ceremony",
+  "7 day Money Back Guarantee",
+];
+const BUDDY_FEATURES = [
+  "Everything in Group +",
+  "Learn with Friend or Sibling",
+  "2 Live Classes/Week",
+  "Monthly Parent–Mentor Meetings",
+  "Dedicated Relationship Manager",
+  "Graduation Pathway",
+  "14 day Money Back Guarantee",
+];
+const INDIVIDUAL_FEATURES = [
+  "Everything in Buddy +",
+  "1-on-1 Live Coaching",
+  "2 Live Classes/Week",
+  "Personalised Learning Plan",
+  "Dedicated Relationship Manager",
+  "Graduation Ceremony",
+  "14 day Money Back Guarantee",
+];
+
+function semesterPlans(p: { g: string; gw: string; b: string; bw: string; i: string; iw: string }): Plan[] {
+  return [
+    { name: "Group Plan", tag: "Collaborative learning", price: p.g, was: p.gw, period: "/month", cta: "Choose group plan", variant: "pink", features: GROUP_FEATURES },
+    { name: "Buddy Plan", tag: "Learn together. Grow together.", price: p.b, was: p.bw, period: "/month", cta: "Choose buddy plan", variant: "purple", features: BUDDY_FEATURES },
+    { name: "Individual Plan", tag: "Fastest, most personal path", price: p.i, was: p.iw, period: "/month", cta: "Choose individual plan", variant: "orange", recommended: true, features: INDIVIDUAL_FEATURES },
+  ];
+}
+
+const TABS: { key: string; label: string; blurb: string; plans: Plan[] }[] = [
+  {
+    key: "foundation",
+    label: "Foundation",
+    blurb: "Experience the World of Chess with strong Foundation Skills.",
+    plans: [FOUNDATION],
+  },
+  {
+    key: "sem12",
+    label: "Semester 1–2",
+    blurb: "Learning solid chess foundations from Day One.",
+    plans: semesterPlans({ g: "₹1,699", gw: "₹4,249", b: "₹2,499", bw: "₹6,249", i: "₹4,099", iw: "₹10,249" }),
+  },
+  {
+    key: "sem34",
+    label: "Semester 3-4",
+    blurb: "Building strong concepts and a clear path towards FIDE rating.",
+    plans: semesterPlans({ g: "₹2,099", gw: "₹5,249", b: "₹2,899", bw: "₹7,249", i: "₹4,599", iw: "₹11,499" }),
+  },
+  {
+    key: "sem56",
+    label: "Semester 5-6",
+    blurb: "Tournament-focused training for FIDE-rated players and competitive chess.",
+    plans: semesterPlans({ g: "₹2,499", gw: "₹6,249", b: "₹3,699", bw: "₹9,249", i: "₹5,099", iw: "₹12,749" }),
   },
 ];
 
-function PanelDecoration({ variant }: { variant: "foundation" | "group" | "buddy" | "individual" }) {
-  if (variant === "foundation") {
-    return (
-      <div
-        className="pointer-events-none absolute flex items-center justify-center"
-        style={{ left: 185, top: -54, width: 209, height: 210 }}
-      >
-        <img
-          src="/assets/pricing/blob-blue.svg"
-          alt=""
-          className="opacity-50"
-          style={{ width: 153, height: 148, transform: "rotate(-55.56deg)" }}
-        />
-      </div>
-    );
-  }
-  if (variant === "group") {
-    return (
-      <div
-        className="pointer-events-none absolute flex items-center justify-center"
-        style={{ right: -78, top: -56, width: 204, height: 195.5 }}
-      >
-        <img
-          src="/assets/pricing/blob-pink.svg"
-          alt=""
-          className="opacity-50"
-          style={{ width: 148, height: 162, transform: "rotate(-110.65deg)" }}
-        />
-      </div>
-    );
-  }
-  if (variant === "buddy") {
-    return (
-      <div
-        className="pointer-events-none absolute flex items-center justify-center"
-        style={{ left: 226, top: -107, width: 303, height: 303 }}
-      >
-        <img
-          src="/assets/pricing/blob-purple.svg"
-          alt=""
-          style={{ width: 213, height: 216, transform: "rotate(-135deg)" }}
-        />
-      </div>
-    );
-  }
+function PlanCard({ plan }: { plan: Plan }) {
+  const v = VARIANT[plan.variant];
   return (
-    <div
-      className="pointer-events-none absolute flex items-center justify-center"
-      style={{ left: 252, top: -87, width: 228, height: 229 }}
-    >
-      <img
-        src="/assets/pricing/blob-orange.svg"
-        alt=""
-        className="opacity-50"
-        style={{ width: 161, height: 165, transform: "rotate(38.36deg)" }}
-      />
+    <div className="relative flex w-full max-w-[394px] flex-col gap-5 rounded-[16px] border border-[#e6e6e6] bg-white px-1 pb-5 pt-1 text-left sm:w-[340px] lg:w-[394px]">
+      {plan.recommended && (
+        <span
+          className="absolute right-4 top-[-21px] z-10 rounded-t-[12px] border border-white/[0.12] px-2 py-[6px] text-[10px] font-semibold leading-3 tracking-[-0.3px] text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#1a1a1a]"
+          style={{
+            backgroundImage:
+              "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#1a1a1a,#1a1a1a)",
+          }}
+        >
+          RECOMMENDED
+        </span>
+      )}
+
+      <div className={`relative flex flex-col gap-5 overflow-hidden rounded-[12px] p-5 ${v.panelClass}`} style={v.panelStyle}>
+        <img
+          src={v.blob}
+          alt=""
+          aria-hidden
+          className="pointer-events-none absolute right-[-44px] top-[-52px] w-[150px] opacity-60"
+          style={{ transform: `rotate(${v.blobRot}deg)` }}
+        />
+
+        <div className="relative flex flex-col gap-1">
+          <p className={`text-[18px] font-semibold leading-7 tracking-[-0.18px] ${v.text}`}>{plan.name}</p>
+          <p className={`text-[14px] leading-5 ${v.sub}`}>{plan.tag}</p>
+        </div>
+
+        <div className="relative flex flex-col gap-2">
+          <div className="flex items-center gap-2">
+            <span className={`text-[32px] font-medium leading-[1.1] tracking-[-0.96px] ${v.price}`}>{plan.price}</span>
+            <span className={`text-[14px] leading-5 tracking-[-0.14px] line-through ${v.was}`}>{plan.was}</span>
+          </div>
+          <div className="flex items-start gap-1">
+            <span className={`text-[14px] leading-5 tracking-[-0.14px] ${v.was}`}>{plan.period}</span>
+            <span
+              className={`rounded-[120px] border border-white/[0.12] px-1.5 py-1 text-[12px] font-medium uppercase leading-3 tracking-[0.48px] text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] ${v.badge}`}
+            >
+              60% OFF
+            </span>
+          </div>
+        </div>
+
+        <a
+          href="#reserve"
+          className="relative flex w-full items-center justify-center rounded-[10px] border border-[#d3d3d3] bg-white px-4 py-2 text-[15px] font-semibold leading-5 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa]"
+        >
+          {plan.cta}
+        </a>
+      </div>
+
+      <ul className="flex flex-col gap-4 px-4">
+        {plan.features.map((f) => (
+          <li key={f} className="flex items-center gap-2">
+            <img src={v.check} alt="" className="size-5 shrink-0" />
+            <span className="text-[14px] leading-5 text-[#404040]">{f}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
 export default function PricingPlans() {
-  const [billing, setBilling] = useState<(typeof BILLING)[number]>("Monthly");
+  const [active, setActive] = useState(0);
+  const tab = TABS[active];
 
   return (
     <section id="pricing" className="relative overflow-hidden bg-[#fcfcfc] py-12 sm:py-16 lg:py-20">
       <GridBackdrop />
-      <Container className="relative flex flex-col items-center text-center">
-        <Reveal className="flex max-w-[540px] flex-col items-center gap-5 px-2 sm:px-10">
+
+      <div className="relative mx-auto flex w-[90%] max-w-[1328px] flex-col items-center px-4 text-center sm:px-6">
+        <Reveal className="flex max-w-[600px] flex-col items-center gap-5 px-2 pt-8 sm:px-10">
           <SectionEyebrow tone="purple">ChessCurve Launch Offer</SectionEyebrow>
           <div className="flex flex-col items-center gap-4">
-            <h2 className="flex flex-col text-[30px] leading-[1.15] sm:text-[40px] lg:text-[48px] lg:leading-[1.1]">
-              <span className="font-medium tracking-[-1.44px] text-[#00063d]">Your First Move Comes</span>
+            <h2 className="flex flex-col text-[30px] leading-[1.15] sm:text-[40px] lg:text-[48px] lg:leading-[54px]">
+              <span className="font-medium tracking-[-1.44px] text-[#0b0b0b]">Your First Move Comes</span>
               <span
-                className="bg-[linear-gradient(107deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.96px] text-transparent"
+                className="bg-[linear-gradient(137deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic tracking-[-1.44px] text-transparent"
                 style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
               >
                 with 60% OFF.
               </span>
             </h2>
-            <p className="text-[18px] leading-7 tracking-[-0.18px] text-[#4d5177]">
+            <p className="text-[18px] leading-7 tracking-[-0.18px] text-[#535353]">
               Limited slots. No payment required to pre-register.
+            </p>
+          </div>
+
+          {/* FIDE ribbon */}
+          <div className="relative mt-1 flex h-[54px] w-[414px] max-w-full items-center justify-center">
+            <img src="/assets/pricing/ribbon-fide.svg" alt="" aria-hidden className="absolute inset-0 h-full w-full" />
+            <p className="relative text-[16px] font-medium leading-7 tracking-[-0.18px] text-white sm:text-[18px]">
+              Graduation Outcome = FIDE rated Player
             </p>
           </div>
         </Reveal>
 
-        <Reveal className="relative mt-12 inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white p-1 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)] sm:mt-[104px]">
-          {BILLING.map((b) => (
-            <button
-              key={b}
-              type="button"
-              onClick={() => setBilling(b)}
-              className={`px-3 py-1.5 text-[14px] font-medium leading-5 transition-colors ${
-                billing === b
-                  ? "rounded-[120px] border border-white/[0.12] text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff]"
-                  : "rounded-[10px] text-[#80839e] hover:text-[#00063d]"
-              }`}
-              style={
-                billing === b
-                  ? {
-                      backgroundImage:
-                        "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)",
-                    }
-                  : undefined
-              }
-            >
-              {b}
-            </button>
-          ))}
+        <Reveal className="relative mt-14 flex w-full flex-col items-center gap-8">
+          {/* tab switcher */}
+          <div className="relative inline-flex flex-wrap items-center justify-center gap-1 rounded-[120px] border border-[#e6e6e6] bg-white p-1 drop-shadow-[0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
+            {TABS.map((t, i) => (
+              <button
+                key={t.key}
+                type="button"
+                onClick={() => setActive(i)}
+                className={`whitespace-nowrap px-3 py-1.5 text-[14px] font-medium leading-5 transition-colors ${
+                  i === active
+                    ? "rounded-[120px] border border-white/[0.12] text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff]"
+                    : "rounded-[10px] text-[#535353] hover:text-[#0b0b0b]"
+                }`}
+                style={
+                  i === active
+                    ? {
+                        backgroundImage:
+                          "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)",
+                      }
+                    : undefined
+                }
+              >
+                {t.label}
+              </button>
+            ))}
 
-          <div
-            className="pointer-events-none absolute"
-            style={{ right: -63, top: "50%", width: 58, height: 27, transform: "translateY(-55%)" }}
-          >
             <img
               src="/assets/pricing/arrow-yearly.svg"
               alt=""
-              className="h-full w-full"
+              aria-hidden
+              className="pointer-events-none absolute right-[-58px] top-1/2 hidden h-[27px] w-[58px] -translate-y-1/2 lg:block"
               style={{ transform: "rotate(169.88deg) scaleY(-1)" }}
             />
+            <p
+              className="pointer-events-none absolute right-[-176px] top-1 hidden w-[116px] font-hand text-sm leading-5 lg:block"
+              style={{
+                transform: "rotate(-2deg)",
+                backgroundImage: "linear-gradient(117deg, #ff8633 0%, #ff6800 100%)",
+                WebkitBackgroundClip: "text",
+                backgroundClip: "text",
+                color: "transparent",
+              }}
+            >
+              Get 60% off on all Plans
+            </p>
           </div>
-          <p
-            className="pointer-events-none absolute font-hand text-sm leading-[1.2]"
-            style={{
-              right: -178,
-              top: 8,
-              width: 116,
-              transform: "rotate(-2deg)",
-              backgroundImage: "linear-gradient(96.6deg, rgb(255, 134, 51) 5.3%, rgb(255, 104, 0) 96.27%)",
-              WebkitBackgroundClip: "text",
-              backgroundClip: "text",
-              color: "transparent",
-            }}
-          >
-            Get 20% off yearly
+
+          <p className="max-w-[520px] text-[14px] font-medium leading-5 text-[#535353]">{tab.blurb}</p>
+
+          <div className="flex w-full flex-wrap items-start justify-center gap-6">
+            {tab.plans.map((p) => (
+              <PlanCard key={p.name} plan={p} />
+            ))}
+          </div>
+
+          <p className="max-w-[480px] text-[18px] font-semibold leading-7 tracking-[-0.18px] text-[#0b0b0b]">
+            * No Extra Charges
           </p>
         </Reveal>
-
-        <Reveal stagger className="mt-8 grid w-full gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {PLANS.map((p) => (
-            <div
-              key={p.key}
-              className="relative flex h-full flex-col gap-5 rounded-[16px] border border-[#e5e6ec] bg-white px-1 pb-5 pt-1 text-left"
-            >
-              {p.recommended && (
-                <span
-                  className="absolute right-4 top-[-21px] z-10 rounded-t-[12px] border border-white/[0.12] px-2 py-[6px] text-[10px] font-semibold leading-3 tracking-[-0.3px] text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#1a1a1a]"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#1a1a1a,#1a1a1a)",
-                  }}
-                >
-                  RECOMMENDED
-                </span>
-              )}
-
-              <div
-                className={`relative flex flex-col gap-5 overflow-hidden rounded-xl p-5 ${p.panelClass}`}
-                style={p.panelStyle}
-              >
-                <PanelDecoration variant={p.key as "foundation" | "group" | "buddy" | "individual"} />
-                <div className="flex flex-col gap-1">
-                  <p className={`text-lg font-semibold leading-7 tracking-[-0.54px] ${p.textClass}`}>{p.name}</p>
-                  <p className={`text-sm leading-5 tracking-[-0.14px] ${p.recommended ? "text-white/80" : "text-ink-soft"}`}>
-                    {p.tag}
-                  </p>
-                </div>
-                <div className="flex flex-col items-start gap-2">
-                  <div className="flex items-end gap-1">
-                    <span className={`text-[32px] font-medium leading-[1.1] tracking-[-0.96px] ${p.textClass}`}>
-                      {p.price}
-                    </span>
-                    <span
-                      className={`pb-1 text-sm leading-5 tracking-[-0.14px] ${
-                        p.recommended ? "text-white/70" : "text-[#404040]"
-                      }`}
-                    >
-                      /month
-                    </span>
-                  </div>
-                  <span
-                    className={`rounded-[120px] border border-white/[0.12] px-1.5 py-1 text-[12px] font-medium uppercase leading-3 tracking-[0.48px] text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] ${p.saveClass}`}
-                  >
-                    {p.save}
-                  </span>
-                </div>
-                <a
-                  href="#final-cta"
-                  className="flex w-full items-center justify-center rounded-[10px] border border-[#cccdd8] bg-gradient-to-b from-white/20 to-transparent bg-white px-4 py-2.5 text-[15px] font-semibold text-navy shadow-[0_1px_2px_0_rgba(14,18,27,0.24)] transition-colors hover:bg-paper-muted"
-                >
-                  {p.cta}
-                </a>
-              </div>
-
-              <ul className="flex flex-col gap-4 px-4">
-                {p.features.map((f) => (
-                  <li key={f} className="flex items-center gap-2">
-                    <img src={p.checkIcon} alt="" className="size-5 shrink-0" />
-                    <span className="text-[14px] leading-5 tracking-[-0.14px] text-[#404040]">{f}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </Reveal>
-      </Container>
+      </div>
     </section>
   );
 }

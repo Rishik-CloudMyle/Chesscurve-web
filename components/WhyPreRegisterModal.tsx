@@ -158,6 +158,22 @@ export default function WhyPreRegisterModal({ open, onClose }: { open: boolean; 
         </div>
 
         <div className="w-full border-t border-[#e5e5e5]" />
+
+        <div className="flex w-full items-center justify-center py-4">
+          <a
+            href="#reserve"
+            onClick={onClose}
+            className="rounded-[10px] border border-white/[0.12] px-4 py-2 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff] transition-transform hover:scale-[1.03] active:scale-[0.98]"
+            style={{
+              backgroundImage:
+                "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)",
+            }}
+          >
+            Grab the offer now
+          </a>
+        </div>
+
+        <div className="w-full border-t border-[#e5e5e5]" />
       </div>
     </div>,
     document.body,

@@ -8,31 +8,32 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Drives page scroll through Lenis and keeps GSAP's ScrollTrigger in sync with it,
- * so every scroll-driven animation on the page (reveals, the bot, the walking
- * character) reads from the same smoothed scroll position.
+ * Drives page scroll through Lenis and keeps GSAP's ScrollTrigger in sync with
+ * it, so every scroll-driven animation on the page reads from one smoothed
+ * scroll position. Tuned lighter than before: a lerp-based follow (no per-frame
+ * pow() easing), native momentum on touch, and disabled for reduced motion.
  */
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.11,
       smoothWheel: true,
+      syncTouch: false,
+      wheelMultiplier: 1,
+      anchors: true,
     });
 
     lenis.on("scroll", ScrollTrigger.update);
 
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
+    const raf = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      gsap.ticker.remove(raf);
       lenis.destroy();
-      gsap.ticker.remove(lenis.raf);
     };
   }, []);
 

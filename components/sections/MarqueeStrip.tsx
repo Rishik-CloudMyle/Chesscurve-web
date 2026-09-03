@@ -52,7 +52,7 @@ export default function MarqueeStrip({ dark = false }: { dark?: boolean }) {
       </div>
 
       <style>{`
-        .marquee-track { animation: cc-marquee 44s linear infinite; }
+        .marquee-track { animation: cc-marquee 44s linear infinite; will-change: transform; backface-visibility: hidden; }
         @keyframes cc-marquee {
           from { transform: translateX(0); }
           to { transform: translateX(-33.333%); }

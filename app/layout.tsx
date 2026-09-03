@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
-import Script from "next/script";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import SmoothScroll from "@/lib/SmoothScroll";
+import MascotBot from "@/components/MascotBot";
 import "./globals.css";
 
 // Self-hosted to exactly match the Figma type (fonts.googleapis.com is
@@ -41,29 +41,14 @@ export const metadata: Metadata = {
     "World's first structured, semester-based chess program. Learn step by step with expert FIDE coaches, smart technology, and measurable progress.",
 };
 
-// The site is a single desktop layout (1512px Figma artboard). Rather than
-// reflow for small screens, we pin the layout viewport to 1512 and let the
-// browser scale the whole page down to fit — so phones/tablets show the exact
-// desktop composition, just smaller. `width=1512` alone isn't enough (iOS
-// renders it 1:1 and lets you pan the top-left corner), so we compute an
-// explicit initial-scale from the real screen width before hydration.
-// Screens >= 1512 keep the normal responsive meta. Pinch-zoom stays enabled.
-const VIEWPORT_FIT = `(function(){try{
-  var D=1512;
-  function apply(){
-    var m=document.querySelector('meta[name="viewport"]');
-    if(!m){m=document.createElement('meta');m.setAttribute('name','viewport');document.head.appendChild(m);}
-    var w=(window.screen&&window.screen.width)||window.innerWidth||D;
-    if(w<D){
-      var s=Math.round((w/D)*100000)/100000;
-      m.setAttribute('content','width='+D+',initial-scale='+s+',minimum-scale='+s);
-    }else{
-      m.setAttribute('content','width=device-width,initial-scale=1');
-    }
-  }
-  apply();
-  window.addEventListener('orientationchange',function(){setTimeout(apply,200);});
-}catch(e){}})();`;
+// Real responsive layout — the page reflows for phones/tablets via Tailwind
+// breakpoints. (Previously the viewport was pinned to 1512px to mirror the
+// desktop composition; that hard-coded scaling is gone.)
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -72,10 +57,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${geist.variable} ${dmSerif.variable} ${shantell.variable} antialiased`}
     >
       <body>
-        <Script id="viewport-fit" strategy="beforeInteractive">
-          {VIEWPORT_FIT}
-        </Script>
         <SmoothScroll>{children}</SmoothScroll>
+        <MascotBot />
       </body>
     </html>
   );

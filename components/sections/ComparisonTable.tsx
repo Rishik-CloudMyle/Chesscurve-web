@@ -2,12 +2,11 @@ import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
 import SectionEyebrow from "../SectionEyebrow";
 
-/* Figma "Struggle Section" / comparison (node 852:2227), 1512 × 1260.
-   #fcfcfc page, an inset #0a0a0a panel (1248, 16px inset) carrying a faint
-   dark chessboard that fades to solid black behind the table. */
-
-const DARK_CHESS =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='156' height='156'%3E%3Crect x='78' width='78' height='78' fill='%23181818'/%3E%3Crect y='78' width='78' height='78' fill='%23181818'/%3E%3C/svg%3E\")";
+/* Figma "Win Section" (node 5317:6355): a full-width #0b0b0b block whose dark
+   chessboard (exported "Dark Background" pattern) shows through the header and
+   fades to solid black behind the table, carrying the "Why ChessCurve Wins"
+   header and a 3-column comparison table — Features vs Traditional Academies
+   vs the ChessCurve logo column. */
 
 const ROWS: readonly (readonly [string, false | string])[] = [
   ["Structured Semester-Based Curriculum", false],
@@ -16,7 +15,7 @@ const ROWS: readonly (readonly [string, false | string])[] = [
   ["AI Progress Reports & Analytics", false],
   ["Dedicated Parent View", false],
   ["Monthly Parent-Mentor Meetings", false],
-  ["100% FIDE-Rated Coaches", "Rare"],
+  ["FIDE-Rated Coaches", "Rare"],
   ["Learn in Regional Languages", "Limited"],
   ["Graduation Ceremony & Certificate", false],
   ["ChessCurve Passport", false],
@@ -28,31 +27,11 @@ const ROWS: readonly (readonly [string, false | string])[] = [
   ["Affordable Premium Pricing", "Expensive"],
 ];
 
-/** ChessCurve wordmark, white "chess" + orange "curve" (Figma "Logo" 853:2703). */
-function ChessCurveWordmark() {
-  return (
-    <span className="inline-flex items-center gap-[5px] text-[19px] font-bold leading-none tracking-[-0.02em]">
-      <svg width="15" height="16" viewBox="0 0 11 12" fill="none" aria-hidden>
-        <path
-          fillRule="evenodd"
-          clipRule="evenodd"
-          d="M6.84051 6.425C5.58609 6.425 4.33167 6.425 3.07724 6.425C2.67884 6.42769 2.64116 6.46807 2.7919 6.84762C3.26837 8.0509 4.16208 8.72657 5.44611 8.84501C6.55248 8.9473 7.53771 8.65927 8.34797 7.85708C8.69523 7.51252 8.70331 7.52598 9.05863 7.85439C9.48575 8.2492 9.91735 8.63773 10.3534 9.01998C10.5311 9.17342 10.5499 9.2811 10.375 9.46684C9.3009 10.6109 7.96572 11.1358 6.42057 11.2785C3.94672 11.5019 1.70707 10.4225 0.678769 8.34432C-0.31454 6.33886 -0.231093 4.31724 1.01795 2.45176C2.28044 0.562051 4.14862 -0.188987 6.38289 0.0398241C8.74099 0.282095 10.5311 2.0749 10.8837 4.45184C10.9591 4.96868 11.0103 5.48552 11.0049 6.01314C10.9995 6.31194 10.908 6.41692 10.6011 6.41423C9.34666 6.40077 8.09224 6.40884 6.84051 6.40884C6.84051 6.41423 6.84051 6.41961 6.84051 6.425ZM5.55648 4.40608C5.55648 4.40428 5.55648 4.40338 5.55648 4.40338C6.33354 4.40518 7.1106 4.40518 7.88766 4.40338C8.36951 4.40069 8.39912 4.35493 8.20261 3.91346C7.74229 2.87439 6.70861 2.24987 5.5161 2.29025C4.36397 2.33063 3.20915 3.12742 2.84574 4.11804C2.76498 4.34147 2.82421 4.40877 3.05033 4.40877C3.88481 4.40518 4.7202 4.40428 5.55648 4.40608Z"
-          fill="#fff"
-        />
-      </svg>
-      <span>
-        <span className="text-white">chess</span>
-        <span className="text-[#ff6800]">curve</span>
-      </span>
-    </span>
-  );
-}
-
 function TheirsCell({ value }: { value: false | string }) {
   if (value === false) {
-    return <img src="/assets/comparison-table/x-icon.svg" alt="No" className="size-6 opacity-40" />;
+    return <img src="/assets/comparison-table/x-mark.svg" alt="No" className="size-6" />;
   }
-  return <span className="text-[14px] tracking-[-0.14px] text-white/70">{value}</span>;
+  return <span className="text-[14px] leading-5 text-white">{value}</span>;
 }
 
 export default function ComparisonTable() {
@@ -61,39 +40,44 @@ export default function ComparisonTable() {
       <PageGrid chessboard={false} bottomRule />
 
       <div className="relative mx-auto w-full max-w-[1328px] px-6">
-        <div className="p-4">
-          <div className="relative overflow-hidden bg-[#0a0a0a] text-white">
-            {/* full dark chessboard */}
+        <div className="px-4">
+          <div className="relative overflow-hidden bg-[#0b0b0b] text-white">
+            {/* dark chessboard visible up top, fading to solid black behind the table */}
             <div
               aria-hidden
               className="absolute inset-0"
-              style={{ backgroundColor: "#0a0a0a", backgroundImage: DARK_CHESS, backgroundSize: "156px 156px" }}
+              style={{
+                backgroundColor: "#0b0b0b",
+                backgroundImage: 'url("/assets/comparison-table/dark-chessboard.png")',
+                backgroundSize: "160px 160px",
+                backgroundRepeat: "repeat",
+                backgroundPosition: "center top",
+              }}
             />
-            {/* solid at the top, chessboard fading in lower down */}
             <div
               aria-hidden
               className="absolute inset-0"
               style={{
                 backgroundImage:
-                  "linear-gradient(180deg, rgba(10,10,10,0) 0%, #0a0a0a 46%, #0a0a0a 100%)",
+                  "linear-gradient(180deg, #0b0b0b 0%, rgba(11,11,11,0) 9%, rgba(11,11,11,0) 32%, #0b0b0b 62%, #0b0b0b 100%)",
               }}
             />
 
-            <div className="relative flex flex-col items-center gap-10 px-5 py-12 sm:px-10 sm:py-14 lg:px-16 lg:py-16">
-              <Reveal className="flex w-full max-w-[540px] flex-col items-center gap-5 px-2 text-center sm:px-10">
+            <div className="relative flex flex-col items-center gap-14 px-5 py-16 sm:px-10 sm:py-20 lg:px-16">
+              <Reveal className="flex w-full max-w-[520px] flex-col items-center gap-5 px-2 text-center sm:px-8">
                 <SectionEyebrow tone="purple">Why ChessCurve Wins</SectionEyebrow>
 
                 <div className="flex flex-col items-center gap-4">
-                  <h2 className="flex flex-col text-[30px] leading-[1.15] sm:text-[40px] lg:text-[48px] lg:leading-[1.1]">
-                    <span className="font-medium tracking-[-1.44px] text-white">Industry firsts that</span>
+                  <h2 className="text-[30px] font-medium leading-[1.15] tracking-[-1.2px] text-white sm:text-[40px] lg:text-[48px] lg:leading-[54px] lg:tracking-[-1.44px]">
+                    Industry firsts that{" "}
                     <span
-                      className="bg-[linear-gradient(108deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.96px] text-transparent"
+                      className="bg-[linear-gradient(130deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic text-transparent"
                       style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
                     >
                       redefine chess education.
                     </span>
                   </h2>
-                  <p className="text-[18px] leading-7 tracking-[-0.18px] text-white/70">
+                  <p className="max-w-[460px] text-[18px] leading-7 tracking-[-0.18px] text-white/60">
                     A faculty of titled trainers — FIDE-rated, tournament-tested, and hand-selected for
                     their teaching craft.
                   </p>
@@ -101,36 +85,44 @@ export default function ComparisonTable() {
               </Reveal>
 
               <Reveal delay={0.1} className="w-full max-w-[821px] overflow-x-auto">
-                <table className="w-full min-w-[560px] border-collapse text-left">
+                <table className="w-full min-w-[560px] border-separate border-spacing-x-0.5 border-spacing-y-0 text-left">
                   <thead>
                     <tr>
-                      <th className="border-b border-white/10 px-4 py-3.5 text-[14px] font-semibold tracking-[-0.14px] text-white">
+                      <th className="h-12 border-b border-white/[0.05] px-4 text-[14px] font-medium leading-5 text-white">
                         FEATURES
                       </th>
-                      <th className="w-[180px] border-b border-white/10 px-4 py-3.5 text-center text-[14px] font-normal tracking-[-0.14px] text-white">
+                      <th className="h-12 w-[180px] border-b border-white/[0.05] px-4 text-center text-[14px] font-medium leading-5 text-white">
                         Traditional Academies
                       </th>
-                      <th className="w-[180px] border-b border-white/10 bg-white/[0.06] px-4 py-2">
+                      <th className="h-12 w-[180px] border-b border-white/[0.05] bg-white/[0.05] px-4">
                         <span className="flex justify-center">
-                          <ChessCurveWordmark />
+                          <img
+                            src="/assets/comparison-table/logo-chesscurve-dark.png"
+                            alt="ChessCurve"
+                            className="h-8 w-[140px] mix-blend-screen"
+                          />
                         </span>
                       </th>
                     </tr>
                   </thead>
                   <tbody>
-                    {ROWS.map(([label, theirs]) => (
+                    {ROWS.map(([label, theirs], i) => (
                       <tr key={label}>
-                        <td className="h-12 border-b border-white/10 px-4 text-[14px] tracking-[-0.14px] text-white">
+                        <td
+                          className={`h-12 border-b border-white/[0.05] px-4 text-[14px] font-normal leading-5 text-white ${
+                            i === 0 ? "pt-2" : ""
+                          }`}
+                        >
                           {label}
                         </td>
-                        <td className="h-12 border-b border-white/10 px-4">
+                        <td className="h-12 border-b border-white/[0.05] px-4">
                           <div className="flex justify-center">
                             <TheirsCell value={theirs} />
                           </div>
                         </td>
-                        <td className="h-12 border-b border-white/10 bg-white/[0.06] px-4">
+                        <td className="h-12 border-b border-white/[0.05] bg-white/[0.05] px-4">
                           <div className="flex justify-center">
-                            <img src="/assets/comparison-table/check-icon.svg" alt="Yes" className="size-6" />
+                            <img src="/assets/comparison-table/check-mark.svg" alt="Yes" className="size-5" />
                           </div>
                         </td>
                       </tr>
