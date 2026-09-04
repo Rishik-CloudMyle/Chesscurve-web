@@ -7,7 +7,7 @@ import PageGrid from "../PageGrid";
    left / a standing king on the right. */
 
 const CHECKER =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='80' width='80' height='80' fill='%23f5f5f5'/%3E%3Crect y='80' width='80' height='80' fill='%23f5f5f5'/%3E%3C/svg%3E\")";
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='80' width='80' height='80' fill='%23efefef'/%3E%3Crect y='80' width='80' height='80' fill='%23efefef'/%3E%3C/svg%3E\")";
 
 const SHEEN_ORANGE =
   "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)";
@@ -22,8 +22,7 @@ export default function FutureCTA() {
       <div className="relative mx-auto w-full max-w-[1328px] px-6">
         <div className="p-4">
           <Reveal className="relative flex flex-col items-center justify-center gap-10 overflow-hidden bg-[#f5f5f5] px-6 py-14 text-center sm:gap-14 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
-            {/* faint chessboard, solid toward the top — viewport-anchored so its
-               squares share the page-wide grid phase */}
+            {/* faint chessboard, solid toward the top */}
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0"
@@ -31,8 +30,6 @@ export default function FutureCTA() {
                 backgroundColor: "#f5f5f5",
                 backgroundImage: `linear-gradient(to bottom, #f5f5f5 0%, rgba(245,245,245,0) 100%), ${CHECKER}`,
                 backgroundSize: "auto, 160px 160px",
-                backgroundAttachment: "scroll, fixed",
-                backgroundPosition: "left top, center top",
               }}
             />
 

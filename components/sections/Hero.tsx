@@ -143,51 +143,41 @@ const MENTOR_DETAILS: Record<string, MentorData> = {
 const FILES = ["A", "B", "C", "D", "E", "F", "G", "H"];
 const RANKS = [1, 2, 3, 4, 5, 6, 7, 8];
 
-/* Figma "BG Pattern" (1155:951) + its "Text" layer (1155:992): a faint 80px
-   chessboard (1280×640) framed by hairlines, with file letters (A–H twice)
-   above and below and rank numbers (1–8) down each edge. Everything is kept
-   inside a clipped 1312×692 band centred on the stage so the labels never
-   bleed into the section below; the chessboard is viewport-anchored
-   (`fixed` / `center top`) so its squares share the same phase as every
-   `PageGrid` section further down the page. */
+/* Figma "BG Pattern" (node 5539:16468): a faint 80px chessboard (1280×640,
+   white + #f5f5f5 squares, anchored to its own top-left) framed by full-bleed
+   #e5e5e5 hairlines, with file letters (A–H twice) at y −21 / 642 and rank
+   numbers (1–8) at x −10 / 1290 in #d3d3d3. The section-level <PageGrid>
+   supplies the vertical column rails. */
 function BoardBackdrop() {
   return (
-    <div
-      className="pointer-events-none absolute left-1/2 top-0 h-[692px] w-[1312px] -translate-x-1/2 overflow-hidden"
-      aria-hidden
-    >
-      {/* faint chessboard — the 1280×640 board, inset 16 / 24 within the band */}
+    <div className="pointer-events-none absolute inset-x-0 top-0 h-[640px]" aria-hidden>
+      {/* faint chessboard — white base so the #f5f5f5 squares read */}
       <div
-        className="absolute"
+        className="absolute inset-0"
         style={{
-          left: 16,
-          top: 24,
-          width: 1280,
-          height: 640,
-          backgroundColor: "#f5f5f5",
+          backgroundColor: "#ffffff",
           backgroundImage: CHESS,
           backgroundSize: "160px 160px",
-          backgroundAttachment: "fixed",
-          backgroundPosition: "center top",
+          backgroundPosition: "left top",
         }}
       />
 
-      {/* board hairlines (top / bottom edge) */}
-      <span className="absolute h-px bg-[#e5e5e5]" style={{ left: 16, top: 24, width: 1280 }} />
-      <span className="absolute h-px bg-[#e5e5e5]" style={{ left: 16, top: 664, width: 1280 }} />
+      {/* full-bleed horizontal rules */}
+      <span className="absolute inset-x-[-116px] top-0 h-px bg-[#e5e5e5]" />
+      <span className="absolute inset-x-[-116px] top-[640px] h-px bg-[#e5e5e5]" />
 
       {/* coordinate labels */}
-      <div className="absolute inset-0 text-[15px] font-medium leading-5 tracking-[-0.15px] text-[#dddddd]">
+      <div className="absolute inset-0 text-[15px] font-medium leading-5 tracking-[-0.15px] text-[#d3d3d3]">
         {[
-          { top: 2, order: [...FILES, ...FILES] },
-          { top: 670, order: [...FILES].reverse().concat([...FILES].reverse()) },
+          { top: -21, order: [...FILES, ...FILES] },
+          { top: 642, order: [...FILES].reverse().concat([...FILES].reverse()) },
         ].map(({ top, order }) => (
           <div key={top}>
             {order.map((f, i) => (
               <span
                 key={i}
                 className="absolute -translate-x-1/2 text-center"
-                style={{ left: 56 + i * 80, top, width: 16 }}
+                style={{ left: 40 + i * 80, top, width: 16 }}
               >
                 {f}
               </span>
@@ -195,15 +185,15 @@ function BoardBackdrop() {
           </div>
         ))}
         {[
-          { left: 2, order: RANKS },
-          { left: 1294, order: [...RANKS].reverse() },
+          { left: -10, order: RANKS },
+          { left: 1290, order: [...RANKS].reverse() },
         ].map(({ left, order }) => (
           <div key={left}>
             {order.map((n, i) => (
               <span
                 key={i}
                 className="absolute -translate-x-1/2 text-center"
-                style={{ left, top: 54 + i * 80, width: 16 }}
+                style={{ left, top: 31 + i * 80, width: 16 }}
               >
                 {n}
               </span>
@@ -235,7 +225,7 @@ export default function Hero() {
   const coach = COACHES[active];
 
   return (
-    <section id="top" className="relative flex min-h-screen flex-col overflow-hidden bg-[#fcfcfc] pb-14">
+    <section id="top" className="relative flex min-h-screen flex-col overflow-hidden bg-[#fcfcfc] pb-6">
       {/* column rails + bottom hairline, aligned with every section below */}
       <PageGrid chessboard={false} bottomRule />
       {/* faint chessboard behind the mobile hero (desktop uses BoardBackdrop) */}

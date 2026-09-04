@@ -12,7 +12,7 @@ import WhyPreRegisterModal from "../WhyPreRegisterModal";
    founding-student benefits overlay (node 5343:1287). */
 
 const CHESS =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='80' width='80' height='80' fill='%23f5f5f5'/%3E%3Crect y='80' width='80' height='80' fill='%23f5f5f5'/%3E%3C/svg%3E\")";
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='80' width='80' height='80' fill='%23f0f0f0'/%3E%3Crect y='80' width='80' height='80' fill='%23f0f0f0'/%3E%3C/svg%3E\")";
 
 const SHEEN_ORANGE =
   "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)";
@@ -44,8 +44,6 @@ export default function WhyPreRegister() {
             backgroundColor: "#fafafa",
             backgroundImage: `linear-gradient(to bottom, rgba(250,250,250,0) 0%, #fafafa 92%), ${CHESS}`,
             backgroundSize: "auto, 160px 160px",
-            backgroundAttachment: "scroll, fixed",
-            backgroundPosition: "left top, center top",
           }}
         />
         <Reveal className="relative mx-auto flex w-full max-w-[1328px] flex-col items-center px-6 py-14 sm:py-20">
