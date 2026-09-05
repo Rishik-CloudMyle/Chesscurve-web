@@ -5,21 +5,23 @@ import { usePathname } from "next/navigation";
 import Logo from "../Logo";
 import PageGrid from "../PageGrid";
 
-// Figma "Navbar" (node 5538:8323) — desktop is a 1328-max pill with centred
-// links; mobile (node 5452:1030) is a compact pill: logo left, hamburger
-// right, links behind a dropdown. Order is Journey, Program, Why ChessCurve,
-// AI classroom, Pricing, FAQs. Section links are bare `#id` so Lenis' anchor
-// handler gives them a smooth scroll and the −92px sticky offset on the
-// landing page; from another route they become `/#id` (see below). "Program"
-// and "Why ChessCurve" (→ /about) are their own routes.
+// Figma "Navbar" (node 5538:8323) — desktop is a 1328-max pill; mobile
+// (node 5452:1030) is a compact pill: logo left, hamburger right, links behind
+// a dropdown. Order is Home, Why ChessCurve, Program, AI classroom, Pricing,
+// FAQs. Section links are bare `#id` so Lenis' anchor handler gives them a
+// smooth scroll and the −92px sticky offset on the landing page; from another
+// route they become `/#id` (see below). Only "Why ChessCurve" (→ /about) is a
+// separate route — Program targets the landing page's own section.
 const SECTION_LINKS = [
-  { label: "Journey", hash: "struggle" },
+  { label: "Home", hash: "top" },
+  // Program points at the landing page's own section, not the /program route
+  { label: "Program", hash: "program" },
   { label: "AI classroom", hash: "ai-classroom" },
   { label: "Pricing", hash: "pricing" },
   { label: "FAQs", hash: "faqs" },
 ];
 
-const PAGE_LINKS = ["/about", "/program"];
+const PAGE_LINKS = ["/about"];
 
 const CTA_BG =
   "linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%), linear-gradient(90deg, #ff6800, #ff6800)";
@@ -30,12 +32,11 @@ export default function Navbar() {
   const onLanding = pathname === "/";
 
   // On `/` keep bare `#id` (Lenis handles the smooth scroll + offset); elsewhere
-  // point back at the landing page. "Program" is inserted as its own route.
+  // point back at the landing page.
   const LINKS = [
-    SECTION_LINKS[0], // Journey
-    { label: "Program", href: "/program" },
+    SECTION_LINKS[0], // Home
     { label: "Why ChessCurve", href: "/about" },
-    ...SECTION_LINKS.slice(1), // AI classroom, Pricing, FAQs
+    ...SECTION_LINKS.slice(1), // Program, AI classroom, Pricing, FAQs
   ].map((l) =>
     "href" in l ? l : { label: l.label, href: `${onLanding ? "" : "/"}#${l.hash}` },
   );
@@ -64,7 +65,11 @@ export default function Navbar() {
                 <Logo className="h-9 w-[150px] sm:h-10 sm:w-[175px]" />
               </a>
 
-              <nav className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center lg:flex">
+              {/* In-flow and centred in the space between the logo and the CTA.
+                 It used to be absolutely centred on the pill, which ignores
+                 those two and lets the links ride over them once the set grows
+                 or the viewport narrows. */}
+              <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1 px-4 lg:flex">
                 {LINKS.map((l) => (
                   <a
                     key={l.label}

@@ -319,9 +319,14 @@ export default function PricingPlans() {
              rails on both sides. Inverted to `w-full max-w-[414px]`: the base width
              now resolves against the parent and the cap is a definite px value, so
              the ribbon can only ever end on the column edges. */}
-          <div className="relative mt-1 flex min-h-[44px] w-full max-w-[414px] items-center justify-center sm:min-h-[54px]">
+          {/* Figma mobile (node 5538:12791) runs the ribbon 375px wide on a 390
+             frame — its row is inset 8px a side, not the 24px this column uses —
+             so the -mx-2 gives it that same width while keeping both pointed
+             ends inside the viewport. `w-full max-w-[414px]` (not
+             `w-[414px] max-w-full`) is what stops it spilling past the rails. */}
+          <div className="relative -mx-2 mt-1 flex min-h-[49px] w-full max-w-[414px] items-center justify-center sm:mx-0 sm:min-h-[54px]">
             <img src="/assets/pricing/ribbon-fide.svg" alt="" aria-hidden className="absolute inset-0 h-full w-full" />
-            <p className="relative px-5 text-center text-[13px] font-medium leading-tight tracking-[-0.18px] text-white sm:px-8 sm:text-[16px] sm:leading-7 lg:text-[18px]">
+            <p className="relative px-6 text-center text-[16px] font-medium leading-tight tracking-[-0.18px] text-white sm:px-10 sm:text-[18px] sm:leading-7">
               Graduation Outcome = FIDE rated Player
             </p>
           </div>
