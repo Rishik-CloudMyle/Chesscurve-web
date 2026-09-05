@@ -308,7 +308,7 @@ export default function PricingPlans() {
                 with 60% OFF.
               </span>
             </h2>
-            <p className="text-[18px] leading-7 tracking-[-0.18px] text-[#535353]">
+            <p className="max-w-[300px] text-[14px] leading-6 tracking-[-0.14px] text-[#535353] sm:max-w-none sm:text-[18px] sm:leading-7 sm:tracking-[-0.18px]">
               Limited slots. No payment required to pre-register.
             </p>
           </div>

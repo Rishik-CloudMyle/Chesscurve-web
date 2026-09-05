@@ -91,13 +91,13 @@ export default function ComparisonTable() {
                 <table className="w-full min-w-[560px] border-separate border-spacing-x-0.5 border-spacing-y-0 text-left">
                   <thead>
                     <tr>
-                      <th className="h-12 border-b border-white/[0.05] px-4 text-[14px] font-medium leading-5 text-white">
+                      <th className="min-h-12 border-b border-white/[0.05] px-4 py-3 align-middle text-[14px] font-medium leading-5 text-white">
                         FEATURES
                       </th>
-                      <th className="h-12 w-[180px] border-b border-white/[0.05] px-4 text-center text-[14px] font-medium leading-5 text-white">
+                      <th className="min-h-12 w-[180px] border-b border-white/[0.05] px-4 py-3 text-center align-middle text-[14px] font-medium leading-5 text-white">
                         Traditional Academies
                       </th>
-                      <th className="h-12 w-[180px] border-b border-white/[0.05] bg-white/[0.05] px-4">
+                      <th className="min-h-12 w-[180px] border-b border-white/[0.05] bg-white/[0.05] px-4 py-3 align-middle">
                         <span className="flex justify-center">
                           <img
                             src="/assets/comparison-table/logo-chesscurve-dark.png"
@@ -111,19 +111,19 @@ export default function ComparisonTable() {
                   <tbody>
                     {ROWS.map(([label, theirs], i) => (
                       <tr key={label}>
-                        <td
-                          className={`h-12 border-b border-white/[0.05] px-4 text-[14px] font-normal leading-5 text-white ${
-                            i === 0 ? "pt-2" : ""
-                          }`}
-                        >
+                        {/* min-height rather than a fixed h-12: several labels
+                           wrap to two lines on mobile and were overflowing the
+                           48px row. align-middle keeps the marks centred
+                           against the taller rows. */}
+                        <td className="min-h-12 border-b border-white/[0.05] px-4 py-3 align-middle text-[14px] font-normal leading-5 text-white">
                           {label}
                         </td>
-                        <td className="h-12 border-b border-white/[0.05] px-4">
+                        <td className="min-h-12 border-b border-white/[0.05] px-4 py-3 align-middle">
                           <div className="flex justify-center">
                             <TheirsCell value={theirs} />
                           </div>
                         </td>
-                        <td className="h-12 border-b border-white/[0.05] bg-white/[0.05] px-4">
+                        <td className="min-h-12 border-b border-white/[0.05] bg-white/[0.05] px-4 py-3 align-middle">
                           <div className="flex justify-center">
                             <img src="/assets/comparison-table/check-mark.svg" alt="Yes" className="size-5" />
                           </div>

@@ -113,19 +113,58 @@ function Grain({
    entirely. Mobile therefore gets its own percentage-based corner arrangement,
    matching Figma mobile: one starburst bleeding in from the top-left and one
    from the bottom-right. */
+/** One decorative shape sized as a % of the panel, with its grain wash. */
+function MobileShape({
+  src,
+  mask,
+  className,
+  rotate,
+}: {
+  src: string;
+  mask?: string;
+  className: string;
+  rotate: number;
+}) {
+  return (
+    <div className={`absolute ${className}`} style={{ transform: `rotate(${rotate}deg)` }}>
+      <img src={src} alt="" className="block h-auto w-full" />
+      {mask && (
+        <div
+          className="pointer-events-none absolute inset-0 opacity-60 mix-blend-overlay"
+          style={{
+            backgroundImage: `url("${GRAIN}")`,
+            backgroundSize: "120px 120px",
+            WebkitMaskImage: `url("${mask}")`,
+            maskImage: `url("${mask}")`,
+            WebkitMaskSize: "100% 100%",
+            maskSize: "100% 100%",
+            WebkitMaskRepeat: "no-repeat",
+            maskRepeat: "no-repeat",
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
 function MobilePanelDecoration({ variant }: { variant: "purple" | "pink" }) {
-  const [topLeft, bottomRight] =
-    variant === "purple"
-      ? ["/assets/programs/blob-purple-1.svg", "/assets/programs/blob-purple-2.svg"]
-      : ["/assets/programs/blob-pink-1.svg", "/assets/programs/blob-pink-3.svg"];
   return (
     <div className="pointer-events-none absolute inset-0 lg:hidden" aria-hidden>
-      <img src={topLeft} alt="" className="absolute -left-[12%] -top-[14%] w-[46%] rotate-[-135deg]" />
-      <img
-        src={bottomRight}
-        alt=""
-        className="absolute -bottom-[16%] -right-[14%] w-[52%] rotate-[-135deg]"
-      />
+      {variant === "purple" ? (
+        <>
+          <MobileShape src="/assets/programs/blob-purple-1.svg" mask="/assets/programs/mask-purple-1.svg" rotate={-135} className="-left-[12%] -top-[14%] w-[46%]" />
+          <MobileShape src="/assets/programs/blob-purple-2.svg" mask="/assets/programs/mask-purple-2.svg" rotate={-135} className="-bottom-[16%] -right-[14%] w-[52%]" />
+        </>
+      ) : (
+        /* Figma's pink panel is a three-shape composition, not two: the pale
+           star bleeding in top-left, a saturated blob off the right edge, and
+           another off the bottom-left. */
+        <>
+          <MobileShape src="/assets/programs/blob-pink-1.svg" rotate={-135} className="-left-[14%] -top-[16%] w-[48%]" />
+          <MobileShape src="/assets/programs/blob-pink-2.svg" mask="/assets/programs/mask-pink-2.svg" rotate={0} className="-right-[18%] top-[14%] w-[52%]" />
+          <MobileShape src="/assets/programs/blob-pink-3.svg" mask="/assets/programs/mask-pink-3.svg" rotate={-110.65} className="-bottom-[18%] -left-[16%] w-[50%]" />
+        </>
+      )}
     </div>
   );
 }
@@ -243,13 +282,23 @@ export default function Programs() {
                          mobile frame draws it noticeably larger */}
                       <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e6e6e6] bg-white py-1.5 pl-1.5 pr-3 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
                         <span
-                          className="flex size-9 items-center justify-center overflow-hidden rounded-[150px] border-[0.7px] border-[#00063d] shadow-[0px_1.4px_0px_0px_#00063d] sm:size-7"
+                          // Figma node 5538:12496: 28px circle, #0b0b0b hairline
+                          // + 1.4px hard shadow.
+                          className="relative size-7 shrink-0 overflow-hidden rounded-[150px] border border-[#0b0b0b] shadow-[0px_1.4px_0px_0px_#0b0b0b]"
                           style={{ backgroundColor: tier.badgeBg }}
                         >
-                          <img src={tier.badgeIcon} alt="" className="size-[22px] sm:size-[17.5px]" />
+                          {/* Both glyph SVGs are non-square (23.3×26.5 / 20.6×26.3)
+                             AND carry preserveAspectRatio="none", so a square box
+                             stretched them. Drawn at natural width with h-auto and
+                             clipped by the circle, exactly as Figma composes it. */}
+                          <img
+                            src={tier.badgeIcon}
+                            alt=""
+                            className="absolute left-1/2 top-1/2 h-auto w-[23px] max-w-none -translate-x-1/2 -translate-y-1/2"
+                          />
                         </span>
                         <span
-                          className="text-[13px] font-semibold leading-[1.1] tracking-[-0.36px] sm:text-[12px]"
+                          className="text-[12px] font-semibold leading-3"
                           style={{ color: tier.badgeColor }}
                         >
                           {tier.badgeLabel}

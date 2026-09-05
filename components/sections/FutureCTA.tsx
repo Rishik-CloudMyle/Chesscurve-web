@@ -72,7 +72,8 @@ export default function FutureCTA() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
+              {/* Figma mobile stacks these full-width; side by side from sm */}
+              <div className="flex w-full flex-col items-stretch gap-3 pt-3 text-center sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
                 <a
                   href="#final-cta"
                   className="rounded-[10px] border border-white/[0.12] px-4 py-2 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
@@ -87,7 +88,7 @@ export default function FutureCTA() {
                   className="rounded-[10px] border border-[#d3d3d3] px-4 py-2 text-[16px] font-semibold leading-6 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:border-[#a3a3a3]"
                   style={{ backgroundImage: SHEEN_WHITE }}
                 >
-                  Explore platform
+                  Explore Platform
                 </a>
               </div>
             </div>
