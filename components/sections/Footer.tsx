@@ -73,9 +73,18 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-1 flex-col lg:h-full">
-            <div className="grid flex-1 grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-              {COLUMNS.map((col) => (
-                <div key={col.title} className="flex flex-col gap-6 px-6 pb-10 pt-20 lg:px-10">
+            {/* Two columns on mobile (Programs | Company, then Support), three
+               from sm. `divide-*` can't express that — in a 2-col grid it would
+               put a left border on the third cell — so each cell carries its
+               own borders. */}
+            <div className="grid flex-1 grid-cols-2 sm:grid-cols-3">
+              {COLUMNS.map((col, i) => (
+                <div
+                  key={col.title}
+                  className={`flex flex-col gap-4 border-[#e6e6e6] px-4 pb-8 pt-10 sm:gap-6 sm:border-b-0 sm:px-6 sm:pb-10 sm:pt-20 lg:px-10 ${
+                    i === COLUMNS.length - 1 ? "border-r sm:border-r-0" : i % 2 === 0 ? "border-r" : "sm:border-r"
+                  } ${i < COLUMNS.length - 1 ? "border-b" : ""}`}
+                >
                   <p className="text-[14px] leading-5 tracking-[-0.14px] text-[#80839e]">
                     {col.title.toUpperCase()}
                   </p>
@@ -103,9 +112,12 @@ export default function Footer() {
                     key={s.name}
                     href="#"
                     aria-label={s.name}
-                    className={`flex size-12 items-center justify-center border-[#e6e6e6] transition-colors hover:bg-[#fafafa] ${
-                      i > 0 ? "border-l" : ""
-                    } ${i % 2 === 1 ? "bg-[#f5f5f5]" : ""}`}
+                    // Figma has five plain white tiles split by 1px dividers —
+                    // the alternating grey was a mini-chessboard that isn't in
+                    // the design.
+                    className={`flex size-12 items-center justify-center bg-white transition-colors hover:bg-[#fafafa] ${
+                      i > 0 ? "border-l border-[#e6e6e6]" : ""
+                    }`}
                   >
                     <img src={s.icon} alt="" className="size-5" />
                   </a>
