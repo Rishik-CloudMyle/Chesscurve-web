@@ -8,16 +8,17 @@ import PageGrid from "../PageGrid";
 // Figma "Navbar" — desktop is a 1328-max pill with centred links; mobile
 // (node 5452:1030) is a compact pill: logo left, hamburger right, links behind
 // a dropdown. Section links are bare `#id` so Lenis' anchor handler gives them a
-// smooth scroll and the −92px sticky offset on the landing page; from `/program`
-// they become `/#id` (see below). "Program" is its own page.
+// smooth scroll and the −92px sticky offset on the landing page; from another
+// route they become `/#id` (see below). "About Us" and "Program" are their own pages.
 const SECTION_LINKS = [
-  { label: "About Us", hash: "comparison" },
   { label: "Journey", hash: "struggle" },
   { label: "Coaches", hash: "top" },
   { label: "AI class room", hash: "ai-classroom" },
   { label: "Pricing", hash: "pricing" },
   { label: "FAQs", hash: "faqs" },
 ];
+
+const PAGE_LINKS = ["/about", "/program"];
 
 const CTA_BG =
   "linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%), linear-gradient(90deg, #ff6800, #ff6800)";
@@ -30,13 +31,14 @@ export default function Navbar() {
   // On `/` keep bare `#id` (Lenis handles the smooth scroll + offset); elsewhere
   // point back at the landing page. "Program" is inserted as its own route.
   const LINKS = [
-    ...SECTION_LINKS.slice(0, 2),
+    { label: "About Us", href: "/about" },
+    ...SECTION_LINKS.slice(0, 1),
     { label: "Program", href: "/program" },
-    ...SECTION_LINKS.slice(2),
+    ...SECTION_LINKS.slice(1),
   ].map((l) =>
     "href" in l ? l : { label: l.label, href: `${onLanding ? "" : "/"}#${l.hash}` },
   );
-  const isActive = (href: string) => href === "/program" && pathname === "/program";
+  const isActive = (href: string) => PAGE_LINKS.includes(href) && pathname === href;
 
   useEffect(() => {
     if (!open) return;
@@ -54,7 +56,7 @@ export default function Navbar() {
           <div className="px-0 py-2 sm:px-4">
             <div className="relative flex items-center justify-between rounded-[16px] border border-[#e5e5e5] bg-white py-2.5 pl-3 pr-2.5 shadow-[0px_30px_15px_rgba(0,0,0,0.02),0px_8px_8.5px_rgba(0,0,0,0.02)] sm:py-3 sm:pl-4 sm:pr-3">
               <a
-                href="#top"
+                href={onLanding ? "#top" : "/"}
                 className="flex h-9 w-[150px] shrink-0 items-center sm:h-10 sm:w-[175px]"
                 aria-label="ChessCurve — home"
               >

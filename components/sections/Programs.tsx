@@ -15,7 +15,7 @@ const TIERS = [
     badgeIcon: "/assets/programs/icon-purple-badge.svg",
     badgeLabel: "GRADUATION",
     badgeColor: "#9c33ff",
-    panelBg: "#ecd7ff",
+    panelBg: "#e6d0ff",
     checkIcon: "/assets/programs/icon-checkmark-purple.svg",
     title: "Build a strong foundation. Graduate with confidence.",
     desc: "A 6-semester program for students aged 4+, taking them from beginner to advanced competitive chess through a structured, engaging curriculum.",
@@ -39,7 +39,7 @@ const TIERS = [
     badgeIcon: "/assets/programs/icon-pink-badge.svg",
     badgeLabel: "POST GRADUATION",
     badgeColor: "#ec1380",
-    panelBg: "#fcdaeb",
+    panelBg: "#fee5f5",
     checkIcon: "/assets/programs/icon-checkmark-pink.svg",
     title: "For players ready to compete at the highest level.",
     desc: "A 4-semester high-performance program for ambitious players preparing for National Championships, International Events, and FIDE titles.",
@@ -60,34 +60,80 @@ const TIERS = [
   },
 ];
 
-/* Figma "Frame 2147235766" decoration — sharp #BF7AFF / #F584BD star + blob
-   shapes clipped by the panel's rounded corners (nodes 1327:1614 / 1327:1616
-   for purple, 816:7178 / 816:7172 / 816:7162 for pink). */
+/* Same fractal-noise grain used on Hero's mentor-photo blobs, but applied as
+   an HTML-level mix-blend-overlay layer (matching that proven pattern)
+   instead of baked into the SVG — mix-blend-mode inside a rasterised SVG
+   asset doesn't reliably render, so the grain has to live in the DOM. */
+const GRAIN =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E";
+
+/** Grain wash clipped to a shape's own silhouette via a white alpha mask. */
+function Grain({
+  mask,
+  width,
+  height,
+  rotate,
+}: {
+  mask: string;
+  width: number;
+  height: number;
+  rotate?: number;
+}) {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none mix-blend-overlay opacity-60"
+      style={{
+        gridArea: "1 / 1",
+        width,
+        height,
+        transform: rotate ? `rotate(${rotate}deg)` : undefined,
+        backgroundImage: `url("${GRAIN}")`,
+        backgroundSize: "120px 120px",
+        WebkitMaskImage: `url("${mask}")`,
+        maskImage: `url("${mask}")`,
+        WebkitMaskSize: "100% 100%",
+        maskSize: "100% 100%",
+        WebkitMaskRepeat: "no-repeat",
+        maskRepeat: "no-repeat",
+      }}
+    />
+  );
+}
+
+/* Figma decoration (nodes 5538:9033 purple / 5538:9074 pink) — sharp star
+   (#AA6FEC) / blob (#FF81C9) shapes, each with a thin #0b0b0b outline and a
+   grain-texture wash clipped to its own silhouette. Fill colours are sampled
+   from Figma's own rendered composite (fill + grain-blend), not the raw
+   pre-blend layer fill, which renders far lighter than the finished design.
+   The small pink star is the one shape Figma leaves flat (no grain). */
 function PanelDecoration({ variant }: { variant: "purple" | "pink" }) {
   if (variant === "purple") {
     return (
       <>
         <div
-          className="pointer-events-none absolute flex items-center justify-center"
+          className="pointer-events-none absolute grid place-items-center"
           style={{ left: -163, top: -178, width: 331, height: 331 }}
         >
           <img
             src="/assets/programs/blob-purple-1.svg"
             alt=""
             className="rotate-[-135deg]"
-            style={{ width: 232, height: 236 }}
+            style={{ gridArea: "1 / 1", width: 232, height: 236 }}
           />
+          <Grain mask="/assets/programs/mask-purple-1.svg" width={232} height={236} rotate={-135} />
         </div>
         <div
-          className="pointer-events-none absolute flex items-center justify-center"
+          className="pointer-events-none absolute grid place-items-center"
           style={{ left: 200, top: 121, width: 561, height: 561 }}
         >
           <img
             src="/assets/programs/blob-purple-2.svg"
             alt=""
             className="rotate-[-135deg]"
-            style={{ width: 394, height: 400 }}
+            style={{ gridArea: "1 / 1", width: 394, height: 400 }}
           />
+          <Grain mask="/assets/programs/mask-purple-2.svg" width={394} height={400} rotate={-135} />
         </div>
       </>
     );
@@ -106,22 +152,23 @@ function PanelDecoration({ variant }: { variant: "purple" | "pink" }) {
           style={{ width: 232, height: 236 }}
         />
       </div>
-      <img
-        src="/assets/programs/blob-pink-2.svg"
-        alt=""
-        className="pointer-events-none absolute"
-        style={{ left: 362, top: 67, width: 286, height: 277 }}
-      />
+      <div className="pointer-events-none absolute" style={{ left: 362, top: 67, width: 286, height: 277 }}>
+        <img src="/assets/programs/blob-pink-2.svg" alt="" style={{ width: 286, height: 277 }} />
+        <div className="absolute inset-0">
+          <Grain mask="/assets/programs/mask-pink-2.svg" width={286} height={277} />
+        </div>
+      </div>
       <div
-        className="pointer-events-none absolute flex items-center justify-center"
+        className="pointer-events-none absolute grid place-items-center"
         style={{ right: 302, top: 258, width: 406, height: 389 }}
       >
         <img
           src="/assets/programs/blob-pink-3.svg"
           alt=""
           className="rotate-[-110.65deg]"
-          style={{ width: 294, height: 323 }}
+          style={{ gridArea: "1 / 1", width: 294, height: 323 }}
         />
+        <Grain mask="/assets/programs/mask-pink-3.svg" width={294} height={323} rotate={-110.65} />
       </div>
     </>
   );

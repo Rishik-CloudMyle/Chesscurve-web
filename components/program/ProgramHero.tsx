@@ -56,7 +56,7 @@ export default function ProgramHero() {
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
-          style={{ backgroundImage: CHESS, backgroundSize: "160px 160px", backgroundAttachment: "fixed", backgroundPosition: "center top" }}
+          style={{ backgroundImage: CHESS, backgroundSize: "160px 160px", backgroundPosition: "center top" }}
         />
         <div className="relative mx-auto w-full max-w-[1120px] px-6 pb-0 pt-10">
           <div

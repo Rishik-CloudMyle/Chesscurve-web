@@ -27,7 +27,7 @@ const TONE_BG: Record<Tone, string> = {
 };
 
 type IconKind = "medal" | "trophy" | "crown" | "shield";
-function BadgeIcon({ icon, tone }: { icon: IconKind; tone: Tone }) {
+function BadgeIcon({ icon, tone, size = 12 }: { icon: IconKind; tone: Tone; size?: 12 | 7 }) {
   const paths: Record<IconKind, React.ReactNode> = {
     medal: (
       <>
@@ -55,12 +55,45 @@ function BadgeIcon({ icon, tone }: { icon: IconKind; tone: Tone }) {
   };
   return (
     <div
-      className="flex size-12 shrink-0 items-center justify-center rounded-[12px] border-[1.2px] border-[#00063d] shadow-[0px_2.4px_0px_0px_#00063d]"
+      className={
+        size === 7
+          ? "flex size-7 shrink-0 items-center justify-center rounded-[8px] border border-[#00063d] shadow-[0px_1.4px_0px_0px_#00063d]"
+          : "flex size-12 shrink-0 items-center justify-center rounded-[12px] border-[1.2px] border-[#00063d] shadow-[0px_2.4px_0px_0px_#00063d]"
+      }
       style={{ backgroundImage: TONE_BG[tone] }}
     >
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <svg width={size === 7 ? 14 : 24} height={size === 7 ? 14 : 24} viewBox="0 0 24 24" fill="none">
         {paths[icon]}
       </svg>
+    </div>
+  );
+}
+
+/* Figma mobile hero (node 5538:12278) flattens the two credential badges to
+   tiny floating chips over the stage — same icon/title/subtitle content as
+   the desktop badges, just compact and title-only for the first one. */
+function MiniBadge({
+  icon,
+  tone,
+  title,
+  subtitle,
+  className,
+}: {
+  icon: IconKind;
+  tone: Tone;
+  title: string;
+  subtitle?: string;
+  className: string;
+}) {
+  return (
+    <div
+      className={`pointer-events-none absolute flex items-center gap-1.5 rounded-[10px] border border-[#e5e6ec] bg-white px-2 py-1.5 shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] ${className}`}
+    >
+      <BadgeIcon icon={icon} tone={tone} size={7} />
+      <div className="text-left leading-tight">
+        <p className="text-[9px] font-semibold leading-[1.15] tracking-[-0.2px] text-[#00063d]">{title}</p>
+        {subtitle && <p className="text-[6.5px] leading-[1.2] tracking-[-0.1px] text-[#4d5177]">{subtitle}</p>}
+      </div>
     </div>
   );
 }
@@ -228,31 +261,21 @@ export default function Hero() {
     <section id="top" className="relative flex min-h-screen flex-col overflow-hidden bg-[#fcfcfc] pb-6">
       {/* column rails + bottom hairline, aligned with every section below */}
       <PageGrid chessboard={false} bottomRule />
-      {/* faint chessboard behind the mobile hero (desktop uses BoardBackdrop) */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 lg:hidden"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='80' width='80' height='80' fill='%23f5f5f5'/%3E%3Crect y='80' width='80' height='80' fill='%23f5f5f5'/%3E%3C/svg%3E\")",
-          backgroundSize: "160px 160px",
-        }}
-      />
       {/* ---------- text hero ---------- */}
       <div className="relative mx-auto w-[92%] max-w-[1328px] px-2 sm:px-6">
         <div className="mx-auto flex w-full max-w-[820px] flex-col items-center gap-5 px-2 py-12 text-center sm:px-10 sm:py-16">
           <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e6e6e6] bg-white py-1.5 pl-1.5 pr-4 drop-shadow-[0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
             <span
-              className="inline-flex items-center rounded-[120px] border border-white/[0.12] px-1.5 py-0.5 text-[15px] font-medium leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#ec1782]"
+              className="inline-flex items-center rounded-[120px] border border-white/[0.12] px-1.5 py-0.5 text-[14px] font-medium leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#ec1782] sm:text-[15px]"
               style={{ backgroundImage: "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ec1380,#ec1380)" }}
             >
               Hurry!!
             </span>
-            <span className="text-[15px] leading-5 text-[#0b0b0b]">Pre-Registration now open</span>
+            <span className="text-[14px] leading-5 text-[#0b0b0b] sm:text-[15px]">Pre-Registration now open</span>
           </span>
 
           <div className="flex w-full flex-col items-center gap-4">
-            <h1 className="text-[30px] font-medium leading-[1.15] tracking-[-1px] text-[#0b0b0b] sm:text-[48px] sm:tracking-[-1.5px] lg:text-[64px] lg:leading-[70px] lg:tracking-[-1.92px]">
+            <h1 className="text-[64px] font-medium leading-[70px] tracking-[-1.92px] text-[#0b0b0b]">
               <span className="lg:whitespace-nowrap">
                 Be Among the{" "}
                 <img
@@ -278,14 +301,14 @@ export default function Hero() {
           <div className="flex w-full max-w-[360px] flex-col items-stretch justify-center gap-3 pb-2 pt-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
             <a
               href="#reserve"
-              className="rounded-[10px] border border-white/[0.12] px-4 py-3 text-center text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff] transition-transform hover:scale-[1.02] active:scale-[0.99] sm:py-2.5"
+              className="rounded-[10px] border border-white/[0.12] px-4 py-2 text-center text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff] transition-transform hover:scale-[1.02] active:scale-[0.99] sm:py-2.5"
               style={{ backgroundImage: "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)" }}
             >
               Reserve my place
             </a>
             <a
               href="#programs"
-              className="rounded-[10px] border border-[#d3d3d3] bg-white px-4 py-3 text-center text-[16px] font-semibold leading-6 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa] sm:py-2.5"
+              className="rounded-[10px] border border-[#d3d3d3] bg-white px-4 py-2 text-center text-[16px] font-semibold leading-6 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa] sm:py-2.5"
             >
               Explore graduation
             </a>
@@ -439,11 +462,41 @@ export default function Hero() {
       {/* ---------- stage (< lg): green disc + founder + name tag ----------
           Mobile shows only the founder (Abhijeet) — no crossfade cycling. */}
       <div className="relative z-10 mx-auto mt-6 flex w-full max-w-[340px] flex-col items-center px-6 pb-4 lg:hidden">
+        {/* checker pattern + hairline — scoped to the stage's own box, not
+           the whole section (Figma's "BG Pattern" only sits behind the image) */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{ backgroundImage: CHESS, backgroundSize: "160px 160px", backgroundPosition: "left top" }}
+        />
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-[#e5e5e5]" />
+
         <div className="relative w-full pb-14">
           {/* green disc, centred behind the torso */}
           <div
             className="absolute left-1/2 top-[16%] aspect-square w-[104%] -translate-x-1/2 rounded-full"
             style={{ backgroundColor: COACHES[0].blob }}
+          />
+          {/* starburst + credential chips — present in Figma's mobile stage
+             but previously missing from the Next build entirely */}
+          <img
+            src="/assets/hero/starburst.svg"
+            alt=""
+            aria-hidden
+            className="pointer-events-none absolute left-[1%] top-[35%] w-[22%]"
+          />
+          <MiniBadge
+            icon="medal"
+            tone="orange"
+            title="World Junior Champion"
+            className="left-0 top-[3%] w-[38%]"
+          />
+          <MiniBadge
+            icon="trophy"
+            tone="blue"
+            title="Arjuna Award"
+            subtitle="India's 2nd Highest Sporting Honour"
+            className="left-[62%] top-[21%] w-[34%]"
           />
           <Image
             src={COACHES[0].photo}

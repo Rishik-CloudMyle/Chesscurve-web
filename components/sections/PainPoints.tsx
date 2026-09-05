@@ -1,20 +1,53 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
 import SectionEyebrow from "../SectionEyebrow";
 
+gsap.registerPlugin(ScrollTrigger);
+
 /* Figma "Struggle Section" (node 5538:8738) — a static grey panel: eyebrow +
    colour-highlighted headline + sub-line, then the orange "ChessCurve was
-   built to change that." card with the mascot, flanked by two faint
-   decorative chess pieces. No scroll choreography — plain fade-in like every
-   other section. */
+   built to change that." card (node 5564:4644) with the mascot, flanked by
+   two faint decorative chess pieces. The header fades in like every other
+   section; the card gets its own distinct pop-in once it scrolls into view. */
 
 const SHEEN_ORANGE =
   "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)";
 
+/* Sampled from the Figma pattern asset: black @ 40% alternating with white @
+   10%, laid over the card with mix-blend-overlay at 30% opacity. */
 const CHECKER_OVERLAY =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='80' width='80' height='80' fill='white' fill-opacity='0.18'/%3E%3Crect y='80' width='80' height='80' fill='white' fill-opacity='0.18'/%3E%3C/svg%3E\")";
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='80' height='80' fill='black' fill-opacity='0.4'/%3E%3Crect x='80' y='80' width='80' height='80' fill='black' fill-opacity='0.4'/%3E%3Crect x='80' width='80' height='80' fill='white' fill-opacity='0.1'/%3E%3Crect y='80' width='80' height='80' fill='white' fill-opacity='0.1'/%3E%3C/svg%3E\")";
+
+/* The pattern only shows through on the right (behind the mascot) — a second
+   solid-to-transparent wash sits above it, per Figma node 5564:4646, so the
+   left/text side of the card reads as flat solid orange. */
+const RIGHT_FADE = "linear-gradient(to right, #ff6800 0%, #ff6800 32.148%, rgba(255,104,0,0) 100%)";
 
 export default function PainPoints() {
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    gsap.set(card, { opacity: 0, y: 48, scale: 0.92, transformOrigin: "50% 100%" });
+
+    const trigger = ScrollTrigger.create({
+      trigger: card,
+      start: "top 82%",
+      once: true,
+      onEnter: () =>
+        gsap.to(card, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "back.out(1.5)" }),
+    });
+    return () => trigger.kill();
+  }, []);
+
   return (
     <section id="struggle" className="relative bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule />
@@ -47,24 +80,28 @@ export default function PainPoints() {
               </p>
             </div>
 
-            <div
-              className="relative z-10 flex w-full max-w-[480px] items-center gap-4 overflow-hidden rounded-[24px] p-6 sm:gap-5 sm:p-8"
-              style={{ backgroundImage: SHEEN_ORANGE }}
-            >
+            {/* orange card — Figma node 5564:4644, its own scroll-triggered pop-in */}
+            <div ref={cardRef} className="relative z-10 w-full max-w-[480px]">
               <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 mix-blend-overlay opacity-30"
-                style={{ backgroundImage: CHECKER_OVERLAY, backgroundSize: "160px 160px" }}
-              />
-              <p className="relative max-w-[190px] text-[20px] font-medium leading-[1.2] tracking-[-0.6px] text-white sm:max-w-[240px] sm:text-[28px] sm:leading-9 sm:tracking-[-0.84px]">
-                ChessCurve was built to change that.
-              </p>
-              <img
-                src="/assets/bot/bot-mascot.png"
-                alt=""
-                aria-hidden
-                className="relative ml-auto h-[92px] w-auto shrink-0 object-contain sm:h-[130px]"
-              />
+                className="relative flex w-full items-center gap-5 overflow-hidden rounded-[24px] p-6"
+                style={{ backgroundImage: SHEEN_ORANGE }}
+              >
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 mix-blend-overlay opacity-30"
+                  style={{ backgroundImage: CHECKER_OVERLAY, backgroundSize: "160px 160px" }}
+                />
+                <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: RIGHT_FADE }} />
+                <p className="relative max-w-[190px] text-[20px] font-medium leading-[1.2] tracking-[-0.6px] text-white sm:max-w-[240px] sm:text-[26px] sm:leading-8 sm:tracking-[-0.78px] lg:max-w-[260px] lg:text-[32px] lg:leading-9 lg:tracking-[-0.96px]">
+                  ChessCurve was built to change that.
+                </p>
+                <img
+                  src="/assets/pain-points/mascot-crossed-arms.png"
+                  alt=""
+                  aria-hidden
+                  className="relative ml-auto h-[100px] w-auto shrink-0 object-contain sm:h-[130px] lg:h-[161px]"
+                />
+              </div>
             </div>
           </Reveal>
         </div>

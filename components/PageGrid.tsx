@@ -1,12 +1,21 @@
 /**
  * The recurring page backdrop from Figma ("BG Pattern" + "Lines"):
- *  - a faint 80px chessboard (#ffffff / #f5f5f5), viewport-anchored so every
- *    section's squares line up into one continuous grid down the page
+ *  - a faint 80px chessboard (#ffffff / #f5f5f5)
  *  - #e5e5e5 vertical rails at the edges of the shared 1328-max content column
  *    (so they land on the same x on every section, at every viewport width)
  *  - optional full-bleed #e5e5e5 horizontal rules at the top / bottom
  *
  * Rendered as a non-interactive absolute layer behind a section's content.
+ *
+ * The chessboard used to be `background-attachment: fixed` so every
+ * section's squares shared one continuous phase down the page. That forces
+ * the browser to repaint the layer on every scroll frame instead of letting
+ * the compositor just move it — with ~7 of these mounted per page (including
+ * inside the sticky Navbar, present on every route), it was the main cause of
+ * scroll jank on both desktop and mobile. Anchoring the pattern to each
+ * element's own box (plain `scroll` attachment, GPU-compositable) trades a
+ * few px of cross-section phase alignment — invisible at this pattern's
+ * opacity — for smooth scrolling everywhere.
  */
 
 const CHESSBOARD =
@@ -44,9 +53,6 @@ export default function PageGrid({
                 backgroundColor: "#ffffff",
                 backgroundImage: CHESSBOARD,
                 backgroundSize: "160px 160px",
-                // viewport-anchored so every section's squares share one phase
-                // (falls back to scroll on iOS)
-                backgroundAttachment: "fixed",
                 backgroundPosition: "center top",
               }}
             />

@@ -152,10 +152,10 @@ export default function ReserveForm() {
                             options={["English", "Hindi", "Telugu", "Tamil", "Kannada", "Malayalam"]}
                           />
                         </Field>
-                        <Field label="Interested Program">
+                        <Field label="Select Semester">
                           <Select
-                            placeholder="Select program"
-                            options={["Graduation", "Post Graduation"]}
+                            placeholder="Select semester"
+                            options={["1-2", "3-4", "5-6"]}
                           />
                         </Field>
                       </div>

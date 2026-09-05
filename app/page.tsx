@@ -7,6 +7,7 @@ import Countdown from "@/components/sections/Countdown";
 import WhyPreRegister from "@/components/sections/WhyPreRegister";
 import Programs from "@/components/sections/Programs";
 import PricingPlans from "@/components/sections/PricingPlans";
+import CountryBadges from "@/components/sections/CountryBadges";
 import ReserveForm from "@/components/sections/ReserveForm";
 import ComparisonTable from "@/components/sections/ComparisonTable";
 import AIClassroom from "@/components/sections/AIClassroom";
@@ -39,6 +40,8 @@ export default function Home() {
         <OffersStrip />
         <SectionSpacer />
         <PricingPlans />
+        <SectionSpacer />
+        <CountryBadges />
         <SectionSpacer />
         <ReserveForm />
         <SectionSpacer />

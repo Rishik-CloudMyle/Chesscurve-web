@@ -118,8 +118,12 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-center gap-8 border-b border-[#e5e5e5] py-14 lg:flex-row lg:items-stretch lg:divide-x lg:divide-[#e5e5e5]">
-          <p className="w-[452px] max-w-full text-[40px] font-medium leading-none tracking-[-1.5px] text-[#00063d] sm:text-[56px] sm:tracking-[-2.16px] lg:text-[72px]">
+        {/* Figma "div" (node 5538:10570): 444px title column + a single 1px
+           separator (no gap either side of it) + a flex-1 address column
+           padded 40px past the line — a stray `gap-8` here used to push the
+           divider ~40px right of where Figma puts it. */}
+        <div className="flex flex-col items-start justify-center gap-8 border-b border-[#e5e5e5] py-14 lg:flex-row lg:items-stretch lg:gap-0 lg:divide-x lg:divide-[#e5e5e5]">
+          <p className="w-[444px] max-w-full text-[40px] font-medium leading-none tracking-[-1.5px] text-[#00063d] sm:text-[56px] sm:tracking-[-2.16px] lg:text-[64px] lg:leading-[70px] lg:tracking-[-1.92px]">
             Let&rsquo;s
             <br />
             <span
@@ -130,7 +134,7 @@ export default function Footer() {
             </span>
           </p>
           <div className="flex flex-1 flex-col items-end justify-center gap-3 pl-10">
-            <div className="flex w-[215px] flex-col gap-3">
+            <div className="flex w-[240px] flex-col gap-3">
               <p className="text-[14px] leading-5 tracking-[-0.14px] text-[#80839e]">INDIA</p>
               <p className="text-[16px] leading-6 tracking-[-0.16px] text-[#00063d]">
                 21-B, Sri Ramnagar - Block C

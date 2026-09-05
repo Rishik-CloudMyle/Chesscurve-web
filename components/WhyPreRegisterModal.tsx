@@ -37,7 +37,7 @@ const DISCOUNT: Benefit = {
   title: "60% launch discount",
   body: "Exclusive 60% launch discount across all semesters",
   img: "/assets/prereg/benefit-discount.png",
-  imgClass: "object-cover",
+  imgClass: "object-contain",
 };
 
 const WELCOME_KIT: Benefit = {

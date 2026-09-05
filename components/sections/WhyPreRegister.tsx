@@ -33,39 +33,40 @@ export default function WhyPreRegister() {
             Early access. Exclusive benefits. A place in ChessCurve&apos;s first chapter.
           </p>
         </Reveal>
-      </div>
 
-      {/* full-bleed art band */}
-      <div className="relative mt-10 border-y border-[#e5e5e5]">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundColor: "#fafafa",
-            backgroundImage: `linear-gradient(to bottom, rgba(250,250,250,0) 0%, #fafafa 92%), ${CHESS}`,
-            backgroundSize: "auto, 160px 160px",
-          }}
-        />
-        <Reveal className="relative mx-auto flex w-full max-w-[1328px] flex-col items-center px-6 py-14 sm:py-20">
-          <img
-            src="/assets/prereg/gift-box.png"
-            alt="Your surprise is here"
-            className="anim-prereg-float w-[78%] max-w-[460px] object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.12)]"
+        {/* art band — Figma "Div" (node 5538:8947): framed by its own #e6e6e6
+           hairlines at the content-column width, not full-bleed */}
+        <div className="relative mt-10 w-full border-y border-line">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundColor: "#fafafa",
+              backgroundImage: `linear-gradient(to bottom, rgba(250,250,250,0) 0%, #fafafa 92%), ${CHESS}`,
+              backgroundSize: "auto, 160px 160px",
+            }}
           />
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-haspopup="dialog"
-            className="anim-tap-me mt-2 w-[120px] rounded-[10px] border-4 border-white drop-shadow-[0px_24px_12px_rgba(0,0,0,0.09),0px_6px_6.5px_rgba(0,0,0,0.1)] transition-transform hover:scale-[1.04] active:scale-[0.98]"
-          >
-            <span
-              className="flex w-full items-center justify-center rounded-[10px] border border-white/[0.12] px-4 py-2 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316]"
-              style={{ backgroundImage: SHEEN_ORANGE }}
+          <Reveal className="relative flex w-full flex-col items-center px-6 py-14 sm:py-20">
+            <img
+              src="/assets/prereg/gift-box.png"
+              alt="Your surprise is here"
+              className="anim-prereg-float w-[78%] max-w-[460px] object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.12)]"
+            />
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-haspopup="dialog"
+              className="anim-tap-me mt-2 w-[120px] rounded-[10px] border-4 border-white drop-shadow-[0px_24px_12px_rgba(0,0,0,0.09),0px_6px_6.5px_rgba(0,0,0,0.1)] transition-transform hover:scale-[1.04] active:scale-[0.98]"
             >
-              Tap Me
-            </span>
-          </button>
-        </Reveal>
+              <span
+                className="flex w-full items-center justify-center rounded-[10px] border border-white/[0.12] px-4 py-2 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316]"
+                style={{ backgroundImage: SHEEN_ORANGE }}
+              >
+                Tap Me
+              </span>
+            </button>
+          </Reveal>
+        </div>
       </div>
 
       <WhyPreRegisterModal open={open} onClose={() => setOpen(false)} />
