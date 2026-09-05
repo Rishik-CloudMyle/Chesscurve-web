@@ -19,7 +19,7 @@ export default function FutureCTA() {
     <section className="relative bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule />
 
-      <div className="relative mx-auto w-full max-w-[1328px] px-6">
+      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
         <div className="p-4">
           <Reveal className="relative flex flex-col items-center justify-center gap-10 overflow-hidden bg-[#f5f5f5] px-6 py-14 text-center sm:gap-14 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
             {/* faint chessboard, solid toward the top */}
@@ -34,31 +34,39 @@ export default function FutureCTA() {
             />
 
             {/* decorative pieces — Figma <Group> 1204:2305 / 1204:2180 */}
+            {/* laptop-and-up only — on mobile these crowd the copy and Figma's
+               mobile frame doesn't show them at all */}
             <div
-              className="pointer-events-none absolute"
-              style={{ left: "2.24%", right: "72.12%", top: "29.13%", bottom: "7.46%" }}
+              className="pointer-events-none absolute hidden lg:block"
+              style={{ left: "0%", right: "74.36%", top: "36.64%", bottom: "0.11%" }}
             >
               <img src="/assets/future/cta-piece-left.webp" alt="" className="h-full w-full object-contain object-bottom" />
             </div>
             <div
-              className="pointer-events-none absolute"
-              style={{ left: "82.69%", right: "5.14%", top: "20.41%", bottom: "8.56%" }}
+              className="pointer-events-none absolute hidden lg:block"
+              style={{ left: "87.82%", right: "0.02%", top: "29.26%", bottom: "-0.11%" }}
             >
               <img src="/assets/future/cta-piece-right.webp" alt="" className="h-full w-full object-contain object-bottom" />
             </div>
 
             <div className="relative z-10 flex w-full max-w-[572px] flex-col items-center gap-5 px-2 sm:px-10">
               <div className="flex flex-col items-center gap-4">
-                <h2 className="flex flex-col text-[28px] leading-[1.15] tracking-[-1.2px] sm:text-[34px] lg:text-[40px] lg:leading-[1.1]">
-                  <span className="font-medium text-[#00063d]">More than classes.</span>
+                {/* Figma (node 5538:9509) breaks after "Classes." and keeps
+                   "A Complete" in medium roman — only "Chess Ecosystem." is
+                   the serif italic. */}
+                <h2 className="text-[28px] leading-[1.15] tracking-[-1.2px] text-[#0b0b0b] sm:text-[34px] lg:text-[40px] lg:leading-[44px]">
+                  <span className="font-medium">
+                    More than Classes.
+                    <br />A Complete{" "}
+                  </span>
                   <span
-                    className="bg-[linear-gradient(107deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic text-transparent"
+                    className="bg-[linear-gradient(140deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic text-transparent"
                     style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
                   >
-                    A complete chess ecosystem.
+                    Chess Ecosystem.
                   </span>
                 </h2>
-                <p className="text-[16px] leading-6 tracking-[-0.16px] text-[#4d5177]">
+                <p className="max-w-[480px] text-[16px] leading-6 text-[#535353]">
                   See how structured learning, AI guidance, live classes, and measurable progress
                   come together in one digital classroom.
                 </p>
@@ -67,14 +75,16 @@ export default function FutureCTA() {
               <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
                 <a
                   href="#final-cta"
-                  className="rounded-[10px] border border-white/[0.12] px-4 py-3 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
+                  className="rounded-[10px] border border-white/[0.12] px-4 py-2 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
                   style={{ backgroundImage: SHEEN_ORANGE }}
                 >
-                  Start a free trial
+                  Grab me Seat
                 </a>
+                {/* the old hover:bg-[#fafafa] set background-COLOR, painted under
+                   the opaque SHEEN_WHITE background-image — it never showed. */}
                 <a
                   href="#ai-classroom"
-                  className="rounded-[10px] border border-[#cccdd8] px-4 py-3 text-[16px] font-semibold leading-6 text-[#00063d] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa]"
+                  className="rounded-[10px] border border-[#d3d3d3] px-4 py-2 text-[16px] font-semibold leading-6 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:border-[#a3a3a3]"
                   style={{ backgroundImage: SHEEN_WHITE }}
                 >
                   Explore platform

@@ -27,6 +27,8 @@ const CHECKER_OVERLAY =
    solid-to-transparent wash sits above it, per Figma node 5564:4646, so the
    left/text side of the card reads as flat solid orange. */
 const RIGHT_FADE = "linear-gradient(to right, #ff6800 0%, #ff6800 32.148%, rgba(255,104,0,0) 100%)";
+/* mobile stacks the mascot above the copy, so the wash runs bottom-up instead */
+const DOWN_FADE = "linear-gradient(to bottom, rgba(255,104,0,0) 0%, #ff6800 55%, #ff6800 100%)";
 
 export default function PainPoints() {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -52,7 +54,7 @@ export default function PainPoints() {
     <section id="struggle" className="relative bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule />
 
-      <div className="relative mx-auto w-full max-w-[1328px] px-6">
+      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
         <div className="p-4">
           <Reveal className="relative flex w-full flex-col items-center gap-10 overflow-hidden bg-[#f5f5f5] px-6 py-14 sm:gap-12 sm:px-10 sm:py-20 lg:px-16 lg:py-[120px]">
             <img
@@ -83,7 +85,7 @@ export default function PainPoints() {
             {/* orange card — Figma node 5564:4644, its own scroll-triggered pop-in */}
             <div ref={cardRef} className="relative z-10 w-full max-w-[480px]">
               <div
-                className="relative flex w-full items-center gap-5 overflow-hidden rounded-[24px] p-6"
+                className="relative flex w-full flex-col-reverse items-center gap-5 overflow-hidden rounded-[24px] p-6 text-center sm:flex-row sm:text-left"
                 style={{ backgroundImage: SHEEN_ORANGE }}
               >
                 <div
@@ -91,15 +93,31 @@ export default function PainPoints() {
                   className="pointer-events-none absolute inset-0 mix-blend-overlay opacity-30"
                   style={{ backgroundImage: CHECKER_OVERLAY, backgroundSize: "160px 160px" }}
                 />
-                <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: RIGHT_FADE }} />
-                <p className="relative max-w-[190px] text-[20px] font-medium leading-[1.2] tracking-[-0.6px] text-white sm:max-w-[240px] sm:text-[26px] sm:leading-8 sm:tracking-[-0.78px] lg:max-w-[260px] lg:text-[32px] lg:leading-9 lg:tracking-[-0.96px]">
+                {/* The wash runs toward the mascot, so it follows the layout:
+                   downward at base (mascot on top), rightward once the card
+                   goes side-by-side at sm. */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 sm:hidden"
+                  style={{ backgroundImage: DOWN_FADE }}
+                />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 hidden sm:block"
+                  style={{ backgroundImage: RIGHT_FADE }}
+                />
+                {/* Stacked at base (mascot above, per Figma mobile) — the row
+                   layout squeezed the copy below its own max-width because the
+                   mascot is shrink-0. flex-col-reverse keeps the copy first in
+                   the DOM while painting the mascot on top. */}
+                <p className="relative w-full text-[20px] font-medium leading-[1.2] tracking-[-0.6px] text-white sm:max-w-[240px] sm:text-[26px] sm:leading-8 sm:tracking-[-0.78px] lg:max-w-[260px] lg:text-[32px] lg:leading-9 lg:tracking-[-0.96px]">
                   ChessCurve was built to change that.
                 </p>
                 <img
                   src="/assets/pain-points/mascot-crossed-arms.png"
                   alt=""
                   aria-hidden
-                  className="relative ml-auto h-[100px] w-auto shrink-0 object-contain sm:h-[130px] lg:h-[161px]"
+                  className="relative h-[150px] w-auto shrink-0 object-contain sm:ml-auto sm:h-[130px] lg:h-[161px]"
                 />
               </div>
             </div>

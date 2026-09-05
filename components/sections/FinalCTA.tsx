@@ -1,5 +1,5 @@
 import Reveal from "@/lib/Reveal";
-
+import PageGrid from "../PageGrid";
 
 const SHEEN_ORANGE =
   "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)";
@@ -9,7 +9,11 @@ const SHEEN_WHITE =
 export default function FinalCTA() {
   return (
     <section id="final-cta" className="relative bg-[#fcfcfc] text-white">
-      <div className="relative mx-auto w-full max-w-[1328px] px-6">
+      {/* Figma runs one unbroken pair of vertical rails down the whole page
+         (node 5538:10647); this section was the only gap in them. */}
+      <PageGrid chessboard={false} bottomRule />
+
+      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
         <div className="p-4">
           <div className="relative flex items-center justify-center overflow-hidden bg-[#00063d]">
             <img
@@ -21,7 +25,7 @@ export default function FinalCTA() {
             <div className="absolute inset-0 bg-[rgba(0,6,61,0.5)] mix-blend-multiply" />
 
             <Reveal className="relative flex w-full max-w-[768px] flex-col items-center gap-5 px-5 py-14 text-center sm:px-10 sm:py-20">
-              <span className="inline-flex items-center gap-2.5 rounded-[120px] border border-[#e5e5e5]/10 bg-white/10 py-1.5 pl-4 pr-1.5 drop-shadow-[0px_2px_2px_rgba(0,0,0,0.05)]">
+              <span className="inline-flex items-center gap-2.5 rounded-[120px] border border-[#e6e6e6]/10 bg-white/10 py-1.5 pl-4 pr-1.5 drop-shadow-[0px_2px_2px_rgba(0,0,0,0.05)]">
                 <span className="text-[15px] leading-5 text-white">Start today</span>
                 <span
                   className="inline-flex items-center gap-0.5 rounded-[120px] border border-white/[0.12] py-0.5 pl-1 pr-2 shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff]"
@@ -70,7 +74,7 @@ export default function FinalCTA() {
                   className="rounded-[10px] border border-white/[0.12] px-4 py-3 text-center text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
                   style={{ backgroundImage: SHEEN_ORANGE }}
                 >
-                  Book a free Demo
+                  Reserve My Place
                 </a>
                 <a
                   href="#reserve"

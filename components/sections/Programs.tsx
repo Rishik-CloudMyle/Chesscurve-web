@@ -107,10 +107,33 @@ function Grain({
    from Figma's own rendered composite (fill + grain-blend), not the raw
    pre-blend layer fill, which renders far lighter than the finished design.
    The small pink star is the one shape Figma leaves flat (no grain). */
+/* Every offset in the desktop arrangement below is a raw pixel tuned for the
+   560px lg panel, so in a ~359px phone panel blob-purple-2 loomed two-thirds
+   clipped behind the cards and blob-pink-3 (right: 302) fell off-canvas
+   entirely. Mobile therefore gets its own percentage-based corner arrangement,
+   matching Figma mobile: one starburst bleeding in from the top-left and one
+   from the bottom-right. */
+function MobilePanelDecoration({ variant }: { variant: "purple" | "pink" }) {
+  const [topLeft, bottomRight] =
+    variant === "purple"
+      ? ["/assets/programs/blob-purple-1.svg", "/assets/programs/blob-purple-2.svg"]
+      : ["/assets/programs/blob-pink-1.svg", "/assets/programs/blob-pink-3.svg"];
+  return (
+    <div className="pointer-events-none absolute inset-0 lg:hidden" aria-hidden>
+      <img src={topLeft} alt="" className="absolute -left-[12%] -top-[14%] w-[46%] rotate-[-135deg]" />
+      <img
+        src={bottomRight}
+        alt=""
+        className="absolute -bottom-[16%] -right-[14%] w-[52%] rotate-[-135deg]"
+      />
+    </div>
+  );
+}
+
 function PanelDecoration({ variant }: { variant: "purple" | "pink" }) {
   if (variant === "purple") {
     return (
-      <>
+      <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden>
         <div
           className="pointer-events-none absolute grid place-items-center"
           style={{ left: -163, top: -178, width: 331, height: 331 }}
@@ -135,12 +158,12 @@ function PanelDecoration({ variant }: { variant: "purple" | "pink" }) {
           />
           <Grain mask="/assets/programs/mask-purple-2.svg" width={394} height={400} rotate={-135} />
         </div>
-      </>
+      </div>
     );
   }
 
   return (
-    <>
+    <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden>
       <div
         className="pointer-events-none absolute flex items-center justify-center"
         style={{ left: -132, top: -155, width: 331, height: 331 }}
@@ -170,7 +193,7 @@ function PanelDecoration({ variant }: { variant: "purple" | "pink" }) {
         />
         <Grain mask="/assets/programs/mask-pink-3.svg" width={294} height={323} rotate={-110.65} />
       </div>
-    </>
+    </div>
   );
 }
 
@@ -179,7 +202,7 @@ export default function Programs() {
     <section id="program" className="relative bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule />
 
-      <div className="relative mx-auto w-full max-w-[1328px] px-6">
+      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
         <div className="p-4">
           <div className="pb-16 pt-16">
             {/* header */}
@@ -187,18 +210,18 @@ export default function Programs() {
               <SectionEyebrow tone="purple">Programs</SectionEyebrow>
 
               <div className="flex flex-col items-center gap-4">
-                <h2 className="flex flex-col text-[32px] leading-[1.15] sm:text-[40px] lg:text-[48px] lg:leading-[1.1]">
-                  <span className="font-medium tracking-[-1.44px] text-[#00063d]">
-                    From first move to
-                  </span>
+                {/* desktop tracking on 32px mobile type read far too tight —
+                   it now steps with the size */}
+                <h2 className="flex flex-col text-[32px] leading-[1.15] tracking-[-0.96px] sm:text-[40px] sm:tracking-[-1.2px] lg:text-[48px] lg:leading-[1.1] lg:tracking-[-1.44px]">
+                  <span className="font-medium text-[#00063d]">From First Move to</span>
                   <span
-                    className="bg-[linear-gradient(100.28deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.96px] text-transparent"
+                    className="bg-[linear-gradient(100.28deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic text-transparent"
                     style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
                   >
                     Grandmaster.
                   </span>
                 </h2>
-                <p className="text-[18px] leading-7 tracking-[-0.18px] text-[#4d5177]">
+                <p className="text-[16px] leading-6 tracking-[-0.16px] text-[#4d5177] sm:text-[18px] sm:leading-7 sm:tracking-[-0.18px]">
                   Two structured programs. One complete chess journey — designed for every stage of
                   your development.
                 </p>
@@ -216,15 +239,17 @@ export default function Programs() {
                 >
                   <div className="flex flex-1 flex-col gap-6 p-6 text-left sm:p-10">
                     <div className="flex flex-col items-start gap-5">
-                      <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e5e5e5] bg-white py-1.5 pl-1.5 pr-3 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
+                      {/* the badge was a flat size-7 at every width; Figma's
+                         mobile frame draws it noticeably larger */}
+                      <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e6e6e6] bg-white py-1.5 pl-1.5 pr-3 drop-shadow-[0px_48px_6.5px_rgba(0,0,0,0),0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
                         <span
-                          className="flex size-7 items-center justify-center overflow-hidden rounded-[150px] border-[0.7px] border-[#00063d] shadow-[0px_1.4px_0px_0px_#00063d]"
+                          className="flex size-9 items-center justify-center overflow-hidden rounded-[150px] border-[0.7px] border-[#00063d] shadow-[0px_1.4px_0px_0px_#00063d] sm:size-7"
                           style={{ backgroundColor: tier.badgeBg }}
                         >
-                          <img src={tier.badgeIcon} alt="" className="size-[17.5px]" />
+                          <img src={tier.badgeIcon} alt="" className="size-[22px] sm:size-[17.5px]" />
                         </span>
                         <span
-                          className="text-[12px] font-semibold leading-[1.1] tracking-[-0.36px]"
+                          className="text-[13px] font-semibold leading-[1.1] tracking-[-0.36px] sm:text-[12px]"
                           style={{ color: tier.badgeColor }}
                         >
                           {tier.badgeLabel}
@@ -257,6 +282,7 @@ export default function Programs() {
                       style={{ backgroundColor: tier.panelBg }}
                     >
                       <PanelDecoration variant={tier.variant} />
+                    <MobilePanelDecoration variant={tier.variant} />
                       {tier.stages.map((s) => (
                         <div
                           key={s.label}
@@ -285,7 +311,7 @@ export default function Programs() {
             </div>
 
             <Reveal delay={0.1}>
-              <p className="mx-auto mt-14 max-w-[1120px] text-center font-hand text-[16px] leading-[1.2] text-[#00063d]">
+              <p className="mx-auto mt-10 max-w-[330px] px-2 text-center font-hand text-[15px] leading-[1.35] text-[#00063d] sm:mt-14 sm:max-w-[1120px] sm:px-0 sm:text-[16px] sm:leading-[1.2]">
                 &ldquo;Every semester is a milestone. Every milestone brings you closer to the player
                 you aspire to be.&rdquo;
               </p>

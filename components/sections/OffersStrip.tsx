@@ -18,7 +18,7 @@ export default function OffersStrip() {
       <PageGrid chessboard={false} bottomRule />
 
       <div
-        className="relative mx-auto w-full max-w-[1328px] overflow-hidden px-6"
+        className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] overflow-hidden px-6"
         style={{
           maskImage:
             "linear-gradient(to right, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%)",
@@ -32,8 +32,8 @@ export default function OffersStrip() {
               key={i}
               className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap px-4 py-3 text-center text-[14px] leading-5 tracking-[-0.14px] text-[#00063d] ${
                 i % 2 === 0
-                  ? "border-y border-[#e5e5e5]"
-                  : "border border-[#e5e5e5] bg-[#f5f5f5]"
+                  ? "border-y border-[#e6e6e6]"
+                  : "border border-[#e6e6e6] bg-[#f5f5f5]"
               }`}
             >
               <img src={it.icon} alt="" className="h-5 w-5 object-contain" />

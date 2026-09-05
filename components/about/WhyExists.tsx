@@ -29,7 +29,7 @@ export default function WhyExists() {
     <section className="relative bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule />
 
-      <div className="relative mx-auto w-full max-w-[1328px] px-6">
+      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
         <div className="p-4">
           <Reveal className="relative flex flex-col items-center gap-14 overflow-hidden bg-[#f5f5f5] px-6 py-16 sm:px-10 sm:py-20 lg:px-16">
             {/* purple star bleeding off the bottom-right corner */}

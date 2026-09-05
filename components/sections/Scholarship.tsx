@@ -8,17 +8,15 @@ import SectionEyebrow from "../SectionEyebrow";
 
 const SHEEN_ORANGE =
   "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)";
-const SHEEN_WHITE =
-  "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#fff,#fff)";
 
 export default function Scholarship() {
   return (
     <section className="relative bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule />
 
-      <div className="relative mx-auto w-full max-w-[1328px] px-6">
+      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
         <div className="p-4">
-          <Reveal className="flex flex-col items-center gap-14 overflow-hidden bg-[#ffe0cc] md:flex-row">
+          <Reveal className="flex flex-col items-center gap-6 overflow-hidden bg-[#ffe0cc] md:flex-row md:gap-14">
             <div className="flex max-w-[768px] flex-col items-center gap-5 p-6 text-center sm:p-10 md:items-start md:p-16 md:text-left">
               <SectionEyebrow tone="purple">Scholarship</SectionEyebrow>
 
@@ -34,7 +32,7 @@ export default function Scholarship() {
                 </h2>
                 <p className="text-[16px] leading-6 tracking-[-0.16px] text-[#4d5177]">
                   We reserve seats every semester for exceptional students on our Scholarship
-                  Program. Ask our team — no child should miss chess.
+                  Program. Every child deserves a seat at the chessboard. — Founder, ChessCurve
                 </p>
               </div>
 
@@ -44,19 +42,15 @@ export default function Scholarship() {
                   className="rounded-[10px] border border-white/[0.12] px-4 py-3 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
                   style={{ backgroundImage: SHEEN_ORANGE }}
                 >
-                  Apply for scholarship
-                </a>
-                <a
-                  href="#final-cta"
-                  className="rounded-[10px] border border-[#cccdd8] px-4 py-3 text-[16px] font-semibold leading-6 text-[#00063d] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa]"
-                  style={{ backgroundImage: SHEEN_WHITE }}
-                >
-                  Check guild
+                  Apply for Scholarship
                 </a>
               </div>
             </div>
 
-            <div className="relative h-[300px] w-full flex-1 overflow-hidden md:h-[508px]">
+            {/* `flex-1` only from md, where the panel is a row. In the mobile
+               column layout flex-basis:0% overrides h-[300px] on the main axis
+               and the box collapsed to nothing, hiding the illustration. */}
+            <div className="relative h-[300px] w-full overflow-hidden md:h-[508px] md:flex-1">
               <img
                 src="/assets/scholarship/graduate-illustration.png"
                 alt="ChessCurve scholarship award"

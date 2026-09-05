@@ -1,9 +1,9 @@
 /**
  * The recurring page backdrop from Figma ("BG Pattern" + "Lines"):
  *  - a faint 80px chessboard (#ffffff / #f5f5f5)
- *  - #e5e5e5 vertical rails at the edges of the shared 1328-max content column
+ *  - #e6e6e6 vertical rails at the edges of the shared 1328-max content column
  *    (so they land on the same x on every section, at every viewport width)
- *  - optional full-bleed #e5e5e5 horizontal rules at the top / bottom
+ *  - optional full-bleed #e6e6e6 horizontal rules at the top / bottom
  *
  * Rendered as a non-interactive absolute layer behind a section's content.
  *
@@ -39,11 +39,11 @@ export default function PageGrid({
 }) {
   return (
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden>
-      {topRule && <span className="absolute inset-x-0 top-0 h-px bg-[#e5e5e5]" />}
-      {bottomRule && <span className="absolute inset-x-0 bottom-0 h-px bg-[#e5e5e5]" />}
+      {topRule && <span className="absolute inset-x-0 top-0 h-px bg-[#e6e6e6]" />}
+      {bottomRule && <span className="absolute inset-x-0 bottom-0 h-px bg-[#e6e6e6]" />}
 
       {/* shared content column — rails sit exactly on its px-6 edges at every width */}
-      <div className="absolute inset-y-0 left-1/2 w-full max-w-[1328px] -translate-x-1/2 px-6">
+      <div className="absolute inset-y-0 left-1/2 w-full max-w-[1328px] lg:w-[87.8%] -translate-x-1/2 px-6">
         <div className="relative h-full">
           {chessboard && (
             <div
@@ -57,8 +57,8 @@ export default function PageGrid({
               }}
             />
           )}
-          {rails && <span className="absolute inset-y-0 left-0 w-px bg-[#e5e5e5]" />}
-          {rails && <span className="absolute inset-y-0 right-0 w-px bg-[#e5e5e5]" />}
+          {rails && <span className="absolute inset-y-0 left-0 w-px bg-[#e6e6e6]" />}
+          {rails && <span className="absolute inset-y-0 right-0 w-px bg-[#e6e6e6]" />}
         </div>
       </div>
     </div>

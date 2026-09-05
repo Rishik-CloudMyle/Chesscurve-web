@@ -66,7 +66,7 @@ export default function Leaders() {
         style={{ backgroundImage: CHESS, backgroundSize: "160px 160px" }}
       />
 
-      <div className="relative mx-auto w-full max-w-[1328px] px-6 py-16 sm:py-20">
+      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6 py-16 sm:py-20">
         <Reveal className="mx-auto flex max-w-[680px] flex-col items-center gap-4 pb-14 text-center">
           <SectionEyebrow tone="purple">Programs</SectionEyebrow>
           <h2 className="flex flex-col text-[28px] font-medium leading-[1.15] text-white sm:text-[38px] lg:text-[44px] lg:leading-[1.1]">

@@ -29,7 +29,7 @@ const FAQS = [
   },
   {
     q: "What's included in the membership?",
-    a: "Live classes, the AI digital classroom, semester curriculum books, monthly parent-mentor meetings, and access to tournaments and the graduation pathway.",
+    a: "Live classes, the AI digital classroom, digital semester books, monthly parent-mentor meetings, and access to tournaments and the graduation pathway.",
   },
   {
     q: "Do you offer a free trial and refund?",
@@ -60,7 +60,7 @@ export default function FAQ() {
                 Need to know.
               </span>
             </h2>
-            <p className="w-[622px] max-w-full text-[18px] leading-7 tracking-[-0.18px] text-[#4d5177]">
+            <p className="w-full max-w-[622px] text-[16px] leading-6 tracking-[-0.16px] text-[#4d5177] sm:text-[18px] sm:leading-7 sm:tracking-[-0.18px]">
               Premium coaching, advanced technology, and a structured graduation system — at a
               price every family can access.
             </p>
@@ -76,11 +76,11 @@ export default function FAQ() {
             return (
               <div
                 key={f.q}
-                className="overflow-hidden rounded-[16px] border border-[#e5e5e5] bg-white"
+                className="overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white"
               >
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className={`flex w-full justify-between gap-6 px-6 py-4 text-left ${
+                  className={`flex w-full justify-between gap-3 px-4 py-4 text-left sm:gap-6 sm:px-6 ${
                     isOpen ? "items-start" : "items-center"
                   }`}
                   aria-expanded={isOpen}

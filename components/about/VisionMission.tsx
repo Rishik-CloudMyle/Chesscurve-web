@@ -34,7 +34,7 @@ export default function VisionMission() {
     <section className="relative overflow-hidden bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule />
 
-      <div className="relative mx-auto flex w-full max-w-[1328px] flex-col items-center gap-16 px-6 py-16 sm:py-20">
+      <div className="relative mx-auto flex w-full max-w-[1328px] lg:w-[87.8%] flex-col items-center gap-16 px-6 py-16 sm:py-20">
         {/* chessboard fade — confined to the same 1280px column as the rails,
            not full-bleed, so it stops exactly at the border lines */}
         <div

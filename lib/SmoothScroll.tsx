@@ -42,7 +42,25 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       }, 120);
     }
 
+    // The reserve form is desktop-only, so on phones every `#reserve` CTA would
+    // be a dead link (browsers won't scroll to a `display:none` target). Six
+    // components link there, so redirect once here instead of duplicating a
+    // breakpoint-specific href in each of them.
+    const onAnchorClick = (e: MouseEvent) => {
+      const link = (e.target as HTMLElement | null)?.closest?.('a[href$="#reserve"]');
+      if (!link) return;
+      const target = document.getElementById("reserve");
+      // offsetParent is null when the element (or an ancestor) is display:none
+      if (target && target.offsetParent !== null) return;
+      const fallback = document.getElementById("final-cta");
+      if (!fallback) return;
+      e.preventDefault();
+      lenis.scrollTo(fallback, { offset: -92, immediate: false });
+    };
+    document.addEventListener("click", onAnchorClick);
+
     return () => {
+      document.removeEventListener("click", onAnchorClick);
       if (hashTimer) clearTimeout(hashTimer);
       gsap.ticker.remove(raf);
       lenis.destroy();

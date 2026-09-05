@@ -8,13 +8,15 @@ import type { ReactNode } from "react";
  *
  * tone "pink"   → #ec1380 fill, #ce0866 border  (Struggle / pain-point sections)
  * tone "purple" → #9c33ff fill, white border    (everything else)
+ * tone "orange" → #ff6800 fill, white border    (footer "Our Promise")
  */
 
-type Tone = "pink" | "purple";
+type Tone = "pink" | "purple" | "orange";
 
 const TONE: Record<Tone, { fill: string; border: string }> = {
   pink: { fill: "#ec1380", border: "#ce0866" },
   purple: { fill: "#9c33ff", border: "#ffffff" },
+  orange: { fill: "#ff6800", border: "#ffffff" },
 };
 
 const SHADOW =

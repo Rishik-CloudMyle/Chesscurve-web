@@ -90,9 +90,9 @@ function MiniBadge({
       className={`pointer-events-none absolute flex items-center gap-1.5 rounded-[10px] border border-[#e5e6ec] bg-white px-2 py-1.5 shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] ${className}`}
     >
       <BadgeIcon icon={icon} tone={tone} size={7} />
-      <div className="text-left leading-tight">
-        <p className="text-[9px] font-semibold leading-[1.15] tracking-[-0.2px] text-[#00063d]">{title}</p>
-        {subtitle && <p className="text-[6.5px] leading-[1.2] tracking-[-0.1px] text-[#4d5177]">{subtitle}</p>}
+      <div className="min-w-0 text-left leading-tight">
+        <p className="text-[10px] font-semibold leading-[1.15] tracking-[-0.2px] text-[#00063d]">{title}</p>
+        {subtitle && <p className="text-[7.5px] leading-[1.2] tracking-[-0.1px] text-[#4d5177]">{subtitle}</p>}
       </div>
     </div>
   );
@@ -178,7 +178,7 @@ const RANKS = [1, 2, 3, 4, 5, 6, 7, 8];
 
 /* Figma "BG Pattern" (node 5539:16468): a faint 80px chessboard (1280×640,
    white + #f5f5f5 squares, anchored to its own top-left) framed by full-bleed
-   #e5e5e5 hairlines, with file letters (A–H twice) at y −21 / 642 and rank
+   #e6e6e6 hairlines, with file letters (A–H twice) at y −21 / 642 and rank
    numbers (1–8) at x −10 / 1290 in #d3d3d3. The section-level <PageGrid>
    supplies the vertical column rails. */
 function BoardBackdrop() {
@@ -190,14 +190,16 @@ function BoardBackdrop() {
         style={{
           backgroundColor: "#ffffff",
           backgroundImage: CHESS,
-          backgroundSize: "160px 160px",
+          // proportional so the squares stay under the A–H labels now that the
+          // stage width follows the (viewport-scaled) content column
+          backgroundSize: "calc(100% / 8) 160px",
           backgroundPosition: "left top",
         }}
       />
 
       {/* full-bleed horizontal rules */}
-      <span className="absolute inset-x-[-116px] top-0 h-px bg-[#e5e5e5]" />
-      <span className="absolute inset-x-[-116px] top-[640px] h-px bg-[#e5e5e5]" />
+      <span className="absolute inset-x-[-116px] top-0 h-px bg-[#e6e6e6]" />
+      <span className="absolute inset-x-[-116px] top-[640px] h-px bg-[#e6e6e6]" />
 
       {/* coordinate labels */}
       <div className="absolute inset-0 text-[15px] font-medium leading-5 tracking-[-0.15px] text-[#d3d3d3]">
@@ -210,7 +212,9 @@ function BoardBackdrop() {
               <span
                 key={i}
                 className="absolute -translate-x-1/2 text-center"
-                style={{ left: 40 + i * 80, top, width: 16 }}
+                // centre of file i, as a fraction of the 16-file board — px
+                // offsets would drift once the stage stopped being exactly 1280
+                style={{ left: `${((i + 0.5) / 16) * 100}%`, top, width: 16 }}
               >
                 {f}
               </span>
@@ -218,8 +222,8 @@ function BoardBackdrop() {
           </div>
         ))}
         {[
-          { left: -10, order: RANKS },
-          { left: 1290, order: [...RANKS].reverse() },
+          { left: "-10px", order: RANKS },
+          { left: "calc(100% + 10px)", order: [...RANKS].reverse() },
         ].map(({ left, order }) => (
           <div key={left}>
             {order.map((n, i) => (
@@ -259,11 +263,12 @@ export default function Hero() {
 
   return (
     <section id="top" className="relative flex min-h-screen flex-col overflow-hidden bg-[#fcfcfc] pb-6">
-      {/* column rails + bottom hairline, aligned with every section below */}
-      <PageGrid chessboard={false} bottomRule />
+      {/* column rails + full-bleed hairlines top & bottom (Figma: a rule
+         under the navbar and one under the whole hero section) */}
+      <PageGrid chessboard={false} topRule bottomRule />
       {/* ---------- text hero ---------- */}
-      <div className="relative mx-auto w-[92%] max-w-[1328px] px-2 sm:px-6">
-        <div className="mx-auto flex w-full max-w-[820px] flex-col items-center gap-5 px-2 py-12 text-center sm:px-10 sm:py-16">
+      <div className="relative mx-auto w-[92%] max-w-[1328px] lg:w-[87.8%] px-2 sm:px-6">
+        <div className="mx-auto flex w-full max-w-[768px] flex-col items-center gap-5 py-12 text-center sm:py-16">
           <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e6e6e6] bg-white py-1.5 pl-1.5 pr-4 drop-shadow-[0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
             <span
               className="inline-flex items-center rounded-[120px] border border-white/[0.12] px-1.5 py-0.5 text-[14px] font-medium leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#ec1782] sm:text-[15px]"
@@ -275,14 +280,28 @@ export default function Hero() {
           </span>
 
           <div className="flex w-full flex-col items-center gap-4">
-            <h1 className="text-[64px] font-medium leading-[70px] tracking-[-1.92px] text-[#0b0b0b]">
+            {/* Figma's mobile frame renders this at 40px/46px over three lines
+               (measured 1:1 on node 5538:12284) — its metadata reports the
+               desktop 64px because the mobile frame is a component instance. */}
+            <h1 className="text-[40px] font-medium leading-[46px] tracking-[-1.2px] text-[#0b0b0b] sm:text-[48px] sm:leading-[54px] sm:tracking-[-1.44px] lg:text-[64px] lg:leading-[70px] lg:tracking-[-1.92px]">
               <span className="lg:whitespace-nowrap">
                 Be Among the{" "}
-                <img
-                  src="/assets/hero/badge-1st.png"
-                  alt="1st"
-                  className="anim-hero-badge inline-block h-[0.92em] w-auto align-middle drop-shadow-[0px_11px_11px_rgba(0,0,0,0.09)]"
-                />{" "}
+                {/* Figma sizes this badge 57px on mobile / 97px on desktop
+                   (node 5538:8395), independent of the headline size, so it
+                   can't come from an `em`. Figma also positions it absolutely,
+                   so the fixed-height slot keeps it from growing the line box
+                   while the art overhangs. */}
+                <span className="relative inline-block h-[46px] w-[57px] align-middle sm:h-[54px] lg:h-[70px] lg:w-[97px]">
+                  <img
+                    src="/assets/hero/badge-1st.png"
+                    alt="1st"
+                    className="anim-hero-badge absolute left-0 top-1/2 -mt-[28.5px] size-[57px] max-w-none lg:-mt-[48.5px] lg:size-[97px]"
+                    style={{
+                      filter:
+                        "drop-shadow(0px 24px 14px rgba(0,0,0,0.05)) drop-shadow(0px 11px 11px rgba(0,0,0,0.09)) drop-shadow(0px 3px 6px rgba(0,0,0,0.1))",
+                    }}
+                  />
+                </span>{" "}
                 to Join
               </span>{" "}
               <span
@@ -301,14 +320,14 @@ export default function Hero() {
           <div className="flex w-full max-w-[360px] flex-col items-stretch justify-center gap-3 pb-2 pt-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
             <a
               href="#reserve"
-              className="rounded-[10px] border border-white/[0.12] px-4 py-2 text-center text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff] transition-transform hover:scale-[1.02] active:scale-[0.99] sm:py-2.5"
+              className="rounded-[10px] border border-white/[0.12] px-4 py-2 text-center text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff] transition-transform hover:scale-[1.02] active:scale-[0.99]"
               style={{ backgroundImage: "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)" }}
             >
               Reserve my place
             </a>
             <a
               href="#programs"
-              className="rounded-[10px] border border-[#d3d3d3] bg-white px-4 py-2 text-center text-[16px] font-semibold leading-6 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa] sm:py-2.5"
+              className="rounded-[10px] border border-[#d3d3d3] bg-white px-4 py-2 text-center text-[16px] font-semibold leading-6 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa]"
             >
               Explore graduation
             </a>
@@ -321,7 +340,10 @@ export default function Hero() {
       </div>
 
       {/* ---------- chessboard stage (desktop) ---------- */}
-      <div className="relative mx-auto hidden h-[640px] w-[1280px] lg:block">
+      {/* Stage width tracks the content column (87.8% less the 2×24px inset),
+         capped at Figma's 1280, so the board lines up with the page rails at
+         every width instead of overhanging them below 1512. */}
+      <div className="relative mx-auto hidden h-[640px] w-[calc(87.8%-48px)] max-w-[1280px] lg:block">
         <BoardBackdrop />
 
         <div className="relative h-[640px] overflow-hidden">
@@ -389,7 +411,7 @@ export default function Hero() {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="absolute right-[18px] top-[20px] rounded-[10px] border border-[#ff8633] bg-white px-4 py-3 text-[16px] font-semibold leading-6 text-[#00063d] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa]"
+            className="absolute right-[26px] top-[68px] rounded-[10px] border border-[#ff8633] bg-white px-4 py-2 text-[16px] font-semibold leading-6 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa]"
           >
             Know More
           </button>
@@ -404,12 +426,12 @@ export default function Hero() {
               {c.badges.map((b, bi) => (
                 <div
                   key={b.title}
-                  className={`flex gap-4 rounded-[16px] border border-[#e5e6ec] bg-white p-5 shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] ${bi === 0 ? "ml-[69px] w-[235px] items-start" : "w-[332px] items-center"}`}
+                  className={`flex gap-4 rounded-[16px] border border-[#d3d3d3] bg-white p-5 shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] ${bi === 0 ? "ml-[69px] w-[235px] items-start" : "w-[332px] items-center"}`}
                 >
                   <BadgeIcon icon={b.icon} tone={b.tone} />
                   <div className="text-left">
-                    <p className="text-[20px] font-semibold leading-[1.1] tracking-[-0.6px] text-[#00063d]">{b.title}</p>
-                    {b.subtitle && <p className="mt-1 text-[12px] tracking-[-0.36px] text-[#4d5177]">{b.subtitle}</p>}
+                    <p className="text-[20px] font-medium leading-[1.1] tracking-[-0.6px] text-[#1a1a1a]">{b.title}</p>
+                    {b.subtitle && <p className="mt-1 text-[12px] tracking-[-0.36px] text-[#404040]">{b.subtitle}</p>}
                   </div>
                 </div>
               ))}
@@ -442,13 +464,13 @@ export default function Hero() {
             >
               <span className="relative block">
                 <span
-                  className="absolute bottom-full left-0 mb-px inline-flex h-7 items-center whitespace-nowrap rounded-t-[12px] border border-white/[0.12] px-2 text-[12px] font-semibold leading-4 tracking-[-0.36px] text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_2px_#00063d]"
+                  className="absolute bottom-full left-0 mb-px inline-flex h-7 items-center whitespace-nowrap rounded-t-[12px] border border-white/[0.12] px-2 text-[12px] font-medium uppercase leading-3 tracking-[0.48px] text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_2px_#00063d]"
                   style={{ backgroundImage: `linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,${c.tagPill},${c.tagPill})` }}
                 >
                   {c.roleLabel}
                 </span>
                 <span
-                  className="block whitespace-nowrap rounded-bl-[16px] rounded-br-[16px] rounded-tr-[16px] border-2 border-[#00063d] py-5 pl-6 pr-8 text-[20px] font-semibold leading-[1.1] tracking-[-0.6px] text-white transition-transform hover:scale-[1.03]"
+                  className="block whitespace-nowrap rounded-bl-[16px] rounded-br-[16px] rounded-tr-[16px] border-2 border-[#00063d] py-5 pl-6 pr-8 text-[20px] font-medium leading-[1.1] tracking-[-0.6px] text-white transition-transform hover:scale-[1.03]"
                   style={{ backgroundColor: c.tagBox }}
                 >
                   {c.name}
@@ -461,54 +483,70 @@ export default function Hero() {
 
       {/* ---------- stage (< lg): green disc + founder + name tag ----------
           Mobile shows only the founder (Abhijeet) — no crossfade cycling. */}
-      <div className="relative z-10 mx-auto mt-6 flex w-full max-w-[340px] flex-col items-center px-6 pb-4 lg:hidden">
+      <div className="relative z-10 mx-auto mt-6 flex w-[92%] max-w-[400px] flex-col items-center px-2 pb-4 lg:hidden">
         {/* checker pattern + hairline — scoped to the stage's own box, not
-           the whole section (Figma's "BG Pattern" only sits behind the image) */}
+           the whole section (Figma's "BG Pattern" only sits behind the image).
+           The white base is what makes the #f5f5f5 squares readable; without it
+           they sat on the section's #fcfcfc at ~1.5% contrast, i.e. invisible. */}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10"
-          style={{ backgroundImage: CHESS, backgroundSize: "160px 160px", backgroundPosition: "left top" }}
+          style={{
+            backgroundColor: "#ffffff",
+            backgroundImage: CHESS,
+            backgroundSize: "80px 80px",
+            backgroundPosition: "left top",
+          }}
         />
-        <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-[#e5e5e5]" />
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-[#e6e6e6]" />
 
-        <div className="relative w-full pb-14">
-          {/* green disc, centred behind the torso */}
+        {/* Figma's mobile stage (node 5538:12302) is a 358 × 366 box; every
+           offset below is that node's own geometry expressed as a percentage,
+           so the composition holds at any phone width. */}
+        <div className="relative aspect-[358/366] w-full overflow-hidden">
+          {/* green disc — 346px at (6,134) of 358×366, with the same grain
+             overlay the desktop disc has (it was missing here) */}
           <div
-            className="absolute left-1/2 top-[16%] aspect-square w-[104%] -translate-x-1/2 rounded-full"
+            className="absolute left-[1.7%] top-[36.6%] aspect-square w-[96.6%] overflow-hidden rounded-full"
             style={{ backgroundColor: COACHES[0].blob }}
-          />
-          {/* starburst + credential chips — present in Figma's mobile stage
-             but previously missing from the Next build entirely */}
-          <img
-            src="/assets/hero/starburst.svg"
-            alt=""
-            aria-hidden
-            className="pointer-events-none absolute left-[1%] top-[35%] w-[22%]"
-          />
-          <MiniBadge
-            icon="medal"
-            tone="orange"
-            title="World Junior Champion"
-            className="left-0 top-[3%] w-[38%]"
-          />
-          <MiniBadge
-            icon="trophy"
-            tone="blue"
-            title="Arjuna Award"
-            subtitle="India's 2nd Highest Sporting Honour"
-            className="left-[62%] top-[21%] w-[34%]"
-          />
+          >
+            <div
+              aria-hidden
+              className="absolute inset-0 opacity-50 mix-blend-overlay"
+              style={{ backgroundImage: `url("${BLOB_GRAIN}")`, backgroundSize: "180px 180px" }}
+            />
+          </div>
           <Image
             src={COACHES[0].photo}
             alt={COACHES[0].photoAlt}
             width={924}
             height={1386}
             priority
-            className="relative z-10 mx-auto block w-[88%] object-contain object-bottom"
+            className="absolute left-[13.6%] top-[6%] z-10 block h-auto w-[70.4%] object-contain object-bottom"
             style={{
               filter:
                 "drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 18px 22px rgba(0,0,0,0.18))",
             }}
+          />
+          {/* starburst + credential chips sit above the photo, per Figma */}
+          <img
+            src="/assets/hero/starburst.svg"
+            alt=""
+            aria-hidden
+            className="pointer-events-none absolute left-[2%] top-[36.6%] z-20 w-[25.7%]"
+          />
+          <MiniBadge
+            icon="trophy"
+            tone="blue"
+            title="Arjuna Award"
+            subtitle="India's 2nd Highest Sporting Honour"
+            className="left-0 top-[4.4%] z-30 w-[36.6%]"
+          />
+          <MiniBadge
+            icon="medal"
+            tone="orange"
+            title="World Junior Champion"
+            className="left-[68.7%] top-[23.5%] z-30 w-[29.6%]"
           />
           {/* name tag — centred pill straddling the photo's base */}
           <button
@@ -518,7 +556,9 @@ export default function Hero() {
               setModalOpen(true);
             }}
             aria-label={`View ${COACHES[0].name}'s profile`}
-            className="absolute bottom-0 left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-[14px] border-2 border-[#00063d] px-4 py-2.5 text-[14px] font-semibold text-white shadow-[0px_4px_10px_rgba(14,18,27,0.28)] transition-transform hover:scale-[1.03] active:scale-[0.98]"
+            // Figma places it at y=306 of the 366-tall box, overlapping the
+            // photo's lower third; border/radius match node 5538:12309.
+            className="absolute left-1/2 top-[83.6%] z-30 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-[12px] border-2 border-[#1a1a1a] px-4 py-3 text-[14px] font-medium text-white shadow-[0px_4px_10px_rgba(14,18,27,0.28)] transition-transform hover:scale-[1.03] active:scale-[0.98]"
             style={{ backgroundColor: COACHES[0].tagBox }}
           >
             GM {COACHES[0].name}

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
+import ChessBoardBand from "../ChessBoardBand";
 import SectionEyebrow from "../SectionEyebrow";
 
 /* Figma "Pricing section" redesign (nodes 5416:1841 / 5416:2148 / 5416:2699 /
@@ -13,9 +14,11 @@ import SectionEyebrow from "../SectionEyebrow";
    Individual with the semester's 60%-off pricing. */
 
 function GridBackdrop() {
-  // faint chessboard + rails, spanning the whole section so the rails connect to
-  // the SectionSpacer rails above and below (no A–H / 1–8 coordinate labels).
-  return <PageGrid chessboard bottomRule />;
+  // Rails only, spanning the whole section so they connect to the SectionSpacer
+  // rails above and below. Figma's "Pricing section" (5538:9695) has no BG
+  // Pattern child, and PageGrid's chessboard also paints an opaque white plane
+  // over the #fcfcfc page fill — so it's off here.
+  return <PageGrid chessboard={false} bottomRule />;
 }
 
 type Variant = "blue" | "pink" | "purple" | "orange";
@@ -254,11 +257,45 @@ export default function PricingPlans() {
   const [active, setActive] = useState(0);
   const tab = TABS[active];
 
+  // Sliding fill behind the active tab, same measured approach as the AI
+  // classroom bar — `background-image` isn't transitionable, so the fill lives
+  // on one moving element rather than on each button.
+  const tabBarRef = useRef<HTMLDivElement>(null);
+  const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [pill, setPill] = useState<{ left: number; width: number; height: number } | null>(null);
+
+  const measurePill = useCallback(() => {
+    const btn = btnRefs.current[active];
+    if (!btn) return;
+    setPill({ left: btn.offsetLeft, width: btn.offsetWidth, height: btn.offsetHeight });
+  }, [active]);
+
+  useLayoutEffect(measurePill, [measurePill]);
+
+  useEffect(() => {
+    const onResize = () => measurePill();
+    window.addEventListener("resize", onResize);
+    // webfonts land after first paint and change the button widths
+    document.fonts?.ready.then(onResize).catch(() => {});
+    return () => window.removeEventListener("resize", onResize);
+  }, [measurePill]);
+
+  // keep the active tab in view when the row scrolls horizontally on mobile
+  useEffect(() => {
+    const bar = tabBarRef.current;
+    const btn = btnRefs.current[active];
+    if (!bar || !btn || bar.scrollWidth <= bar.clientWidth) return;
+    bar.scrollTo({
+      left: Math.max(0, btn.offsetLeft - (bar.clientWidth - btn.offsetWidth) / 2),
+      behavior: "smooth",
+    });
+  }, [active]);
+
   return (
     <section id="pricing" className="relative overflow-hidden bg-[#fcfcfc] py-12 sm:py-16 lg:py-20">
       <GridBackdrop />
 
-      <div className="relative mx-auto flex w-full max-w-[1328px] flex-col items-center px-6 text-center">
+      <div className="relative mx-auto flex w-full max-w-[1328px] lg:w-[87.8%] flex-col items-center px-6 text-center">
         <Reveal className="flex max-w-[600px] flex-col items-center gap-5 px-2 pt-8 sm:px-10">
           <SectionEyebrow tone="purple">ChessCurve Launch Offer</SectionEyebrow>
           <div className="flex flex-col items-center gap-4">
@@ -285,27 +322,43 @@ export default function PricingPlans() {
           </div>
         </Reveal>
 
-        <Reveal className="relative mt-14 flex w-full flex-col items-center gap-8">
+        {/* Figma puts the chessboard on the lower container only (node 5538:9711)
+           — the header above it sits on the plain page fill. */}
+        <div className="relative mt-14 w-full">
+          <ChessBoardBand />
+          <Reveal className="relative flex w-full flex-col items-center gap-8 py-14">
           {/* tab switcher */}
-          <div className="relative inline-flex flex-wrap items-center justify-center gap-1 rounded-[120px] border border-[#e6e6e6] bg-white p-1 drop-shadow-[0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
+          {/* one scrolling row on mobile — wrapping turned the pill capsule
+             into a two-row lozenge that ran past the column */}
+          <div
+            ref={tabBarRef}
+            className="no-scrollbar relative flex max-w-full items-center gap-1 overflow-x-auto rounded-[120px] border border-[#e6e6e6] bg-white p-1 drop-shadow-[0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)] sm:justify-center sm:overflow-visible"
+          >
+            {pill && (
+              <span
+                aria-hidden
+                className="pointer-events-none absolute top-1 rounded-[120px] border border-white/[0.12] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff] transition-[transform,width] duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)",
+                  width: pill.width,
+                  height: pill.height,
+                  left: 0,
+                  transform: `translate3d(${pill.left}px, 0, 0)`,
+                }}
+              />
+            )}
             {TABS.map((t, i) => (
               <button
                 key={t.key}
+                ref={(el) => {
+                  btnRefs.current[i] = el;
+                }}
                 type="button"
                 onClick={() => setActive(i)}
-                className={`whitespace-nowrap px-3 py-1.5 text-[14px] font-medium leading-5 transition-colors ${
-                  i === active
-                    ? "rounded-[120px] border border-white/[0.12] text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff]"
-                    : "rounded-[10px] text-[#535353] hover:text-[#0b0b0b]"
+                className={`relative z-10 shrink-0 whitespace-nowrap rounded-[120px] px-3 py-1.5 text-[14px] font-medium leading-5 transition-colors ${
+                  i === active ? "text-white" : "text-[#535353] hover:text-[#0b0b0b]"
                 }`}
-                style={
-                  i === active
-                    ? {
-                        backgroundImage:
-                          "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)",
-                      }
-                    : undefined
-                }
               >
                 {t.label}
               </button>
@@ -340,10 +393,11 @@ export default function PricingPlans() {
             ))}
           </div>
 
-          <p className="max-w-[480px] text-[18px] font-semibold leading-7 tracking-[-0.18px] text-[#0b0b0b]">
-            * No Extra Charges
-          </p>
-        </Reveal>
+            <p className="max-w-[480px] text-[18px] font-semibold leading-7 tracking-[-0.18px] text-[#0b0b0b]">
+              * No Extra Charges
+            </p>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

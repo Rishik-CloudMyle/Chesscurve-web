@@ -62,26 +62,29 @@ export default function ReserveForm() {
   const [sent, setSent] = useState(false);
 
   return (
-    <section id="reserve" className="relative bg-[#fcfcfc]">
+    // Desktop-only per the Figma note ("not required for Mobile version").
+    // The id stays on the section so an anchor still resolves at lg; the CTAs
+    // that point here fall back to #final-cta on small screens.
+    <section id="reserve" className="relative hidden bg-[#fcfcfc] lg:block">
       <PageGrid chessboard={false} bottomRule />
 
-      <div className="relative mx-auto w-full max-w-[1328px] px-6">
+      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
         <div className="p-4">
           <Reveal className="flex flex-col items-center gap-12 bg-[#f5f5f5] p-6 sm:gap-14 sm:p-10 lg:p-16">
             {/* header */}
             <div className="flex max-w-[768px] flex-col items-center gap-5 px-2 text-center sm:px-10">
               <SectionEyebrow tone="purple">Pre-registration</SectionEyebrow>
-              <h2 className="text-[30px] font-medium leading-[1.15] tracking-[-1.2px] text-[#00063d] sm:text-[40px] lg:text-[48px] lg:leading-[54px] lg:tracking-[-1.44px]">
+              <h2 className="text-[30px] font-medium leading-[1.15] tracking-[-1.2px] text-[#0b0b0b] sm:text-[40px] lg:text-[48px] lg:leading-[54px] lg:tracking-[-1.44px]">
                 Reserve your{" "}
                 <span
                   className="bg-[linear-gradient(153deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic text-transparent"
                   style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
                 >
-                  child&apos;s place
+                  place
                 </span>
               </h2>
               <p className="max-w-[460px] text-[16px] leading-7 tracking-[-0.18px] text-[#535353] sm:text-[18px]">
-                Takes about a minute. Our mentors use these details to prepare your child&apos;s early
+                Takes about a minute. Our mentors use these details to prepare your early
                 evaluation.
               </p>
             </div>

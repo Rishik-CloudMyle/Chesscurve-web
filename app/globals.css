@@ -167,6 +167,27 @@ html {
   overflow-x: clip;
 }
 
+/* Tailwind v4 dropped preflight's `button, [role="button"] { cursor: pointer }`,
+   so every <button> in the app was rendering with the arrow cursor and gave no
+   click affordance. Restore it once here rather than per-component. Anchors are
+   already covered by the UA stylesheet. */
+button:not(:disabled),
+[role="button"]:not(:disabled),
+select:not(:disabled),
+summary {
+  cursor: pointer;
+}
+
+/* horizontally-scrollable tab rows (AI classroom, pricing) — the row is the
+   affordance, so the bar itself shouldn't show one */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Anchor jumps (navbar links) land below the sticky header. When Lenis is
    running it applies the −92px offset itself, so the CSS margin would stack —
    keep it only for the reduced-motion / no-JS path where Lenis is disabled. */
@@ -270,7 +291,13 @@ h2 em {
   66% { transform: rotate(-14deg) rotateY(180deg); }
   80% { transform: rotate(-14deg) rotateY(360deg); }
 }
-.anim-emoji-flip { animation: emoji-flip 3.6s ease-in-out infinite; }
+/* perspective is required for the rotateY to read as a turn rather than a flat
+   horizontal squash through zero width */
+.anim-emoji-flip {
+  animation: emoji-flip 3.6s ease-in-out infinite;
+  transform-style: preserve-3d;
+  perspective: 600px;
+}
 
 /* Why Pre-Register — the mascot + gift box flies and bounces */
 @keyframes prereg-float {

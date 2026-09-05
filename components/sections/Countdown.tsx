@@ -33,22 +33,24 @@ const UNITS: Omit<UnitStyle, "num">[] = [
   { label: "Seconds", tint: "#fef1f9", ring: "#ffcbec", grad: "#ec1380" },
 ];
 
+/* base: flex-1 so four cards share the row (Figma mobile is 4 × 83.5px with an
+   8px gap); fixed widths from sm up as before */
 function Card({ unit, value }: { unit: Omit<UnitStyle, "num">; value: string }) {
   return (
-    <div className="flex w-[150px] shrink-0 flex-col rounded-[24px] border border-[#e6e6e6] bg-white p-1 shadow-[0px_18px_18px_rgba(0,0,0,0.04),0px_5px_10px_rgba(0,0,0,0.05)] lg:w-[230px]">
+    <div className="flex min-w-0 flex-1 flex-col rounded-[16px] border border-[#e6e6e6] bg-white p-1 shadow-[0px_18px_18px_rgba(0,0,0,0.04),0px_5px_10px_rgba(0,0,0,0.05)] sm:w-[164px] sm:flex-none sm:shrink-0 sm:rounded-[24px] lg:w-[230px]">
       {/* colored flip panel */}
       <div
-        className="relative flex h-[88px] items-center justify-center overflow-hidden rounded-[20px] border drop-shadow-[0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)] lg:h-[107px]"
+        className="relative flex h-[68px] items-center justify-center overflow-hidden rounded-[12px] border drop-shadow-[0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)] sm:h-[96px] sm:rounded-[20px] lg:h-[107px]"
         style={{ backgroundColor: unit.tint, borderColor: unit.ring }}
       >
         {/* bottom-half sheen */}
         <span
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 rounded-b-[20px]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 rounded-b-[12px] sm:rounded-b-[20px]"
           style={{ backgroundImage: `linear-gradient(to bottom, #ffffff00, ${unit.ring}b3)` }}
         />
         <span
-          className="relative font-medium tabular-nums tracking-[-1.2px] lg:tracking-[-1.92px]"
-          style={{ color: unit.grad, fontSize: "clamp(44px, 4.4vw, 64px)", lineHeight: "70px" }}
+          className="relative text-[30px] font-medium leading-[44px] tabular-nums tracking-[-0.9px] sm:text-[52px] sm:leading-[70px] sm:tracking-[-1.56px] lg:text-[64px] lg:tracking-[-1.92px]"
+          style={{ color: unit.grad }}
         >
           {value}
         </span>
@@ -63,7 +65,9 @@ function Card({ unit, value }: { unit: Omit<UnitStyle, "num">; value: string }) 
           style={{ borderColor: unit.ring }}
         />
       </div>
-      <p className="px-2 py-3 text-center text-[15px] font-medium text-[#0b0b0b] lg:text-[16px]">{unit.label}</p>
+      <p className="px-1 py-2 text-center text-[12px] font-medium text-[#0b0b0b] sm:px-2 sm:py-3 sm:text-[15px] lg:text-[16px]">
+        {unit.label}
+      </p>
     </div>
   );
 }
@@ -83,7 +87,7 @@ export default function Countdown() {
     <section className="relative flex min-h-screen items-center bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule />
 
-      <div className="relative mx-auto w-full max-w-[1328px] px-6">
+      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
         <Reveal className="flex flex-col items-center gap-12 py-16 text-center sm:gap-14">
           <div className="flex max-w-[768px] flex-col items-center gap-5">
             <SectionEyebrow tone="purple">Pre-Registration</SectionEyebrow>
@@ -92,17 +96,29 @@ export default function Countdown() {
               First 300 Members
               <br />
               Price
-              <img
-                src="/assets/countdown/emoji-lock.png"
-                alt="locked"
-                className="anim-emoji-lock mx-1.5 inline-block h-[0.82em] w-auto align-middle drop-shadow-[0px_5px_5px_rgba(0,0,0,0.09)]"
-              />
+              {/* Figma (nodes 5538:8882 / 8883) draws these at 62px and 64px
+                 against a 48px headline — 1.29em / 1.33em. They're absolutely
+                 positioned there, so the fixed-height slot keeps them from
+                 stretching the line box while the icon overhangs it. The mobile
+                 headline is smaller, so the ratio is raised to hold the icons
+                 at roughly the same optical size Figma mobile shows. */}
+              <span className="relative mx-1.5 inline-block h-[1em] w-[1.6em] align-middle sm:w-[1.29em]">
+                <img
+                  src="/assets/countdown/emoji-lock.png"
+                  alt="locked"
+                  className="anim-emoji-lock absolute left-0 top-1/2 -mt-[0.8em] size-[1.6em] max-w-none sm:-mt-[0.645em] sm:size-[1.29em]"
+                  style={{ filter: "drop-shadow(0px 5px 5px rgba(0,0,0,0.09))" }}
+                />
+              </span>
               for
-              <img
-                src="/assets/countdown/emoji-12.png"
-                alt="12"
-                className="anim-emoji-flip mx-1.5 inline-block h-[0.82em] w-auto align-middle drop-shadow-[0px_5px_5px_rgba(0,0,0,0.09)]"
-              />
+              <span className="relative mx-1.5 inline-block h-[1em] w-[1.65em] align-middle sm:w-[1.33em]">
+                <img
+                  src="/assets/countdown/emoji-12.png"
+                  alt="12"
+                  className="anim-emoji-flip absolute left-0 top-1/2 -mt-[0.825em] size-[1.65em] max-w-none sm:-mt-[0.665em] sm:size-[1.33em]"
+                  style={{ filter: "drop-shadow(0px 5px 5px rgba(0,0,0,0.09))" }}
+                />
+              </span>
               Months
             </h2>
           </div>
@@ -112,12 +128,14 @@ export default function Countdown() {
               TIME REMAINING
             </p>
 
-            <div className="flex flex-wrap items-start justify-center gap-x-3 gap-y-5 lg:gap-x-6">
+            {/* One row of four at every width. Figma mobile drops the ":"
+               separators entirely and lets the cards share the 358px row. */}
+            <div className="flex w-full items-start justify-center gap-2 sm:w-auto sm:flex-wrap sm:gap-x-3 sm:gap-y-5 lg:gap-x-6">
               {UNITS.map((u, i) => (
-                <div key={u.label} className="flex items-start">
+                <div key={u.label} className="flex min-w-0 flex-1 items-start sm:flex-none">
                   <Card unit={u} value={values[i]} />
                   {i < UNITS.length - 1 && (
-                    <span className="flex h-[100px] w-5 items-center justify-center text-[44px] font-medium leading-[70px] text-[#a3a3a3] lg:h-[112px] lg:text-[64px]">
+                    <span className="hidden h-[108px] w-5 items-center justify-center text-[52px] font-medium leading-[70px] text-[#a3a3a3] sm:flex lg:h-[112px] lg:text-[64px]">
                       :
                     </span>
                   )}
@@ -126,7 +144,7 @@ export default function Countdown() {
             </div>
           </div>
 
-          <p className="text-[13px] font-medium text-[#404040]/70 sm:text-[14px]">
+          <p className="max-w-[300px] text-[13px] font-medium text-[#404040]/70 sm:max-w-none sm:text-[14px]">
             Limited Founding Slots • Free to Pre-Register • No Payment Required
           </p>
         </Reveal>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
 import SectionEyebrow from "../SectionEyebrow";
@@ -67,18 +68,66 @@ function PodiumPiece({
 
 export default function AIClassroom() {
   const [active, setActive] = useState(0);
+  const [reduced, setReduced] = useState(false);
+
+  // the pill slides to sit behind the active tab; `background-image` isn't
+  // transitionable, so the fill lives on one moving element instead of on
+  // each button. Offsets are measured against the bar, which stays the scroll
+  // container on mobile, so the pill tracks correctly when the row scrolls.
+  const tabBarRef = useRef<HTMLDivElement>(null);
+  const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [pill, setPill] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
+
+  const measurePill = useCallback(() => {
+    const btn = btnRefs.current[active];
+    if (!btn) return;
+    setPill({ left: btn.offsetLeft, top: btn.offsetTop, width: btn.offsetWidth, height: btn.offsetHeight });
+  }, [active]);
+
+  useLayoutEffect(measurePill, [measurePill]);
+
+  useEffect(() => {
+    const onResize = () => measurePill();
+    window.addEventListener("resize", onResize);
+    // webfonts land after first paint and change the button widths
+    document.fonts?.ready.then(onResize).catch(() => {});
+    return () => window.removeEventListener("resize", onResize);
+  }, [measurePill]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  // On mobile the bar scrolls horizontally, so the 3s auto-advance would walk
+  // the active tab out of view. Scroll the bar itself rather than calling
+  // scrollIntoView on the button, which would also jump the page vertically.
+  useEffect(() => {
+    const bar = tabBarRef.current;
+    const btn = btnRefs.current[active];
+    if (!bar || !btn || bar.scrollWidth <= bar.clientWidth) return;
+    bar.scrollTo({
+      left: Math.max(0, btn.offsetLeft - (bar.clientWidth - btn.offsetWidth) / 2),
+      behavior: reduced ? "auto" : "smooth",
+    });
+  }, [active, reduced]);
 
   // auto-advance the tab every 3s; a manual click re-seeds the same 3s window.
+  // Held still for anyone who asked for reduced motion.
   useEffect(() => {
+    if (reduced) return;
     const id = setInterval(() => setActive((a) => (a + 1) % TABS.length), AUTO_MS);
     return () => clearInterval(id);
-  }, [active]);
+  }, [active, reduced]);
 
   return (
     <section id="ai-classroom" className="relative overflow-hidden bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule />
 
-      <div className="relative mx-auto w-full max-w-[1328px] px-6">
+      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
         <div className="flex flex-col items-center gap-14 pt-12 sm:pt-16">
           {/* header */}
           <Reveal className="flex w-full max-w-[600px] flex-col items-center gap-5 px-2 text-center sm:px-10">
@@ -86,12 +135,12 @@ export default function AIClassroom() {
 
             <div className="flex flex-col items-center gap-4">
               <h2 className="flex flex-col text-[30px] leading-[1.15] sm:text-[40px] lg:text-[48px] lg:leading-[54px]">
-                <span className="font-medium tracking-[-1.44px] text-[#0b0b0b]">The most advanced</span>
+                <span className="font-medium tracking-[-1.44px] text-[#0b0b0b]">The Most Advanced</span>
                 <span
                   className="bg-[linear-gradient(134deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic tracking-[-1.44px] text-transparent"
                   style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
                 >
-                  AI digital chess classroom.
+                  AI Digital Chess Classroom.
                 </span>
               </h2>
               <p className="max-w-[480px] text-[18px] leading-7 tracking-[-0.18px] text-[#535353]">
@@ -103,19 +152,38 @@ export default function AIClassroom() {
 
           {/* tabs + mockup */}
           <Reveal delay={0.1} className="flex w-full flex-col items-center gap-5">
-            <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-[120px] border border-[#e6e6e6] bg-white p-1 drop-shadow-[0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
+            <div
+              ref={tabBarRef}
+              className="no-scrollbar relative flex max-w-full items-center gap-2 overflow-x-auto rounded-[120px] border border-[#e6e6e6] bg-white p-1 drop-shadow-[0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)] sm:justify-center sm:overflow-visible"
+            >
+              {/* the sliding fill, behind the labels */}
+              {pill && (
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute rounded-[120px] border border-white/[0.12] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff]"
+                  style={{
+                    backgroundImage: SHEEN,
+                    width: pill.width,
+                    height: pill.height,
+                    transform: `translate3d(${pill.left}px, ${pill.top}px, 0)`,
+                    left: 0,
+                    top: 0,
+                    transition: reduced ? "none" : "transform 450ms cubic-bezier(0.22,1,0.36,1), width 450ms cubic-bezier(0.22,1,0.36,1)",
+                  }}
+                />
+              )}
               {TABS.map((tab, i) => (
                 <button
                   key={tab.label}
+                  ref={(el) => {
+                    btnRefs.current[i] = el;
+                  }}
                   type="button"
                   onClick={() => setActive(i)}
                   aria-pressed={i === active}
-                  className={`whitespace-nowrap px-3 py-1.5 text-[14px] font-medium leading-5 transition-colors ${
-                    i === active
-                      ? "rounded-[120px] border border-white/[0.12] text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff]"
-                      : "rounded-[10px] text-[#535353] hover:text-[#0b0b0b]"
+                  className={`relative z-10 shrink-0 whitespace-nowrap rounded-[120px] px-3 py-1.5 text-[14px] font-medium leading-5 transition-colors ${
+                    i === active ? "text-white" : "text-[#535353] hover:text-[#0b0b0b]"
                   }`}
-                  style={i === active ? { backgroundImage: SHEEN } : undefined}
                 >
                   {tab.label}
                 </button>
@@ -124,27 +192,28 @@ export default function AIClassroom() {
 
             {/* 1280 × 560 stage */}
             <div className="relative w-full overflow-hidden sm:aspect-[1280/560]">
-              {/* blobs + starburst */}
+              {/* Blobs + starburst. These were `hidden sm:block`, which is why
+                 mobile looked bare — Figma's mobile frame does show the two
+                 blobs peeking above the mockup. Positions are Tailwind classes
+                 (not inline styles) so they can differ per breakpoint; the
+                 mobile ones stay positive so `overflow-hidden` can't clip them. */}
               <img
                 src="/assets/ai-classroom/deco/blob-left.svg"
                 alt=""
                 aria-hidden
-                className="pointer-events-none absolute hidden -rotate-[18.7deg] sm:block"
-                style={{ left: "5%", top: "-4.5%", width: "22.4%" }}
+                className="pointer-events-none absolute left-[2%] top-0 w-[26%] -rotate-[18.7deg] sm:left-[5%] sm:-top-[4.5%] sm:w-[22.4%]"
               />
               <img
                 src="/assets/ai-classroom/deco/blob-right.svg"
                 alt=""
                 aria-hidden
-                className="pointer-events-none absolute hidden sm:block"
-                style={{ left: "74.1%", top: "18.75%", width: "18%" }}
+                className="pointer-events-none absolute left-[72%] top-[1%] w-[24%] sm:left-[74.1%] sm:top-[18.75%] sm:w-[18%]"
               />
               <img
                 src="/assets/ai-classroom/deco/star-small.svg"
                 alt=""
                 aria-hidden
-                className="pointer-events-none absolute hidden sm:block"
-                style={{ left: "12.6%", top: "50%", width: "4.9%" }}
+                className="pointer-events-none absolute hidden sm:block sm:left-[12.6%] sm:top-[50%] sm:w-[4.9%]"
               />
 
               {/* podium chess pieces — staggered row, back piece tallest (Figma) */}
@@ -158,7 +227,10 @@ export default function AIClassroom() {
               </div>
 
               {/* browser-framed mockup */}
-              <div className="relative mx-auto mt-6 flex w-full max-w-[888px] flex-col overflow-hidden rounded-[12px] border border-[#e6e6e6] bg-white shadow-[0px_24px_48px_-16px_rgba(0,0,0,0.18)] sm:absolute sm:left-[15.3%] sm:top-[24px] sm:mx-0 sm:mt-0 sm:w-[69.4%]">
+              {/* 15.3% / 69.4% keeps the panel centred on the stage and scales
+                 correctly below 1328px, where the stage is narrower than 1280. */}
+              {/* mt-12 at base leaves room for the two blobs above the panel */}
+              <div className="relative mx-auto mt-12 flex w-full max-w-[888px] flex-col overflow-hidden rounded-[12px] border border-[#e6e6e6] bg-white shadow-[0px_24px_48px_-16px_rgba(0,0,0,0.18)] sm:absolute sm:left-[15.3%] sm:top-[24px] sm:mx-0 sm:mt-0 sm:w-[69.4%]">
                 <div className="flex items-center gap-3 border-b border-[#e6e6e6] bg-white/60 px-3 py-2 backdrop-blur">
                   <span className="flex gap-1.5">
                     <span className="size-2 rounded-full border border-[#c7493e] bg-[#ee6a5f]" />
@@ -169,20 +241,32 @@ export default function AIClassroom() {
                     www.chesscurve.com/dashboard
                   </span>
                 </div>
-                {/* all six screenshots mount once and crossfade — no re-fetch
-                    or decode stall when the tab auto-advances. */}
-                <div className="relative w-full" style={{ aspectRatio: "888 / 499" }}>
-                  {TABS.map((tab, i) => (
-                    <img
-                      key={tab.label}
-                      src={tab.image}
-                      alt={`ChessCurve AI classroom — ${tab.label}`}
-                      decoding="async"
-                      loading={i === 0 ? "eager" : "lazy"}
-                      className="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500 ease-out"
-                      style={{ opacity: i === active ? 1 : 0 }}
-                    />
-                  ))}
+                {/* All six mount once and ride a single sliding track, so only
+                    one is ever visible — the old stacked crossfade showed two
+                    at partial opacity mid-swap, which ghosted. 888 × 631 is
+                    Figma's own image box (node 5538:9501); the previous
+                    888 / 499 cropped ~30% off the bottom of several tabs. */}
+                <div className="relative w-full overflow-hidden" style={{ aspectRatio: "888 / 631" }}>
+                  <div
+                    className="flex h-full w-full"
+                    style={{
+                      transform: `translate3d(-${active * 100}%, 0, 0)`,
+                      transition: reduced ? "none" : "transform 500ms cubic-bezier(0.22,1,0.36,1)",
+                    }}
+                  >
+                    {TABS.map((tab, i) => (
+                      <div key={tab.label} className="relative h-full w-full shrink-0">
+                        <Image
+                          src={tab.image}
+                          alt={`ChessCurve AI classroom — ${tab.label}`}
+                          fill
+                          sizes="(min-width: 640px) 888px, 100vw"
+                          priority={i === 0}
+                          className="object-cover object-top"
+                        />
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>

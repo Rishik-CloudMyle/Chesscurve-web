@@ -52,6 +52,7 @@ export default function Home() {
         <FAQ />
         <SectionSpacer />
         <FinalCTA />
+        <SectionSpacer />
       </main>
       <Footer />
       <MobileBrandBand />

@@ -18,7 +18,7 @@ export default function AboutHero() {
     <section id="top" className="relative overflow-hidden bg-[#fcfcfc] pt-6">
       <PageGrid chessboard={false} topRule />
 
-      <div className="relative mx-auto w-full max-w-[1328px] px-6">
+      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
         <Reveal className="mx-auto flex max-w-[808px] flex-col items-center gap-5 px-2 pb-10 pt-16 text-center sm:px-10">
           <span
             className="rounded-[999px] border border-white px-3 py-1.5 text-[15px] font-medium leading-5 text-white shadow-[0px_49px_14px_rgba(0,0,0,0),0px_31px_13px_rgba(0,0,0,0.01),0px_18px_11px_rgba(0,0,0,0.03),0px_8px_8px_rgba(0,0,0,0.04),0px_2px_4px_rgba(0,0,0,0.05)]"

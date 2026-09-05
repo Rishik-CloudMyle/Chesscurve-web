@@ -73,11 +73,11 @@ export default function WhoWeServe() {
     <section className="relative bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule />
 
-      <div className="relative mx-auto w-full max-w-[1328px] px-6 py-14 sm:py-[72px]">
+      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6 py-14 sm:py-[72px]">
         {/* Figma uses `items-start` on this row, not stretch — the grid
            default was stretching the short copy column to match the tall
            card column's height, leaving a big dead gap under the text. */}
-        <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-12 lg:divide-x lg:divide-[#e5e5e5]">
+        <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-12 lg:divide-x lg:divide-[#e6e6e6]">
           <Reveal className="flex flex-col gap-4 pt-2 text-left lg:px-9 lg:pt-6">
             <SectionEyebrow tone="purple" className="self-start">
               Who we serve

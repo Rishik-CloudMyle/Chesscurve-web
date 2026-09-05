@@ -23,7 +23,7 @@ export default function WhyPreRegister() {
   return (
     <section className="relative overflow-hidden bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule />
-      <div className="relative mx-auto flex w-full max-w-[1328px] flex-col items-center px-6">
+      <div className="relative mx-auto flex w-full max-w-[1328px] lg:w-[87.8%] flex-col items-center px-6">
         <Reveal className="flex max-w-[768px] flex-col items-center gap-5 px-4 pt-16 text-center sm:px-10">
           <SectionEyebrow tone="purple">Founding student benefits</SectionEyebrow>
           <h2 className="text-[30px] font-medium leading-[1.15] tracking-[-1.2px] text-[#00063d] sm:text-[40px] lg:text-[48px] lg:leading-[54px] lg:tracking-[-1.44px]">
@@ -37,13 +37,16 @@ export default function WhyPreRegister() {
         {/* art band — Figma "Div" (node 5538:8947): framed by its own #e6e6e6
            hairlines at the content-column width, not full-bleed */}
         <div className="relative mt-10 w-full border-y border-line">
+          {/* 80px squares span only ~4.7 across a 377px phone band, which reads
+             as a few huge blocks; Figma mobile shows a much finer grid, so the
+             tile halves below lg. */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0"
+            className="pointer-events-none absolute inset-0 [--tile:80px] lg:[--tile:160px]"
             style={{
               backgroundColor: "#fafafa",
               backgroundImage: `linear-gradient(to bottom, rgba(250,250,250,0) 0%, #fafafa 92%), ${CHESS}`,
-              backgroundSize: "auto, 160px 160px",
+              backgroundSize: "auto, var(--tile) var(--tile)",
             }}
           />
           <Reveal className="relative flex w-full flex-col items-center px-6 py-14 sm:py-20">

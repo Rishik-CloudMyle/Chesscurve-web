@@ -19,7 +19,7 @@ const VALUES = [
 export default function CoreValues() {
   return (
     <section className="relative bg-[#fcfcfc]">
-      <div className="relative mx-auto w-full max-w-[1328px] px-6 pt-16 sm:pt-20">
+      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6 pt-16 sm:pt-20">
         <Reveal className="mx-auto flex max-w-[680px] flex-col items-center gap-4 pb-14 text-center">
           <SectionEyebrow tone="purple">Our core values</SectionEyebrow>
           <h2 className="text-[28px] font-medium leading-[1.2] text-[#0b0b0b] sm:text-[38px] lg:text-[48px] lg:leading-[54px] lg:tracking-[-1.44px]">
@@ -39,8 +39,8 @@ export default function CoreValues() {
         </Reveal>
       </div>
 
-      <div className="border-t border-[#e5e5e5]">
-        <Reveal delay={0.1} className="mx-auto w-full max-w-[1328px] px-6">
+      <div className="border-t border-[#e6e6e6]">
+        <Reveal delay={0.1} className="mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
           <div className="flex flex-wrap justify-center gap-6 bg-[#f5f5f5] p-6">
             {VALUES.map((v) => (
               <div

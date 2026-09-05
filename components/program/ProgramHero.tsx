@@ -14,7 +14,7 @@ const CHESS =
 export default function ProgramHero() {
   return (
     <section id="top" className="relative overflow-hidden bg-[#fcfcfc]">
-      <div className="mx-auto flex w-full max-w-[1328px] flex-col items-center px-6">
+      <div className="mx-auto flex w-full max-w-[1328px] lg:w-[87.8%] flex-col items-center px-6">
         <Reveal className="flex max-w-[640px] flex-col items-center gap-5 px-2 pb-8 pt-14 text-center sm:pt-20">
           <SectionEyebrow tone="purple">ChessCurve Programs</SectionEyebrow>
           <h1 className="flex flex-col text-[34px] font-medium leading-[1.12] tracking-[-1.2px] text-[#0b0b0b] sm:text-[48px] sm:tracking-[-1.5px] lg:text-[56px] lg:leading-[1.08]">
@@ -52,7 +52,7 @@ export default function ProgramHero() {
       </div>
 
       {/* dashboard mock band */}
-      <div className="relative mt-4 border-y border-[#e5e5e5]">
+      <div className="relative mt-4 border-y border-[#e6e6e6]">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"

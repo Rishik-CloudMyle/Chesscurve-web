@@ -43,6 +43,7 @@ export default function AboutPage() {
         <CSRImpact />
         <SectionSpacer />
         <FinalCTA />
+        <SectionSpacer />
       </main>
       <Footer />
       <MobileBrandBand />

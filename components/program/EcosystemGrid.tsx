@@ -61,7 +61,7 @@ export default function EcosystemGrid() {
     <section className="relative bg-[#fcfcfc]">
       <PageGrid chessboard bottomRule />
 
-      <div className="relative mx-auto w-full max-w-[1328px] px-6">
+      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
         <Reveal className="flex flex-col items-center gap-12 py-16 text-center sm:py-20">
           <div className="flex max-w-[640px] flex-col items-center gap-4">
             <SectionEyebrow tone="purple">The Ecosystem</SectionEyebrow>

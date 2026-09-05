@@ -10,7 +10,7 @@ import SectionEyebrow from "../SectionEyebrow";
 
 const ROWS: readonly (readonly [string, false | string])[] = [
   ["Structured Semester-Based Curriculum", false],
-  ["Physical Semester Books", false],
+  ["Digital Semester Books", false],
   ["AI-Powered Classroom", false],
   ["AI Progress Reports & Analytics", false],
   ["Dedicated Parent View", false],
@@ -39,17 +39,19 @@ export default function ComparisonTable() {
     <section id="comparison" className="relative bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule />
 
-      <div className="relative mx-auto w-full max-w-[1328px] px-6">
+      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
         <div className="px-4">
           <div className="relative overflow-hidden bg-[#0b0b0b] text-white">
             {/* dark chessboard visible up top, fading to solid black behind the table */}
             <div
               aria-hidden
-              className="absolute inset-0"
+              className="absolute inset-0 [--tile:80px] sm:[--tile:160px]"
               style={{
                 backgroundColor: "#0b0b0b",
                 backgroundImage: 'url("/assets/comparison-table/dark-chessboard.png")',
-                backgroundSize: "160px 160px",
+                // 160px squares read as a handful of huge blocks on a phone —
+                // halve the tile below sm so the texture stays a texture
+                backgroundSize: "var(--tile) var(--tile)",
                 backgroundRepeat: "repeat",
                 backgroundPosition: "center top",
               }}
@@ -65,19 +67,20 @@ export default function ComparisonTable() {
 
             <div className="relative flex flex-col items-center gap-14 px-5 py-16 sm:px-10 sm:py-20 lg:px-16">
               <Reveal className="flex w-full max-w-[520px] flex-col items-center gap-5 px-2 text-center sm:px-8">
-                <SectionEyebrow tone="purple">Why ChessCurve Wins</SectionEyebrow>
+                {/* Figma's badge here is pink (#ec1380 / #ce0866), not purple */}
+                <SectionEyebrow tone="pink">Why ChessCurve Wins</SectionEyebrow>
 
                 <div className="flex flex-col items-center gap-4">
                   <h2 className="text-[30px] font-medium leading-[1.15] tracking-[-1.2px] text-white sm:text-[40px] lg:text-[48px] lg:leading-[54px] lg:tracking-[-1.44px]">
-                    Industry firsts that{" "}
+                    Industry Firsts that Redefine{" "}
                     <span
-                      className="bg-[linear-gradient(130deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic text-transparent"
+                      className="bg-[linear-gradient(149deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic text-transparent"
                       style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
                     >
-                      redefine chess education.
+                      Chess Education.
                     </span>
                   </h2>
-                  <p className="max-w-[460px] text-[18px] leading-7 tracking-[-0.18px] text-white/60">
+                  <p className="max-w-[460px] text-[16px] leading-6 tracking-[-0.16px] text-white/60 sm:text-[18px] sm:leading-7 sm:tracking-[-0.18px]">
                     A faculty of titled trainers — FIDE-rated, tournament-tested, and hand-selected for
                     their teaching craft.
                   </p>

@@ -119,7 +119,7 @@ export default function WhyPreRegisterModal({ open, onClose }: { open: boolean; 
       </button>
 
       <div
-        className={`mx-auto flex w-full max-w-[1328px] flex-col items-center px-6 pb-16 transition-transform duration-300 ${
+        className={`mx-auto flex w-full max-w-[1328px] lg:w-[87.8%] flex-col items-center px-6 pb-16 transition-transform duration-300 ${
           visible ? "translate-y-0" : "translate-y-2"
         }`}
       >
@@ -134,7 +134,7 @@ export default function WhyPreRegisterModal({ open, onClose }: { open: boolean; 
           </p>
         </div>
 
-        <div className="mt-14 w-full border-t border-[#e5e5e5]" />
+        <div className="mt-14 w-full border-t border-[#e6e6e6]" />
 
         <div className="relative w-full">
           <div
@@ -157,7 +157,7 @@ export default function WhyPreRegisterModal({ open, onClose }: { open: boolean; 
           </div>
         </div>
 
-        <div className="w-full border-t border-[#e5e5e5]" />
+        <div className="w-full border-t border-[#e6e6e6]" />
 
         <div className="flex w-full items-center justify-center py-4">
           <a
@@ -173,7 +173,7 @@ export default function WhyPreRegisterModal({ open, onClose }: { open: boolean; 
           </a>
         </div>
 
-        <div className="w-full border-t border-[#e5e5e5]" />
+        <div className="w-full border-t border-[#e6e6e6]" />
       </div>
     </div>,
     document.body,

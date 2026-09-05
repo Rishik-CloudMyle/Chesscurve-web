@@ -145,7 +145,7 @@ export default function MentorModal({
               </p>
             </div>
 
-            <div className="h-px w-full bg-[#e5e5e5]" />
+            <div className="h-px w-full bg-[#e6e6e6]" />
 
             {/* why he is different */}
             <div className="flex flex-1 flex-col gap-5 py-6">
