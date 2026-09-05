@@ -314,13 +314,14 @@ export default function PricingPlans() {
           </div>
 
           {/* FIDE ribbon */}
-          {/* The label was a flat 16px inside a 414px/max-w-full box. On a 320–360px
-             phone the column is only ~264–304px wide, and the ribbon's pointed ends
-             eat ~15px a side, so the text ran past the artwork. It now steps down
-             and keeps px-7 clear of the notches. */}
-          <div className="relative mt-1 flex h-[44px] w-[414px] max-w-full items-center justify-center sm:h-[54px]">
+          {/* `w-[414px] max-w-full` was not clamping here — on a 390px device the
+             ribbon rendered ~392px against a 342px column, spilling past the page
+             rails on both sides. Inverted to `w-full max-w-[414px]`: the base width
+             now resolves against the parent and the cap is a definite px value, so
+             the ribbon can only ever end on the column edges. */}
+          <div className="relative mt-1 flex min-h-[44px] w-full max-w-[414px] items-center justify-center sm:min-h-[54px]">
             <img src="/assets/pricing/ribbon-fide.svg" alt="" aria-hidden className="absolute inset-0 h-full w-full" />
-            <p className="relative min-w-0 px-7 text-center text-[12px] font-medium leading-tight tracking-[-0.18px] text-white sm:px-8 sm:text-[16px] sm:leading-7 lg:text-[18px]">
+            <p className="relative px-5 text-center text-[13px] font-medium leading-tight tracking-[-0.18px] text-white sm:px-8 sm:text-[16px] sm:leading-7 lg:text-[18px]">
               Graduation Outcome = FIDE rated Player
             </p>
           </div>
