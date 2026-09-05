@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Reveal from "@/lib/Reveal";
+import useInView from "@/lib/useInView";
 import PageGrid from "../PageGrid";
 import SectionEyebrow from "../SectionEyebrow";
 
@@ -69,6 +70,7 @@ function PodiumPiece({
 export default function AIClassroom() {
   const [active, setActive] = useState(0);
   const [reduced, setReduced] = useState(false);
+  const [sectionRef, inView] = useInView<HTMLElement>();
 
   // the pill slides to sit behind the active tab; `background-image` isn't
   // transitionable, so the fill lives on one moving element instead of on
@@ -118,13 +120,13 @@ export default function AIClassroom() {
   // auto-advance the tab every 3s; a manual click re-seeds the same 3s window.
   // Held still for anyone who asked for reduced motion.
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || !inView) return;
     const id = setInterval(() => setActive((a) => (a + 1) % TABS.length), AUTO_MS);
     return () => clearInterval(id);
-  }, [active, reduced]);
+  }, [active, reduced, inView]);
 
   return (
-    <section id="ai-classroom" className="relative overflow-hidden bg-[#fcfcfc]">
+    <section ref={sectionRef} id="ai-classroom" className="relative overflow-hidden bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule />
 
       <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">

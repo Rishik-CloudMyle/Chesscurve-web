@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import useInView from "@/lib/useInView";
 
 const WORDS = ["Graduation.", "Victory.", "Mastery.", "Greatness.", "Excellence."];
 const HOLD_MS = 3400; // how long a fully-revealed word sits before the next cycle starts
@@ -17,19 +18,21 @@ const LETTER_DURATION_MS = 550;
  */
 export default function WordCycle() {
   const [index, setIndex] = useState(0);
+  const [ref, inView] = useInView<HTMLSpanElement>();
 
   useEffect(() => {
+    if (!inView) return;
     const id = setInterval(() => {
       setIndex((v) => (v + 1) % WORDS.length);
     }, HOLD_MS);
     return () => clearInterval(id);
-  }, []);
+  }, [inView]);
 
   const longest = WORDS.reduce((a, b) => (b.length > a.length ? b : a));
   const word = WORDS[index];
 
   return (
-    <span className="relative inline-grid align-bottom text-left">
+    <span ref={ref} className="relative inline-grid align-bottom text-left">
       <span aria-hidden className="invisible col-start-1 row-start-1 whitespace-nowrap">
         {longest}
       </span>

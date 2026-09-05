@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Reveal from "@/lib/Reveal";
+import useInView from "@/lib/useInView";
 import PageGrid from "../PageGrid";
 import SectionEyebrow from "../SectionEyebrow";
 
@@ -74,17 +75,20 @@ function Card({ unit, value }: { unit: Omit<UnitStyle, "num">; value: string }) 
 
 export default function Countdown() {
   const [now, setNow] = useState<number | null>(null);
+  const [sectionRef, inView] = useInView<HTMLElement>();
 
   useEffect(() => {
+    // resyncs on the way back into view, so the clock is never stale on screen
     setNow(Date.now());
+    if (!inView) return;
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
-  }, []);
+  }, [inView]);
 
   const values = now === null ? ["00", "00", "00", "00"] : parts(DEADLINE - now);
 
   return (
-    <section className="relative flex min-h-screen items-center bg-[#fcfcfc]">
+    <section ref={sectionRef} className="relative flex min-h-screen items-center bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule />
 
       <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">

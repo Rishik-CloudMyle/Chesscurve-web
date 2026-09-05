@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import useInView from "@/lib/useInView";
 import PageGrid from "../PageGrid";
 import LeadCTA from "../LeadCTA";
 import MentorModal, { type MentorData } from "../hero/MentorModal";
@@ -249,8 +250,10 @@ export default function Hero() {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalFounder, setModalFounder] = useState(false); // mobile always opens the founder
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [sectionRef, inView] = useInView<HTMLElement>();
 
   useEffect(() => {
+    if (!inView) return;
     timerRef.current = setInterval(() => {
       setActive((v) => (v + 1) % COACHES.length);
       setCycleKey((k) => k + 1);
@@ -258,12 +261,12 @@ export default function Hero() {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, []);
+  }, [inView]);
 
   const coach = COACHES[active];
 
   return (
-    <section id="top" className="relative flex min-h-screen flex-col overflow-hidden bg-[#fcfcfc] pb-6">
+    <section ref={sectionRef} id="top" className="relative flex min-h-screen flex-col overflow-hidden bg-[#fcfcfc] pb-6">
       {/* column rails + full-bleed hairlines top & bottom (Figma: a rule
          under the navbar and one under the whole hero section) */}
       <PageGrid chessboard={false} topRule bottomRule />

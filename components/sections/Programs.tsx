@@ -287,14 +287,24 @@ export default function Programs() {
                           className="relative size-7 shrink-0 overflow-hidden rounded-[150px] border border-[#0b0b0b] shadow-[0px_1.4px_0px_0px_#0b0b0b]"
                           style={{ backgroundColor: tier.badgeBg }}
                         >
-                          {/* Both glyph SVGs are non-square (23.3×26.5 / 20.6×26.3)
-                             AND carry preserveAspectRatio="none", so a square box
-                             stretched them. Drawn at natural width with h-auto and
-                             clipped by the circle, exactly as Figma composes it. */}
+                          {/* Figma centres a 17.5 × 17.5 glyph frame in the 28px
+                             circle (5538:12497 → 5538:12498, inset 5.25).
+
+                             Both exports wrap that frame in a 4-layer drop
+                             shadow, so the SVG box is the glyph plus an
+                             asymmetric bleed — 1.4583 left/top, 4.375 right and
+                             7.583 bottom — which puts the glyph high and left of
+                             the file's own centre. Centring the box therefore
+                             does NOT centre the artwork; the translate below
+                             re-centres on the glyph instead. Forcing both to
+                             w-[23px] also scaled the narrower pink file up ~12%,
+                             pushing it past the circle. Natural size = 1 SVG
+                             unit per px = Figma's 17.5px glyph exactly. */}
                           <img
                             src={tier.badgeIcon}
                             alt=""
-                            className="absolute left-1/2 top-1/2 h-auto w-[23px] max-w-none -translate-x-1/2 -translate-y-1/2"
+                            className="absolute left-1/2 top-1/2 max-w-none"
+                            style={{ transform: "translate(calc(-50% + 1.46px), calc(-50% + 3.06px))" }}
                           />
                         </span>
                         <span

@@ -60,8 +60,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {/* one shared lead-capture modal for every reserve/book CTA on the page */}
         <LeadModalProvider>
-          <SmoothScroll>{children}</SmoothScroll>
-          <MascotBot />
+          {/* .page-zoom renders the site at 90% on desktop — see globals.css */}
+          <div className="page-zoom">
+            <SmoothScroll>{children}</SmoothScroll>
+            <MascotBot />
+          </div>
         </LeadModalProvider>
       </body>
     </html>

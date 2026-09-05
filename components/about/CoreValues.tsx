@@ -23,7 +23,7 @@ export default function CoreValues() {
         <Reveal className="mx-auto flex max-w-[680px] flex-col items-center gap-4 pb-14 text-center">
           <SectionEyebrow tone="purple">Our core values</SectionEyebrow>
           <h2 className="text-[28px] font-medium leading-[1.2] text-[#0b0b0b] sm:text-[38px] lg:text-[48px] lg:leading-[54px] lg:tracking-[-1.44px]">
-            Built on trust. driven by
+            Built on trust. Driven by
             <br />
             <span
               className="bg-[linear-gradient(134deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic text-transparent"

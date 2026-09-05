@@ -5,6 +5,11 @@ import NewsletterForm from "../NewsletterForm";
 
 const SERIF = { fontFamily: "var(--font-dm-serif), Georgia, serif" } as const;
 
+/* 80px squares, matching ChessBoardBand — the mobile band's squares are an
+   absolute 80px in Figma, not a fraction of the column. */
+const MOBILE_CHESS =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='80' width='80' height='80' fill='%23f5f5f5'/%3E%3Crect y='80' width='80' height='80' fill='%23f5f5f5'/%3E%3C/svg%3E\")";
+
 const FILES = ["A", "B", "C", "D", "E", "F", "G", "H"];
 const RANKS = ["1", "2", "3", "4", "5", "6", "7", "8"];
 
@@ -30,6 +35,42 @@ const SOCIALS = [
   { name: "YouTube", icon: "/assets/footer/youtube.svg" },
   { name: "X", icon: "/assets/footer/x-twitter.svg" },
 ];
+
+/* Figma "Logo" instance — 1111.25 × 254 in the desktop board (node
+   I5671:102646;5648:48205) and 315 × 72 in the mobile band
+   (I5671:105577;5648:48394). Same 4.375 aspect either way, so one component
+   with the layer offsets expressed as percentages covers both; the caller sets
+   the box. Percentages come from the 175 × 40 source component. */
+function FooterWordmark({ className = "" }: { className?: string }) {
+  return (
+    <div className={`relative ${className}`} style={{ aspectRatio: "1111.25 / 254" }} aria-label="ChessCurve" role="img">
+      <img
+        src="/assets/footerbar/logo/cap.svg"
+        alt=""
+        className="absolute"
+        style={{ left: "3.217%", top: "10%", width: "8.156%", height: "22.293%" }}
+      />
+      <img
+        src="/assets/footerbar/logo/pawn.svg"
+        alt=""
+        className="absolute"
+        style={{ left: "2.286%", top: "23.118%", width: "11.208%", height: "66.881%" }}
+      />
+      <img
+        src="/assets/footerbar/logo/chess-word.svg"
+        alt=""
+        className="absolute"
+        style={{ left: "18.514%", top: "31.591%", width: "38.396%", height: "48.535%" }}
+      />
+      <img
+        src="/assets/footerbar/logo/curve-word.svg"
+        alt=""
+        className="absolute"
+        style={{ left: "59.048%", top: "44.744%", width: "38.202%", height: "35.377%" }}
+      />
+    </div>
+  );
+}
 
 export default function Footer() {
   return (
@@ -192,37 +233,25 @@ export default function Footer() {
             ))}
           </div>
 
+          <FooterWordmark className="absolute left-1/2 top-1/2 w-full max-w-[1111.25px] -translate-x-1/2 -translate-y-1/2" />
+        </div>
+
+        {/* Mobile board band (Figma I5671:105577;5648:48337): 232px tall over
+           the 374px content column, no A–H / 1–8 coordinates, and the logo
+           centred at 315 × 72. The desktop band above is `md:block`, so before
+           this the phone footer had no logo at all. */}
+        <div className="relative h-[232px] w-full overflow-hidden md:hidden">
           <div
-            className="absolute left-1/2 top-1/2 w-full max-w-[1111px] -translate-x-1/2 -translate-y-1/2"
-            style={{ aspectRatio: "1111.25 / 254" }}
-            aria-label="ChessCurve"
-            role="img"
-          >
-            <img
-              src="/assets/footerbar/logo/cap.svg"
-              alt=""
-              className="absolute"
-              style={{ left: "3.217%", top: "10%", width: "8.156%", height: "22.293%" }}
-            />
-            <img
-              src="/assets/footerbar/logo/pawn.svg"
-              alt=""
-              className="absolute"
-              style={{ left: "2.286%", top: "23.118%", width: "11.208%", height: "66.881%" }}
-            />
-            <img
-              src="/assets/footerbar/logo/chess-word.svg"
-              alt=""
-              className="absolute"
-              style={{ left: "18.514%", top: "31.591%", width: "38.396%", height: "48.535%" }}
-            />
-            <img
-              src="/assets/footerbar/logo/curve-word.svg"
-              alt=""
-              className="absolute"
-              style={{ left: "59.048%", top: "44.744%", width: "38.202%", height: "35.377%" }}
-            />
-          </div>
+            aria-hidden
+            className="absolute inset-0"
+            style={{
+              backgroundColor: "#ffffff",
+              backgroundImage: MOBILE_CHESS,
+              backgroundSize: "160px 160px",
+              backgroundPosition: "left top",
+            }}
+          />
+          <FooterWordmark className="absolute left-1/2 top-1/2 w-full max-w-[315px] -translate-x-1/2 -translate-y-1/2" />
         </div>
       </Container>
     </footer>

@@ -116,31 +116,39 @@
   --font-serif: var(--font-dm-serif), Georgia, "Times New Roman", serif;
 
   /* Type scale from the Figma variable system (Font Size/Heading and
-     Font Size/Body), exposed as text-heading-... and text-body-... utilities. */
+     Font Size/Body), exposed as text-heading-... and text-body-... utilities.
+
+     Letter-spacing is authored in `em`, NOT px: Figma states tracking as a
+     percentage of the font size (title-large is -3%, i.e. -1.44px at 48px), and
+     these were originally transcribed as the bare number with a px unit — which
+     made every heading up to 1.6px/char too tight and body-2xsmall-cap 8x too
+     loose. `em` also survives the responsive size overrides sections apply, so
+     a mobile step no longer needs its own hand-tuned tracking. Verified against
+     the file's local text styles (Title/*, Body-*). */
   --text-heading-xlarge: 64px;
   --text-heading-xlarge--line-height: 70px;
-  --text-heading-xlarge--letter-spacing: -3px;
+  --text-heading-xlarge--letter-spacing: -0.03em;
   --text-heading-large: 48px;
   --text-heading-large--line-height: 54px;
-  --text-heading-large--letter-spacing: -3px;
+  --text-heading-large--letter-spacing: -0.03em;
   --text-heading-medium: 40px;
   --text-heading-medium--line-height: 44px;
-  --text-heading-medium--letter-spacing: -3px;
+  --text-heading-medium--letter-spacing: -0.03em;
   --text-heading-small: 32px;
   --text-heading-small--line-height: 36px;
-  --text-heading-small--letter-spacing: -3px;
+  --text-heading-small--letter-spacing: -0.03em;
   --text-heading-xsmall: 24px;
-  --text-heading-xsmall--line-height: 30px;
-  --text-heading-xsmall--letter-spacing: -1px;
+  --text-heading-xsmall--line-height: 28px;
+  --text-heading-xsmall--letter-spacing: -0.03em;
   --text-heading-2xsmall: 20px;
   --text-heading-2xsmall--line-height: 22px;
-  --text-heading-2xsmall--letter-spacing: -3px;
+  --text-heading-2xsmall--letter-spacing: -0.03em;
   --text-body-large: 20px;
-  --text-body-large--line-height: 30px;
-  --text-body-large--letter-spacing: -1px;
+  --text-body-large--line-height: 28px;
+  --text-body-large--letter-spacing: -0.01em;
   --text-body-medium: 18px;
   --text-body-medium--line-height: 28px;
-  --text-body-medium--letter-spacing: -1px;
+  --text-body-medium--letter-spacing: -0.01em;
   --text-body-base: 16px;
   --text-body-base--line-height: 24px;
   --text-body-small: 15px;
@@ -151,7 +159,7 @@
   --text-body-2xsmall--line-height: 12px;
   --text-body-2xsmall-cap: 12px;
   --text-body-2xsmall-cap--line-height: 12px;
-  --text-body-2xsmall-cap--letter-spacing: 4px;
+  --text-body-2xsmall-cap--letter-spacing: 0.04em;
 }
 
 body {
@@ -392,5 +400,24 @@ h2 em {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/* ── Global 90% page zoom ─────────────────────────────────────────────────
+   The site should look, at 100% browser zoom, the way it does at 90%.
+
+   `zoom` (not a transform) so the layout genuinely reflows — a transform
+   would leave the document's scroll height and every position:fixed box
+   measured at 100%. It sits on a wrapper inside <body> rather than on
+   <html>, so `documentElement.scrollHeight` keeps reporting the *rendered*
+   height: Lenis derives its scroll limit from that against an unzoomed
+   `window.innerHeight`, and zooming the root would leave it ~11% too long
+   and let you scroll past the footer.
+
+   Desktop only. The mobile layout was measured against Figma's 390px frame,
+   and zooming it out would move every one of those breakpoint-tuned sizes. */
+@media (min-width: 1024px) {
+  .page-zoom {
+    zoom: 0.9;
   }
 }

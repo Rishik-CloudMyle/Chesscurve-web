@@ -48,15 +48,9 @@ export default function MascotBot() {
           entrance ? "anim-mascot-fly-in" : ""
         }`}
       >
-        {/* speech bubble */}
-        <span
-          className={`mb-6 hidden select-none rounded-2xl rounded-br-sm bg-white px-3 py-1.5 text-[13px] font-semibold text-navy shadow-[0_8px_24px_-8px_rgba(0,0,0,0.25)] sm:block ${
-            entrance ? "anim-mascot-bubble" : ""
-          }`}
-          style={entrance ? { animationDelay: "0.7s" } : undefined}
-        >
-          Hello 👋
-        </span>
+        {/* The separate white "Hello 👋" bubble is gone — the Figma artwork
+           (layer "image 2629") has the greeting baked into it, so keeping the
+           DOM one showed two bubbles side by side. */}
 
         <div className="relative">
           <button
