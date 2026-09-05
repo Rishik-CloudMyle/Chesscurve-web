@@ -175,32 +175,42 @@ export default function WhyPreRegisterModal({ open, onClose }: { open: boolean; 
   if (!mounted || !open) return null;
 
   return createPortal(
+    /* A dialog over a translucent scrim, not a full-bleed sheet — this used to
+       be an opaque #fafafa `inset-0`, which hid the page entirely. The panel is
+       centred with its own scroll, and clicking the scrim closes it. */
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Why Pre-Register?"
       data-lenis-prevent
-      className={`fixed inset-0 z-[100] overflow-y-auto overscroll-contain bg-[#fafafa] transition-opacity duration-300 ${
+      onClick={onClose}
+      className={`fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto overscroll-contain bg-[#1a1a1a]/70 p-0 transition-opacity duration-300 sm:items-center sm:p-6 ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
-      <button
-        type="button"
-        onClick={onClose}
-        aria-label="Close"
-        className="fixed right-4 top-4 z-10 flex size-12 items-center justify-center rounded-[10px] bg-[#fafafa]/80 text-navy backdrop-blur transition-colors hover:bg-black/5 sm:right-6"
-      >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      </button>
-
       <div
-        className={`mx-auto flex w-full max-w-[1328px] lg:w-[87.8%] flex-col items-center px-6 pb-16 transition-transform duration-300 ${
+        onClick={(e) => e.stopPropagation()}
+        className={`relative my-0 flex min-h-[100dvh] w-full flex-col items-center overflow-y-auto overscroll-contain bg-[#fafafa] pb-16 transition-transform duration-300 sm:my-auto sm:min-h-0 sm:max-h-[92vh] sm:max-w-[1160px] sm:rounded-[24px] sm:shadow-[0_40px_120px_-24px_rgba(0,0,0,0.5)] ${
           visible ? "translate-y-0" : "translate-y-2"
         }`}
       >
-        <div className="flex max-w-[768px] flex-col items-center gap-5 px-4 pt-10 text-center sm:px-10">
+        {/* sticky, not absolute — the panel scrolls on desktop, and an absolute
+           close button would scroll out of reach. */}
+        <div className="sticky top-0 z-20 flex w-full justify-end bg-[#fafafa] px-2 pt-2 sm:px-4 sm:pt-4">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="flex size-12 items-center justify-center rounded-[10px] text-navy transition-colors hover:bg-black/5"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div className="flex w-full flex-col items-center px-6">
+        <div className="flex max-w-[768px] flex-col items-center gap-5 px-4 text-center sm:px-10">
           <SectionEyebrow tone="purple">Founding student benefits</SectionEyebrow>
           <h2 className="text-[30px] font-medium leading-[1.15] tracking-[-1.2px] text-navy sm:text-[40px] lg:text-[48px] lg:leading-[54px] lg:tracking-[-1.44px]">
             Why Pre-Register?
@@ -255,7 +265,8 @@ export default function WhyPreRegisterModal({ open, onClose }: { open: boolean; 
           </a>
         </div>
 
-        <div className="w-full border-t border-[#e6e6e6]" />
+          <div className="w-full border-t border-[#e6e6e6]" />
+        </div>
       </div>
     </div>,
     document.body,
