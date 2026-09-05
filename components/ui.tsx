@@ -3,12 +3,27 @@ import type { ReactNode } from "react";
 export function Container({
   children,
   className = "",
+  mobileGutter = false,
 }: {
   children: ReactNode;
   className?: string;
+  /**
+   * Figma's mobile frames gutter the row by 8px, not 24 (390 - 16 = 374).
+   * Opt in per section; the default keeps the 24px every existing caller
+   * already renders with, so / and /program are unaffected.
+   *
+   * PageGrid takes the same flag and MUST be given it alongside this one —
+   * it paints the vertical rails at its own copy of this padding, so setting
+   * only one leaves the rails and the content on different edges.
+   */
+  mobileGutter?: boolean;
 }) {
   return (
-    <div className={`mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6 ${className}`}>
+    <div
+      className={`mx-auto w-full max-w-[1328px] lg:w-[87.8%] ${
+        mobileGutter ? "px-2 lg:px-6" : "px-6"
+      } ${className}`}
+    >
       {children}
     </div>
   );

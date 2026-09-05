@@ -9,14 +9,16 @@ import type { ReactNode } from "react";
  * tone "pink"   → #ec1380 fill, #ce0866 border  (Struggle / pain-point sections)
  * tone "purple" → #9c33ff fill, white border    (everything else)
  * tone "orange" → #ff6800 fill, white border    (footer "Our Promise")
+ * tone "blue"   → #1425e1 fill, white border    (About "Meet Leaders")
  */
 
-type Tone = "pink" | "purple" | "orange";
+type Tone = "pink" | "purple" | "orange" | "blue";
 
 const TONE: Record<Tone, { fill: string; border: string }> = {
   pink: { fill: "#ec1380", border: "#ce0866" },
   purple: { fill: "#9c33ff", border: "#ffffff" },
   orange: { fill: "#ff6800", border: "#ffffff" },
+  blue: { fill: "#1425e1", border: "#ffffff" },
 };
 
 /* Figma exports a 5-layer stack whose first layer is fully transparent

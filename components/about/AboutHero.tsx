@@ -1,86 +1,134 @@
 import Reveal from "@/lib/Reveal";
+import { CHESSBOARD_LIGHT } from "@/lib/patterns";
 import PageGrid from "../PageGrid";
+import SectionHeading from "../SectionHeading";
+import SerifAccent from "../SerifAccent";
+import { Container } from "../ui";
 
-/* Figma "About us" / "Hero Section" (node 5172:8680): eyebrow + two-tone
-   headline + supporting line on a PLAIN background, then a hairline
-   separator, three fact pills, and — only from there down — a chessboard
-   band framing the full-bleed photo and the floating hand-written quote
-   card. The checker never runs behind the header copy in Figma. */
+/* Figma "About us" / "Hero Section" — desktop 5671:107566, mobile 5675:13344.
 
-const PILLS = [
+   The heading box (64px desktop / 38px mobile) carries a rule + three chips in
+   its slot, then a video still sits on a chessboard band.
+
+   Mobile is NOT just a narrower desktop here. Two things change:
+   - the still is 342 x 180 rather than 1232 x 600, and
+   - the founder quote is a separate WHITE card BELOW the still, not the dark
+     translucent panel overlaid on it.
+   Keeping the desktop overlay at 390px put a ~154px quote inside a ~167px box:
+   it was clipped at the top and completely covered the play button. */
+
+const CHIPS = [
   { label: "Ages 5+", bg: "#f9f4ff", color: "#9c33ff" },
   { label: "Beginner to Advanced", bg: "#fff8ec", color: "#ff6800" },
   { label: "All Skill Levels", bg: "#eef2ff", color: "#1b38f5" },
 ];
 
+const QUOTE =
+  "“We transform chess from a casual class into a clear academic journey, where students don’t just attend lessons. They learn, progress, compete, and graduate.”";
+
 export default function AboutHero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-[#fcfcfc] pt-6">
-      <PageGrid chessboard={false} topRule />
+    <section id="top" className="relative bg-[#fcfcfc]">
+      <PageGrid chessboard={false} topRule bottomRule mobileGutter />
 
-      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
-        <Reveal className="mx-auto flex max-w-[808px] flex-col items-center gap-5 px-2 pb-10 pt-16 text-center sm:px-10">
-          <span
-            className="rounded-[999px] border border-white px-3 py-1.5 text-[15px] font-medium leading-5 text-white shadow-[0px_49px_14px_rgba(0,0,0,0),0px_31px_13px_rgba(0,0,0,0.01),0px_18px_11px_rgba(0,0,0,0.03),0px_8px_8px_rgba(0,0,0,0.04),0px_2px_4px_rgba(0,0,0,0.05)]"
-            style={{
-              backgroundImage:
-                "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)",
-            }}
-          >
-            About ChessCurve
-          </span>
-
-          <div className="flex flex-col items-center gap-4 px-4 sm:px-8">
-            <h1 className="flex flex-col text-[30px] font-medium leading-[1.15] tracking-[-1.2px] text-[#0b0b0b] sm:text-[44px] sm:leading-[1.1] md:text-[56px] md:leading-[1.08] lg:text-[64px] lg:leading-[70px] lg:tracking-[-1.92px]">
-              <span>The world&apos;s first digital</span>
-              <span
-                className="bg-[linear-gradient(131deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic text-transparent"
-                style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
-              >
-                Chess University
-              </span>
-            </h1>
-            <p className="max-w-[620px] text-[15px] leading-7 tracking-[-0.18px] text-[#535353] sm:text-[17px] md:text-[18px] md:leading-[28px]">
-              ChessCurve sets a new chess education standard with structured learning, expert
-              coaching, advanced tech, and AI insights in one platform.
-            </p>
-          </div>
-
-          <div className="h-px w-[160px] bg-line" />
-
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {PILLS.map((p) => (
-              <span
-                key={p.label}
-                className="rounded-[10px] px-3 py-1.5 text-[14px] font-medium leading-5"
-                style={{ backgroundColor: p.bg, color: p.color }}
-              >
-                {p.label}
-              </span>
-            ))}
-          </div>
-        </Reveal>
-
-        {/* checker band — scoped to the photo + quote block only */}
-        <Reveal delay={0.1} className="relative flex flex-col items-center gap-6 px-2 pb-16 pt-10 sm:pb-20">
-          <PageGrid chessboard rails={false} />
-
-          <div className="relative h-[280px] w-full overflow-hidden rounded-[16px] border border-line bg-white sm:h-[380px] lg:h-[600px]">
-            <img
-              src="/assets/about/hero-photo.png"
-              alt="A student practising chess alongside a laptop, part of the ChessCurve digital classroom"
-              className="size-full object-cover"
+      <Container className="relative" mobileGutter>
+        <div className="flex w-full flex-col items-center gap-12 pt-12 lg:gap-16 lg:pt-20">
+          <Reveal className="w-full">
+            <SectionHeading
+              tone="purple"
+              eyebrow="About ChessCurve"
+              titleClassName="text-[38px] leading-[46px] tracking-[-0.03em] lg:text-heading-xlarge lg:leading-[70px]"
+              title={
+                <>
+                  The World&rsquo;s First{" "}
+                  <SerifAccent block={false}>Digital Chess University.</SerifAccent>
+                </>
+              }
+              description="ChessCurve sets a new chess education standard with structured learning, expert coaching, advanced tech, and AI insights in one platform."
+              slot={
+                <div className="flex flex-col items-center gap-5">
+                  <img
+                    src="/assets/about/separator-rule.svg"
+                    alt=""
+                    aria-hidden
+                    className="h-4 w-[160px]"
+                  />
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    {CHIPS.map((c) => (
+                      <span
+                        key={c.label}
+                        className="inline-flex items-center justify-center rounded-[10px] px-3 py-1.5 text-body-xsmall font-medium"
+                        style={{ backgroundColor: c.bg, color: c.color }}
+                      >
+                        {c.label}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              }
             />
-          </div>
+          </Reveal>
 
-          <div className="relative w-full max-w-[480px] rounded-[16px] border border-line bg-white p-6 text-center shadow-[0px_88px_12.5px_rgba(0,0,0,0),0px_56px_11px_rgba(0,0,0,0),0px_32px_9.5px_rgba(0,0,0,0.01),0px_14px_7px_rgba(0,0,0,0.02),0px_4px_4px_rgba(0,0,0,0.02)]">
-            <p className="font-hand text-[16px] leading-5 text-[#0b0b0b]">
-              We transform chess from a casual class into a clear academic journey, where students
-              don&apos;t just attend lessons. They learn, progress, compete, and graduate.
-            </p>
+          {/* media block — the board is a sibling of the Reveal, never a child,
+             so it doesn't animate in with the content */}
+          <div className="relative flex w-full flex-col gap-3 p-4 lg:gap-6 lg:p-6">
+            {/* h-full on mobile: the fixed 686px was ~471px taller than this
+               block actually is at 390px, and nothing clips it vertically, so a
+               white chessboard rectangle bled down over the next section. */}
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-full lg:h-[686px]">
+              <span className="absolute inset-x-0 top-0 h-px bg-[#e6e6e6]" />
+              <div
+                className="absolute inset-x-0"
+                style={{
+                  top: 24,
+                  bottom: 0,
+                  backgroundColor: "#ffffff",
+                  backgroundImage: CHESSBOARD_LIGHT,
+                  backgroundSize: "160px 160px",
+                  backgroundPosition: "left top",
+                }}
+              />
+            </div>
+
+            <Reveal delay={0.1} className="relative w-full">
+              <div className="relative w-full overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white">
+                <div className="relative aspect-[342/180] w-full lg:aspect-[1232/600]">
+                  <img
+                    src="/assets/about/hero-video-still.webp"
+                    alt="A student playing chess at a laptop during a ChessCurve session"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+
+                  <button
+                    type="button"
+                    aria-label="Play the ChessCurve introduction"
+                    className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center rounded-[120px] border border-white/[0.12] p-3 shadow-[0px_24px_14px_rgba(0,0,0,0.05),0px_11px_11px_rgba(0,0,0,0.09),0px_3px_6px_rgba(0,0,0,0.1)] transition-transform hover:scale-105 active:scale-95 sm:p-4 lg:p-5"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)",
+                    }}
+                  >
+                    <img src="/assets/about/icon-play.svg" alt="" aria-hidden className="size-6" />
+                  </button>
+
+                  {/* desktop: dark translucent panel over the still */}
+                  <p className="absolute bottom-10 left-1/2 hidden w-[92%] max-w-[605px] -translate-x-1/2 rounded-[16px] border border-[rgba(26,26,26,0.6)] bg-[rgba(26,26,26,0.7)] px-6 py-4 text-center font-hand text-body-base leading-5 text-white backdrop-blur-[14px] lg:block">
+                    {QUOTE}
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+
+            {/* mobile: a white card below the still */}
+            <Reveal
+              delay={0.15}
+              className="relative w-full rounded-[16px] border border-[#e6e6e6] bg-white px-6 py-4 text-center lg:hidden"
+            >
+              <p className="font-hand text-[15px] leading-[18px] text-[#0b0b0b]">{QUOTE}</p>
+            </Reveal>
           </div>
-        </Reveal>
-      </div>
+        </div>
+      </Container>
     </section>
   );
 }

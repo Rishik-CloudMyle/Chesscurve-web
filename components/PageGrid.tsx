@@ -18,8 +18,7 @@
  * opacity — for smooth scrolling everywhere.
  */
 
-const CHESSBOARD =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='80' width='80' height='80' fill='%23f5f5f5'/%3E%3Crect y='80' width='80' height='80' fill='%23f5f5f5'/%3E%3C/svg%3E\")";
+import { CHESSBOARD_LIGHT } from "@/lib/patterns";
 
 export default function PageGrid({
   className = "",
@@ -29,6 +28,8 @@ export default function PageGrid({
   bottomRule = false,
   /** px from the top of this layer where the chessboard band begins */
   chessboardTop = 0,
+  /** 8px column gutters below lg, matching Figma's mobile frames. See Container. */
+  mobileGutter = false,
 }: {
   className?: string;
   chessboard?: boolean;
@@ -36,14 +37,19 @@ export default function PageGrid({
   topRule?: boolean;
   bottomRule?: boolean;
   chessboardTop?: number;
+  mobileGutter?: boolean;
 }) {
   return (
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden>
       {topRule && <span className="absolute inset-x-0 top-0 h-px bg-[#e6e6e6]" />}
       {bottomRule && <span className="absolute inset-x-0 bottom-0 h-px bg-[#e6e6e6]" />}
 
-      {/* shared content column — rails sit exactly on its px-6 edges at every width */}
-      <div className="absolute inset-y-0 left-1/2 w-full max-w-[1328px] lg:w-[87.8%] -translate-x-1/2 px-6">
+      {/* shared content column — rails sit exactly on its gutter edges */}
+      <div
+        className={`absolute inset-y-0 left-1/2 w-full max-w-[1328px] -translate-x-1/2 lg:w-[87.8%] ${
+          mobileGutter ? "px-2 lg:px-6" : "px-6"
+        }`}
+      >
         <div className="relative h-full">
           {chessboard && (
             <div
@@ -51,7 +57,7 @@ export default function PageGrid({
               style={{
                 top: chessboardTop,
                 backgroundColor: "#ffffff",
-                backgroundImage: CHESSBOARD,
+                backgroundImage: CHESSBOARD_LIGHT,
                 backgroundSize: "160px 160px",
                 backgroundPosition: "center top",
               }}
