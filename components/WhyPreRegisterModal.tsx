@@ -69,6 +69,83 @@ function BenefitCard({
   );
 }
 
+const ROTATION = [FOUNDING_TAG, DISCOUNT, WELCOME_KIT, PRIORITY];
+const CARD_MS = 3000;
+
+/**
+ * Mobile benefits rotator: one card on screen at a time, cross-fading on a 3s
+ * timer, in a fixed-height box so the overlay's height never changes.
+ *
+ * Press and hold anywhere on the card to pause — the timer resets on release,
+ * so you always get a full interval to finish reading rather than the tail of
+ * one. Also pauses while the tab is hidden, so a backgrounded tab doesn't leave
+ * the reader somewhere unexpected on return.
+ */
+function BenefitRotator({ open, className = "" }: { open: boolean; className?: string }) {
+  const [index, setIndex] = useState(0);
+  const [held, setHeld] = useState(false);
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  // restart from the first benefit each time the overlay is opened
+  useEffect(() => {
+    if (open) setIndex(0);
+  }, [open]);
+
+  useEffect(() => {
+    if (!open || held || reduced) return;
+    const id = setInterval(() => setIndex((i) => (i + 1) % ROTATION.length), CARD_MS);
+    return () => clearInterval(id);
+    // `index` is a dep so releasing a hold restarts the full interval
+  }, [open, held, reduced, index]);
+
+  useEffect(() => {
+    const onVisibility = () => setHeld(document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  const hold = () => setHeld(true);
+  const release = () => setHeld(false);
+
+  return (
+    <div
+      className={`relative py-6 ${className}`}
+      onPointerDown={hold}
+      onPointerUp={release}
+      onPointerCancel={release}
+      onPointerLeave={release}
+      // holding shouldn't start a text selection or the iOS callout
+      style={{ WebkitUserSelect: "none", userSelect: "none", WebkitTouchCallout: "none" }}
+    >
+      {/* Fixed height: every card is absolutely positioned, so switching can't
+         change the overlay's height and nothing below it shifts. */}
+      <div className="relative h-[440px] sm:h-[520px]">
+        {ROTATION.map((b, i) => (
+          <div
+            key={b.title}
+            aria-hidden={i !== index}
+            className="absolute inset-0 transition-opacity duration-500 ease-out motion-reduce:transition-none"
+            style={{ opacity: i === index ? 1 : 0, pointerEvents: i === index ? "auto" : "none" }}
+          >
+            <BenefitCard b={b} imageMinH="min-h-0" />
+          </div>
+        ))}
+      </div>
+      <p className="pt-3 text-center text-[13px] text-ink-soft">
+        {held ? "Paused — release to continue" : "Touch and hold to pause"}
+      </p>
+    </div>
+  );
+}
+
 export default function WhyPreRegisterModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -145,7 +222,12 @@ export default function WhyPreRegisterModal({ open, onClose }: { open: boolean; 
               backgroundSize: "auto, 160px 160px",
             }}
           />
-          <div className="relative grid gap-6 py-6 lg:min-h-[720px] lg:grid-cols-3 lg:grid-rows-[repeat(2,minmax(0,1fr))]">
+          {/* Mobile: one card at a time, auto-advancing. Stacking all four made
+             this overlay ~2037px tall (Figma node 5538:13938) and forced a long
+             scroll. Desktop keeps the grid — all four already fit there. */}
+          <BenefitRotator open={open} className="lg:hidden" />
+
+          <div className="relative hidden gap-6 py-6 lg:grid lg:min-h-[720px] lg:grid-cols-3 lg:grid-rows-[repeat(2,minmax(0,1fr))]">
             <BenefitCard b={FOUNDING_TAG} className="lg:row-span-2" imageMinH="min-h-[420px] lg:min-h-0" />
             <BenefitCard b={DISCOUNT} imageMinH="min-h-[200px]" />
             <BenefitCard b={WELCOME_KIT} imageMinH="min-h-[200px]" />
