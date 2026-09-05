@@ -58,13 +58,13 @@ export default function PainPoints() {
         <div className="p-4">
           <Reveal className="relative flex w-full flex-col items-center gap-10 overflow-hidden bg-[#f5f5f5] px-6 py-14 sm:gap-12 sm:px-10 sm:py-20 lg:px-16 lg:py-[120px]">
             <img
-              src="/assets/pain-points/decor-left.svg"
+              src="/assets/pain-points/decor-left.webp"
               alt=""
               aria-hidden
               className="pointer-events-none absolute bottom-4 left-4 hidden w-[150px] sm:block sm:w-[180px] lg:w-[221px]"
             />
             <img
-              src="/assets/pain-points/decor-right.svg"
+              src="/assets/pain-points/decor-right.webp"
               alt=""
               aria-hidden
               className="pointer-events-none absolute bottom-4 right-4 hidden w-[94px] -scale-x-100 sm:block sm:w-[112px] lg:w-[138px]"

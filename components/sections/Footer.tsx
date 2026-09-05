@@ -1,6 +1,7 @@
 import { Container } from "../ui";
 import PageGrid from "../PageGrid";
 import SectionEyebrow from "../SectionEyebrow";
+import NewsletterForm from "../NewsletterForm";
 
 const SERIF = { fontFamily: "var(--font-dm-serif), Georgia, serif" } as const;
 
@@ -53,22 +54,7 @@ export default function Footer() {
             <div className="h-px w-full bg-line" />
             <div className="flex flex-col gap-3 px-6 py-10 lg:px-[24px]">
               <p className="text-[14px] leading-5 tracking-[-0.14px] text-[#80839e]">NEWSLETTER</p>
-              <form className="flex gap-2">
-                <div className="flex flex-1 items-center rounded-[10px] border border-[#e6e6e6] px-3 py-2">
-                  <input
-                    type="email"
-                    placeholder="Your email address"
-                    className="w-full bg-transparent text-[14px] leading-5 tracking-[-0.14px] text-[#00063d] outline-none placeholder:text-[#80839e]"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="inline-flex shrink-0 items-center justify-center rounded-[10px] border border-white/[0.12] px-4 py-2.5 text-[15px] font-semibold leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
-                  style={{ backgroundImage: "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)" }}
-                >
-                  Subscribe
-                </button>
-              </form>
+              <NewsletterForm />
             </div>
           </div>
 

@@ -5,6 +5,7 @@ import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
 import ChessBoardBand from "../ChessBoardBand";
 import SectionEyebrow from "../SectionEyebrow";
+import LeadCTA from "../LeadCTA";
 
 /* Figma "Pricing section" redesign (nodes 5416:1841 / 5416:2148 / 5416:2699 /
    5416:3004): eyebrow + two-tone headline + FIDE ribbon, then a chessboard
@@ -233,12 +234,12 @@ function PlanCard({ plan }: { plan: Plan }) {
           </div>
         </div>
 
-        <a
-          href="#reserve"
+        <LeadCTA
+          plan={plan.name}
           className="relative flex w-full items-center justify-center rounded-[10px] border border-[#d3d3d3] bg-white px-4 py-2 text-[15px] font-semibold leading-5 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa]"
         >
           {plan.cta}
-        </a>
+        </LeadCTA>
       </div>
 
       <ul className="flex flex-col gap-4 px-4">

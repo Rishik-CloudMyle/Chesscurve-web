@@ -103,21 +103,26 @@ export default function Countdown() {
                  headline is smaller, so the ratio is raised to hold the icons
                  at roughly the same optical size Figma mobile shows. */}
               <span className="relative mx-1.5 inline-block h-[1em] w-[1.6em] align-middle sm:w-[1.29em]">
-                <img
-                  src="/assets/countdown/emoji-lock.png"
-                  alt="locked"
-                  className="anim-emoji-lock absolute left-0 top-1/2 -mt-[0.8em] size-[1.6em] max-w-none sm:-mt-[0.645em] sm:size-[1.29em]"
-                  style={{ filter: "drop-shadow(0px 5px 5px rgba(0,0,0,0.09))" }}
-                />
+                {/* animation on the wrapper, filter on the image — see MascotBot */}
+                <span className="anim-emoji-lock absolute left-0 top-1/2 -mt-[0.8em] block size-[1.6em] sm:-mt-[0.645em] sm:size-[1.29em]">
+                  <img
+                    src="/assets/countdown/emoji-lock.png"
+                    alt="locked"
+                    className="size-full max-w-none"
+                    style={{ filter: "drop-shadow(0px 5px 5px rgba(0,0,0,0.09))" }}
+                  />
+                </span>
               </span>
               for
               <span className="relative mx-1.5 inline-block h-[1em] w-[1.65em] align-middle sm:w-[1.33em]">
-                <img
-                  src="/assets/countdown/emoji-12.png"
-                  alt="12"
-                  className="anim-emoji-flip absolute left-0 top-1/2 -mt-[0.825em] size-[1.65em] max-w-none sm:-mt-[0.665em] sm:size-[1.33em]"
-                  style={{ filter: "drop-shadow(0px 5px 5px rgba(0,0,0,0.09))" }}
-                />
+                <span className="anim-emoji-flip absolute left-0 top-1/2 -mt-[0.825em] block size-[1.65em] sm:-mt-[0.665em] sm:size-[1.33em]">
+                  <img
+                    src="/assets/countdown/emoji-12.png"
+                    alt="12"
+                    className="size-full max-w-none"
+                    style={{ filter: "drop-shadow(0px 5px 5px rgba(0,0,0,0.09))" }}
+                  />
+                </span>
               </span>
               Months
             </h2>

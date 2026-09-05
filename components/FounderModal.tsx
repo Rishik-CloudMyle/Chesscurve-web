@@ -20,16 +20,30 @@ const ORANGE =
 const INPUT =
   "w-full rounded-[10px] border border-[#e6e6e6] bg-white px-3 py-3 text-[14px] text-[#0b0b0b] shadow-[0px_1px_1px_rgba(0,0,0,0.05)] outline-none placeholder:text-[#404040] focus:border-[#ff6800]";
 
-export default function FounderModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+export default function FounderModal({
+  open,
+  onClose,
+  plan,
+}: {
+  open: boolean;
+  onClose: () => void;
+  /** which CTA opened this, stored alongside the lead */
+  plan?: string | null;
+}) {
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
   const [sent, setSent] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [form, setForm] = useState({ parentName: "", whatsapp: "", country: "" });
 
   useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (!open) return;
     setSent(false);
+    setError(null);
+    setSaving(false);
     const raf = requestAnimationFrame(() => setVisible(true));
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
@@ -112,14 +126,41 @@ export default function FounderModal({ open, onClose }: { open: boolean; onClose
 
                 <form
                   className="flex flex-col gap-5"
-                  onSubmit={(e) => {
+                  onSubmit={async (e) => {
                     e.preventDefault();
-                    setSent(true);
+                    if (saving) return;
+                    setSaving(true);
+                    setError(null);
+                    try {
+                      const res = await fetch("/api/leads", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                          source: "founder_modal",
+                          ...form,
+                          plan: plan ?? undefined,
+                          page: typeof window !== "undefined" ? window.location.pathname : undefined,
+                        }),
+                      });
+                      if (!res.ok) throw new Error("save failed");
+                      setSent(true);
+                    } catch {
+                      // Keep the visitor's input on screen so they can retry.
+                      setError("Something went wrong. Please try again.");
+                    } finally {
+                      setSaving(false);
+                    }
                   }}
                 >
                   <label className="flex flex-col gap-2">
                     <span className="text-[14px] font-medium text-[#0b0b0b]">Parent Name*</span>
-                    <input className={INPUT} placeholder="Enter your name" required />
+                    <input
+                      className={INPUT}
+                      placeholder="Enter your name"
+                      required
+                      value={form.parentName}
+                      onChange={(e) => setForm((f) => ({ ...f, parentName: e.target.value }))}
+                    />
                   </label>
                   <div className="flex flex-col gap-5 sm:flex-row sm:gap-4">
                     <label className="flex flex-1 flex-col gap-2">
@@ -130,11 +171,18 @@ export default function FounderModal({ open, onClose }: { open: boolean; onClose
                         pattern="[0-9]{10}"
                         placeholder="10 digit number"
                         required
+                        value={form.whatsapp}
+                        onChange={(e) => setForm((f) => ({ ...f, whatsapp: e.target.value }))}
                       />
                     </label>
                     <label className="flex flex-1 flex-col gap-2">
                       <span className="text-[14px] font-medium text-[#0b0b0b]">Country*</span>
-                      <select defaultValue="" className={`${INPUT} appearance-none`} required>
+                      <select
+                        className={`${INPUT} appearance-none`}
+                        required
+                        value={form.country}
+                        onChange={(e) => setForm((f) => ({ ...f, country: e.target.value }))}
+                      >
                         <option value="" disabled>
                           Select country
                         </option>
@@ -144,12 +192,18 @@ export default function FounderModal({ open, onClose }: { open: boolean; onClose
                       </select>
                     </label>
                   </div>
+                  {error && (
+                    <p role="alert" className="text-[14px] font-medium text-[#ec1380]">
+                      {error}
+                    </p>
+                  )}
                   <button
                     type="submit"
-                    className="mt-1 flex w-full items-center justify-center rounded-[10px] border border-white/[0.12] px-4 py-3 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.01] active:scale-[0.99]"
+                    disabled={saving}
+                    className="mt-1 flex w-full items-center justify-center rounded-[10px] border border-white/[0.12] px-4 py-3 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.01] active:scale-[0.99] disabled:opacity-70"
                     style={{ backgroundImage: ORANGE }}
                   >
-                    Reserve my place
+                    {saving ? "Reserving…" : "Reserve my place"}
                   </button>
                 </form>
               </div>

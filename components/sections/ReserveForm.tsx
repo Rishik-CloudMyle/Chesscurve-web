@@ -33,10 +33,18 @@ function Field({
   );
 }
 
-function Select({ placeholder, options }: { placeholder: string; options: string[] }) {
+function Select({
+  placeholder,
+  options,
+  name,
+}: {
+  placeholder: string;
+  options: string[];
+  name: string;
+}) {
   return (
     <div className="relative">
-      <select defaultValue="" className={`${INPUT} appearance-none pr-9`}>
+      <select name={name} defaultValue="" className={`${INPUT} appearance-none pr-9`}>
         <option value="" disabled>
           {placeholder}
         </option>
@@ -60,6 +68,8 @@ function Select({ placeholder, options }: { placeholder: string; options: string
 
 export default function ReserveForm() {
   const [sent, setSent] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   return (
     // Desktop-only per the Figma note ("not required for Mobile version").
@@ -93,9 +103,31 @@ export default function ReserveForm() {
             <div className="flex w-full flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-6">
               <form
                 className="flex w-full flex-1 flex-col items-center gap-8 lg:max-w-[798px]"
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
-                  setSent(true);
+                  if (saving) return;
+                  // Fields are uncontrolled, so read them straight off the form
+                  // rather than mirroring nine inputs into state.
+                  const fd = new FormData(e.currentTarget);
+                  setSaving(true);
+                  setError(null);
+                  try {
+                    const res = await fetch("/api/leads", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({
+                        source: "reserve_form",
+                        ...Object.fromEntries(fd.entries()),
+                        page: window.location.pathname,
+                      }),
+                    });
+                    if (!res.ok) throw new Error("save failed");
+                    setSent(true);
+                  } catch {
+                    setError("Something went wrong. Please try again.");
+                  } finally {
+                    setSaving(false);
+                  }
                 }}
               >
                 {sent ? (
@@ -110,18 +142,19 @@ export default function ReserveForm() {
                       </p>
                       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         <Field label="Parent Name">
-                          <input className={INPUT} placeholder="Enter your name" required />
+                          <input name="parentName" className={INPUT} placeholder="Enter your name" required />
                         </Field>
                         <Field label="WhatsApp Number">
                           <input
                             className={INPUT}
                             inputMode="numeric"
+                            name="whatsapp"
                             placeholder="10 digit number"
                             required
                           />
                         </Field>
                         <Field label="Email Address" className="sm:col-span-2">
-                          <input className={INPUT} type="email" placeholder="your@email.com" required />
+                          <input name="email" className={INPUT} type="email" placeholder="your@email.com" required />
                         </Field>
                       </div>
                     </div>
@@ -132,31 +165,34 @@ export default function ReserveForm() {
                       </p>
                       <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
                         <Field label="Child's Name">
-                          <input className={INPUT} placeholder="Child's full name" required />
+                          <input name="childName" className={INPUT} placeholder="Child's full name" required />
                         </Field>
                         <Field label="Child's Age">
-                          <input className={INPUT} inputMode="numeric" placeholder="e.g. 9 years" required />
+                          <input name="childAge" className={INPUT} inputMode="numeric" placeholder="e.g. 9 years" required />
                         </Field>
                         <Field label="Current Chess Level">
                           <Select
+                            name="chessLevel"
                             placeholder="Select level"
                             options={["Beginner", "Intermediate", "Advanced", "Competitive"]}
                           />
                         </Field>
                         <Field label="Current FIDE Rating (Optional)">
-                          <input className={INPUT} inputMode="numeric" placeholder="Leave blank if unrated" />
+                          <input name="fideRating" className={INPUT} inputMode="numeric" placeholder="Leave blank if unrated" />
                           <span className="text-[12px] text-[#737373]">
                             Only if your child has an official FIDE rating.
                           </span>
                         </Field>
                         <Field label="Preferred Language">
                           <Select
+                            name="preferredLanguage"
                             placeholder="Select language"
                             options={["English", "Hindi", "Telugu", "Tamil", "Kannada", "Malayalam"]}
                           />
                         </Field>
                         <Field label="Select Semester">
                           <Select
+                            name="semester"
                             placeholder="Select semester"
                             options={["1-2", "3-4", "5-6"]}
                           />
@@ -164,12 +200,18 @@ export default function ReserveForm() {
                       </div>
                     </div>
 
+                    {error && (
+                      <p role="alert" className="text-[14px] font-medium text-[#ec1380]">
+                        {error}
+                      </p>
+                    )}
                     <button
                       type="submit"
-                      className="mt-2 rounded-[10px] border border-white/[0.12] px-6 py-3 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
+                      disabled={saving}
+                      className="mt-2 rounded-[10px] border border-white/[0.12] px-6 py-3 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99] disabled:opacity-70"
                       style={{ backgroundImage: SHEEN_ORANGE }}
                     >
-                      Reserve my place
+                      {saving ? "Reserving…" : "Reserve my place"}
                     </button>
                   </>
                 )}

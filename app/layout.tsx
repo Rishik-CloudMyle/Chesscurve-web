@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import SmoothScroll from "@/lib/SmoothScroll";
 import MascotBot from "@/components/MascotBot";
+import LeadModalProvider from "@/components/LeadModalProvider";
 import "./globals.css";
 
 // Self-hosted to exactly match the Figma type (fonts.googleapis.com is
@@ -57,8 +58,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${geist.variable} ${dmSerif.variable} ${shantell.variable} antialiased`}
     >
       <body>
-        <SmoothScroll>{children}</SmoothScroll>
-        <MascotBot />
+        {/* one shared lead-capture modal for every reserve/book CTA on the page */}
+        <LeadModalProvider>
+          <SmoothScroll>{children}</SmoothScroll>
+          <MascotBot />
+        </LeadModalProvider>
       </body>
     </html>
   );

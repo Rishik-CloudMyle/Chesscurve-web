@@ -231,7 +231,9 @@ export default function AIClassroom() {
                  correctly below 1328px, where the stage is narrower than 1280. */}
               {/* mt-12 at base leaves room for the two blobs above the panel */}
               <div className="relative mx-auto mt-12 flex w-full max-w-[888px] flex-col overflow-hidden rounded-[12px] border border-[#e6e6e6] bg-white shadow-[0px_24px_48px_-16px_rgba(0,0,0,0.18)] sm:absolute sm:left-[15.3%] sm:top-[24px] sm:mx-0 sm:mt-0 sm:w-[69.4%]">
-                <div className="flex items-center gap-3 border-b border-[#e6e6e6] bg-white/60 px-3 py-2 backdrop-blur">
+                {/* was bg-white/60 + backdrop-blur — a backdrop read on every
+                   frame the section is on screen, for a 1px chrome bar */}
+                <div className="flex items-center gap-3 border-b border-[#e6e6e6] bg-white/90 px-3 py-2">
                   <span className="flex gap-1.5">
                     <span className="size-2 rounded-full border border-[#c7493e] bg-[#ee6a5f]" />
                     <span className="size-2 rounded-full border border-[#cd9b35] bg-[#f4be50]" />

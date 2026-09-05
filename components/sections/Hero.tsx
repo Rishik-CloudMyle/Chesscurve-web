@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import PageGrid from "../PageGrid";
+import LeadCTA from "../LeadCTA";
 import MentorModal, { type MentorData } from "../hero/MentorModal";
 
 /* Figma "Hero Section" redesign (node 5317:4444).
@@ -292,15 +293,19 @@ export default function Hero() {
                    so the fixed-height slot keeps it from growing the line box
                    while the art overhangs. */}
                 <span className="relative inline-block h-[46px] w-[57px] align-middle sm:h-[54px] lg:h-[70px] lg:w-[97px]">
-                  <img
-                    src="/assets/hero/badge-1st.png"
-                    alt="1st"
-                    className="anim-hero-badge absolute left-0 top-1/2 -mt-[28.5px] size-[57px] max-w-none lg:-mt-[48.5px] lg:size-[97px]"
-                    style={{
-                      filter:
-                        "drop-shadow(0px 24px 14px rgba(0,0,0,0.05)) drop-shadow(0px 11px 11px rgba(0,0,0,0.09)) drop-shadow(0px 3px 6px rgba(0,0,0,0.1))",
-                    }}
-                  />
+                  {/* animation on the wrapper, filter on the image — together
+                     they force a raster pass every frame */}
+                  <span className="anim-hero-badge absolute left-0 top-1/2 -mt-[28.5px] block size-[57px] lg:-mt-[48.5px] lg:size-[97px]">
+                    <img
+                      src="/assets/hero/badge-1st.png"
+                      alt="1st"
+                      className="size-full max-w-none"
+                      style={{
+                        filter:
+                          "drop-shadow(0px 24px 14px rgba(0,0,0,0.05)) drop-shadow(0px 11px 11px rgba(0,0,0,0.09)) drop-shadow(0px 3px 6px rgba(0,0,0,0.1))",
+                      }}
+                    />
+                  </span>
                 </span>{" "}
                 to Join
               </span>{" "}
@@ -318,13 +323,13 @@ export default function Hero() {
           </div>
 
           <div className="flex w-full max-w-[360px] flex-col items-stretch justify-center gap-3 pb-2 pt-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
-            <a
-              href="#reserve"
+            <LeadCTA
+              plan="hero"
               className="rounded-[10px] border border-white/[0.12] px-4 py-2 text-center text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff] transition-transform hover:scale-[1.02] active:scale-[0.99]"
               style={{ backgroundImage: "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)" }}
             >
               Reserve my place
-            </a>
+            </LeadCTA>
             <a
               href="#programs"
               className="rounded-[10px] border border-[#d3d3d3] bg-white px-4 py-2 text-center text-[16px] font-semibold leading-6 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa]"

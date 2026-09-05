@@ -1,5 +1,6 @@
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
+import LeadCTA from "../LeadCTA";
 
 const SHEEN_ORANGE =
   "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)";
@@ -69,13 +70,13 @@ export default function FinalCTA() {
               </div>
 
               <div className="flex w-full max-w-[360px] flex-col items-stretch justify-center gap-3 pt-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
-                <a
-                  href="#reserve"
+                <LeadCTA
+                  plan="final-cta"
                   className="rounded-[10px] border border-white/[0.12] px-4 py-3 text-center text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
                   style={{ backgroundImage: SHEEN_ORANGE }}
                 >
                   Reserve My Place
-                </a>
+                </LeadCTA>
                 <a
                   href="#reserve"
                   className="rounded-[10px] border border-[#cccdd8] px-4 py-3 text-center text-[16px] font-semibold leading-6 text-[#00063d] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-transform hover:scale-[1.02] active:scale-[0.99]"

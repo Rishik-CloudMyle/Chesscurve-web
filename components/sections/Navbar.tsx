@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Logo from "../Logo";
 import PageGrid from "../PageGrid";
+import LeadCTA from "../LeadCTA";
 
 // Figma "Navbar" (node 5538:8323) — desktop is a 1328-max pill; mobile
 // (node 5452:1030) is a compact pill: logo left, hamburger right, links behind
@@ -84,13 +85,9 @@ export default function Navbar() {
                 ))}
               </nav>
 
-              <a
-                href="#final-cta"
-                className="hidden shrink-0 rounded-[10px] border border-white/[0.12] px-4 py-2.5 text-[15px] font-semibold leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99] lg:inline-flex"
-                style={{ backgroundImage: CTA_BG }}
-              >
+              <LeadCTA plan="navbar" className="hidden shrink-0 rounded-[10px] border border-white/[0.12] px-4 py-2.5 text-[15px] font-semibold leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99] lg:inline-flex" style={{ backgroundImage: CTA_BG }}>
                 Reserve my place
-              </a>
+              </LeadCTA>
 
               <button
                 type="button"
@@ -125,14 +122,9 @@ export default function Navbar() {
                       {l.label}
                     </a>
                   ))}
-                  <a
-                    href="#final-cta"
-                    onClick={() => setOpen(false)}
-                    className="mt-1 flex items-center justify-center rounded-[10px] border border-white/[0.12] px-4 py-3 text-[15px] font-semibold leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316]"
-                    style={{ backgroundImage: CTA_BG }}
-                  >
+                  <LeadCTA plan="navbar-mobile" onClick={() => setOpen(false)} className="mt-1 flex items-center justify-center rounded-[10px] border border-white/[0.12] px-4 py-3 text-[15px] font-semibold leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316]" style={{ backgroundImage: CTA_BG }}>
                     Reserve my place
-                  </a>
+                  </LeadCTA>
                 </div>
               </div>
             )}

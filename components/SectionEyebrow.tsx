@@ -19,8 +19,13 @@ const TONE: Record<Tone, { fill: string; border: string }> = {
   orange: { fill: "#ff6800", border: "#ffffff" },
 };
 
+/* Figma exports a 5-layer stack whose first layer is fully transparent
+   (rgba(0,0,0,0)) — a blur pass that paints nothing. Dropped, along with the
+   0.01-alpha layer, since this component renders at 21 sites. Also a box-shadow
+   rather than a drop-shadow filter: same look on a rounded pill, without making
+   every eyebrow its own filter/stacking context. */
 const SHADOW =
-  "drop-shadow-[0px_49px_14px_rgba(0,0,0,0),0px_31px_13px_rgba(0,0,0,0.01),0px_18px_11px_rgba(0,0,0,0.03),0px_8px_8px_rgba(0,0,0,0.04),0px_2px_4px_rgba(0,0,0,0.05)]";
+  "shadow-[0px_18px_11px_rgba(0,0,0,0.03),0px_8px_8px_rgba(0,0,0,0.04),0px_2px_4px_rgba(0,0,0,0.05)]";
 
 export default function SectionEyebrow({
   children,

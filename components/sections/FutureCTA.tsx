@@ -1,5 +1,6 @@
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
+import LeadCTA from "../LeadCTA";
 
 /* Figma "Struggle Section" / future CTA (node 869:4200), 1512 × 424.
    A #f5f5f5 inset panel (16px) with a faint chessboard, a 40px centred
@@ -74,13 +75,9 @@ export default function FutureCTA() {
 
               {/* Figma mobile stacks these full-width; side by side from sm */}
               <div className="flex w-full flex-col items-stretch gap-3 pt-3 text-center sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
-                <a
-                  href="#final-cta"
-                  className="rounded-[10px] border border-white/[0.12] px-4 py-2 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
-                  style={{ backgroundImage: SHEEN_ORANGE }}
-                >
+                <LeadCTA plan="future-cta" className="rounded-[10px] border border-white/[0.12] px-4 py-2 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]" style={{ backgroundImage: SHEEN_ORANGE }}>
                   Grab me Seat
-                </a>
+                </LeadCTA>
                 {/* the old hover:bg-[#fafafa] set background-COLOR, painted under
                    the opaque SHEEN_WHITE background-image — it never showed. */}
                 <a

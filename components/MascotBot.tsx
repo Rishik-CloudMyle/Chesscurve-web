@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import FounderModal from "./FounderModal";
+import { useLeadModal } from "./LeadModalProvider";
 
 /* Cheeku — the floating helper mascot. Sits sticky in the bottom-right corner
    of every page. On a visitor's first arrival it rockets in 10s after load
@@ -14,7 +14,7 @@ const DELAY_MS = 10_000;
 export default function MascotBot() {
   const [shown, setShown] = useState(false);
   const [entrance, setEntrance] = useState(false); // play the fly-in
-  const [modalOpen, setModalOpen] = useState(false);
+  const { open: openLeadModal } = useLeadModal();
 
   useEffect(() => {
     let seen = false;
@@ -61,20 +61,25 @@ export default function MascotBot() {
         <div className="relative">
           <button
             type="button"
-            onClick={() => setModalOpen(true)}
+            onClick={() => openLeadModal("mascot")}
             aria-label="Chat with Cheeku — reserve your place"
             className="block transition-transform hover:scale-105 active:scale-95"
           >
-            <img
-              src="/assets/bot/bot-mascot.png"
-              alt=""
-              className="anim-mascot-float h-[76px] w-auto drop-shadow-[0_18px_22px_rgba(0,0,0,0.25)] sm:h-[104px] md:h-[124px]"
-            />
+            {/* The float animation sits on the wrapper and the drop-shadow on
+               the image. With both on one element the filter was re-rasterised
+               every frame — and this is fixed-position on every route, so it
+               never stops. Split, the image rasterises once and the wrapper's
+               transform stays on the compositor. */}
+            <span className="anim-mascot-float block">
+              <img
+                src="/assets/bot/bot-mascot.png"
+                alt=""
+                className="h-[76px] w-auto drop-shadow-[0_18px_22px_rgba(0,0,0,0.25)] sm:h-[104px] md:h-[124px]"
+              />
+            </span>
           </button>
         </div>
       </div>
-
-      <FounderModal open={modalOpen} onClose={() => setModalOpen(false)} />
     </>
   );
 }
