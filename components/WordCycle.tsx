@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import useInView from "@/lib/useInView";
 
 const WORDS = ["Graduation.", "Victory.", "Mastery.", "Greatness.", "Excellence."];
-const HOLD_MS = 3400; // how long a fully-revealed word sits before the next cycle starts
-const LETTER_STAGGER_MS = 45;
-const LETTER_DURATION_MS = 550;
+const HOLD_MS = 2000; // how long a fully-revealed word sits before the next cycle starts
+const LETTER_STAGGER_MS = 30;
+const LETTER_DURATION_MS = 420;
 
 /**
  * Rotates the emphasis word through WORDS. Each incoming word reveals

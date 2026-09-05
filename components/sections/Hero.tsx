@@ -12,7 +12,7 @@ import MentorModal, { type MentorData } from "../hero/MentorModal";
    purple/white buttons + slots line.
    Bottom: 1280 × 640 chessboard stage with the mentor showcase. */
 
-const SLIDE_MS = 5000;
+const SLIDE_MS = 2000;
 const HERO_SERIF = { fontFamily: "var(--font-dm-serif), Georgia, serif" } as const;
 
 const CHESS =
@@ -102,6 +102,8 @@ function MiniBadge({
 
 type CoachSlide = {
   name: string;
+  /** Prefix on the mobile name pill — Figma reads "GM Abhijeet Gupta" / "IM Vishal Sareen". */
+  shortTitle: string;
   roleLabel: string;
   tagBox: string;
   tagPill: string;
@@ -114,6 +116,7 @@ type CoachSlide = {
 const COACHES: CoachSlide[] = [
   {
     name: "Abhijeet Gupta",
+    shortTitle: "GM",
     roleLabel: "GRAND MASTER",
     tagBox: "#9c33ff",
     tagPill: "#39006e",
@@ -127,6 +130,7 @@ const COACHES: CoachSlide[] = [
   },
   {
     name: "Vishal Sareen",
+    shortTitle: "IM",
     roleLabel: "INTERNATIONAL MASTER",
     tagBox: "#335cff",
     tagPill: "#335cff",
@@ -248,12 +252,20 @@ export default function Hero() {
   const [active, setActive] = useState(0);
   const [cycleKey, setCycleKey] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
-  const [modalFounder, setModalFounder] = useState(false); // mobile always opens the founder
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [reduced, setReduced] = useState(false);
   const [sectionRef, inView] = useInView<HTMLElement>();
 
   useEffect(() => {
-    if (!inView) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    if (!inView || reduced) return;
     timerRef.current = setInterval(() => {
       setActive((v) => (v + 1) % COACHES.length);
       setCycleKey((k) => k + 1);
@@ -261,7 +273,7 @@ export default function Hero() {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [inView]);
+  }, [inView, reduced]);
 
   const coach = COACHES[active];
 
@@ -360,7 +372,7 @@ export default function Hero() {
             {COACHES.map((c, i) => (
               <div
                 key={c.name}
-                className="absolute inset-0 rounded-full transition-opacity duration-700 ease-out"
+                className="absolute inset-0 rounded-full transition-opacity duration-[400ms] ease-out"
                 style={{ backgroundColor: c.blob, opacity: i === active ? 1 : 0 }}
               />
             ))}
@@ -379,7 +391,7 @@ export default function Hero() {
               type="button"
               aria-label={`View ${c.name}'s profile`}
               onClick={() => setModalOpen(true)}
-              className="absolute left-[413px] top-[68px] h-[690px] w-[460px] cursor-pointer transition-opacity duration-700 ease-out"
+              className="absolute left-[413px] top-[68px] h-[690px] w-[460px] cursor-pointer transition-opacity duration-[400ms] ease-out"
               style={{ opacity: i === active ? 1 : 0, pointerEvents: i === active ? "auto" : "none" }}
             >
               <Image
@@ -428,7 +440,7 @@ export default function Hero() {
           {COACHES.map((c, i) => (
             <div
               key={c.name}
-              className="absolute left-[91px] top-[80px] flex flex-col gap-[42px] transition-all duration-500 ease-out"
+              className="absolute left-[91px] top-[80px] flex flex-col gap-[42px] transition-all duration-[350ms] ease-out"
               style={{ opacity: i === active ? 1 : 0, transform: i === active ? "translateY(0)" : "translateY(-12px)", pointerEvents: i === active ? "auto" : "none" }}
             >
               {c.badges.map((b, bi) => (
@@ -467,7 +479,7 @@ export default function Hero() {
               type="button"
               onClick={() => setModalOpen(true)}
               aria-label={`View ${c.name}'s profile`}
-              className="absolute left-[880px] top-[188px] cursor-pointer transition-all duration-500 ease-out"
+              className="absolute left-[880px] top-[188px] cursor-pointer transition-all duration-[350ms] ease-out"
               style={{ opacity: i === active ? 1 : 0, transform: i === active ? "translateY(0)" : "translateY(10px)", pointerEvents: i === active ? "auto" : "none" }}
             >
               <span className="relative block">
@@ -510,79 +522,92 @@ export default function Hero() {
 
         {/* Figma's mobile stage (node 5538:12302) is a 358 × 366 box; every
            offset below is that node's own geometry expressed as a percentage,
-           so the composition holds at any phone width. */}
+           so the composition holds at any phone width.
+
+           Each coach is a stacked, crossfading layer — the same technique the
+           desktop stage uses. This markup previously hardcoded COACHES[0] in
+           five places (and two literal badge strings), so the timer advanced
+           `active` every few seconds and nothing on a phone ever changed. */}
         <div className="relative aspect-[358/366] w-full overflow-hidden">
-          {/* green disc — 346px at (6,134) of 358×366, with the same grain
-             overlay the desktop disc has (it was missing here) */}
-          <div
-            className="absolute left-[1.7%] top-[36.6%] aspect-square w-[96.6%] overflow-hidden rounded-full"
-            style={{ backgroundColor: COACHES[0].blob }}
-          >
+          {COACHES.map((c, i) => (
             <div
-              aria-hidden
-              className="absolute inset-0 opacity-50 mix-blend-overlay"
-              style={{ backgroundImage: `url("${BLOB_GRAIN}")`, backgroundSize: "180px 180px" }}
-            />
-          </div>
-          <Image
-            src={COACHES[0].photo}
-            alt={COACHES[0].photoAlt}
-            width={924}
-            height={1386}
-            priority
-            className="absolute left-[13.6%] top-[6%] z-10 block h-auto w-[70.4%] object-contain object-bottom"
-            style={{
-              filter:
-                "drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 18px 22px rgba(0,0,0,0.18))",
-            }}
-          />
-          {/* starburst + credential chips sit above the photo, per Figma */}
+              key={c.name}
+              aria-hidden={i !== active}
+              className="absolute inset-0 transition-opacity duration-[400ms] ease-out motion-reduce:transition-none"
+              style={{ opacity: i === active ? 1 : 0, pointerEvents: i === active ? "auto" : "none" }}
+            >
+              {/* tinted disc — 346px at (6,134) of 358×366, with the same grain
+                 overlay the desktop disc has */}
+              <div
+                className="absolute left-[1.7%] top-[36.6%] aspect-square w-[96.6%] overflow-hidden rounded-full"
+                style={{ backgroundColor: c.blob }}
+              >
+                <div
+                  aria-hidden
+                  className="absolute inset-0 opacity-50 mix-blend-overlay"
+                  style={{ backgroundImage: `url("${BLOB_GRAIN}")`, backgroundSize: "180px 180px" }}
+                />
+              </div>
+              <Image
+                src={c.photo}
+                alt={c.photoAlt}
+                width={924}
+                height={1386}
+                priority={i === 0}
+                className="absolute left-[13.6%] top-[6%] z-10 block h-auto w-[70.4%] object-contain object-bottom"
+                style={{
+                  filter:
+                    "drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 18px 22px rgba(0,0,0,0.18))",
+                }}
+              />
+              {/* Left chip is the badge carrying a subtitle, right chip the
+                 other — true for both coaches in Figma. */}
+              <MiniBadge
+                icon={c.badges[1].icon}
+                tone={c.badges[1].tone}
+                title={c.badges[1].title}
+                subtitle={c.badges[1].subtitle}
+                className="left-0 top-[4.4%] z-30 w-[36.6%]"
+              />
+              <MiniBadge
+                icon={c.badges[0].icon}
+                tone={c.badges[0].tone}
+                title={c.badges[0].title}
+                subtitle={c.badges[0].subtitle}
+                className="left-[68.7%] top-[23.5%] z-30 w-[29.6%]"
+              />
+              {/* name tag — centred pill straddling the photo's base */}
+              <button
+                type="button"
+                onClick={() => setModalOpen(true)}
+                tabIndex={i === active ? 0 : -1}
+                aria-label={`View ${c.name}'s profile`}
+                // Figma places it at y=306 of the 366-tall box, overlapping the
+                // photo's lower third; border/radius match node 5538:12309.
+                className="absolute left-1/2 top-[83.6%] z-30 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-[12px] border-2 border-[#1a1a1a] px-4 py-3 text-[14px] font-medium text-white shadow-[0px_4px_10px_rgba(14,18,27,0.28)] transition-transform hover:scale-[1.03] active:scale-[0.98]"
+                style={{ backgroundColor: c.tagBox }}
+              >
+                {c.shortTitle} {c.name}
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
+          ))}
+
+          {/* starburst is the same on both slides, so it sits outside the fade */}
           <img
             src="/assets/hero/starburst.svg"
             alt=""
             aria-hidden
             className="pointer-events-none absolute left-[2%] top-[36.6%] z-20 w-[25.7%]"
           />
-          <MiniBadge
-            icon="trophy"
-            tone="blue"
-            title="Arjuna Award"
-            subtitle="India's 2nd Highest Sporting Honour"
-            className="left-0 top-[4.4%] z-30 w-[36.6%]"
-          />
-          <MiniBadge
-            icon="medal"
-            tone="orange"
-            title="World Junior Champion"
-            className="left-[68.7%] top-[23.5%] z-30 w-[29.6%]"
-          />
-          {/* name tag — centred pill straddling the photo's base */}
-          <button
-            type="button"
-            onClick={() => {
-              setModalFounder(true);
-              setModalOpen(true);
-            }}
-            aria-label={`View ${COACHES[0].name}'s profile`}
-            // Figma places it at y=306 of the 366-tall box, overlapping the
-            // photo's lower third; border/radius match node 5538:12309.
-            className="absolute left-1/2 top-[83.6%] z-30 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-[12px] border-2 border-[#1a1a1a] px-4 py-3 text-[14px] font-medium text-white shadow-[0px_4px_10px_rgba(14,18,27,0.28)] transition-transform hover:scale-[1.03] active:scale-[0.98]"
-            style={{ backgroundColor: COACHES[0].tagBox }}
-          >
-            GM {COACHES[0].name}
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
         </div>
       </div>
 
       <MentorModal
-        mentor={modalOpen ? MENTOR_DETAILS[modalFounder ? COACHES[0].name : coach.name] : null}
-        onClose={() => {
-          setModalOpen(false);
-          setModalFounder(false);
-        }}
+        mentor={modalOpen ? MENTOR_DETAILS[coach.name] : null}
+        onClose={() => setModalOpen(false)}
       />
     </section>
   );

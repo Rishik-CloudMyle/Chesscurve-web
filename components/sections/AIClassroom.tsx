@@ -21,7 +21,7 @@ const TABS = [
   { label: "Puzzle zone", image: "/assets/ai-classroom/tabs/puzzle-zone.png" },
 ];
 
-const AUTO_MS = 3000;
+const AUTO_MS = 2000;
 
 const SHEEN =
   "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)";
@@ -255,7 +255,7 @@ export default function AIClassroom() {
                     className="flex h-full w-full"
                     style={{
                       transform: `translate3d(-${active * 100}%, 0, 0)`,
-                      transition: reduced ? "none" : "transform 500ms cubic-bezier(0.22,1,0.36,1)",
+                      transition: reduced ? "none" : "transform 400ms cubic-bezier(0.22,1,0.36,1)",
                     }}
                   >
                     {TABS.map((tab, i) => (

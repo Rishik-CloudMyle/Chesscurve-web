@@ -241,7 +241,7 @@ function DesktopStage({ onClose }: { onClose: () => void }) {
 /* ── mobile: one card at a time ──────────────────────────────────────────── */
 
 const ROTATION = [FOUNDING_TAG, DISCOUNT, WELCOME_KIT, PRIORITY];
-const CARD_MS = 3000;
+const CARD_MS = 2000;
 
 /**
  * Mobile benefits rotator: one card on screen at a time, cross-fading on a 3s
@@ -303,7 +303,7 @@ function BenefitRotator({ open }: { open: boolean }) {
           <div
             key={b.title}
             aria-hidden={i !== index}
-            className="absolute inset-0 transition-opacity duration-500 ease-out motion-reduce:transition-none"
+            className="absolute inset-0 transition-opacity duration-[350ms] ease-out motion-reduce:transition-none"
             style={{ opacity: i === index ? 1 : 0, pointerEvents: i === index ? "auto" : "none" }}
           >
             <div className={`${CARD} h-full min-h-0 w-full`}>

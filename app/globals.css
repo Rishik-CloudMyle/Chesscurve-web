@@ -236,7 +236,7 @@ h2 em {
   100% { opacity: 1; transform: rotate(0deg) scale(1); }
 }
 .animate-arrow-spin-in {
-  animation: arrow-spin-in 0.7s cubic-bezier(.22,1,.36,1) both;
+  animation: arrow-spin-in 0.4s cubic-bezier(.22,1,.36,1) both;
 }
 
 @keyframes letter-in {
@@ -247,6 +247,11 @@ h2 em {
 @keyframes card-in {
   from { opacity: 0; transform: translateY(14px) scale(0.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes drawer-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
 }
 
 @keyframes modal-fade {
@@ -392,6 +397,7 @@ h2 em {
   .anim-mascot-float,
   .anim-mascot-bubble,
   [class*="card-in"],
+  [class*="drawer-in"],
   [class*="modal-fade"],
   [class*="modal-pop"] {
     animation: none;

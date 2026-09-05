@@ -77,17 +77,121 @@ export default function MentorModal({
   const sheen =
     "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#fff,#fff)";
 
+  const closeIcon = (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M18 6L6 18M6 6l12 12" stroke="#0b0b0b" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[rgba(18,19,71,0.85)] p-4 backdrop-blur-[3px] animate-[modal-fade_0.2s_ease-out]"
-      onClick={onClose}
-    >
-      {/* scale the native-size card down to fit the viewport */}
+    <>
+      {/* ---------- mobile (< lg): full-screen sheet ----------
+         Figma "Model box" (5564:4651 / 5564:5367). The desktop card below is a
+         fixed 1350 × 683 that gets CSS-scaled to fit — at 390px that scale is
+         ~0.26, which rendered the 48px name at roughly 12px and made the whole
+         modal unreadable on a phone. */}
+      <div className="fixed inset-0 z-[100] flex flex-col bg-white animate-[modal-fade_0.2s_ease-out] lg:hidden">
+        <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain pt-14">
+          {/* portrait band — 390 × 323 in Figma */}
+          <div className="relative aspect-[390/323] w-full shrink-0 overflow-hidden bg-white">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0"
+              style={{ backgroundColor: "#ffffff", backgroundImage: CHESS, backgroundSize: "72px 72px" }}
+            />
+            <div
+              className="absolute bottom-[-8%] left-1/2 aspect-square w-[84.4%] -translate-x-1/2 overflow-hidden rounded-full"
+              style={{ backgroundColor: mentor.blobColor }}
+            >
+              <div
+                aria-hidden
+                className="absolute inset-0 opacity-50 mix-blend-overlay"
+                style={{ backgroundImage: `url("${GRAIN}")`, backgroundSize: "180px 180px" }}
+              />
+            </div>
+            <img
+              src={mentor.photo}
+              alt={mentor.name}
+              className="absolute bottom-0 left-1/2 w-[63.8%] max-w-none -translate-x-1/2 object-contain object-bottom"
+              style={{ filter: PHOTO_RIM }}
+            />
+          </div>
+
+          <div className="flex flex-col gap-6 px-5 pb-6 pt-8">
+            <div className="flex flex-col gap-5">
+              <p
+                className="text-[12px] font-semibold uppercase leading-3 tracking-[0.04em]"
+                style={{ color: mentor.titleColor }}
+              >
+                {mentor.title}
+              </p>
+              <h2
+                className="text-[32px] italic leading-[38px] tracking-[-0.03em] text-[#0b0b0b]"
+                style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
+              >
+                {mentor.name}
+              </h2>
+              <p className="text-[15px] leading-6 text-[#535353]">{mentor.bio}</p>
+            </div>
+
+            <div className="h-px w-full bg-[#e6e6e6]" />
+
+            <div className="flex flex-col gap-5">
+              <p className="text-[12px] uppercase leading-3 tracking-[0.04em] text-[#535353]">
+                Why he is different:
+              </p>
+              <ul className="flex flex-col gap-3">
+                {mentor.bullets.map((b, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="mt-0.5">
+                      <SealCheck />
+                    </span>
+                    <p className="min-w-0 flex-1 text-[15px] leading-6 text-[#0b0b0b]">
+                      {b.bold && (
+                        <span className="font-semibold">
+                          {b.bold}
+                          {b.text ? " " : ""}
+                        </span>
+                      )}
+                      {b.text}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* pinned CTA bar — Figma "CTA" 390 × 80 */}
+        <div className="shrink-0 border-t border-[#e6e6e6] p-4">
+          <button
+            type="button"
+            onClick={onClose}
+            className="h-12 w-full rounded-[10px] border border-[#e6e6e6] bg-white text-[15px] font-semibold leading-6 text-[#0b0b0b] transition-colors active:bg-[#f5f5f5]"
+          >
+            Watch video
+          </button>
+        </div>
+
+        <button
+          aria-label="Close"
+          onClick={onClose}
+          className="absolute right-4 top-4 flex size-12 items-center justify-center rounded-[10px] transition-colors active:bg-[#f2f2f2]"
+        >
+          {closeIcon}
+        </button>
+      </div>
+
+      {/* ---------- desktop (lg+): the native-size card, scaled to fit ---------- */}
       <div
-        style={{
-          transform: `scale(min(1, calc((100vw - 40px) / ${CARD_W}px), calc((100vh - 40px) / ${CARD_H}px)))`,
-        }}
+        className="fixed inset-0 z-[100] hidden items-center justify-center bg-[rgba(18,19,71,0.85)] p-4 backdrop-blur-[3px] animate-[modal-fade_0.2s_ease-out] lg:flex"
+        onClick={onClose}
       >
+        <div
+          style={{
+            transform: `scale(min(1, calc((100vw - 40px) / ${CARD_W}px), calc((100vh - 40px) / ${CARD_H}px)))`,
+          }}
+        >
         <div
           className="relative flex animate-[modal-pop_0.25s_cubic-bezier(0.22,1,0.36,1)] overflow-hidden rounded-[32px] bg-white shadow-2xl"
           style={{ width: CARD_W, height: CARD_H }}
@@ -186,6 +290,7 @@ export default function MentorModal({
           </button>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 }
