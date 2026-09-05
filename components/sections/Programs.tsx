@@ -246,7 +246,7 @@ export default function Programs() {
           <div className="pb-16 pt-16">
             {/* header */}
             <Reveal className="mx-auto flex w-[540px] max-w-full flex-col items-center gap-5 px-2 text-center sm:px-10">
-              <SectionEyebrow tone="purple">Programs</SectionEyebrow>
+              <SectionEyebrow tone="pink">Programs</SectionEyebrow>
 
               <div className="flex flex-col items-center gap-4">
                 {/* desktop tracking on 32px mobile type read far too tight —

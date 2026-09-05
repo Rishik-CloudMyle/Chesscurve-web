@@ -102,8 +102,10 @@ export default function Footer() {
             </div>
 
             <div className="h-px w-full bg-[#e6e6e6]" />
-            <div className="flex items-center gap-3 py-6 pl-10 pr-5">
-              <p className="flex-1 text-[16px] italic leading-[1.3] tracking-[-0.16px] text-[#00063d]" style={SERIF}>
+            {/* Stacked on mobile — the label plus five 48px tiles can't share
+               a row at phone width; side by side from sm, as Figma has it. */}
+            <div className="flex flex-col items-start gap-4 px-4 py-6 sm:flex-row sm:items-center sm:gap-3 sm:pl-10 sm:pr-5">
+              <p className="text-[16px] italic leading-[1.3] tracking-[-0.16px] text-[#00063d] sm:flex-1" style={SERIF}>
                 Follow us on
               </p>
               <div className="flex items-center overflow-hidden rounded-[8px] border border-[#e6e6e6]">
