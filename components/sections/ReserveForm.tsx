@@ -121,10 +121,17 @@ export default function ReserveForm() {
                         page: window.location.pathname,
                       }),
                     });
-                    if (!res.ok) throw new Error("save failed");
+                    if (!res.ok) {
+                        // the proxy passes the API's validation message through
+                        const detail = await res
+                          .json()
+                          .then((d) => (typeof d?.error === "string" ? d.error : null))
+                          .catch(() => null);
+                        throw new Error(detail ?? "");
+                      }
                     setSent(true);
-                  } catch {
-                    setError("Something went wrong. Please try again.");
+                  } catch (err) {
+                    setError(err instanceof Error && err.message ? err.message : "Something went wrong. Please try again.");
                   } finally {
                     setSaving(false);
                   }

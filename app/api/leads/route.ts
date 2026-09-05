@@ -1,17 +1,35 @@
 import { NextResponse } from "next/server";
-import { ensureSchema, getPool } from "@/lib/db";
 
-// needs the Node runtime for `pg`, and must never be statically cached
+// needs the Node runtime for outbound fetch with a timeout, and must never be cached
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+/**
+ * Lead capture. The three capture points (reserve form, founder modal, footer
+ * newsletter) all POST here; this route forwards them to the ChessCurve API.
+ *
+ * It stays a server-side proxy rather than having the browser call
+ * prod.chesscurve.com directly: no CORS to negotiate, the upstream host is not
+ * exposed in client bundles, and if the contract changes it changes in one
+ * place. The client components are unchanged — they already send exactly the
+ * bodies the API documents.
+ *
+ * This replaced a direct Postgres write (lib/db.ts). That connection — and the
+ * DATABASE_URL it used — is no longer part of the lead path.
+ */
+
+const LEADS_API =
+  process.env.LEADS_API_URL ?? "https://prod.chesscurve.com/api/landing-leads";
+
+const TIMEOUT_MS = 10_000;
+
 const SOURCES = new Set(["founder_modal", "reserve_form", "newsletter"]);
 
-/** Trim, collapse empties to null, and cap length so a bad client can't write junk. */
-function clean(value: unknown, max = 200): string | null {
-  if (typeof value !== "string") return null;
+/** Trim, drop empties, and cap length so a bad client can't post junk upstream. */
+function clean(value: unknown, max = 200): string | undefined {
+  if (typeof value !== "string") return undefined;
   const v = value.trim();
-  return v ? v.slice(0, max) : null;
+  return v ? v.slice(0, max) : undefined;
 }
 
 export async function POST(req: Request) {
@@ -27,46 +45,75 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "unknown source" }, { status: 400 });
   }
 
-  // A lead is only useful with a way to reach the person.
+  // A lead is only useful with a way to reach the person. Cheap local guard so
+  // an obviously empty submission never leaves our server.
   const whatsapp = clean(body.whatsapp, 40);
   const email = clean(body.email, 200);
   if (!whatsapp && !email) {
-    return NextResponse.json(
-      { ok: false, error: "whatsapp or email required" },
-      { status: 400 },
-    );
+    return NextResponse.json({ ok: false, error: "whatsapp or email required" }, { status: 400 });
   }
 
-  const row = [
-    source,
-    clean(body.parentName),
-    whatsapp,
-    email,
-    clean(body.country, 80),
-    clean(body.childName),
-    clean(body.childAge, 40),
-    clean(body.chessLevel, 40),
-    clean(body.fideRating, 40),
-    clean(body.preferredLanguage, 40),
-    clean(body.semester, 40),
-    clean(body.plan, 80),
-    clean(body.page, 200),
+  // Only the documented fields, and only the ones actually present — the API
+  // takes a different subset per source.
+  const payload: Record<string, string> = { source };
+  const fields: [string, unknown, number][] = [
+    ["parentName", body.parentName, 200],
+    ["whatsapp", whatsapp, 40],
+    ["email", email, 200],
+    ["country", body.country, 80],
+    ["childName", body.childName, 200],
+    ["childAge", body.childAge, 40],
+    ["chessLevel", body.chessLevel, 40],
+    ["fideRating", body.fideRating, 40],
+    ["preferredLanguage", body.preferredLanguage, 40],
+    ["semester", body.semester, 40],
+    ["plan", body.plan, 80],
+    ["page", body.page, 200],
   ];
-
-  try {
-    await ensureSchema();
-    const { rows } = await getPool().query(
-      `INSERT INTO leads
-         (source, parent_name, whatsapp, email, country, child_name, child_age,
-          chess_level, fide_rating, preferred_language, semester, plan, page)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
-       RETURNING id`,
-      row,
-    );
-    return NextResponse.json({ ok: true, id: rows[0].id });
-  } catch (err) {
-    // Log for the server, but never leak connection details to the client.
-    console.error("[leads] insert failed:", err);
-    return NextResponse.json({ ok: false, error: "could not save" }, { status: 500 });
+  for (const [key, raw, max] of fields) {
+    const v = clean(raw, max);
+    if (v !== undefined) payload[key] = v;
   }
+
+  let upstream: Response;
+  try {
+    upstream = await fetch(LEADS_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      cache: "no-store",
+      // a hanging upstream must not hang the visitor's submit button
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+  } catch (err) {
+    console.error("[leads] upstream unreachable:", err);
+    return NextResponse.json({ ok: false, error: "could not save" }, { status: 502 });
+  }
+
+  const text = await upstream.text();
+  let data: unknown = null;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    /* upstream returned something that isn't JSON — handled below */
+  }
+
+  if (upstream.ok) {
+    const id = data && typeof data === "object" ? (data as { id?: unknown }).id : undefined;
+    return NextResponse.json({ ok: true, id }, { status: 200 });
+  }
+
+  // 400 is a validation error and its message is meant for the visitor;
+  // anything else is an upstream fault we should not attribute to them.
+  if (upstream.status === 400) {
+    const message =
+      (data && typeof data === "object" && typeof (data as { message?: unknown }).message === "string"
+        ? (data as { message: string }).message
+        : null) ?? "Please check the details and try again.";
+    console.warn("[leads] upstream rejected:", message);
+    return NextResponse.json({ ok: false, error: message }, { status: 400 });
+  }
+
+  console.error("[leads] upstream error:", upstream.status, text.slice(0, 300));
+  return NextResponse.json({ ok: false, error: "could not save" }, { status: 502 });
 }

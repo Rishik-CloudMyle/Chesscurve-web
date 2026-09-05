@@ -41,10 +41,17 @@ export default function NewsletterForm() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ source: "newsletter", email, page: window.location.pathname }),
           });
-          if (!res.ok) throw new Error("save failed");
+          if (!res.ok) {
+                        // the proxy passes the API's validation message through
+                        const detail = await res
+                          .json()
+                          .then((d) => (typeof d?.error === "string" ? d.error : null))
+                          .catch(() => null);
+                        throw new Error(detail ?? "");
+                      }
           setDone(true);
-        } catch {
-          setError("Could not subscribe. Please try again.");
+        } catch (err) {
+          setError(err instanceof Error && err.message ? err.message : "Could not subscribe. Please try again.");
         } finally {
           setSaving(false);
         }
