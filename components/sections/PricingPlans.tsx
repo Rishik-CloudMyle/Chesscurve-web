@@ -314,9 +314,13 @@ export default function PricingPlans() {
           </div>
 
           {/* FIDE ribbon */}
-          <div className="relative mt-1 flex h-[54px] w-[414px] max-w-full items-center justify-center">
+          {/* The label was a flat 16px inside a 414px/max-w-full box. On a 320–360px
+             phone the column is only ~264–304px wide, and the ribbon's pointed ends
+             eat ~15px a side, so the text ran past the artwork. It now steps down
+             and keeps px-7 clear of the notches. */}
+          <div className="relative mt-1 flex h-[44px] w-[414px] max-w-full items-center justify-center sm:h-[54px]">
             <img src="/assets/pricing/ribbon-fide.svg" alt="" aria-hidden className="absolute inset-0 h-full w-full" />
-            <p className="relative text-[16px] font-medium leading-7 tracking-[-0.18px] text-white sm:text-[18px]">
+            <p className="relative min-w-0 px-7 text-center text-[12px] font-medium leading-tight tracking-[-0.18px] text-white sm:px-8 sm:text-[16px] sm:leading-7 lg:text-[18px]">
               Graduation Outcome = FIDE rated Player
             </p>
           </div>
