@@ -314,20 +314,29 @@ export default function PricingPlans() {
             </p>
           </div>
 
-          {/* FIDE ribbon */}
-          {/* `w-[414px] max-w-full` was not clamping here — on a 390px device the
-             ribbon rendered ~392px against a 342px column, spilling past the page
-             rails on both sides. Inverted to `w-full max-w-[414px]`: the base width
-             now resolves against the parent and the cap is a definite px value, so
-             the ribbon can only ever end on the column edges. */}
-          {/* Figma mobile (node 5538:12791) runs the ribbon 375px wide on a 390
-             frame — its row is inset 8px a side, not the 24px this column uses —
-             so the -mx-2 gives it that same width while keeping both pointed
-             ends inside the viewport. `w-full max-w-[414px]` (not
-             `w-[414px] max-w-full`) is what stops it spilling past the rails. */}
-          <div className="relative -mx-2 mt-1 flex min-h-[49px] w-full max-w-[414px] items-center justify-center sm:mx-0 sm:min-h-[54px]">
+          {/* FIDE ribbon — Figma "Frame 2147236023" (node 5538:12783): the strip
+             spans its row edge to edge and the label sits on ONE line.
+
+             Width: this sits inside the `px-2` Reveal above, so `w-full` is
+             100% of a 326px CONTENT box at a 390 viewport, not the 342px column
+             — an 8px gap at each pointed end. A negative margin does NOT fix
+             that: on a `w-full` item in an `items-center` column, negative
+             cross-axis margins only move where the box is centred, they never
+             widen the border box. The width has to be stated, so the calc adds
+             the parent's 2 x 8px back and centring lets it overhang evenly onto
+             the rails. `sm:w-full` hands back to the `sm:px-10` parent, where
+             the 414px cap centres it.
+
+             Keep `max-w-[414px]` as a cap, never `w-[414px] max-w-full` — the
+             latter does not clamp, which is what made the ribbon spill first
+             time round.
+
+             The label is `whitespace-nowrap` at 15px on mobile so it cannot wrap
+             inside a fixed-height ribbon. Figma sets 16px text in a 374 ribbon
+             (79% of the width); ours is 342 wide, so ~15px keeps that ratio. */}
+          <div className="relative mt-1 flex min-h-[49px] w-[calc(100%+16px)] max-w-[414px] items-center justify-center sm:min-h-[54px] sm:w-full">
             <img src="/assets/pricing/ribbon-fide.svg" alt="" aria-hidden className="absolute inset-0 h-full w-full" />
-            <p className="relative px-6 text-center text-[16px] font-medium leading-tight tracking-[-0.18px] text-white sm:px-10 sm:text-[18px] sm:leading-7">
+            <p className="relative whitespace-nowrap px-4 text-center text-[15px] font-medium leading-6 tracking-[-0.18px] text-white sm:px-10 sm:text-[18px] sm:leading-7">
               Graduation Outcome = FIDE rated Player
             </p>
           </div>
