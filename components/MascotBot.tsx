@@ -6,11 +6,9 @@ import FounderModal from "./FounderModal";
 /* Cheeku — the floating helper mascot. Sits sticky in the bottom-right corner
    of every page. On a visitor's first arrival it rockets in 10s after load
    (once per session); after that it's shown immediately. Clicking it opens the
-   "You're Becoming a Founder" lead-capture modal. A small × parks it for the
-   rest of the session. */
+   "You're Becoming a Founder" lead-capture modal. */
 
 const SEEN_KEY = "cc-mascot-seen";
-const PARKED_KEY = "cc-mascot-parked";
 const DELAY_MS = 10_000;
 
 export default function MascotBot() {
@@ -19,15 +17,12 @@ export default function MascotBot() {
   const [modalOpen, setModalOpen] = useState(false);
 
   useEffect(() => {
-    let parked = false;
     let seen = false;
     try {
-      parked = sessionStorage.getItem(PARKED_KEY) === "1";
       seen = sessionStorage.getItem(SEEN_KEY) === "1";
     } catch {
       /* storage unavailable — treat as first visit */
     }
-    if (parked) return;
 
     if (seen) {
       setShown(true);
@@ -43,13 +38,6 @@ export default function MascotBot() {
     }, DELAY_MS);
     return () => clearTimeout(t);
   }, []);
-
-  function park() {
-    try {
-      sessionStorage.setItem(PARKED_KEY, "1");
-    } catch {}
-    setShown(false);
-  }
 
   if (!shown) return null;
 
@@ -82,17 +70,6 @@ export default function MascotBot() {
               alt=""
               className="anim-mascot-float h-[76px] w-auto drop-shadow-[0_18px_22px_rgba(0,0,0,0.25)] sm:h-[104px] md:h-[124px]"
             />
-          </button>
-
-          <button
-            type="button"
-            onClick={park}
-            aria-label="Hide Cheeku"
-            className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full border border-[#e6e6e6] bg-white text-[#535353] shadow-sm transition-colors hover:bg-[#fafafa]"
-          >
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-            </svg>
           </button>
         </div>
       </div>
