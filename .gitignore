@@ -45,6 +45,8 @@ next-env.d.ts
 .tmp_ecosystem_screenshot.png
 *.png
 !public/**/*.png
+# app/icon.png is a Next App Router source file, not a stray screenshot
+!app/icon.png
 readmd.md.bak
 
 .vercel

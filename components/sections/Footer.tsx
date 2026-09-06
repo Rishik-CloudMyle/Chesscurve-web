@@ -2,6 +2,7 @@ import { Container } from "../ui";
 import PageGrid from "../PageGrid";
 import SectionEyebrow from "../SectionEyebrow";
 import NewsletterForm from "../NewsletterForm";
+import Wordmark from "../Wordmark";
 
 const SERIF = { fontFamily: "var(--font-dm-serif), Georgia, serif" } as const;
 
@@ -35,42 +36,6 @@ const SOCIALS = [
   { name: "YouTube", icon: "/assets/footer/youtube.svg" },
   { name: "X", icon: "/assets/footer/x-twitter.svg" },
 ];
-
-/* Figma "Logo" instance — 1111.25 × 254 in the desktop board (node
-   I5671:102646;5648:48205) and 315 × 72 in the mobile band
-   (I5671:105577;5648:48394). Same 4.375 aspect either way, so one component
-   with the layer offsets expressed as percentages covers both; the caller sets
-   the box. Percentages come from the 175 × 40 source component. */
-function FooterWordmark({ className = "" }: { className?: string }) {
-  return (
-    <div className={`relative ${className}`} style={{ aspectRatio: "1111.25 / 254" }} aria-label="ChessCurve" role="img">
-      <img
-        src="/assets/footerbar/logo/cap.svg"
-        alt=""
-        className="absolute"
-        style={{ left: "3.217%", top: "10%", width: "8.156%", height: "22.293%" }}
-      />
-      <img
-        src="/assets/footerbar/logo/pawn.svg"
-        alt=""
-        className="absolute"
-        style={{ left: "2.286%", top: "23.118%", width: "11.208%", height: "66.881%" }}
-      />
-      <img
-        src="/assets/footerbar/logo/chess-word.svg"
-        alt=""
-        className="absolute"
-        style={{ left: "18.514%", top: "31.591%", width: "38.396%", height: "48.535%" }}
-      />
-      <img
-        src="/assets/footerbar/logo/curve-word.svg"
-        alt=""
-        className="absolute"
-        style={{ left: "59.048%", top: "44.744%", width: "38.202%", height: "35.377%" }}
-      />
-    </div>
-  );
-}
 
 export default function Footer() {
   return (
@@ -233,7 +198,7 @@ export default function Footer() {
             ))}
           </div>
 
-          <FooterWordmark className="absolute left-1/2 top-1/2 w-full max-w-[1111.25px] -translate-x-1/2 -translate-y-1/2" />
+          <Wordmark className="absolute left-1/2 top-1/2 w-full max-w-[1111.25px] -translate-x-1/2 -translate-y-1/2" />
         </div>
 
         {/* Mobile board band (Figma I5671:105577;5648:48337): 232px tall over
@@ -251,7 +216,7 @@ export default function Footer() {
               backgroundPosition: "left top",
             }}
           />
-          <FooterWordmark className="absolute left-1/2 top-1/2 w-full max-w-[315px] -translate-x-1/2 -translate-y-1/2" />
+          <Wordmark className="absolute left-1/2 top-1/2 w-full max-w-[315px] -translate-x-1/2 -translate-y-1/2" />
         </div>
       </Container>
     </footer>
