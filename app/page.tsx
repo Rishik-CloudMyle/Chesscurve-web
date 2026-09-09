@@ -24,7 +24,11 @@ export default function Home() {
     <>
       <Navbar />
       <main>
-        {/* Order follows Figma "Pre-Register v2" (node 5317:4431). */}
+        {/* Order + spacer placement audited against the desktop frame
+           (5538:8322) and mobile frame (5538:12264): 96px/64px Spacer bands
+           sit exactly where <SectionSpacer /> appears below — and nowhere
+           else. Notably NO spacer between OffersStrip and Pricing in either
+           frame (the strip runs straight into the pricing section). */}
         <Hero />
         <MarqueeStrip />
         <PainPoints />
@@ -37,7 +41,6 @@ export default function Home() {
         <AIClassroom />
         <FutureCTA />
         <OffersStrip />
-        <SectionSpacer />
         <PricingPlans />
         <SectionSpacer />
         <CountryBadges />
