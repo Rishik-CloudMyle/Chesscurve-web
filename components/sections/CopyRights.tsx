@@ -1,12 +1,13 @@
 import PageGrid from "../PageGrid";
 
-/* Figma "Slider section" (node 917:3802), 1512 × 68. */
+/* Figma "Copy Rights section" — desktop 5648:48584 (border-t/b, py-24, 12px
+   #404040 centred) and mobile I5671:105577;5648:48589 (56 tall → py-16). */
 export default function CopyRights() {
   return (
-    <section className="relative bg-[#fcfcfc] py-6">
-      <PageGrid chessboard={false} bottomRule />
-      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
-        <p className="text-center text-[12px] leading-5 tracking-[-0.12px] text-[#80839e]">
+    <section className="relative border-y border-[#e6e6e6] bg-[#fcfcfc] py-4 lg:py-6">
+      <PageGrid chessboard={false} mobileGutter />
+      <div className="relative mx-auto w-full max-w-[1328px] px-2 lg:w-[87.8%] lg:px-6">
+        <p className="text-center text-[12px] leading-3 text-[#404040]">
           © 2026 ChessCurve School of Excellence Pvt. Ltd. All Rights Reserved.
         </p>
       </div>

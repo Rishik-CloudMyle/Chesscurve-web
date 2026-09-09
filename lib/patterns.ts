@@ -17,6 +17,16 @@
 export const CHESSBOARD_LIGHT =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='80' width='80' height='80' fill='%23f5f5f5'/%3E%3Crect y='80' width='80' height='80' fill='%23f5f5f5'/%3E%3C/svg%3E\")";
 
+/**
+ * The Figma "Light Background" pattern component itself (5058:30956), sampled
+ * from its exported fill: #fafafa squares on white, tinted at the top-LEFT and
+ * bottom-right of each 160px tile — fainter than CHESSBOARD_LIGHT and with the
+ * opposite phase. Used by the sections rebuilt against the 5538+/5671+ nodes
+ * (pricing board band, FAQ accordion row).
+ */
+export const CHESSBOARD_FIGMA_LIGHT =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='80' height='80' fill='%23fafafa'/%3E%3Crect x='80' y='80' width='80' height='80' fill='%23fafafa'/%3E%3C/svg%3E\")";
+
 /** 80px squares, white at 4% — the same board over a #0b0b0b panel. */
 export const CHESSBOARD_DARK =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='80' width='80' height='80' fill='%23ffffff' fill-opacity='0.04'/%3E%3Crect y='80' width='80' height='80' fill='%23ffffff' fill-opacity='0.04'/%3E%3C/svg%3E\")";

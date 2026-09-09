@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/sections/Navbar";
-import MobileBrandBand from "@/components/sections/MobileBrandBand";
 import ProgramHero from "@/components/program/ProgramHero";
 import LearningFormats from "@/components/program/LearningFormats";
 import BeyondGraduation from "@/components/program/BeyondGraduation";
@@ -49,7 +48,6 @@ export default function ProgramPage() {
         <SectionSpacer />
       </main>
       <Footer />
-      <MobileBrandBand />
       <CopyRights />
     </>
   );

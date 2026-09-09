@@ -212,10 +212,13 @@ export default function ReserveForm() {
                         {error}
                       </p>
                     )}
+                    {/* Figma (node 5538:10092) pins the button to the form
+                       column's left edge on desktop, 176 × 48 via px-16 +
+                       inner p-4 → 20px/12px effective padding. */}
                     <button
                       type="submit"
                       disabled={saving}
-                      className="mt-2 rounded-[10px] border border-white/[0.12] px-6 py-3 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99] disabled:opacity-70"
+                      className="mt-2 self-center rounded-[10px] border border-white/[0.12] px-5 py-3 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99] disabled:opacity-70 lg:self-start"
                       style={{ backgroundImage: SHEEN_ORANGE }}
                     >
                       {saving ? "Reserving…" : "Reserve my place"}

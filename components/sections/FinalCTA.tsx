@@ -12,10 +12,10 @@ export default function FinalCTA() {
     <section id="final-cta" className="relative bg-[#fcfcfc] text-white">
       {/* Figma runs one unbroken pair of vertical rails down the whole page
          (node 5538:10647); this section was the only gap in them. */}
-      <PageGrid chessboard={false} bottomRule />
+      <PageGrid chessboard={false} bottomRule mobileGutter />
 
-      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
-        <div className="p-4">
+      <div className="relative mx-auto w-full max-w-[1328px] px-2 lg:w-[87.8%] lg:px-6">
+        <div className="p-2 lg:p-4">
           <div className="relative flex items-center justify-center overflow-hidden bg-[#00063d]">
             <img
               src="/assets/final-cta/background.png"
@@ -27,7 +27,7 @@ export default function FinalCTA() {
 
             <Reveal className="relative flex w-full max-w-[768px] flex-col items-center gap-5 px-5 py-14 text-center sm:px-10 sm:py-20">
               <span className="inline-flex items-center gap-2.5 rounded-[120px] border border-[#e6e6e6]/10 bg-white/10 py-1.5 pl-4 pr-1.5 drop-shadow-[0px_2px_2px_rgba(0,0,0,0.05)]">
-                <span className="text-[15px] leading-5 text-white">Start today</span>
+                <span className="text-[15px] leading-5 text-white">Start Today</span>
                 <span
                   className="inline-flex items-center gap-0.5 rounded-[120px] border border-white/[0.12] py-0.5 pl-1 pr-2 shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff]"
                   style={{ backgroundImage: "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)" }}
@@ -54,18 +54,18 @@ export default function FinalCTA() {
 
               <div className="flex w-full flex-col items-center gap-4 px-2 sm:px-8">
                 <h2 className="flex flex-col text-[34px] leading-[1.12] sm:text-[48px] lg:text-[64px] lg:leading-[1.1]">
-                  <span className="font-medium tracking-[-1.92px] text-white">
-                    Start your child&apos;s
+                  <span className="font-medium tracking-[-0.03em] text-white">
+                    Start Your Child&apos;s
                   </span>
                   <span
-                    className="bg-[linear-gradient(106deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.64px] text-transparent"
+                    className="bg-[linear-gradient(106deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.03em] text-transparent"
                     style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
                   >
-                    chess journey today.
+                    Chess Journey Today.
                   </span>
                 </h2>
                 <p className="w-[499px] max-w-full text-[18px] leading-7 tracking-[-0.18px] text-white/70">
-                  Book a free demo. Experience the ChessCurve difference.
+                  Book Your Free Demo. Experience the ChessCurve difference.
                 </p>
               </div>
 
@@ -79,10 +79,10 @@ export default function FinalCTA() {
                 </LeadCTA>
                 <a
                   href="#reserve"
-                  className="rounded-[10px] border border-[#cccdd8] px-4 py-3 text-center text-[16px] font-semibold leading-6 text-[#00063d] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-transform hover:scale-[1.02] active:scale-[0.99]"
+                  className="rounded-[10px] border border-[#cccdd8] px-4 py-3 text-center text-[16px] font-semibold leading-6 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-transform hover:scale-[1.02] active:scale-[0.99]"
                   style={{ backgroundImage: SHEEN_WHITE }}
                 >
-                  Talk to our team
+                  Talk to Our Team
                 </a>
               </div>
             </Reveal>

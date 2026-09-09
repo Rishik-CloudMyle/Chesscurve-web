@@ -37,10 +37,13 @@ function TheirsCell({ value }: { value: false | string }) {
 export default function ComparisonTable() {
   return (
     <section id="comparison" className="relative bg-[#fcfcfc]">
-      <PageGrid chessboard={false} bottomRule />
+      <PageGrid chessboard={false} bottomRule mobileGutter />
 
-      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
-        <div className="px-4">
+      <div className="relative mx-auto w-full max-w-[1328px] px-2 lg:w-[87.8%] lg:px-6">
+        {/* Figma "Row" (in node 5671:105282) pads the dark panel 16px on ALL
+           sides — including below, so the panel clears the section's bottom
+           rule instead of sitting on it. */}
+        <div className="p-4">
           <div className="relative overflow-hidden bg-[#0b0b0b] text-white">
             {/* dark chessboard visible up top, fading to solid black behind the table */}
             <div
@@ -56,12 +59,17 @@ export default function ComparisonTable() {
                 backgroundPosition: "center top",
               }}
             />
+            {/* Figma (node 5671:105282 "BG Pattern"): the wash is transparent at
+               the very top — pattern fully visible — and fades to solid
+               #0b0b0b by 38.374% of the panel (Figma stores it flipped as a
+               to-top gradient with its solid stop at 61.626%), staying solid
+               behind the table. No dark cap at the top edge. */}
             <div
               aria-hidden
               className="absolute inset-0"
               style={{
                 backgroundImage:
-                  "linear-gradient(180deg, #0b0b0b 0%, rgba(11,11,11,0) 9%, rgba(11,11,11,0) 32%, #0b0b0b 62%, #0b0b0b 100%)",
+                  "linear-gradient(180deg, rgba(10,10,10,0) 0%, #0b0b0b 38.374%, #0b0b0b 100%)",
               }}
             />
 
@@ -71,7 +79,7 @@ export default function ComparisonTable() {
                 <SectionEyebrow tone="pink">Why ChessCurve Wins</SectionEyebrow>
 
                 <div className="flex flex-col items-center gap-4">
-                  <h2 className="text-[30px] font-medium leading-[1.15] tracking-[-1.2px] text-white sm:text-[40px] lg:text-[48px] lg:leading-[54px] lg:tracking-[-1.44px]">
+                  <h2 className="text-[30px] font-medium leading-[1.15] tracking-[-0.03em] text-white sm:text-[40px] lg:text-[48px] lg:leading-[54px]">
                     Industry Firsts that Redefine{" "}
                     <span
                       className="bg-[linear-gradient(149deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic text-transparent"
@@ -80,7 +88,7 @@ export default function ComparisonTable() {
                       Chess Education.
                     </span>
                   </h2>
-                  <p className="max-w-[460px] text-[16px] leading-6 tracking-[-0.16px] text-white/60 sm:text-[18px] sm:leading-7 sm:tracking-[-0.18px]">
+                  <p className="max-w-[460px] text-[16px] leading-6 tracking-[-0.16px] text-white/70 sm:text-[18px] sm:leading-7 sm:tracking-[-0.18px]">
                     A faculty of titled trainers — FIDE-rated, tournament-tested, and hand-selected for
                     their teaching craft.
                   </p>

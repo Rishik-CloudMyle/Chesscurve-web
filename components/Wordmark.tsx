@@ -6,6 +6,10 @@
  * navy colourway (#00063D with the #EA6C23 → #F7964F gradient) while the
  * footer was updated to Figma's current #0B0B0B and #FF6800 → #FF8633.
  *
+ * Carries a small ™ at the top-right — a client request (no TM exists in the
+ * Figma file). It is an SVG sized as a percentage of the box, so it scales
+ * with every placement instead of needing a per-size font override.
+ *
  * Layout percentages come from Figma's 175 × 40 Logo component
  * (I5671:102646;5648:48205 renders the same artwork at 1111.25 × 254). The
  * caller sets the box; the 4.375 aspect ratio holds at any size.
@@ -42,6 +46,26 @@ export default function Wordmark({ className = "" }: { className?: string }) {
         className="absolute"
         style={{ left: "59.048%", top: "44.744%", width: "38.202%", height: "35.377%" }}
       />
+      {/* ™ sized to stay legible at the navbar's 175px box (~14px wide there)
+         and scale proportionally in every larger placement. The old 5%-wide
+         22-unit viewBox left the glyph ~4px wide in the navbar — invisible. */}
+      <svg
+        viewBox="0 0 12 12"
+        aria-hidden
+        className="absolute"
+        style={{ right: "-3.5%", top: "-4%", width: "8%" }}
+      >
+        <text
+          x="0"
+          y="10"
+          fontSize="12"
+          fontWeight="600"
+          fill="#0b0b0b"
+          fontFamily="var(--font-geist), system-ui, sans-serif"
+        >
+          ™
+        </text>
+      </svg>
     </span>
   );
 }

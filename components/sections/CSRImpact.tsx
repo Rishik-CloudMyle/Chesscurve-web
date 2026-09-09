@@ -1,6 +1,7 @@
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
 import SectionHeading from "../SectionHeading";
+import SectionEyebrow from "../SectionEyebrow";
 import SerifAccent from "../SerifAccent";
 import { Container } from "../ui";
 
@@ -19,20 +20,12 @@ import { Container } from "../ui";
    Rendered only by /about — app/about/page.tsx is its sole importer — so the
    changes here cannot reach / or /program. */
 
+// fills per Figma node 5675:13059: sky-blue/500, yellow/500, pink/500
 const STATS = [
-  { value: "2,340", label: "Trees planted", bg: "#2489db" },
-  { value: "18,700", label: "Meals donated", bg: "#fb9c04" },
-  { value: "412", label: "Children sponsored", bg: "#ec1380" },
+  { value: "2,340", label: "Trees planted", bg: "#1c85db" },
+  { value: "18,700", label: "Meals donated", bg: "#fb9d05" },
+  { value: "412", label: "Children sponsored", bg: "#fc38a4" },
 ];
-
-const CAP_PILL = (
-  <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e6e6e6] bg-white py-1.5 pl-1.5 pr-3 drop-shadow-[0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)] lg:pr-4">
-    <img src="/assets/csr/graduation-cap.png" alt="" className="size-6 object-contain" />
-    <span className="text-[14px] leading-[18px] text-[#0b0b0b] lg:text-body-small">
-      ChessCurve Foundation
-    </span>
-  </span>
-);
 
 export default function CSRImpact() {
   return (
@@ -41,10 +34,15 @@ export default function CSRImpact() {
 
       <Container className="relative" mobileGutter>
         <div className="p-2 lg:p-4">
-          <div className="flex flex-col items-center gap-10 overflow-hidden bg-[#dcf5e8] px-4 pt-12 lg:gap-14 lg:px-4 lg:pt-16">
+          {/* Panel fill per node 5675:13059: 40% white over #adedcb → #cef4e0.
+             The eyebrow is the standard ORANGE badge pill (white 15px label,
+             #f97316 ring) — the old white cap-icon pill was a previous design.
+             "Purpose." is the green serif accent, per the design export the
+             client shared (the node metadata claims white — the export wins). */}
+          <div className="flex flex-col items-center gap-10 overflow-hidden bg-[#cef4e0] px-4 pt-12 lg:gap-14 lg:px-4 lg:pt-16">
             <Reveal className="w-full">
               <SectionHeading
-                eyebrow={CAP_PILL}
+                eyebrow={<SectionEyebrow tone="orange">ChessCurve Foundation</SectionEyebrow>}
                 title={
                   <>
                     Learning with <SerifAccent tone="green">Purpose.</SerifAccent>
@@ -52,17 +50,22 @@ export default function CSRImpact() {
                 }
                 description="A portion of every fee goes toward real social impact. When you choose ChessCurve, you're helping build a better future for many."
                 slot={
-                  <div className="flex w-full flex-col items-center gap-6 pt-5 lg:flex-row lg:flex-wrap lg:justify-center lg:pt-0">
+                  /* Figma "Content" (5675:10591): gap-24, items-start,
+                     justify-center, pt-20 at every width — cards hug their
+                     content (px-48 py-12, rounded-24, hard #0b0b0b offset
+                     shadow) instead of a fixed 240px grid. Mobile keeps the
+                     full-width stack per the mobile frame. */
+                  <div className="flex w-full flex-col items-center gap-6 pt-5 lg:flex-row lg:items-start lg:justify-center">
                     {STATS.map((s) => (
                       <div
                         key={s.label}
-                        className="flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-[16px] px-12 py-3 text-white shadow-[0px_3px_0px_4px_#00063d] lg:w-[240px] lg:px-5"
+                        className="flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-[24px] px-12 py-3 text-white shadow-[0px_3px_0px_4px_#0b0b0b] lg:w-auto"
                         style={{ backgroundColor: s.bg }}
                       >
-                        <p className="font-serif text-[32px] italic leading-[38px] tracking-[-0.03em] lg:text-[48px] lg:leading-[54px]">
+                        <p className="font-serif text-[32px] italic leading-[38px] tracking-[-0.03em] lg:text-[48px] lg:leading-[54px] lg:tracking-[-1.44px]">
                           {s.value}
                         </p>
-                        <p className="text-[15px] leading-6 lg:text-body-base lg:tracking-[-0.16px]">
+                        <p className="text-[15px] leading-6 lg:text-body-base">
                           {s.label}
                         </p>
                       </div>
@@ -72,12 +75,22 @@ export default function CSRImpact() {
               />
             </Reveal>
 
-            <Reveal delay={0.15} className="w-full">
+            {/* The illustration export is TRANSPARENT (Figma image 2577) — the
+               green behind it is the panel itself, so panel and artwork can
+               never drift apart again. The top strip is Figma's
+               Rectangle 240648728: a #cef4e0 → transparent fade over the
+               first ~100px (15% of the 670 block), done in CSS. */}
+            <Reveal delay={0.15} className="relative w-full">
               <img
-                src="/assets/csr/illustration.webp"
+                src="/assets/csr/illustration-mint.webp"
                 alt="ChessCurve Foundation kids celebrating together on a globe"
                 loading="lazy"
                 className="w-full"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 top-0 h-[15%]"
+                style={{ backgroundImage: "linear-gradient(180deg,#cef4e0 0%,rgba(206,244,224,0) 100%)" }}
               />
             </Reveal>
           </div>

@@ -1,5 +1,5 @@
 import Reveal from "@/lib/Reveal";
-import { CHESSBOARD_LIGHT } from "@/lib/patterns";
+import { CHESSBOARD_FIGMA_LIGHT } from "@/lib/patterns";
 import PageGrid from "../PageGrid";
 import SectionHeading from "../SectionHeading";
 import SerifAccent from "../SerifAccent";
@@ -72,22 +72,27 @@ export default function AboutHero() {
           {/* media block — the board is a sibling of the Reveal, never a child,
              so it doesn't animate in with the content */}
           <div className="relative flex w-full flex-col gap-3 p-4 lg:gap-6 lg:p-6">
-            {/* h-full on mobile: the fixed 686px was ~471px taller than this
-               block actually is at 390px, and nothing clips it vertically, so a
-               white chessboard rectangle bled down over the next section. */}
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-full lg:h-[686px]">
-              <span className="absolute inset-x-0 top-0 h-px bg-[#e6e6e6]" />
+            {/* Band backdrop, Figma node 5671:116181's parent: the checker fills
+               the WHOLE band (the card's 24px margins show pattern on all four
+               sides — it used to start 24px down, leaving the top margin
+               blank), sized to the block itself rather than a fixed 686px that
+               overshot the 648px band. Rules top/bottom and the two column
+               rails are re-drawn ABOVE the opaque board plane, which otherwise
+               paints over PageGrid's rails (same fix as ChessBoardBand/FAQ). */}
+            <div aria-hidden className="pointer-events-none absolute inset-0">
               <div
-                className="absolute inset-x-0"
+                className="absolute inset-0"
                 style={{
-                  top: 24,
-                  bottom: 0,
                   backgroundColor: "#ffffff",
-                  backgroundImage: CHESSBOARD_LIGHT,
+                  backgroundImage: CHESSBOARD_FIGMA_LIGHT,
                   backgroundSize: "160px 160px",
                   backgroundPosition: "left top",
                 }}
               />
+              <span className="absolute inset-x-0 top-0 h-px bg-[#e6e6e6]" />
+              <span className="absolute inset-x-0 bottom-0 h-px bg-[#e6e6e6]" />
+              <span className="absolute inset-y-0 left-0 w-px bg-[#e6e6e6]" />
+              <span className="absolute inset-y-0 right-0 w-px bg-[#e6e6e6]" />
             </div>
 
             <Reveal delay={0.1} className="relative w-full">

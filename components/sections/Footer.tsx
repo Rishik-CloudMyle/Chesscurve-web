@@ -6,10 +6,7 @@ import Wordmark from "../Wordmark";
 
 const SERIF = { fontFamily: "var(--font-dm-serif), Georgia, serif" } as const;
 
-/* 80px squares, matching ChessBoardBand — the mobile band's squares are an
-   absolute 80px in Figma, not a fraction of the column. */
-const MOBILE_CHESS =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='80' width='80' height='80' fill='%23f5f5f5'/%3E%3Crect y='80' width='80' height='80' fill='%23f5f5f5'/%3E%3C/svg%3E\")";
+import { CHESSBOARD_FIGMA_LIGHT as MOBILE_CHESS } from "@/lib/patterns";
 
 const FILES = ["A", "B", "C", "D", "E", "F", "G", "H"];
 const RANKS = ["1", "2", "3", "4", "5", "6", "7", "8"];
@@ -40,17 +37,23 @@ const SOCIALS = [
 export default function Footer() {
   return (
     <footer className="relative bg-white">
-      <PageGrid chessboard={false} bottomRule />
-      <Container>
-        <div className="flex flex-col border-b border-line lg:h-[516px] lg:flex-row lg:divide-x lg:divide-line">
-          <div className="flex flex-col lg:w-[420px] lg:shrink-0">
+      <PageGrid chessboard={false} bottomRule mobileGutter />
+      <Container mobileGutter>
+        {/* No fixed height: the right column measures exactly 516px at the
+           1512 design width, so any text wrap at a narrower viewport made it
+           overflow the fixed box and pushed the social row past the wrapper's
+           bottom border — which then looked missing. Flex-row stretch keeps
+           the columns equal-height and the dividers full-height without it. */}
+        <div className="flex flex-col border-b border-line lg:flex-row lg:divide-x lg:divide-line">
+          {/* Figma "flex" column is 468px wide (node 5671:102646) */}
+          <div className="flex flex-col lg:w-[468px] lg:shrink-0">
             <div className="flex flex-col gap-5 px-6 pb-[80px] pt-16 lg:px-[24px]">
               {/* Figma (5648:48058) is a plain orange pill — no icon, white label. */}
               <SectionEyebrow tone="orange" className="w-fit">
                 Our Promise
               </SectionEyebrow>
               <p
-                className="text-[24px] italic leading-[1.3] tracking-[-0.24px] text-[#00063d]"
+                className="text-[24px] italic leading-[28px] tracking-[-0.24px] text-[#0b0b0b]"
                 style={SERIF}
               >
                 &ldquo;Building a future where every child learns with purpose, grows with
@@ -58,8 +61,10 @@ export default function Footer() {
               </p>
             </div>
             <div className="h-px w-full bg-line" />
+            {/* Figma "newsletters" (5648:48062): border-t #e6e6e6 (the h-px rule
+               above), px-24 py-40, gap-12, 14px #535353 label */}
             <div className="flex flex-col gap-3 px-6 py-10 lg:px-[24px]">
-              <p className="text-[14px] leading-5 tracking-[-0.14px] text-[#80839e]">NEWSLETTER</p>
+              <p className="text-[14px] leading-5 text-[#535353]">NEWSLETTER</p>
               <NewsletterForm />
             </div>
           </div>
@@ -96,8 +101,12 @@ export default function Footer() {
             <div className="h-px w-full bg-[#e6e6e6]" />
             {/* Stacked on mobile — the label plus five 48px tiles can't share
                a row at phone width; side by side from sm, as Figma has it. */}
-            <div className="flex flex-col items-start gap-4 px-4 py-6 sm:flex-row sm:items-center sm:gap-3 sm:pl-10 sm:pr-5">
-              <p className="text-[16px] italic leading-[1.3] tracking-[-0.16px] text-[#00063d] sm:flex-1" style={SERIF}>
+            {/* Figma "Social media" (5648:48109): pl-40 pr-20 py-20; the label
+               is 20px DM Serif italic, 22px leading, -0.6px tracking, #0b0b0b;
+               the "Slider" strip alternates white / #f5f5f5 tiles — a mini
+               chessboard — split by 1px #e6e6e6 dividers. */}
+            <div className="flex flex-col items-start gap-4 px-4 py-6 sm:flex-row sm:items-center sm:gap-3 sm:py-5 sm:pl-10 sm:pr-5">
+              <p className="text-[20px] italic leading-[22px] tracking-[-0.6px] text-[#0b0b0b] sm:flex-1" style={SERIF}>
                 Follow us on
               </p>
               <div className="flex items-center overflow-hidden rounded-[8px] border border-[#e6e6e6]">
@@ -106,12 +115,9 @@ export default function Footer() {
                     key={s.name}
                     href="#"
                     aria-label={s.name}
-                    // Figma has five plain white tiles split by 1px dividers —
-                    // the alternating grey was a mini-chessboard that isn't in
-                    // the design.
-                    className={`flex size-12 items-center justify-center bg-white transition-colors hover:bg-[#fafafa] ${
-                      i > 0 ? "border-l border-[#e6e6e6]" : ""
-                    }`}
+                    className={`flex size-12 items-center justify-center transition-colors ${
+                      i % 2 === 1 ? "bg-[#f5f5f5] hover:bg-[#efefef]" : "bg-white hover:bg-[#fafafa]"
+                    } ${i > 0 ? "border-l border-[#e6e6e6]" : ""}`}
                   >
                     <img src={s.icon} alt="" className="size-5" />
                   </a>
@@ -125,8 +131,12 @@ export default function Footer() {
            separator (no gap either side of it) + a flex-1 address column
            padded 40px past the line — a stray `gap-8` here used to push the
            divider ~40px right of where Figma puts it. */}
-        <div className="flex flex-col items-start justify-center gap-8 border-b border-[#e6e6e6] px-6 py-14 lg:flex-row lg:items-stretch lg:gap-0 lg:divide-x lg:divide-[#e6e6e6]">
-          <p className="w-[444px] max-w-full text-[40px] font-medium leading-none tracking-[-1.5px] text-[#00063d] sm:text-[56px] sm:tracking-[-2.16px] lg:text-[64px] lg:leading-[70px] lg:tracking-[-1.92px]">
+        {/* Figma puts the vertical padding on the COLUMNS (title py-48,
+           address py-56), not the row — so the address column's border-l runs
+           the full row height and meets the rules above and below it. Wrapper
+           padding kept only below lg, where the row stacks and has no divider. */}
+        <div className="flex flex-col items-start justify-center gap-8 border-b border-[#e6e6e6] px-6 py-14 lg:flex-row lg:items-stretch lg:gap-0 lg:py-0">
+          <p className="w-[444px] max-w-full text-[40px] font-medium leading-none tracking-[-1.5px] text-[#0b0b0b] sm:text-[56px] sm:tracking-[-2.16px] lg:self-center lg:py-12 lg:text-[64px] lg:leading-[70px] lg:tracking-[-1.92px]">
             Let&rsquo;s
             <br />
             <span
@@ -136,7 +146,7 @@ export default function Footer() {
               Connect
             </span>
           </p>
-          <div className="flex flex-1 flex-col items-end justify-center gap-3 pl-10 pr-6">
+          <div className="flex flex-1 flex-col items-end justify-center gap-3 pl-10 pr-6 lg:border-l lg:border-[#e6e6e6] lg:py-14">
             <div className="flex w-[240px] flex-col gap-3">
               <p className="text-[14px] leading-5 tracking-[-0.14px] text-[#80839e]">INDIA</p>
               <p className="text-[16px] leading-6 tracking-[-0.16px] text-[#00063d]">
@@ -198,7 +208,11 @@ export default function Footer() {
             ))}
           </div>
 
-          <Wordmark className="absolute left-1/2 top-1/2 w-full max-w-[1111.25px] -translate-x-1/2 -translate-y-1/2" />
+          {/* Figma "BG Pattern" Logo (5648:48205): the wordmark box spans
+             top 31.59% → bottom 31.44% of the 687px band, centred. */}
+          <div className="absolute inset-x-0 bottom-[31.44%] top-[31.59%] flex items-center justify-center">
+            <Wordmark className="w-full max-w-[1111.25px]" />
+          </div>
         </div>
 
         {/* Mobile board band (Figma I5671:105577;5648:48337): 232px tall over

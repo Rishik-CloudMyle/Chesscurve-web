@@ -19,7 +19,7 @@ function GridBackdrop() {
   // rails above and below. Figma's "Pricing section" (5538:9695) has no BG
   // Pattern child, and PageGrid's chessboard also paints an opaque white plane
   // over the #fcfcfc page fill — so it's off here.
-  return <PageGrid chessboard={false} bottomRule />;
+  return <PageGrid chessboard={false} bottomRule mobileGutter />;
 }
 
 type Variant = "blue" | "pink" | "purple" | "orange";
@@ -296,7 +296,7 @@ export default function PricingPlans() {
     <section id="pricing" className="relative overflow-hidden bg-[#fcfcfc] py-12 sm:py-16 lg:py-20">
       <GridBackdrop />
 
-      <div className="relative mx-auto flex w-full max-w-[1328px] lg:w-[87.8%] flex-col items-center px-6 text-center">
+      <div className="relative mx-auto flex w-full max-w-[1328px] flex-col items-center px-2 text-center lg:w-[87.8%] lg:px-6">
         <Reveal className="flex max-w-[600px] flex-col items-center gap-5 px-2 pt-8 sm:px-10">
           <SectionEyebrow tone="purple">ChessCurve Launch Offer</SectionEyebrow>
           <div className="flex flex-col items-center gap-4">
@@ -405,7 +405,7 @@ export default function PricingPlans() {
             </p>
           </div>
 
-          <p className="max-w-[520px] text-[14px] font-medium leading-5 text-[#535353]">{tab.blurb}</p>
+          <p className="max-w-[520px] bg-[linear-gradient(100deg,#ff8633_0%,#ff6800_100%)] bg-clip-text text-[16px] leading-5 text-transparent">{tab.blurb}</p>
 
           <div className="flex w-full flex-wrap items-start justify-center gap-6">
             {tab.plans.map((p) => (

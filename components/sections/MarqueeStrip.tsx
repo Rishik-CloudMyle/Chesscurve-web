@@ -18,10 +18,10 @@ export default function MarqueeStrip({ dark = false }: { dark?: boolean }) {
   const loop = [...ITEMS, ...ITEMS, ...ITEMS];
   return (
     <section className={`relative py-6 ${dark ? "bg-[#00063d]" : "bg-[#fcfcfc]"}`}>
-      {!dark && <PageGrid chessboard={false} bottomRule />}
+      {!dark && <PageGrid chessboard={false} bottomRule mobileGutter />}
 
       <div
-        className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] overflow-hidden px-6"
+        className="relative mx-auto w-full max-w-[1328px] overflow-hidden px-2 lg:w-[87.8%] lg:px-6"
         style={{
           maskImage:
             "linear-gradient(to right, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%)",
@@ -36,7 +36,7 @@ export default function MarqueeStrip({ dark = false }: { dark?: boolean }) {
               className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap px-4 py-3 text-[14px] leading-5 tracking-[-0.14px] ${
                 dark
                   ? `text-white ${i % 2 === 0 ? "border-y border-white/10" : "border border-white/10 bg-white/[0.04]"}`
-                  : `text-[#00063d] ${i % 2 === 0 ? "border-y border-[#e6e6e6]" : "border border-[#e6e6e6] bg-[#f5f5f5]"}`
+                  : `text-[#0b0b0b] ${i % 2 === 0 ? "border-y border-[#e6e6e6]" : "border border-[#e6e6e6] bg-[#f5f5f5]"}`
               }`}
             >
               <img

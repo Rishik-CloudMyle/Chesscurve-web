@@ -1,22 +1,28 @@
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
 import SectionEyebrow from "../SectionEyebrow";
+import { Container } from "../ui";
 
-/* Figma "Programs" section (node 816:5965), 1512 × 1621.
-   Page background #fcfcfc, column rails + a bottom hairline (no chessboard).
-   A centred header, two full-width program cards (white, #e5e6ec border,
-   16px radius) each pairing a text column with a tinted stat panel, and a
-   handwritten epigraph. */
+/* Figma "Programs Sections" — desktop 5538:8966, mobile 5538:12481.
+   The whole section — header, both program cards, epigraph — sits on ONE
+   #f5f5f5 panel inset in the row (pad 64 desktop / 48-8 mobile, gap 56/40).
+   The cards are white (#e5e6ec border, 16px radius), each pairing a copy
+   column with a tinted stage panel. */
 
 const TIERS = [
   {
     variant: "purple" as const,
     badgeBg: "#9c33ff",
     badgeIcon: "/assets/programs/icon-purple-badge.svg",
+    /* The export is the 17.5px glyph frame plus baked drop-shadow bleed;
+       Figma re-expands it with these insets around the centred frame
+       (node 5538:8983). */
+    badgeIconInset: "0 -16.67% -51.67% -16.67%",
     badgeLabel: "GRADUATION",
     badgeColor: "#9c33ff",
     panelBg: "#e6d0ff",
     checkIcon: "/assets/programs/icon-checkmark-purple.svg",
+    stageColor: "#0b0b0b",
     title: "Build a strong foundation. Graduate with confidence.",
     desc: "A 6-semester program for students aged 4+, taking them from beginner to advanced competitive chess through a structured, engaging curriculum.",
     checklist: [
@@ -30,17 +36,20 @@ const TIERS = [
     stages: [
       { label: "Stage: Foundation", range: "Semester 1-2", rating: "500-1000" },
       { label: "Stage: Development", range: "Semester 3-4", rating: "1000-1600" },
-      { label: "Stage: Mastery", range: "Semester 5-6", rating: "1600-2100" },
+      { label: "Stage: Advanced", range: "Semester 5-6", rating: "1600-2100" },
     ],
   },
   {
     variant: "pink" as const,
     badgeBg: "#ec1380",
     badgeIcon: "/assets/programs/icon-pink-badge.svg",
+    // per node 5538:9111
+    badgeIconInset: "0 -8.83% -50.36% -8.79%",
     badgeLabel: "POST GRADUATION",
     badgeColor: "#ec1380",
     panelBg: "#fee5f5",
     checkIcon: "/assets/programs/icon-checkmark-pink.svg",
+    stageColor: "#00063d",
     title: "For players ready to compete at the highest level.",
     desc: "A 4-semester high-performance program for ambitious players preparing for National Championships, International Events, and FIDE titles.",
     checklist: [
@@ -53,7 +62,7 @@ const TIERS = [
       "Official Post Graduation Certificate",
     ],
     stages: [
-      { label: "Stage: Advanced", range: "Semester 1-2", rating: "2100-2400" },
+      { label: "Stage: Mastery", range: "Semester 1-2", rating: "2100-2400" },
       { label: "Stage: Elite", range: "Semester 3-4", rating: "2400+" },
     ],
     reversed: true,
@@ -239,20 +248,20 @@ function PanelDecoration({ variant }: { variant: "purple" | "pink" }) {
 export default function Programs() {
   return (
     <section id="program" className="relative bg-[#fcfcfc]">
-      <PageGrid chessboard={false} bottomRule />
+      <PageGrid chessboard={false} bottomRule mobileGutter />
 
-      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
-        <div className="p-4">
-          <div className="pb-16 pt-16">
+      <Container className="relative" mobileGutter>
+        <div className="p-2 lg:p-4">
+          <div className="flex flex-col items-center gap-10 bg-[#f5f5f5] px-2 py-12 lg:gap-14 lg:p-16">
             {/* header */}
-            <Reveal className="mx-auto flex w-[540px] max-w-full flex-col items-center gap-5 px-2 text-center sm:px-10">
+            <Reveal className="mx-auto flex w-full max-w-[768px] flex-col items-center gap-5 text-center lg:px-10">
               <SectionEyebrow tone="pink">Programs</SectionEyebrow>
 
               <div className="flex flex-col items-center gap-4">
                 {/* desktop tracking on 32px mobile type read far too tight —
                    it now steps with the size */}
-                <h2 className="flex flex-col text-[32px] leading-[1.15] tracking-[-0.96px] sm:text-[40px] sm:tracking-[-1.2px] lg:text-[48px] lg:leading-[1.1] lg:tracking-[-1.44px]">
-                  <span className="font-medium text-[#00063d]">From First Move to</span>
+                <h2 className="flex flex-col text-[32px] leading-[38px] tracking-[-0.03em] lg:text-heading-large lg:leading-[54px]">
+                  <span className="font-medium text-[#0b0b0b]">From First Move to</span>
                   <span
                     className="bg-[linear-gradient(100.28deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic text-transparent"
                     style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
@@ -260,7 +269,7 @@ export default function Programs() {
                     Grandmaster.
                   </span>
                 </h2>
-                <p className="text-[16px] leading-6 tracking-[-0.16px] text-[#4d5177] sm:text-[18px] sm:leading-7 sm:tracking-[-0.18px]">
+                <p className="max-w-[500px] text-body-base text-[#535353] lg:text-body-medium">
                   Two structured programs. One complete chess journey — designed for every stage of
                   your development.
                 </p>
@@ -268,7 +277,7 @@ export default function Programs() {
             </Reveal>
 
             {/* program cards */}
-            <div className="mx-auto mt-14 flex w-[1120px] max-w-full flex-col gap-8">
+            <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-6 lg:gap-8">
               {TIERS.map((tier) => (
                 <Reveal
                   key={tier.badgeLabel}
@@ -287,25 +296,17 @@ export default function Programs() {
                           className="relative size-7 shrink-0 overflow-hidden rounded-[150px] border border-[#0b0b0b] shadow-[0px_1.4px_0px_0px_#0b0b0b]"
                           style={{ backgroundColor: tier.badgeBg }}
                         >
-                          {/* Figma centres a 17.5 × 17.5 glyph frame in the 28px
-                             circle (5538:12497 → 5538:12498, inset 5.25).
-
-                             Both exports wrap that frame in a 4-layer drop
-                             shadow, so the SVG box is the glyph plus an
-                             asymmetric bleed — 1.4583 left/top, 4.375 right and
-                             7.583 bottom — which puts the glyph high and left of
-                             the file's own centre. Centring the box therefore
-                             does NOT centre the artwork; the translate below
-                             re-centres on the glyph instead. Forcing both to
-                             w-[23px] also scaled the narrower pink file up ~12%,
-                             pushing it past the circle. Natural size = 1 SVG
-                             unit per px = Figma's 17.5px glyph exactly. */}
-                          <img
-                            src={tier.badgeIcon}
-                            alt=""
-                            className="absolute left-1/2 top-1/2 max-w-none"
-                            style={{ transform: "translate(calc(-50% + 1.46px), calc(-50% + 3.06px))" }}
-                          />
+                          {/* Figma structure (nodes 5538:9110 / 5538:8982): a
+                             17.5px glyph frame dead-centred in the 28px circle,
+                             with the shadow-bleeding export re-expanded around
+                             it by per-icon inset percentages — the bleed
+                             differs per icon, so a shared pixel nudge can't
+                             centre both. */}
+                          <span className="absolute left-1/2 top-1/2 size-[17.5px] -translate-x-1/2 -translate-y-1/2">
+                            <span className="absolute" style={{ inset: tier.badgeIconInset }}>
+                              <img src={tier.badgeIcon} alt="" className="block size-full max-w-none" />
+                            </span>
+                          </span>
                         </span>
                         <span
                           className="text-[12px] font-semibold leading-3"
@@ -315,10 +316,10 @@ export default function Programs() {
                         </span>
                       </span>
                       <div className="flex flex-col gap-3">
-                        <p className="max-w-[320px] text-[24px] font-medium leading-[1.3] tracking-[-0.24px] text-[#00063d]">
+                        <p className="max-w-[320px] text-[20px] font-medium leading-7 text-[#0b0b0b] lg:text-[24px] lg:leading-[28px] lg:tracking-[-0.03em]">
                           {tier.title}
                         </p>
-                        <p className="text-[16px] leading-6 tracking-[-0.16px] text-[#4d5177]">
+                        <p className="text-[15px] leading-6 text-[#535353] lg:text-[16px]">
                           {tier.desc}
                         </p>
                       </div>
@@ -327,7 +328,7 @@ export default function Programs() {
                       {tier.checklist.map((item) => (
                         <li key={item} className="flex items-center gap-3">
                           <img src={tier.checkIcon} alt="" className="size-6 shrink-0" />
-                          <span className="text-[16px] leading-6 tracking-[-0.16px] text-[#00063d]">
+                          <span className="text-[15px] leading-6 text-[#0b0b0b] lg:text-[16px]">
                             {item}
                           </span>
                         </li>
@@ -348,16 +349,16 @@ export default function Programs() {
                           className="relative z-10 flex w-[438px] max-w-full items-start gap-5 rounded-[12px] bg-white p-5 shadow-[0px_14px_7px_rgba(0,0,0,0.02),0px_3px_4px_rgba(0,0,0,0.02)]"
                         >
                           <div className="flex flex-1 flex-col gap-1">
-                            <p className="text-[16px] font-medium leading-[1.2] tracking-[-0.32px] text-[#00063d]">
+                            <p className="text-[16px] font-medium leading-[1.2] tracking-[-0.02em]" style={{ color: tier.stageColor }}>
                               {s.label}
                             </p>
-                            <p className="text-[14px] leading-5 tracking-[-0.14px] text-[#4d5177]">
+                            <p className="text-[14px] leading-5 text-[#535353]">
                               {s.range}
                             </p>
                           </div>
                           <span className="flex shrink-0 items-center gap-1 rounded-[8px] bg-[#ffd91f]/20 px-2 py-1.5">
                             <img src="/assets/programs/icon-star.svg" alt="" className="size-5" />
-                            <span className="text-[13px] font-semibold leading-4 text-[#00063d]">
+                            <span className="text-[12px] font-semibold leading-3 text-[#00063d]">
                               {s.rating}
                             </span>
                           </span>
@@ -370,14 +371,14 @@ export default function Programs() {
             </div>
 
             <Reveal delay={0.1}>
-              <p className="mx-auto mt-10 max-w-[330px] px-2 text-center font-hand text-[15px] leading-[1.35] text-[#00063d] sm:mt-14 sm:max-w-[1120px] sm:px-0 sm:text-[16px] sm:leading-[1.2]">
+              <p className="mx-auto max-w-[330px] px-2 text-center font-hand text-[15px] leading-[18px] text-[#0b0b0b] lg:max-w-[1120px] lg:px-0 lg:text-[16px] lg:leading-5">
                 &ldquo;Every semester is a milestone. Every milestone brings you closer to the player
                 you aspire to be.&rdquo;
               </p>
             </Reveal>
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

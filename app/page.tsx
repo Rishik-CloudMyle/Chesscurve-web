@@ -1,5 +1,4 @@
 import Navbar from "@/components/sections/Navbar";
-import MobileBrandBand from "@/components/sections/MobileBrandBand";
 import Hero from "@/components/sections/Hero";
 import MarqueeStrip from "@/components/sections/MarqueeStrip";
 import PainPoints from "@/components/sections/PainPoints";
@@ -55,7 +54,6 @@ export default function Home() {
         <SectionSpacer />
       </main>
       <Footer />
-      <MobileBrandBand />
       <CopyRights />
     </>
   );

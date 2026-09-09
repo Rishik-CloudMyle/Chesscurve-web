@@ -9,12 +9,9 @@
  * resolves to 100.5deg with stops #ff8633 at 0% and #ff6800 at 100%, which is
  * also what the (unused) `h2 em` rule in globals.css already encoded.
  *
- * Tracking: DM Serif needs looser tracking than Geist at the same nominal
- * size. Figma sets headings to -3% and the repo encodes the serif correction
- * once, in CSRImpact — -2% against the heading's -3%. Because a child's
- * `letter-spacing` replaces rather than composes with its parent's, that has
- * to be an absolute value; `em` makes the one value correct at 64px, 48px and
- * every responsive step below them.
+ * Tracking: -3% (-0.03em), same as the Geist half — that is what every
+ * accent segment in the current file carries (checked across the landing and
+ * About heading boxes). `em` keeps it correct at every responsive step.
  */
 
 const TONES = {
@@ -55,7 +52,7 @@ export default function SerifAccent({
 }) {
   return (
     <span
-      className={`font-serif italic tracking-[-0.02em] ${block ? "block" : "inline"} ${TONES[tone]} ${className}`}
+      className={`font-serif italic tracking-[-0.03em] ${block ? "block" : "inline"} ${TONES[tone]} ${className}`}
     >
       {children}
     </span>

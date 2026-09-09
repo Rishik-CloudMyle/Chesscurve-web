@@ -10,8 +10,7 @@
  * 24px gutter, exactly as Figma has them.
  */
 
-const CHESS =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='80' width='80' height='80' fill='%23f5f5f5'/%3E%3Crect y='80' width='80' height='80' fill='%23f5f5f5'/%3E%3C/svg%3E\")";
+import { CHESSBOARD_FIGMA_LIGHT as CHESS } from "@/lib/patterns";
 
 const FILES = ["A", "B", "C", "D", "E", "F", "G", "H"];
 const RANKS = [1, 2, 3, 4, 5, 6, 7, 8];
@@ -24,21 +23,32 @@ export default function ChessBoardBand({ className = "" }: { className?: string 
     <div className={`pointer-events-none absolute inset-0 ${className}`} aria-hidden>
       {/* board — inset vertically by the two label strips */}
       <div
-        className="absolute inset-x-0"
+        className="absolute inset-x-0 [--tile:160px] lg:[--tile:12.5%]"
         style={{
           top: STRIP,
           bottom: STRIP,
           backgroundColor: "#ffffff",
           backgroundImage: CHESS,
-          // 16 files across, so one 2-square tile is 1/8 of the column. Both
-          // axes are proportional — a fixed height left the squares 23.6 × 80
-          // (tall rectangles) on a narrow phone column.
-          backgroundSize: "calc(100% / 8) calc(100% / 8)",
+          // Mobile: Figma's pattern component keeps its FIXED 160px tile (80px
+          // squares) at every width — instance 5538:12796 confirms it on the
+          // 366px mobile pricing band. Desktop (lg, where the A–H labels
+          // render on a fractional 16-column grid) sizes the tile at 1/8 of
+          // the column so the squares stay under the labels; at the 1280
+          // design width that is the same 160px. `auto` height keeps cells
+          // square either way; extra rows clip exactly as they do in Figma.
+          backgroundSize: "var(--tile) auto",
           backgroundPosition: "left top",
         }}
       />
       <span className="absolute inset-x-0 h-px bg-[#e6e6e6]" style={{ top: STRIP }} />
       <span className="absolute inset-x-0 h-px bg-[#e6e6e6]" style={{ bottom: STRIP }} />
+
+      {/* left/right margin rails. The section's PageGrid draws these too, but
+         the opaque white board plane above paints over them — Figma stacks its
+         "Lines" layer ABOVE the pattern, so the band re-draws the rails on top
+         to keep the board's side borders visible. */}
+      <span className="absolute inset-y-0 left-0 w-px bg-[#e6e6e6]" />
+      <span className="absolute inset-y-0 right-0 w-px bg-[#e6e6e6]" />
 
       {/* Coordinates are desktop-only: Figma's mobile frame shows the board
          with no labels, and the ranks' fixed 80px pitch can't track the

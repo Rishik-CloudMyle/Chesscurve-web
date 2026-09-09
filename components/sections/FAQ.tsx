@@ -5,6 +5,7 @@ import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
 import SectionEyebrow from "../SectionEyebrow";
 import { Container } from "../ui";
+import { CHESSBOARD_FIGMA_LIGHT } from "@/lib/patterns";
 
 const FAQS = [
   {
@@ -46,30 +47,52 @@ export default function FAQ() {
 
   return (
     <section id="faqs" className="relative bg-[#fcfcfc]">
-      <PageGrid chessboard={false} bottomRule />
-      <Container className="relative flex flex-col items-center pt-12 text-center sm:pt-16">
+      <PageGrid chessboard={false} bottomRule mobileGutter />
+      <Container className="relative flex flex-col items-center pt-12 text-center sm:pt-16" mobileGutter>
         <Reveal className="flex max-w-[768px] flex-col items-center gap-5 px-2 sm:px-10">
           <SectionEyebrow tone="purple">FAQs</SectionEyebrow>
           <div className="flex flex-col items-center gap-4">
             <h2 className="flex flex-col text-[32px] leading-[1.15] sm:text-[40px] lg:text-[48px] lg:leading-[1.1]">
-              <span className="font-medium tracking-[-1.44px] text-[#00063d]">Everything you</span>
+              <span className="font-medium tracking-[-0.03em] text-[#0b0b0b]">Everything You</span>
               <span
                 className="bg-[linear-gradient(100deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.96px] text-transparent"
                 style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
               >
-                Need to know.
+                Need to Know.
               </span>
             </h2>
-            <p className="w-full max-w-[622px] text-[16px] leading-6 tracking-[-0.16px] text-[#4d5177] sm:text-[18px] sm:leading-7 sm:tracking-[-0.18px]">
+            <p className="w-full max-w-[622px] text-[16px] leading-6 tracking-[-0.16px] text-[#404040] sm:text-[18px] sm:leading-7 sm:tracking-[-0.18px]">
               Premium coaching, advanced technology, and a structured graduation system — at a
               price every family can access.
             </p>
           </div>
         </Reveal>
 
+        {/* Accordion row — Figma (node 5671:103729) fills the full row behind
+           the centred FAQ column with the chess Pattern (160px tile, top-left
+           anchored) under a top hairline; the #f5f5f5 column itself gets 1px
+           #e6e6e6 left/right borders and 16px padding. */}
+        <div className="relative mt-10 flex w-full flex-col items-center sm:mt-14">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundColor: "#ffffff",
+              backgroundImage: CHESSBOARD_FIGMA_LIGHT,
+              backgroundSize: "160px 160px",
+              backgroundPosition: "left top",
+            }}
+          />
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[#e6e6e6]" />
+          {/* left/right margin rails — the opaque pattern base above paints
+             over the section's PageGrid rails, so the band re-draws them on
+             top (same fix as ChessBoardBand). */}
+          <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-px bg-[#e6e6e6]" />
+          <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-px bg-[#e6e6e6]" />
+
         <Reveal
           delay={0.1}
-          className="mt-10 flex w-full max-w-[798px] flex-col gap-4 bg-[#f5f5f5] p-3 text-left sm:mt-14 sm:p-6"
+          className="relative flex w-full max-w-[798px] flex-col gap-4 border-x border-[#e6e6e6] bg-[#f5f5f5] p-3 text-left sm:p-4"
         >
           {FAQS.map((f, i) => {
             const isOpen = open === i;
@@ -86,11 +109,11 @@ export default function FAQ() {
                   aria-expanded={isOpen}
                 >
                   <span className="flex flex-1 flex-col gap-2">
-                    <span className="text-[16px] font-medium leading-6 tracking-[-0.16px] text-[#00063d]">
+                    <span className="text-[16px] font-medium leading-6 text-[#0b0b0b]">
                       {f.q}
                     </span>
                     {isOpen && (
-                      <span className="text-[16px] font-normal leading-6 tracking-[-0.16px] text-[#4d5177]">
+                      <span className="text-[16px] font-normal leading-6 text-[#535353]">
                         {f.a}
                       </span>
                     )}
@@ -101,7 +124,7 @@ export default function FAQ() {
                     viewBox="0 0 24 24"
                     fill="none"
                     aria-hidden
-                    className="mt-0.5 shrink-0 text-[#00063d]"
+                    className="mt-0.5 shrink-0 text-[#0b0b0b]"
                   >
                     <path d="M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                     {!isOpen && (
@@ -113,6 +136,7 @@ export default function FAQ() {
             );
           })}
         </Reveal>
+        </div>
       </Container>
     </section>
   );

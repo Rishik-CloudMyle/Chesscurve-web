@@ -15,10 +15,10 @@ export default function OffersStrip() {
   const loop = [...ITEMS, ...ITEMS, ...ITEMS, ...ITEMS];
   return (
     <section className="relative bg-[#fcfcfc] py-6">
-      <PageGrid chessboard={false} bottomRule />
+      <PageGrid chessboard={false} bottomRule mobileGutter />
 
       <div
-        className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] overflow-hidden px-6"
+        className="relative mx-auto w-full max-w-[1328px] overflow-hidden px-2 lg:w-[87.8%] lg:px-6"
         style={{
           maskImage:
             "linear-gradient(to right, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%)",

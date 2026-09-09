@@ -2,10 +2,18 @@ import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
 import SectionEyebrow from "../SectionEyebrow";
 import LeadCTA from "../LeadCTA";
+import { Container } from "../ui";
 
-/* Figma "Struggle Section" / scholarship (node 891:4180), 1512 × 540.
-   A peach (#ffe0cc) inset panel: text content box on the left, the
-   graduate illustration filling the right. */
+/* Figma "Scholarship" — desktop 5671:106436 (1512 × 540), mobile 5671:106148.
+   A pale peach (#fff3eb) inset panel: content column on the left (pad 80/64,
+   608 wide) with a 48px two-tone headline, the graduate illustration filling
+   the right.
+
+   This node replaced the older 891:4180 design: deeper #ffe0cc panel, a 40px
+   headline in the legacy navy, and the founder-quote sub-copy. The redesign
+   is on #fff3eb, 48/54 #0b0b0b, and the "Ask our team" line. The secondary
+   "Check Guild" button from the Figma node is intentionally omitted (user
+   request, 2026-09-09). */
 
 const SHEEN_ORANGE =
   "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)";
@@ -13,32 +21,36 @@ const SHEEN_ORANGE =
 export default function Scholarship() {
   return (
     <section className="relative bg-[#fcfcfc]">
-      <PageGrid chessboard={false} bottomRule />
+      <PageGrid chessboard={false} bottomRule mobileGutter />
 
-      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
-        <div className="p-4">
-          <Reveal className="flex flex-col items-center gap-6 overflow-hidden bg-[#ffe0cc] md:flex-row md:gap-14">
-            <div className="flex max-w-[768px] flex-col items-center gap-5 p-6 text-center sm:p-10 md:items-start md:p-16 md:text-left">
+      <Container className="relative" mobileGutter>
+        <div className="p-2 lg:p-4">
+          <Reveal className="flex flex-col items-center gap-6 overflow-hidden bg-[#fff3eb] md:flex-row md:gap-0">
+            <div className="flex w-full max-w-[768px] flex-col items-center gap-5 p-6 text-center sm:p-10 md:w-[608px] md:max-w-none md:shrink-0 md:items-start md:px-16 md:py-20 md:text-left">
               <SectionEyebrow tone="purple">Scholarship</SectionEyebrow>
 
-              <div className="flex flex-col items-center gap-4 md:w-[417px] md:items-start">
-                <h2 className="flex flex-col text-[30px] leading-[1.15] sm:text-[36px] md:items-start lg:text-[40px] lg:leading-[1.1]">
-                  <span className="font-medium tracking-[-1.2px] text-[#00063d]">Need financial </span>
+              <div className="flex flex-col items-center gap-4 md:items-start">
+                <h2 className="flex flex-col text-[32px] font-medium leading-[38px] tracking-[-0.03em] text-[#0b0b0b] md:items-start lg:text-heading-large lg:leading-[54px]">
+                  <span>Need Financial</span>
                   <span
-                    className="bg-[linear-gradient(98.54deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.8px] text-transparent"
+                    className="bg-[linear-gradient(100deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic tracking-[-0.02em] text-transparent"
                     style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
                   >
                     Assistance?
                   </span>
                 </h2>
-                <p className="text-[16px] leading-6 tracking-[-0.16px] text-[#4d5177]">
+                <p className="max-w-[440px] text-body-base text-[#404040] lg:text-body-medium">
                   We reserve seats every semester for exceptional students on our Scholarship
-                  Program. Every child deserves a seat at the chessboard. — Founder, ChessCurve
+                  Program. Ask our team — no child should miss chess.
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-3 md:justify-start">
-                <LeadCTA plan="scholarship" className="rounded-[10px] border border-white/[0.12] px-4 py-3 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]" style={{ backgroundImage: SHEEN_ORANGE }}>
+                <LeadCTA
+                  plan="scholarship"
+                  className="rounded-[10px] border border-white/[0.12] px-4 py-3 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
+                  style={{ backgroundImage: SHEEN_ORANGE }}
+                >
                   Apply for Scholarship
                 </LeadCTA>
               </div>
@@ -56,7 +68,7 @@ export default function Scholarship() {
             </div>
           </Reveal>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

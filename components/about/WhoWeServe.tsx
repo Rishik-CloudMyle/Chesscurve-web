@@ -1,5 +1,5 @@
 import Reveal from "@/lib/Reveal";
-import { CHESSBOARD_LIGHT } from "@/lib/patterns";
+import { CHESSBOARD_FIGMA_LIGHT } from "@/lib/patterns";
 import PageGrid from "../PageGrid";
 import SectionHeading from "../SectionHeading";
 import SerifAccent from "../SerifAccent";
@@ -74,7 +74,10 @@ export default function WhoWeServe() {
       <PageGrid chessboard={false} bottomRule mobileGutter />
 
       <Container className="relative" mobileGutter>
-        <div className="flex w-full flex-col items-start lg:flex-row">
+        {/* border-b on the ROW so the bottom rule runs under BOTH columns as
+           one continuous element-owned line (span-based rules get swallowed by
+           fractional-pixel rounding against the next section). */}
+        <div className="flex w-full flex-col items-start border-b border-[#e6e6e6] lg:flex-row">
           {/* copy column */}
           <Reveal className="w-full min-w-0 py-12 lg:max-w-[576px] lg:flex-1 lg:px-16 lg:py-20">
             <SectionHeading
@@ -97,16 +100,28 @@ export default function WhoWeServe() {
           </Reveal>
 
           {/* card column — the chessboard sits behind these only */}
-          <div className="relative w-full min-w-0 overflow-hidden py-12 lg:flex-1 lg:border-l lg:border-[#e6e6e6] lg:px-16 lg:py-20">
+          {/* border-b lives on the column ELEMENT (not a positioned hairline
+             span): overflow-hidden clips children to the padding box, so
+             nothing inside can cover it, and the next section can't swallow it
+             on fractional-pixel viewports — which made the span version flash
+             and vanish. */}
+          <div className="relative w-full min-w-0 overflow-hidden border-[#e6e6e6] py-12 lg:flex-1 lg:border-l lg:px-16 lg:py-20">
+            {/* Figma pattern (node 5675:7101): #fafafa checker on an OPAQUE
+               white base — without the white the tile sat on the page's
+               #fcfcfc and washed out to near-invisible. */}
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0"
               style={{
-                backgroundImage: CHESSBOARD_LIGHT,
+                backgroundColor: "#ffffff",
+                backgroundImage: CHESSBOARD_FIGMA_LIGHT,
                 backgroundSize: "160px 160px",
                 backgroundPosition: "left top",
               }}
             />
+            {/* right rail — the opaque board plane paints over PageGrid's rail
+               at the column edge, so re-draw it on top */}
+            <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-px bg-[#e6e6e6]" />
 
             <Reveal delay={0.1} className="relative flex flex-col gap-6">
               {AUDIENCES.map((a, i) => (

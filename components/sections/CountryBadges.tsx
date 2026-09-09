@@ -85,7 +85,7 @@ function Chip({ name, i, cols }: { name: string; i: number; cols: number }) {
 
 function Headline() {
   return (
-    <h2 className="w-[572px] max-w-full text-[26px] leading-[1.2] tracking-[-1.44px] sm:text-[36px] lg:text-[48px] lg:leading-[54px]">
+    <h2 className="w-[572px] max-w-full text-[26px] leading-[1.2] tracking-[-0.03em] sm:text-[36px] lg:text-[48px] lg:leading-[54px]">
       <span className="font-medium text-[#0b0b0b]">Empowering minds across</span>{" "}
       <span
         className="bg-[linear-gradient(134deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic text-transparent"
@@ -100,9 +100,9 @@ function Headline() {
 export default function CountryBadges() {
   return (
     <section className="relative bg-[#fcfcfc]">
-      <PageGrid chessboard={false} bottomRule />
+      <PageGrid chessboard={false} bottomRule mobileGutter />
 
-      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
+      <div className="relative mx-auto w-full max-w-[1328px] px-2 lg:w-[87.8%] lg:px-6">
         <div className="py-16">
           {/* mobile / tablet — two 4×3 flag blocks with the headline banded
              between them, per Figma node 5538:12888. The old version sliced

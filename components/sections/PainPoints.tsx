@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
 import SectionEyebrow from "../SectionEyebrow";
+import { Container } from "../ui";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,10 +19,13 @@ gsap.registerPlugin(ScrollTrigger);
 const SHEEN_ORANGE =
   "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)";
 
-/* Sampled from the Figma pattern asset: black @ 40% alternating with white @
-   10%, laid over the card with mix-blend-overlay at 30% opacity. */
-const CHECKER_OVERLAY =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='80' height='80' fill='black' fill-opacity='0.4'/%3E%3Crect x='80' y='80' width='80' height='80' fill='black' fill-opacity='0.4'/%3E%3Crect x='80' width='80' height='80' fill='white' fill-opacity='0.1'/%3E%3Crect y='80' width='80' height='80' fill='white' fill-opacity='0.1'/%3E%3C/svg%3E\")";
+/* The exported Figma pattern asset itself (node 5564:4645, "🟠 pattern"),
+   laid over the card with mix-blend-overlay at 30% opacity — used verbatim
+   instead of a rebuilt approximation so the card matches the design exactly.
+   The instance in this card is scaled to half the base component: measured
+   off the node render, squares are 40px, so the 2×2 tile spans 80px. */
+const CHECKER_OVERLAY = 'url("/assets/pain-points/card-pattern.png")';
+const CHECKER_SIZE = "80px 80px";
 
 /* The pattern only shows through on the right (behind the mascot) — a second
    solid-to-transparent wash sits above it, per Figma node 5564:4646, so the
@@ -52,11 +56,11 @@ export default function PainPoints() {
 
   return (
     <section id="struggle" className="relative bg-[#fcfcfc]">
-      <PageGrid chessboard={false} bottomRule />
+      <PageGrid chessboard={false} bottomRule mobileGutter />
 
-      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
-        <div className="p-4">
-          <Reveal className="relative flex w-full flex-col items-center gap-10 overflow-hidden bg-[#f5f5f5] px-6 py-14 sm:gap-12 sm:px-10 sm:py-20 lg:px-16 lg:py-[120px]">
+      <Container className="relative" mobileGutter>
+        <div className="p-2 lg:p-4">
+          <Reveal className="relative flex w-full flex-col items-center gap-10 overflow-hidden bg-[#f5f5f5] px-2 py-12 sm:gap-12 sm:px-10 sm:py-20 lg:gap-14 lg:px-16 lg:py-[120px]">
             <img
               src="/assets/pain-points/decor-left.webp"
               alt=""
@@ -91,7 +95,7 @@ export default function PainPoints() {
                 <div
                   aria-hidden
                   className="pointer-events-none absolute inset-0 mix-blend-overlay opacity-30"
-                  style={{ backgroundImage: CHECKER_OVERLAY, backgroundSize: "160px 160px" }}
+                  style={{ backgroundImage: CHECKER_OVERLAY, backgroundSize: CHECKER_SIZE }}
                 />
                 {/* The wash runs toward the mascot, so it follows the layout:
                    downward at base (mascot on top), rightward once the card
@@ -123,7 +127,7 @@ export default function PainPoints() {
             </div>
           </Reveal>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

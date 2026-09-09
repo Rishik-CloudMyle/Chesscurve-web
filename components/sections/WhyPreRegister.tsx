@@ -22,11 +22,11 @@ export default function WhyPreRegister() {
 
   return (
     <section className="relative overflow-hidden bg-[#fcfcfc]">
-      <PageGrid chessboard={false} bottomRule />
-      <div className="relative mx-auto flex w-full max-w-[1328px] lg:w-[87.8%] flex-col items-center px-6">
+      <PageGrid chessboard={false} bottomRule mobileGutter />
+      <div className="relative mx-auto flex w-full max-w-[1328px] flex-col items-center px-2 lg:w-[87.8%] lg:px-6">
         <Reveal className="flex max-w-[768px] flex-col items-center gap-5 px-4 pt-16 text-center sm:px-10">
           <SectionEyebrow tone="purple">Founding student benefits</SectionEyebrow>
-          <h2 className="text-[30px] font-medium leading-[1.15] tracking-[-1.2px] text-[#00063d] sm:text-[40px] lg:text-[48px] lg:leading-[54px] lg:tracking-[-1.44px]">
+          <h2 className="text-[30px] font-medium leading-[1.15] tracking-[-1.2px] text-[#0b0b0b] sm:text-[40px] lg:text-[48px] lg:leading-[54px] lg:tracking-[-1.44px]">
             Why Pre-Register?
           </h2>
           <p className="max-w-[460px] text-[16px] leading-7 tracking-[-0.18px] text-[#404040] sm:text-[18px]">
@@ -35,8 +35,11 @@ export default function WhyPreRegister() {
         </Reveal>
 
         {/* art band — Figma "Div" (node 5538:8947): framed by its own #e6e6e6
-           hairlines at the content-column width, not full-bleed */}
-        <div className="relative mt-10 w-full border-y border-line">
+           hairlines at the content-column width, not full-bleed. Borders on
+           all four sides of the element itself — the opaque #fafafa plane
+           inside covers PageGrid's rails, so the band re-owns its left/right
+           margin borders too. */}
+        <div className="relative mt-10 w-full border border-line">
           {/* 80px squares span only ~4.7 across a 377px phone band, which reads
              as a few huge blocks; Figma mobile shows a much finer grid, so the
              tile halves below lg. */}

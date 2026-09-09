@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/sections/Navbar";
-import MobileBrandBand from "@/components/sections/MobileBrandBand";
 import AboutHero from "@/components/about/AboutHero";
 import VisionMission from "@/components/about/VisionMission";
 import OurStory from "@/components/about/OurStory";
@@ -46,7 +45,6 @@ export default function AboutPage() {
         <SectionSpacer />
       </main>
       <Footer />
-      <MobileBrandBand />
       <CopyRights />
     </>
   );

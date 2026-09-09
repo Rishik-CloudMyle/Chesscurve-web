@@ -5,6 +5,7 @@ import Reveal from "@/lib/Reveal";
 import useInView from "@/lib/useInView";
 import PageGrid from "../PageGrid";
 import SectionEyebrow from "../SectionEyebrow";
+import { Container } from "../ui";
 
 /* Figma "Programs Sections" / countdown redesign (node 5436:2942):
    eyebrow + two-line headline with lock / "12" emoji, "TIME REMAINING",
@@ -88,10 +89,10 @@ export default function Countdown() {
   const values = now === null ? ["00", "00", "00", "00"] : parts(DEADLINE - now);
 
   return (
-    <section ref={sectionRef} className="relative flex min-h-screen items-center bg-[#fcfcfc]">
-      <PageGrid chessboard={false} bottomRule />
+    <section ref={sectionRef} className="relative bg-[#fcfcfc]">
+      <PageGrid chessboard={false} bottomRule mobileGutter />
 
-      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
+      <Container className="relative" mobileGutter>
         <Reveal className="flex flex-col items-center gap-12 py-16 text-center sm:gap-14">
           <div className="flex max-w-[768px] flex-col items-center gap-5">
             <SectionEyebrow tone="purple">Pre-Registration</SectionEyebrow>
@@ -153,11 +154,11 @@ export default function Countdown() {
             </div>
           </div>
 
-          <p className="max-w-[300px] text-[13px] font-medium text-[#404040]/70 sm:max-w-none sm:text-[14px]">
+          <p className="max-w-[300px] text-[13px] font-medium text-[#404040] sm:max-w-none sm:text-[14px]">
             Limited Founding Slots • Free to Pre-Register • No Payment Required
           </p>
         </Reveal>
-      </div>
+      </Container>
     </section>
   );
 }

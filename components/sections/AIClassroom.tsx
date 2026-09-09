@@ -127,9 +127,9 @@ export default function AIClassroom() {
 
   return (
     <section ref={sectionRef} id="ai-classroom" className="relative overflow-hidden bg-[#fcfcfc]">
-      <PageGrid chessboard={false} bottomRule />
+      <PageGrid chessboard={false} bottomRule mobileGutter />
 
-      <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-6">
+      <div className="relative mx-auto w-full max-w-[1328px] px-2 lg:w-[87.8%] lg:px-6">
         <div className="flex flex-col items-center gap-14 pt-12 sm:pt-16">
           {/* header */}
           <Reveal className="flex w-full max-w-[600px] flex-col items-center gap-5 px-2 text-center sm:px-10">
@@ -137,9 +137,9 @@ export default function AIClassroom() {
 
             <div className="flex flex-col items-center gap-4">
               <h2 className="flex flex-col text-[30px] leading-[1.15] sm:text-[40px] lg:text-[48px] lg:leading-[54px]">
-                <span className="font-medium tracking-[-1.44px] text-[#0b0b0b]">The Most Advanced</span>
+                <span className="font-medium tracking-[-0.03em] text-[#0b0b0b]">The Most Advanced</span>
                 <span
-                  className="bg-[linear-gradient(134deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic tracking-[-1.44px] text-transparent"
+                  className="bg-[linear-gradient(134deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic tracking-[-0.03em] text-transparent"
                   style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
                 >
                   AI Digital Chess Classroom.
@@ -194,22 +194,29 @@ export default function AIClassroom() {
 
             {/* 1280 × 560 stage */}
             <div className="relative w-full overflow-hidden sm:aspect-[1280/560]">
-              {/* Blobs + starburst. These were `hidden sm:block`, which is why
-                 mobile looked bare — Figma's mobile frame does show the two
-                 blobs peeking above the mockup. Positions are Tailwind classes
-                 (not inline styles) so they can differ per breakpoint; the
-                 mobile ones stay positive so `overflow-hidden` can't clip them. */}
+              {/* Blobs + starburst. Mobile geometry is Figma node 5538:12648
+                 verbatim (374-wide Image Container): the green blob is a
+                 230/374 = 61.5%-wide shape at left 182px = 48.7%, bleeding off
+                 the right edge (the stage's overflow-hidden IS the clip Figma
+                 draws); the orange blob is the 134.9px vector (36.1%) rotated
+                 -18.7°, whose rotated box sits at (-48, -12) — placed here by
+                 its centre. Both offset 20px down: Figma's container starts
+                 20px below the tab row. */}
+              {/* Mobile swaps the blobs' sides vs desktop: the GREEN shape
+                 (blob-left.svg) is Figma's right-hand Group 33944, unrotated;
+                 the ORANGE (blob-right.svg) is left-hand Group 33945 at
+                 -18.7°. Desktop keeps its original placement per breakpoint. */}
               <img
                 src="/assets/ai-classroom/deco/blob-left.svg"
                 alt=""
                 aria-hidden
-                className="pointer-events-none absolute left-[2%] top-0 w-[26%] -rotate-[18.7deg] sm:left-[5%] sm:-top-[4.5%] sm:w-[22.4%]"
+                className="pointer-events-none absolute left-[48.7%] top-[20px] w-[61.5%] sm:left-[5%] sm:-top-[4.5%] sm:w-[22.4%] sm:-rotate-[18.7deg]"
               />
               <img
                 src="/assets/ai-classroom/deco/blob-right.svg"
                 alt=""
                 aria-hidden
-                className="pointer-events-none absolute left-[72%] top-[1%] w-[24%] sm:left-[74.1%] sm:top-[18.75%] sm:w-[18%]"
+                className="pointer-events-none absolute left-[-8.2%] top-[26px] w-[36.1%] -rotate-[18.7deg] sm:left-[74.1%] sm:top-[18.75%] sm:w-[18%] sm:rotate-0"
               />
               <img
                 src="/assets/ai-classroom/deco/star-small.svg"
@@ -231,8 +238,10 @@ export default function AIClassroom() {
               {/* browser-framed mockup */}
               {/* 15.3% / 69.4% keeps the panel centred on the stage and scales
                  correctly below 1328px, where the stage is narrower than 1280. */}
-              {/* mt-12 at base leaves room for the two blobs above the panel */}
-              <div className="relative mx-auto mt-12 flex w-full max-w-[888px] flex-col overflow-hidden rounded-[12px] border border-[#e6e6e6] bg-white shadow-[0px_24px_48px_-16px_rgba(0,0,0,0.18)] sm:absolute sm:left-[15.3%] sm:top-[24px] sm:mx-0 sm:mt-0 sm:w-[69.4%]">
+              {/* mt-9 = Figma's 36px between the tab row and the mockup top
+                 (container gap 20 + mockup inset 16); the blobs peek above and
+                 beside it in that band */}
+              <div className="relative mx-auto mt-9 flex w-full max-w-[888px] flex-col overflow-hidden rounded-[12px] border border-[#e6e6e6] bg-white shadow-[0px_24px_48px_-16px_rgba(0,0,0,0.18)] sm:absolute sm:left-[15.3%] sm:top-[24px] sm:mx-0 sm:mt-0 sm:w-[69.4%]">
                 {/* was bg-white/60 + backdrop-blur — a backdrop read on every
                    frame the section is on screen, for a 1px chrome bar */}
                 <div className="flex items-center gap-3 border-b border-[#e6e6e6] bg-white/90 px-3 py-2">

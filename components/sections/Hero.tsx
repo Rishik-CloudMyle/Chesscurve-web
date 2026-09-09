@@ -23,13 +23,43 @@ const BLOB_GRAIN =
 
 type Tone = "orange" | "blue" | "pink";
 const TONE_BG: Record<Tone, string> = {
-  orange: "linear-gradient(92deg, #ff8633 5%, #ff6800 96%)",
+  orange: "linear-gradient(100.5deg, #ff8633 0%, #ff6800 100%)",
   blue: "linear-gradient(92deg, #50a1e2 5%, #2489db 96%)",
   pink: "linear-gradient(92deg, #f04299 5%, #ec1380 96%)",
 };
 
 type IconKind = "medal" | "trophy" | "crown" | "shield";
-function BadgeIcon({ icon, tone, size = 12 }: { icon: IconKind; tone: Tone; size?: 12 | 7 }) {
+/* When `img` is set the tile shows the exported Figma layer (image 2644/2643,
+   saved as SVGs under /assets/hero/icons) instead of a drawn glyph. `imgClass`
+   is that layer's placement inside the tile, in % so the same artwork works at
+   both the 48px desktop tile and the 28px mobile chip — the medal's ribbon
+   intentionally bleeds past the tile and is clipped, exactly as in Figma. */
+function BadgeIcon({
+  icon,
+  tone,
+  size = 12,
+  img,
+  imgClass,
+  tileImg,
+}: {
+  icon: IconKind;
+  tone: Tone;
+  size?: 12 | 7;
+  img?: string;
+  imgClass?: string;
+  /** Complete tile artwork (gradient + border + baked shadow) cropped from the
+      Figma layer — used where the glyph only exists flattened (Vishal's chips,
+      "image 2643/2644" in node 5549:5815). Drawn at tile width; the shadow
+      rows hang below the square layout box like the CSS shadow did. */
+  tileImg?: string;
+}) {
+  if (tileImg) {
+    return (
+      <div className={size === 7 ? "relative size-7 shrink-0" : "relative size-12 shrink-0"}>
+        <img src={tileImg} alt="" className="absolute left-0 top-0 w-full max-w-none" />
+      </div>
+    );
+  }
   const paths: Record<IconKind, React.ReactNode> = {
     medal: (
       <>
@@ -59,46 +89,25 @@ function BadgeIcon({ icon, tone, size = 12 }: { icon: IconKind; tone: Tone; size
     <div
       className={
         size === 7
-          ? "flex size-7 shrink-0 items-center justify-center rounded-[8px] border border-[#00063d] shadow-[0px_1.4px_0px_0px_#00063d]"
-          : "flex size-12 shrink-0 items-center justify-center rounded-[12px] border-[1.2px] border-[#00063d] shadow-[0px_2.4px_0px_0px_#00063d]"
+          ? "relative flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-[8px] border border-[#1a1a1a] shadow-[0px_1.4px_0px_0px_#00063d]"
+          : "relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-[12px] border-[1.2px] border-[#1a1a1a] shadow-[0px_2.4px_0px_0px_#00063d]"
       }
       style={{ backgroundImage: TONE_BG[tone] }}
     >
-      <svg width={size === 7 ? 14 : 24} height={size === 7 ? 14 : 24} viewBox="0 0 24 24" fill="none">
-        {paths[icon]}
-      </svg>
+      {img ? (
+        <img src={img} alt="" className={`pointer-events-none absolute max-w-none ${imgClass ?? ""}`} />
+      ) : (
+        <svg width={size === 7 ? 14 : 24} height={size === 7 ? 14 : 24} viewBox="0 0 24 24" fill="none">
+          {paths[icon]}
+        </svg>
+      )}
     </div>
   );
 }
 
-/* Figma mobile hero (node 5538:12278) flattens the two credential badges to
-   tiny floating chips over the stage — same icon/title/subtitle content as
-   the desktop badges, just compact and title-only for the first one. */
-function MiniBadge({
-  icon,
-  tone,
-  title,
-  subtitle,
-  className,
-}: {
-  icon: IconKind;
-  tone: Tone;
-  title: string;
-  subtitle?: string;
-  className: string;
-}) {
-  return (
-    <div
-      className={`pointer-events-none absolute flex items-center gap-1.5 rounded-[10px] border border-[#e5e6ec] bg-white px-2 py-1.5 shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] ${className}`}
-    >
-      <BadgeIcon icon={icon} tone={tone} size={7} />
-      <div className="min-w-0 text-left leading-tight">
-        <p className="text-[10px] font-semibold leading-[1.15] tracking-[-0.2px] text-[#00063d]">{title}</p>
-        {subtitle && <p className="text-[7.5px] leading-[1.2] tracking-[-0.1px] text-[#4d5177]">{subtitle}</p>}
-      </div>
-    </div>
-  );
-}
+/* The mobile credential chips are Figma's own baked exports now — see
+   CoachSlide.mobileChips. The old MiniBadge rebuilt them from live text,
+   which overflowed the chip box at narrow widths. */
 
 type CoachSlide = {
   name: string;
@@ -110,7 +119,21 @@ type CoachSlide = {
   photo: string;
   photoAlt: string;
   blob: string;
-  badges: { icon: IconKind; tone: Tone; title: string; subtitle?: string }[];
+  badges: {
+    icon: IconKind;
+    tone: Tone;
+    img?: string;
+    imgClass?: string;
+    tileImg?: string;
+    title: string;
+    subtitle?: string;
+  }[];
+  /** Mobile stage chips — Figma bakes these as whole images (node 5538:12302
+      layers "image 2640/2641", node 5549:5815 "image 2643/2644"), so the
+      mobile hero renders those exact exports instead of rebuilding them from
+      live text (which overflowed the chip at narrow widths). Positions are
+      each layer's own geometry as % of the 358 × 366 stage. */
+  mobileChips: { img: string; alt: string; className: string }[];
 };
 
 const COACHES: CoachSlide[] = [
@@ -124,8 +147,30 @@ const COACHES: CoachSlide[] = [
     photoAlt: "GM Abhijeet Gupta",
     blob: "#89f0c7",
     badges: [
-      { icon: "medal", tone: "orange", title: "World Junior Champion" },
-      { icon: "trophy", tone: "blue", title: "Arjuna Award", subtitle: "India's 2nd Highest Sporting Honour" },
+      {
+        icon: "medal",
+        tone: "orange",
+        // Figma "image 2644" — inner 32px frame sits at (8,8) of the 48px tile,
+        // artwork spills to 38.7 × 53.6 → left 7.2%, top 14.2%, width 80.5%
+        img: "/assets/hero/icons/badge-medal.svg",
+        imgClass: "left-[7.2%] top-[14.2%] w-[80.5%]",
+        title: "World Junior Champion",
+      },
+      {
+        icon: "trophy",
+        tone: "blue",
+        // Figma "image 2643" — 24px glyph centred in the 48px tile
+        img: "/assets/hero/icons/badge-trophy.svg",
+        imgClass: "left-1/2 top-1/2 w-1/2 -translate-x-1/2 -translate-y-1/2",
+        title: "Arjuna Award",
+        subtitle: "India's 2nd Highest Sporting Honour",
+      },
+    ],
+    mobileChips: [
+      // image 2641: x 0, y 16, 131 × 42
+      { img: "/assets/hero/chips/chip-arjuna.png", alt: "Arjuna Award — India's 2nd Highest Sporting Honour", className: "left-0 top-[4.4%] w-[36.6%]" },
+      // image 2640: x 246, y 86, 106 × 42
+      { img: "/assets/hero/chips/chip-world-junior.png", alt: "World Junior Champion", className: "left-[68.7%] top-[23.5%] w-[29.6%]" },
     ],
   },
   {
@@ -138,8 +183,27 @@ const COACHES: CoachSlide[] = [
     photoAlt: "IM Vishal Sareen",
     blob: "#b199e0",
     badges: [
-      { icon: "crown", tone: "orange", title: "GrandMaster Maker" },
-      { icon: "shield", tone: "pink", title: "20+ years", subtitle: "Coaching experience" },
+      {
+        icon: "crown",
+        tone: "orange",
+        // Figma "image 2643" (node 5549:5815) — flat crown + band tile
+        tileImg: "/assets/hero/icons/badge-crown-tile.png",
+        title: "GrandMaster Maker",
+      },
+      {
+        icon: "shield",
+        tone: "pink",
+        // Figma "image 2644" — scalloped seal with navy check on pink tile
+        tileImg: "/assets/hero/icons/badge-seal-tile.png",
+        title: "20+ years",
+        subtitle: "Coaching experience",
+      },
+    ],
+    mobileChips: [
+      // image 2644: x 1, y 19, 112 × 44
+      { img: "/assets/hero/chips/chip-20-years.png", alt: "20+ years coaching experience", className: "left-[0.3%] top-[5.2%] w-[31.3%]" },
+      // image 2643: x 251, y 78, 106.8 × 42
+      { img: "/assets/hero/chips/chip-grandmaster.png", alt: "GrandMaster Maker", className: "left-[70.1%] top-[21.3%] w-[29.8%]" },
     ],
   },
 ];
@@ -251,7 +315,10 @@ function BoardBackdrop() {
 export default function Hero() {
   const [active, setActive] = useState(0);
   const [cycleKey, setCycleKey] = useState(0);
-  const [modalOpen, setModalOpen] = useState(false);
+  // Which mentor's profile is open. Pinned at click time (instead of reading
+  // the live `active` slide) so the modal always shows the card that was
+  // clicked — and doesn't swap mid-read when the slider would advance.
+  const [modalMentor, setModalMentor] = useState<string | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const [reduced, setReduced] = useState(false);
   const [sectionRef, inView] = useInView<HTMLElement>();
@@ -265,7 +332,8 @@ export default function Hero() {
   }, []);
 
   useEffect(() => {
-    if (!inView || reduced) return;
+    // the slider holds still while a profile modal is open
+    if (!inView || reduced || modalMentor) return;
     timerRef.current = setInterval(() => {
       setActive((v) => (v + 1) % COACHES.length);
       setCycleKey((k) => k + 1);
@@ -273,17 +341,20 @@ export default function Hero() {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [inView, reduced]);
+  }, [inView, reduced, modalMentor]);
 
   const coach = COACHES[active];
 
   return (
-    <section ref={sectionRef} id="top" className="relative flex min-h-screen flex-col overflow-hidden bg-[#fcfcfc] pb-6">
+    // min-h-svh, not min-h-screen: on Android Chrome 100vh is the LARGE
+    // viewport (URL bar hidden), so the hero rendered taller than the visible
+    // screen on load; svh is the stable small-viewport height on every phone.
+    <section ref={sectionRef} id="top" className="relative flex min-h-svh flex-col overflow-hidden bg-[#fcfcfc] pb-6">
       {/* column rails + full-bleed hairlines top & bottom (Figma: a rule
          under the navbar and one under the whole hero section) */}
-      <PageGrid chessboard={false} topRule bottomRule />
+      <PageGrid chessboard={false} topRule bottomRule mobileGutter />
       {/* ---------- text hero ---------- */}
-      <div className="relative mx-auto w-[92%] max-w-[1328px] lg:w-[87.8%] px-2 sm:px-6">
+      <div className="relative mx-auto w-full max-w-[1328px] px-2 lg:w-[87.8%] sm:px-6">
         <div className="mx-auto flex w-full max-w-[768px] flex-col items-center gap-5 py-12 text-center sm:py-16">
           <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e6e6e6] bg-white py-1.5 pl-1.5 pr-4 drop-shadow-[0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
             <span
@@ -338,16 +409,17 @@ export default function Hero() {
           </div>
 
           <div className="flex w-full max-w-[360px] flex-col items-stretch justify-center gap-3 pb-2 pt-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
+            {/* Figma buttons 5538:8398/8401: px-16 py-8 + inner p-4 → 20px / 12px */}
             <LeadCTA
               plan="hero"
-              className="rounded-[10px] border border-white/[0.12] px-4 py-2 text-center text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff] transition-transform hover:scale-[1.02] active:scale-[0.99]"
+              className="rounded-[10px] border border-white/[0.12] px-5 py-3 text-center text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff] transition-transform hover:scale-[1.02] active:scale-[0.99]"
               style={{ backgroundImage: "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)" }}
             >
               Reserve my place
             </LeadCTA>
             <a
               href="#programs"
-              className="rounded-[10px] border border-[#d3d3d3] bg-white px-4 py-2 text-center text-[16px] font-semibold leading-6 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa]"
+              className="rounded-[10px] border border-[#d3d3d3] bg-white px-5 py-3 text-center text-[16px] font-semibold leading-6 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa]"
             >
               Explore graduation
             </a>
@@ -390,8 +462,8 @@ export default function Hero() {
               key={c.name}
               type="button"
               aria-label={`View ${c.name}'s profile`}
-              onClick={() => setModalOpen(true)}
-              className="absolute left-[413px] top-[68px] h-[690px] w-[460px] cursor-pointer transition-opacity duration-[400ms] ease-out"
+              onClick={() => setModalMentor(c.name)}
+              className="absolute left-[401px] top-[44px] h-[693px] w-[462px] cursor-pointer transition-opacity duration-[400ms] ease-out"
               style={{ opacity: i === active ? 1 : 0, pointerEvents: i === active ? "auto" : "none" }}
             >
               <Image
@@ -427,11 +499,14 @@ export default function Hero() {
           {/* starburst */}
           <img src="/assets/hero/starburst.svg" alt="" aria-hidden className="absolute left-[377px] top-[275px] w-[92px]" />
 
-          {/* Know More — opens the mentor detail modal (Figma "Model box") */}
+          {/* Know More — opens the profile of whichever card is showing.
+             Figma pins it 16px from the stage's right edge, 20px down
+             (node 5538:8666: bottom-572 of the 640 stage). Padding is
+             px-16 py-8 + inner p-4 → 20px / 12px effective. */}
           <button
             type="button"
-            onClick={() => setModalOpen(true)}
-            className="absolute right-[26px] top-[68px] rounded-[10px] border border-[#ff8633] bg-white px-4 py-2 text-[16px] font-semibold leading-6 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa]"
+            onClick={() => setModalMentor(coach.name)}
+            className="anim-tap-me absolute right-[16px] top-[20px] rounded-[10px] border border-[#ff8633] bg-white px-5 py-3 text-[16px] font-semibold leading-6 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa]"
           >
             Know More
           </button>
@@ -448,7 +523,7 @@ export default function Hero() {
                   key={b.title}
                   className={`flex gap-4 rounded-[16px] border border-[#d3d3d3] bg-white p-5 shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] ${bi === 0 ? "ml-[69px] w-[235px] items-start" : "w-[332px] items-center"}`}
                 >
-                  <BadgeIcon icon={b.icon} tone={b.tone} />
+                  <BadgeIcon icon={b.icon} tone={b.tone} img={b.img} imgClass={b.imgClass} tileImg={b.tileImg} />
                   <div className="text-left">
                     <p className="text-[20px] font-medium leading-[1.1] tracking-[-0.6px] text-[#1a1a1a]">{b.title}</p>
                     {b.subtitle && <p className="mt-1 text-[12px] tracking-[-0.36px] text-[#404040]">{b.subtitle}</p>}
@@ -477,7 +552,7 @@ export default function Hero() {
             <button
               key={c.name}
               type="button"
-              onClick={() => setModalOpen(true)}
+              onClick={() => setModalMentor(c.name)}
               aria-label={`View ${c.name}'s profile`}
               className="absolute left-[880px] top-[188px] cursor-pointer transition-all duration-[350ms] ease-out"
               style={{ opacity: i === active ? 1 : 0, transform: i === active ? "translateY(0)" : "translateY(10px)", pointerEvents: i === active ? "auto" : "none" }}
@@ -560,26 +635,20 @@ export default function Hero() {
                     "drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 18px 22px rgba(0,0,0,0.18))",
                 }}
               />
-              {/* Left chip is the badge carrying a subtitle, right chip the
-                 other — true for both coaches in Figma. */}
-              <MiniBadge
-                icon={c.badges[1].icon}
-                tone={c.badges[1].tone}
-                title={c.badges[1].title}
-                subtitle={c.badges[1].subtitle}
-                className="left-0 top-[4.4%] z-30 w-[36.6%]"
-              />
-              <MiniBadge
-                icon={c.badges[0].icon}
-                tone={c.badges[0].tone}
-                title={c.badges[0].title}
-                subtitle={c.badges[0].subtitle}
-                className="left-[68.7%] top-[23.5%] z-30 w-[29.6%]"
-              />
+              {/* Figma's exact baked chip exports — see mobileChips on the
+                 coach data. */}
+              {c.mobileChips.map((chip) => (
+                <img
+                  key={chip.img}
+                  src={chip.img}
+                  alt={chip.alt}
+                  className={`pointer-events-none absolute z-30 ${chip.className}`}
+                />
+              ))}
               {/* name tag — centred pill straddling the photo's base */}
               <button
                 type="button"
-                onClick={() => setModalOpen(true)}
+                onClick={() => setModalMentor(c.name)}
                 tabIndex={i === active ? 0 : -1}
                 aria-label={`View ${c.name}'s profile`}
                 // Figma places it at y=306 of the 366-tall box, overlapping the
@@ -606,8 +675,8 @@ export default function Hero() {
       </div>
 
       <MentorModal
-        mentor={modalOpen ? MENTOR_DETAILS[coach.name] : null}
-        onClose={() => setModalOpen(false)}
+        mentor={modalMentor ? MENTOR_DETAILS[modalMentor] : null}
+        onClose={() => setModalMentor(null)}
       />
     </section>
   );

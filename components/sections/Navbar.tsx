@@ -8,11 +8,13 @@ import LeadCTA from "../LeadCTA";
 
 // Figma "Navbar" (node 5538:8323) — desktop is a 1328-max pill; mobile
 // (node 5452:1030) is a compact pill: logo left, hamburger right, links behind
-// a dropdown. Order is Home, Why ChessCurve, Program, AI classroom, Pricing,
-// FAQs. Section links are bare `#id` so Lenis' anchor handler gives them a
-// smooth scroll and the −92px sticky offset on the landing page; from another
-// route they become `/#id` (see below). Only "Why ChessCurve" (→ /about) is a
-// separate route — Program targets the landing page's own section.
+// a dropdown. Styling (pill, padding, type) follows the Figma node; the link
+// set stays the site's own (Home, Why ChessCurve, Program, AI classroom,
+// Pricing, FAQs). Section links are bare `#id` so Lenis' anchor handler gives
+// them a smooth scroll and the −92px sticky offset on the landing page; from
+// another route they become `/#id` (see below). Only "Why ChessCurve"
+// (→ /about) is a separate route — Program targets the landing page's own
+// section.
 const SECTION_LINKS = [
   { label: "Home", hash: "top" },
   // Program points at the landing page's own section, not the /program route
@@ -59,24 +61,24 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-[#fcfcfc]">
       <div className="relative pt-4 sm:pt-6">
-        <PageGrid chessboardTop={24} topRule bottomRule />
+        <PageGrid chessboardTop={24} topRule bottomRule mobileGutter />
 
-        <div className="relative mx-auto w-full max-w-[1328px] lg:w-[87.8%] px-4 sm:px-6">
-          <div className="px-0 py-2 sm:px-4">
-            <div className="relative flex items-center justify-between rounded-[16px] border border-[#e6e6e6] bg-white py-2.5 pl-3 pr-2.5 shadow-[0px_30px_15px_rgba(0,0,0,0.02),0px_8px_8.5px_rgba(0,0,0,0.02)] sm:py-3 sm:pl-4 sm:pr-3">
+        <div className="relative mx-auto w-full max-w-[1328px] px-2 lg:w-[87.8%] sm:px-6">
+          <div className="px-2 py-1 sm:px-4 sm:py-2">
+            <div className="relative flex items-center justify-between rounded-[16px] border border-[#e6e6e6] bg-white py-2 pl-3 pr-2 shadow-[0px_30px_15px_rgba(0,0,0,0.02),0px_8px_8.5px_rgba(0,0,0,0.02)] sm:py-3 sm:pl-4 sm:pr-3">
               <a
                 href={onLanding ? "#top" : "/"}
-                className="flex h-9 w-[150px] shrink-0 items-center sm:h-10 sm:w-[175px]"
+                className="flex w-[150px] shrink-0 items-center sm:w-[175px]"
                 aria-label="ChessCurve — home"
               >
-                <Logo className="h-9 w-[150px] sm:h-10 sm:w-[175px]" />
+                <Logo className="w-full" />
               </a>
 
               {/* In-flow and centred in the space between the logo and the CTA.
                  It used to be absolutely centred on the pill, which ignores
                  those two and lets the links ride over them once the set grows
                  or the viewport narrows. */}
-              <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1 px-4 lg:flex">
+              <nav className="hidden min-w-0 flex-1 items-center justify-center px-4 lg:flex">
                 {LINKS.map((l) => (
                   <a
                     key={l.label}
@@ -91,7 +93,8 @@ export default function Navbar() {
                 ))}
               </nav>
 
-              <LeadCTA plan="navbar" className="hidden shrink-0 rounded-[10px] border border-white/[0.12] px-4 py-2.5 text-[15px] font-semibold leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99] lg:inline-flex" style={{ backgroundImage: CTA_BG }}>
+              {/* Figma Button: px-16 py-8 + inner Text p-2 → 18px / 10px effective */}
+              <LeadCTA plan="navbar" className="hidden shrink-0 rounded-[10px] border border-white/[0.12] px-[18px] py-2.5 text-[15px] font-semibold leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99] lg:inline-flex" style={{ backgroundImage: CTA_BG }}>
                 Reserve my place
               </LeadCTA>
 
@@ -134,10 +137,10 @@ export default function Navbar() {
                     <a
                       href={onLanding ? "#top" : "/"}
                       onClick={() => setOpen(false)}
-                      className="flex h-8 w-[140px] shrink-0 items-center"
+                      className="flex w-[140px] shrink-0 items-center"
                       aria-label="ChessCurve — home"
                     >
-                      <Logo className="h-8 w-[140px]" />
+                      <Logo className="w-full" />
                     </a>
                     <button
                       type="button"
