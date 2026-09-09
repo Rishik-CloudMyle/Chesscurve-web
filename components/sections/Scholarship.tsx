@@ -62,11 +62,15 @@ export default function Scholarship() {
             {/* `flex-1` only from md, where the panel is a row. In the mobile
                column layout flex-basis:0% overrides h-[300px] on the main axis
                and the box collapsed to nothing, hiding the illustration. */}
+            {/* TRANSPARENT export (Figma's own) so the #fff3eb panel is the one
+               and only background — the old PNG had #feeee0 baked in, giving
+               the section two mismatched peaches. Desktop placement is the
+               node's: 684 × 547 at left 50%-11px, top -4 in the 508 box. */}
             <div className="relative h-[300px] w-full overflow-hidden md:h-[508px] md:flex-1">
               <img
-                src="/assets/scholarship/graduate-illustration.png"
+                src="/assets/scholarship/graduate-transparent.webp"
                 alt="ChessCurve scholarship award"
-                className="absolute left-1/2 top-1/2 h-[360px] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 object-contain md:h-[547px] md:w-[684px]"
+                className="absolute left-1/2 top-1/2 h-[360px] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 object-contain md:top-[-4px] md:left-[calc(50%-11px)] md:h-[547px] md:w-[684px] md:translate-y-0"
               />
             </div>
           </Reveal>
