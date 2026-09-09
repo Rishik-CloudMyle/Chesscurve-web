@@ -26,46 +26,9 @@ const AUTO_MS = 2000;
 const SHEEN =
   "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)";
 
-/* A single podium + chess piece, positioned against the 1280×560 stage.
-   Sizes/offsets are % of the 1280×560 stage, matching Figma's staggered row. */
-function PodiumPiece({
-  src,
-  left,
-  right,
-  pieceH,
-  podiumH = 0,
-}: {
-  src: string;
-  left?: number;
-  right?: number;
-  pieceH: number;
-  podiumH?: number;
-}) {
-  const W = 5.2; // piece column width, % of stage
-  const P = 3.8; // podium width, % of stage (narrower, centred under the piece)
-  const anchor = (w: number) => ({
-    left: left !== undefined ? `${left + (W - w) / 2}%` : undefined,
-    right: right !== undefined ? `${right + (W - w) / 2}%` : undefined,
-    width: `${w}%`,
-  });
-  return (
-    <>
-      {podiumH > 0 && (
-        <div
-          className="absolute bottom-0 rounded-t-[2px] border-t border-white/70"
-          style={{
-            ...anchor(P),
-            height: `${podiumH}%`,
-            backgroundImage: "linear-gradient(to left, #dcdcdc 0%, #f2f2f2 55%)",
-          }}
-        />
-      )}
-      <div className="absolute" style={{ ...anchor(W), bottom: `${podiumH}%`, height: `${pieceH}%` }}>
-        <img src={src} alt="" className="h-full w-full object-contain object-bottom" />
-      </div>
-    </>
-  );
-}
+/* The podium pieces are Figma's baked cluster exports now (see the stage
+   markup) — the old PodiumPiece drew CSS gradient boxes under the hero piece
+   images and seamed visibly where box met baked podium. */
 
 export default function AIClassroom() {
   const [active, setActive] = useState(0);
@@ -132,14 +95,16 @@ export default function AIClassroom() {
       <div className="relative mx-auto w-full max-w-[1328px] px-2 lg:w-[87.8%] lg:px-6">
         <div className="flex flex-col items-center gap-14 pt-12 sm:pt-16">
           {/* header */}
-          <Reveal className="flex w-full max-w-[600px] flex-col items-center gap-5 px-2 text-center sm:px-10">
+          {/* max-w-768 = Figma's Heading box; at 600px the 48px serif line
+             wrapped in two ("AI Digital Chess / Classroom."). */}
+          <Reveal className="flex w-full max-w-[768px] flex-col items-center gap-5 px-2 text-center sm:px-10">
             <SectionEyebrow tone="purple">Power AI classroom</SectionEyebrow>
 
             <div className="flex flex-col items-center gap-4">
               <h2 className="flex flex-col text-[30px] leading-[1.15] sm:text-[40px] lg:text-[48px] lg:leading-[54px]">
                 <span className="font-medium tracking-[-0.03em] text-[#0b0b0b]">The Most Advanced</span>
                 <span
-                  className="bg-[linear-gradient(134deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic tracking-[-0.03em] text-transparent"
+                  className="bg-[linear-gradient(134deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic tracking-[-0.03em] text-transparent lg:whitespace-nowrap"
                   style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
                 >
                   AI Digital Chess Classroom.
@@ -225,14 +190,23 @@ export default function AIClassroom() {
                 className="pointer-events-none absolute hidden sm:block sm:left-[12.6%] sm:top-[50%] sm:w-[4.9%]"
               />
 
-              {/* podium chess pieces — staggered row, back piece tallest (Figma) */}
+              {/* podium chess pieces — Figma's own baked clusters (Groups
+                 33936/33935 in node 5538:9176): pieces + staggered podiums +
+                 shadows in ONE export each, flush to the stage's bottom
+                 corners. The old build stacked CSS gradient boxes under the
+                 hero's piece images, which showed seams between the baked
+                 podium and its extension. */}
               <div className="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden>
-                <PodiumPiece src="/assets/hero/pieces/left-a.png" left={0} pieceH={26} podiumH={16.5} />
-                <PodiumPiece src="/assets/hero/pieces/left-b.png" left={4.2} pieceH={22} podiumH={9.5} />
-                <PodiumPiece src="/assets/hero/pieces/left-c.png" left={8} pieceH={19} />
-                <PodiumPiece src="/assets/hero/pieces/right-d.png" right={0} pieceH={27} podiumH={16.5} />
-                <PodiumPiece src="/assets/hero/pieces/right-e.png" right={4.2} pieceH={20} podiumH={9.5} />
-                <PodiumPiece src="/assets/hero/pieces/right-f.png" right={8} pieceH={15} />
+                <img
+                  src="/assets/ai-classroom/deco/pieces-left.png"
+                  alt=""
+                  className="absolute bottom-0 left-0 w-[12.5%]"
+                />
+                <img
+                  src="/assets/ai-classroom/deco/pieces-right.png"
+                  alt=""
+                  className="absolute bottom-0 right-0 w-[12.5%]"
+                />
               </div>
 
               {/* browser-framed mockup */}

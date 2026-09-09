@@ -47,7 +47,12 @@ export default function Footer() {
         <div className="flex flex-col border-b border-line lg:flex-row lg:divide-x lg:divide-line">
           {/* Figma "flex" column is 468px wide (node 5671:102646) */}
           <div className="flex flex-col lg:w-[468px] lg:shrink-0">
-            <div className="flex flex-col gap-5 px-6 pb-[80px] pt-16 lg:px-[24px]">
+            {/* flex-1 per Figma's "content" (flex-[1_0_0]): the quote block
+               absorbs the column's spare height so the newsletter row below is
+               pushed to the column's BOTTOM — its underside lands on the same
+               line as the social row across the divider. Without it the
+               newsletter floated high with dead space beneath. */}
+            <div className="flex flex-col gap-5 px-6 pb-[80px] pt-16 lg:flex-1 lg:px-[24px]">
               {/* Figma (5648:48058) is a plain orange pill — no icon, white label. */}
               <SectionEyebrow tone="orange" className="w-fit">
                 Our Promise

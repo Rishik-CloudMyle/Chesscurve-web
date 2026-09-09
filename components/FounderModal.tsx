@@ -66,16 +66,18 @@ export default function FounderModal({
       aria-label="Reserve your child's place"
       data-lenis-prevent
       onClick={onClose}
-      className={`fixed inset-0 z-[110] flex justify-center overflow-y-auto overscroll-contain bg-[#1a1a1a]/90 transition-opacity duration-300 ${
-        sent ? "items-center p-4" : "items-start p-0 sm:items-center sm:p-4"
-      } ${visible ? "opacity-100" : "opacity-0"}`}
+      className={`fixed inset-0 z-[110] flex items-center justify-center overflow-y-auto overscroll-contain bg-[#1a1a1a]/90 p-4 transition-opacity duration-300 ${
+        visible ? "opacity-100" : "opacity-0"
+      }`}
     >
+      {/* Figma "Model box" (5538:13867): a floating rounded CARD on mobile
+         too (358 wide, 16px margins, 24px radius) — not a full-screen sheet. */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`relative overflow-y-auto overflow-x-hidden bg-white shadow-[0_40px_120px_-24px_rgba(0,0,0,0.5)] transition-transform duration-300 ${
+        className={`relative my-auto overflow-y-auto overflow-x-hidden rounded-[24px] bg-white shadow-[0_40px_120px_-24px_rgba(0,0,0,0.5)] transition-transform duration-300 ${
           sent
-            ? "my-auto w-full max-w-[440px] rounded-[24px]"
-            : "min-h-[100dvh] w-full rounded-none sm:my-auto sm:min-h-0 sm:max-h-[92vh] sm:max-w-[900px] sm:rounded-[24px]"
+            ? "w-full max-w-[660px]"
+            : "max-h-[92dvh] w-full max-w-[358px] md:max-w-[900px]"
         } ${visible ? "translate-y-0" : "translate-y-3"}`}
       >
         <button
@@ -90,23 +92,58 @@ export default function FounderModal({
         </button>
 
         {sent ? (
-          <div className="flex flex-col items-center gap-4 px-6 py-14 text-center sm:px-12">
+          <div className="relative flex flex-col items-center gap-4 overflow-hidden px-6 py-14 text-center sm:px-12">
+            {/* confetti streamers per the Figma success card — gold/orange
+               ribbons and dots scattered from the edges */}
+            <svg
+              viewBox="0 0 660 300"
+              aria-hidden
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-0 h-full w-full"
+            >
+              <g fill="none" strokeLinecap="round">
+                <path d="M28 18c14 10 4 26 18 34s26-2 22 14" stroke="#E8A33D" strokeWidth="7" />
+                <path d="M86 8c-6 16 10 20 6 34" stroke="#F3C969" strokeWidth="5" />
+                <path d="M120 52c10-8 24 0 22 12" stroke="#E07B2A" strokeWidth="5" />
+                <path d="M596 14c-16 8-6 24-20 32s-24-4-22 12" stroke="#E8A33D" strokeWidth="7" />
+                <path d="M548 40c8 12-8 18-2 30" stroke="#F3C969" strokeWidth="5" />
+                <path d="M628 84c-12-4-20 8-14 18" stroke="#E07B2A" strokeWidth="5" />
+                <path d="M30 236c16-4 18 14 34 12" stroke="#E8A33D" strokeWidth="6" />
+                <path d="M70 272c4-12 20-8 24-20" stroke="#F3C969" strokeWidth="5" />
+                <path d="M614 232c-14 6-8 20-24 22" stroke="#E8A33D" strokeWidth="6" />
+                <path d="M576 270c-2-12-18-10-20-22" stroke="#E07B2A" strokeWidth="5" />
+              </g>
+              <g fill="#F3C969">
+                <circle cx="160" cy="24" r="4" />
+                <circle cx="500" cy="20" r="4" />
+                <circle cx="52" cy="120" r="3.5" />
+                <circle cx="612" cy="140" r="3.5" />
+                <circle cx="150" cy="268" r="3.5" />
+                <circle cx="510" cy="272" r="4" />
+              </g>
+              <g fill="#E07B2A">
+                <rect x="206" y="40" width="8" height="8" rx="2" transform="rotate(24 210 44)" />
+                <rect x="446" y="52" width="8" height="8" rx="2" transform="rotate(-18 450 56)" />
+                <rect x="96" y="186" width="7" height="7" rx="2" transform="rotate(40 99 189)" />
+                <rect x="560" y="188" width="7" height="7" rx="2" transform="rotate(-32 563 191)" />
+              </g>
+            </svg>
             <span className="relative flex size-[84px] items-center justify-center rounded-full bg-[#22c55e] shadow-[0_16px_32px_-8px_rgba(34,197,94,0.5)]">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
                 <path d="M5 13l4 4L19 7" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </span>
-            <h3 className="text-[24px] font-semibold leading-tight tracking-[-0.6px] text-navy sm:text-[26px]">
+            <h3 className="relative text-[24px] font-semibold leading-tight tracking-[-0.6px] text-navy sm:text-[26px]">
               Welcome to <span className="block text-[#ff6800] sm:inline">ChessCurve</span>
             </h3>
-            <p className="max-w-[360px] text-[14px] leading-6 text-ink-soft sm:text-[15px]">
+            <p className="relative max-w-[480px] text-[14px] leading-6 text-ink-soft sm:text-[15px]">
               You&apos;re on the list! 🎉 Our team will connect with you shortly.
             </p>
           </div>
         ) : (
-          <div className="flex min-h-[100dvh] flex-col sm:min-h-0 md:flex-row md:items-stretch">
-            {/* form */}
-            <div className="flex flex-col gap-6 p-6 pt-16 sm:gap-7 sm:p-9 md:w-[440px] md:shrink-0">
+          <div className="flex flex-col md:flex-row md:items-stretch">
+            {/* form — Figma: logo at 24,24, content 24px padding */}
+            <div className="flex flex-col gap-6 p-6 sm:gap-7 sm:p-9 md:w-[440px] md:shrink-0">
               <Logo className="h-9 w-[160px]" />
               <div className="flex flex-col gap-6">
                 <div className="flex flex-col gap-2">
@@ -216,13 +253,23 @@ export default function FounderModal({
               </div>
             </div>
 
-            {/* illustration — a strip below the form on mobile, a side column on md+ */}
-            <div className="relative min-h-[200px] flex-1 overflow-hidden bg-[#faf7ff] md:min-h-[420px]">
+            {/* illustration — mobile: Figma "image 2635", the full-scene banner
+               strip bleeding to the card's edges (358 × 167); desktop: the
+               transparent cut-out centred on the card's own WHITE, one single
+               background across the whole modal (the old #faf7ff lavender
+               split it into two colors). */}
+            <div className="relative flex-1 md:flex md:items-center md:justify-center md:py-6">
+              <img
+                src="/assets/bot/founder-banner.webp"
+                alt=""
+                aria-hidden
+                className="block aspect-[358/167] w-full object-cover md:hidden"
+              />
               <img
                 src="/assets/bot/founder-boy.png"
                 alt=""
                 aria-hidden
-                className="absolute bottom-0 left-1/2 w-[86%] max-w-[340px] -translate-x-1/2 object-contain md:left-auto md:right-0 md:w-[92%] md:max-w-[420px] md:translate-x-0"
+                className="hidden w-[88%] max-w-[420px] object-contain md:block"
               />
             </div>
           </div>
