@@ -86,8 +86,12 @@ export default function ReserveForm() {
               <SectionEyebrow tone="purple">Pre-registration</SectionEyebrow>
               <h2 className="text-[30px] font-medium leading-[1.15] tracking-[-1.2px] text-[#0b0b0b] sm:text-[40px] lg:text-[48px] lg:leading-[54px] lg:tracking-[-1.44px]">
                 Reserve your{" "}
+                {/* pr extends the padding box past the italic "e"'s overhang —
+                   bg-clip-text only paints where the background is, so the
+                   flourish was rendering transparent (looked cut off); the
+                   negative margin keeps the layout width unchanged. */}
                 <span
-                  className="bg-[linear-gradient(153deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic text-transparent"
+                  className="-mr-[0.12em] inline-block bg-[linear-gradient(153deg,#ff8633_0%,#ff6800_100%)] bg-clip-text pr-[0.12em] italic text-transparent"
                   style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
                 >
                   place
@@ -101,8 +105,11 @@ export default function ReserveForm() {
 
             {/* form + illustration */}
             <div className="flex w-full flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-6">
+              {/* Figma (5538:9996): two EQUAL 548px columns with a 24px gap in
+                 the 1120 row — the old max-w-[798px] let the form eat the
+                 image column's share and squeezed the illustration against it. */}
               <form
-                className="flex w-full flex-1 flex-col items-center gap-8 lg:max-w-[798px]"
+                className="flex w-full min-w-0 flex-1 flex-col items-center gap-8"
                 onSubmit={async (e) => {
                   e.preventDefault();
                   if (saving) return;
@@ -228,11 +235,15 @@ export default function ReserveForm() {
               </form>
 
               <div className="flex w-full flex-1 justify-center">
+                {/* tight-trimmed asset: the original PNG carried 32% transparent
+                   padding on its left, which pushed the visible art ~128px
+                   away from the form and shrank it — the untrimmed box matched
+                   Figma's geometry but not its visual. */}
                 <img
-                  src="/assets/prereg/reserve-boy.png"
+                  src="/assets/prereg/reserve-boy-tight.png"
                   alt=""
                   aria-hidden
-                  className="w-[280px] max-w-full object-contain sm:w-[360px] lg:w-[420px]"
+                  className="w-[280px] max-w-full object-contain sm:w-[360px] lg:w-[396px]"
                 />
               </div>
             </div>

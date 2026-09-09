@@ -32,8 +32,11 @@ export default function Scholarship() {
               <div className="flex flex-col items-center gap-4 md:items-start">
                 <h2 className="flex flex-col text-[32px] font-medium leading-[38px] tracking-[-0.03em] text-[#0b0b0b] md:items-start lg:text-heading-large lg:leading-[54px]">
                   <span>Need Financial</span>
+                  {/* Figma (5671:106436) keeps the serif accent BLACK — both
+                     headline spans are gray/1000; the orange gradient here was
+                     carried over from other sections' accents. */}
                   <span
-                    className="bg-[linear-gradient(100deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic tracking-[-0.02em] text-transparent"
+                    className="italic tracking-[-0.02em] text-[#0b0b0b]"
                     style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
                   >
                     Assistance?

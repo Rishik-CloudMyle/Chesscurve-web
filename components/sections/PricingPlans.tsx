@@ -293,7 +293,10 @@ export default function PricingPlans() {
   }, [active]);
 
   return (
-    <section id="pricing" className="relative overflow-hidden bg-[#fcfcfc] py-12 sm:py-16 lg:py-20">
+    // No bottom padding: Figma's section (5538:9695, h=1224) ends flush at
+    // the board band's bottom strip — the 96px SectionSpacer after it is the
+    // whole gap. The old py added 80px more and doubled the junction.
+    <section id="pricing" className="relative overflow-hidden bg-[#fcfcfc] pt-12 sm:pt-16 lg:pt-20">
       <GridBackdrop />
 
       <div className="relative mx-auto flex w-full max-w-[1328px] flex-col items-center px-2 text-center lg:w-[87.8%] lg:px-6">
@@ -405,7 +408,9 @@ export default function PricingPlans() {
             </p>
           </div>
 
-          <p className="max-w-[520px] bg-[linear-gradient(100deg,#ff8633_0%,#ff6800_100%)] bg-clip-text text-[16px] leading-5 text-transparent">{tab.blurb}</p>
+          {/* Figma draws the per-tab blurb in plain black (gray/1000), not the
+             orange gradient */}
+          <p className="max-w-[520px] text-[16px] leading-5 text-[#0b0b0b]">{tab.blurb}</p>
 
           <div className="flex w-full flex-wrap items-start justify-center gap-6">
             {tab.plans.map((p) => (

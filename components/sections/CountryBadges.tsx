@@ -103,7 +103,10 @@ export default function CountryBadges() {
       <PageGrid chessboard={false} bottomRule mobileGutter />
 
       <div className="relative mx-auto w-full max-w-[1328px] px-2 lg:w-[87.8%] lg:px-6">
-        <div className="py-16">
+        {/* Figma "Country Section" (5538:9860, h=406 desktop / 491 mobile) is
+           the flag grid alone — no vertical padding; the spacers on either
+           side are the gaps. The old py-16 added 128px. */}
+        <div>
           {/* mobile / tablet — two 4×3 flag blocks with the headline banded
              between them, per Figma node 5538:12888. The old version sliced
              12 chips off the desktop array and stacked the headline under
