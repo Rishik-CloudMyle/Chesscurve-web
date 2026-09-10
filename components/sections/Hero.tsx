@@ -271,6 +271,12 @@ function BoardBackdrop() {
       <span className="absolute inset-x-[-116px] top-0 h-px bg-[#e6e6e6]" />
       <span className="absolute inset-x-[-116px] top-[640px] h-px bg-[#e6e6e6]" />
 
+      {/* vertical rails — the opaque checker above paints over PageGrid's
+         column rails (the stage edges ARE the column edges), so the band
+         re-owns them like every other opaque section plane */}
+      <span className="absolute inset-y-0 left-0 w-px bg-[#e6e6e6]" />
+      <span className="absolute inset-y-0 right-0 w-px bg-[#e6e6e6]" />
+
       {/* coordinate labels */}
       <div className="absolute inset-0 text-[15px] font-medium leading-5 tracking-[-0.15px] text-[#d3d3d3]">
         {[
@@ -395,8 +401,11 @@ export default function Hero() {
                 </span>{" "}
                 to Join
               </span>{" "}
+              {/* the italic serif "y" overhangs the span's box; bg-clip-text
+                 only paints inside it, so the tail rendered transparent (cut).
+                 pr pushes the paint box past the glyph, -mr cancels the space. */}
               <span
-                className="bg-[linear-gradient(135deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic text-transparent"
+                className="-mr-[0.15em] inline-block bg-[linear-gradient(135deg,#ff8633_0%,#ff6800_100%)] bg-clip-text pr-[0.15em] italic text-transparent"
                 style={HERO_SERIF}
               >
                 ChessCurve University
@@ -486,14 +495,14 @@ export default function Hero() {
 
           {/* decorative chess pieces */}
           <div className="pointer-events-none absolute bottom-0 left-0 flex items-end gap-1">
-            <img src="/assets/hero/pieces/left-a.png" alt="" className="w-[89px]" />
-            <img src="/assets/hero/pieces/left-b.png" alt="" className="w-[89px]" />
-            <img src="/assets/hero/pieces/left-c.png" alt="" className="w-[89px]" />
+            <img src="/assets/hero/pieces/left-a-t.png" alt="" className="w-[89px]" />
+            <img src="/assets/hero/pieces/left-b-t.png" alt="" className="w-[89px]" />
+            <img src="/assets/hero/pieces/left-c-t.png" alt="" className="w-[89px]" />
           </div>
           <div className="pointer-events-none absolute bottom-0 right-0 flex items-end gap-1">
-            <img src="/assets/hero/pieces/right-f.png" alt="" className="w-[89px]" />
-            <img src="/assets/hero/pieces/right-e.png" alt="" className="w-[89px]" />
-            <img src="/assets/hero/pieces/right-d.png" alt="" className="w-[89px]" />
+            <img src="/assets/hero/pieces/right-f-t.png" alt="" className="w-[89px]" />
+            <img src="/assets/hero/pieces/right-e-t.png" alt="" className="w-[89px]" />
+            <img src="/assets/hero/pieces/right-d-t.png" alt="" className="w-[89px]" />
           </div>
 
           {/* starburst */}

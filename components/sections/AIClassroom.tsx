@@ -171,11 +171,17 @@ export default function AIClassroom() {
                  (blob-left.svg) is Figma's right-hand Group 33944, unrotated;
                  the ORANGE (blob-right.svg) is left-hand Group 33945 at
                  -18.7°. Desktop keeps its original placement per breakpoint. */}
+              {/* Desktop green blob: Figma's Group 33945 bbox (65,-25,
+                 359.7×354) is the ROTATED box. CSS rotates the unrotated
+                 287×278 img about its centre, so left/top must be the
+                 back-computed unrotated corner (101.4, 13 → 7.92%, 2.33%) —
+                 at (5%, -4.5%) the blob sat ~37px high-left, hiding most of it
+                 under the stage clip and the mockup. */}
               <img
                 src="/assets/ai-classroom/deco/blob-left.svg"
                 alt=""
                 aria-hidden
-                className="pointer-events-none absolute left-[48.7%] top-[20px] w-[61.5%] sm:left-[5%] sm:-top-[4.5%] sm:w-[22.4%] sm:-rotate-[18.7deg]"
+                className="pointer-events-none absolute left-[48.7%] top-[20px] w-[61.5%] sm:left-[7.92%] sm:top-[2.33%] sm:w-[22.4%] sm:-rotate-[18.7deg]"
               />
               <img
                 src="/assets/ai-classroom/deco/blob-right.svg"
@@ -183,11 +189,15 @@ export default function AIClassroom() {
                 aria-hidden
                 className="pointer-events-none absolute left-[-8.2%] top-[26px] w-[36.1%] -rotate-[18.7deg] sm:left-[74.1%] sm:top-[18.75%] sm:w-[18%] sm:rotate-0"
               />
+              {/* Figma layers the starburst (Vector 279) LAST in the Image
+                 Container — above the browser mockup — so its right half
+                 overlaps the panel instead of hiding behind it. z-10 lifts it
+                 over the mockup (which stays at z-auto). */}
               <img
                 src="/assets/ai-classroom/deco/star-small.svg"
                 alt=""
                 aria-hidden
-                className="pointer-events-none absolute hidden sm:block sm:left-[12.6%] sm:top-[50%] sm:w-[4.9%]"
+                className="pointer-events-none absolute z-10 hidden sm:block sm:left-[12.6%] sm:top-[50%] sm:w-[4.9%]"
               />
 
               {/* podium chess pieces — Figma's own baked clusters (Groups
@@ -198,12 +208,12 @@ export default function AIClassroom() {
                  podium and its extension. */}
               <div className="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden>
                 <img
-                  src="/assets/ai-classroom/deco/pieces-left.png"
+                  src="/assets/ai-classroom/deco/pieces-left-t.png"
                   alt=""
                   className="absolute bottom-0 left-0 w-[12.5%]"
                 />
                 <img
-                  src="/assets/ai-classroom/deco/pieces-right.png"
+                  src="/assets/ai-classroom/deco/pieces-right-t.png"
                   alt=""
                   className="absolute bottom-0 right-0 w-[12.5%]"
                 />

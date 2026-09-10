@@ -5,7 +5,8 @@ import { Container } from "../ui";
 
 /* Figma "About us" / "Programs Sections" (node 5671:116393) — despite the
    layer name this is Vision + Mission: two white cards on a #f5f5f5 panel,
-   then the orange "WE BELIVE" pull-quote, with chess-piece art standing on the
+   then the orange "WE BELIEVE" pull-quote (Figma's layer misspells it
+   "BELIVE" — corrected here per the user), with chess-piece art standing on the
    panel's bottom-left and bottom-right corners.
 
    The panel is the 1280 row inset 16px a side (1248 wide), i.e. the `p-4`
@@ -97,7 +98,7 @@ export default function VisionMission() {
             <Reveal delay={0.1} className="relative w-full">
               <SectionHeading
                 tone="orange"
-                eyebrow="WE BELIVE"
+                eyebrow="WE BELIEVE"
                 titleClassName="text-[26px] leading-[32px] tracking-[-0.03em] lg:text-heading-small lg:leading-9"
                 title={
                   <>

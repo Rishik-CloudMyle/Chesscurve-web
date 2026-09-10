@@ -113,7 +113,9 @@ export default function CountryBadges() {
              them, so half the flags were simply absent.
              gap-px over an #e6e6e6 backing paints the 1px hairlines; the chips
              used to each carry a border, which doubled to 2px between cells. */}
-          <Reveal className="w-full overflow-hidden rounded-[16px] border border-[#e6e6e6] text-center lg:hidden">
+          {/* square corners, matching the Figma render (node 5538:9860) —
+             the grid meets the page rails at 90° with no radius */}
+          <Reveal className="w-full overflow-hidden border border-[#e6e6e6] text-center lg:hidden">
             <div className="grid grid-cols-4 gap-px bg-[#e6e6e6]">
               {MOBILE_GRID.slice(0, 12).map((name, i) => (
                 <Chip key={i} name={name} i={i} cols={4} />
@@ -130,7 +132,7 @@ export default function CountryBadges() {
           </Reveal>
 
           {/* desktop: full 8×5 grid with the headline overlaid on the centre */}
-          <Reveal className="relative hidden gap-px overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-[#e6e6e6] lg:grid lg:grid-cols-8">
+          <Reveal className="relative hidden gap-px overflow-hidden border border-[#e6e6e6] bg-[#e6e6e6] lg:grid lg:grid-cols-8">
             {GRID.map((name, i) => (
               <Chip key={i} name={name} i={i} cols={8} />
             ))}

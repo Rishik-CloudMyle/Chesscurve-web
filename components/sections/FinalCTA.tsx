@@ -16,14 +16,18 @@ export default function FinalCTA() {
 
       <div className="relative mx-auto w-full max-w-[1328px] px-2 lg:w-[87.8%] lg:px-6">
         <div className="p-2 lg:p-4">
-          <div className="relative flex items-center justify-center overflow-hidden bg-[#00063d]">
+          <div className="relative flex items-center justify-center overflow-hidden bg-[#0b0b0b]">
             <img
               src="/assets/final-cta/background.png"
               alt=""
               aria-hidden
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-[rgba(0,6,61,0.5)] mix-blend-multiply" />
+            {/* Figma dims the photo with a NEUTRAL ~55% black, which lets the
+               photo's own warm amber light through (measured: figma ≈ raw
+               × 0.435 equally per channel). The old navy multiply cooled the
+               whole scene blue. */}
+            <div className="absolute inset-0 bg-black/55" />
 
             <Reveal className="relative flex w-full max-w-[768px] flex-col items-center gap-5 px-5 py-14 text-center sm:px-10 sm:py-20">
               <span className="inline-flex items-center gap-2.5 rounded-[120px] border border-[#e6e6e6]/10 bg-white/10 py-1.5 pl-4 pr-1.5 drop-shadow-[0px_2px_2px_rgba(0,0,0,0.05)]">

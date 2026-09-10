@@ -20,6 +20,38 @@ const ORANGE =
 const INPUT =
   "w-full rounded-[10px] border border-[#e6e6e6] bg-white px-3 py-3 text-[14px] text-[#0b0b0b] shadow-[0px_1px_1px_rgba(0,0,0,0.05)] outline-none placeholder:text-[#404040] focus:border-[#ff6800]";
 
+/* success-card confetti — every piece pops in on its own --cf-delay stagger,
+   then keeps drifting (see .anim-confetti in globals.css), so the card reads
+   as a celebration burst rather than a static print. */
+const CONFETTI_STREAMERS: [d: string, stroke: string, width: number, delay: number][] = [
+  ["M28 18c14 10 4 26 18 34s26-2 22 14", "#E8A33D", 7, 0.05],
+  ["M86 8c-6 16 10 20 6 34", "#F3C969", 5, 0.22],
+  ["M120 52c10-8 24 0 22 12", "#E07B2A", 5, 0.34],
+  ["M596 14c-16 8-6 24-20 32s-24-4-22 12", "#E8A33D", 7, 0.1],
+  ["M548 40c8 12-8 18-2 30", "#F3C969", 5, 0.28],
+  ["M628 84c-12-4-20 8-14 18", "#E07B2A", 5, 0.4],
+  ["M30 236c16-4 18 14 34 12", "#E8A33D", 6, 0.16],
+  ["M70 272c4-12 20-8 24-20", "#F3C969", 5, 0.31],
+  ["M614 232c-14 6-8 20-24 22", "#E8A33D", 6, 0.19],
+  ["M576 270c-2-12-18-10-20-22", "#E07B2A", 5, 0.37],
+];
+const CONFETTI_DOTS: [cx: number, cy: number, r: number, delay: number][] = [
+  [160, 24, 4, 0.12],
+  [500, 20, 4, 0.2],
+  [52, 120, 3.5, 0.26],
+  [612, 140, 3.5, 0.33],
+  [150, 268, 3.5, 0.42],
+  [510, 272, 4, 0.24],
+];
+const CONFETTI_SQUARES: [x: number, y: number, size: number, rot: number, delay: number][] = [
+  [206, 40, 8, 24, 0.15],
+  [446, 52, 8, -18, 0.29],
+  [96, 186, 7, 40, 0.38],
+  [560, 188, 7, -32, 0.21],
+];
+
+const cfDelay = (s: number) => ({ "--cf-delay": `${s}s` }) as React.CSSProperties;
+
 export default function FounderModal({
   open,
   onClose,
@@ -77,7 +109,7 @@ export default function FounderModal({
         className={`relative my-auto overflow-y-auto overflow-x-hidden rounded-[24px] bg-white shadow-[0_40px_120px_-24px_rgba(0,0,0,0.5)] transition-transform duration-300 ${
           sent
             ? "w-full max-w-[660px]"
-            : "max-h-[92dvh] w-full max-w-[358px] md:max-w-[900px]"
+            : "max-h-[92dvh] w-full max-w-[358px] md:h-[660px] md:max-w-[940px]"
         } ${visible ? "translate-y-0" : "translate-y-3"}`}
       >
         <button
@@ -94,7 +126,7 @@ export default function FounderModal({
         {sent ? (
           <div className="relative flex flex-col items-center gap-4 overflow-hidden px-6 py-14 text-center sm:px-12">
             {/* confetti streamers per the Figma success card — gold/orange
-               ribbons and dots scattered from the edges */}
+               ribbons and dots bursting in from the edges, then drifting */}
             <svg
               viewBox="0 0 660 300"
               aria-hidden
@@ -102,33 +134,26 @@ export default function FounderModal({
               className="pointer-events-none absolute inset-0 h-full w-full"
             >
               <g fill="none" strokeLinecap="round">
-                <path d="M28 18c14 10 4 26 18 34s26-2 22 14" stroke="#E8A33D" strokeWidth="7" />
-                <path d="M86 8c-6 16 10 20 6 34" stroke="#F3C969" strokeWidth="5" />
-                <path d="M120 52c10-8 24 0 22 12" stroke="#E07B2A" strokeWidth="5" />
-                <path d="M596 14c-16 8-6 24-20 32s-24-4-22 12" stroke="#E8A33D" strokeWidth="7" />
-                <path d="M548 40c8 12-8 18-2 30" stroke="#F3C969" strokeWidth="5" />
-                <path d="M628 84c-12-4-20 8-14 18" stroke="#E07B2A" strokeWidth="5" />
-                <path d="M30 236c16-4 18 14 34 12" stroke="#E8A33D" strokeWidth="6" />
-                <path d="M70 272c4-12 20-8 24-20" stroke="#F3C969" strokeWidth="5" />
-                <path d="M614 232c-14 6-8 20-24 22" stroke="#E8A33D" strokeWidth="6" />
-                <path d="M576 270c-2-12-18-10-20-22" stroke="#E07B2A" strokeWidth="5" />
+                {CONFETTI_STREAMERS.map(([d, stroke, width, delay], i) => (
+                  <path key={i} d={d} stroke={stroke} strokeWidth={width} className="anim-confetti" style={cfDelay(delay)} />
+                ))}
               </g>
               <g fill="#F3C969">
-                <circle cx="160" cy="24" r="4" />
-                <circle cx="500" cy="20" r="4" />
-                <circle cx="52" cy="120" r="3.5" />
-                <circle cx="612" cy="140" r="3.5" />
-                <circle cx="150" cy="268" r="3.5" />
-                <circle cx="510" cy="272" r="4" />
+                {CONFETTI_DOTS.map(([cx, cy, r, delay], i) => (
+                  <circle key={i} cx={cx} cy={cy} r={r} className="anim-confetti" style={cfDelay(delay)} />
+                ))}
               </g>
               <g fill="#E07B2A">
-                <rect x="206" y="40" width="8" height="8" rx="2" transform="rotate(24 210 44)" />
-                <rect x="446" y="52" width="8" height="8" rx="2" transform="rotate(-18 450 56)" />
-                <rect x="96" y="186" width="7" height="7" rx="2" transform="rotate(40 99 189)" />
-                <rect x="560" y="188" width="7" height="7" rx="2" transform="rotate(-32 563 191)" />
+                {/* rotation stays on a wrapper <g> — the CSS animation owns the
+                   rect's own transform, and would override an attribute rotate */}
+                {CONFETTI_SQUARES.map(([x, y, size, rot, delay], i) => (
+                  <g key={i} transform={`rotate(${rot} ${x + size / 2} ${y + size / 2})`}>
+                    <rect x={x} y={y} width={size} height={size} rx={2} className="anim-confetti" style={cfDelay(delay)} />
+                  </g>
+                ))}
               </g>
             </svg>
-            <span className="relative flex size-[84px] items-center justify-center rounded-full bg-[#22c55e] shadow-[0_16px_32px_-8px_rgba(34,197,94,0.5)]">
+            <span className="anim-check-pop relative flex size-[84px] items-center justify-center rounded-full bg-[#22c55e] shadow-[0_16px_32px_-8px_rgba(34,197,94,0.5)]">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
                 <path d="M5 13l4 4L19 7" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -141,10 +166,11 @@ export default function FounderModal({
             </p>
           </div>
         ) : (
-          <div className="flex flex-col md:flex-row md:items-stretch">
-            {/* form — Figma: logo at 24,24, content 24px padding */}
-            <div className="flex flex-col gap-6 p-6 sm:gap-7 sm:p-9 md:w-[440px] md:shrink-0">
-              <Logo className="h-9 w-[160px]" />
+          <div className="flex flex-col md:h-full md:flex-row md:items-stretch">
+            {/* form — Figma "Model inner" (5538:11687): 454px column, 40px
+               padding, 175×40 logo with 56px below it */}
+            <div className="flex flex-col gap-6 p-6 sm:gap-7 sm:p-9 md:w-[454px] md:shrink-0 md:gap-14 md:p-10">
+              <Logo className="h-9 w-[160px] md:h-10 md:w-[175px]" />
               <div className="flex flex-col gap-6">
                 <div className="flex flex-col gap-2">
                   <h3 className="flex flex-col text-[26px] font-medium leading-[1.15] tracking-[-0.96px] text-[#0b0b0b] sm:text-[32px] sm:leading-9">
@@ -254,11 +280,11 @@ export default function FounderModal({
             </div>
 
             {/* illustration — mobile: Figma "image 2635", the full-scene banner
-               strip bleeding to the card's edges (358 × 167); desktop: the
-               transparent cut-out centred on the card's own WHITE, one single
-               background across the whole modal (the old #faf7ff lavender
-               split it into two colors). */}
-            <div className="relative flex-1 md:flex md:items-center md:justify-center md:py-6">
+               strip bleeding to the card's edges (358 × 167); desktop: Figma
+               "image 2624" (5538:11728) — the 472×593 scene anchored to the
+               card's BOTTOM, overhanging its 486px column 18px to the left
+               (the old centred 420px cut-out floated small in the middle). */}
+            <div className="relative flex-1 md:overflow-hidden">
               <img
                 src="/assets/bot/founder-banner.webp"
                 alt=""
@@ -266,10 +292,10 @@ export default function FounderModal({
                 className="block aspect-[358/167] w-full object-cover md:hidden"
               />
               <img
-                src="/assets/bot/founder-boy.png"
+                src="/assets/bot/founder-boy-tall.png"
                 alt=""
                 aria-hidden
-                className="hidden w-[88%] max-w-[420px] object-contain md:block"
+                className="hidden max-w-none md:absolute md:bottom-0 md:left-[-18px] md:block md:w-[472px]"
               />
             </div>
           </div>

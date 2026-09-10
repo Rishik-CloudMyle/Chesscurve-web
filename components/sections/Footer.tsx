@@ -166,6 +166,11 @@ export default function Footer() {
         <div className="relative hidden py-6 md:block">
           <div className="absolute inset-x-0 top-0 h-px bg-[#e6e6e6]" />
           <div className="absolute inset-x-0 bottom-0 h-px bg-[#e6e6e6]" />
+          {/* the opaque plates rows cover PageGrid's column rails (the band's
+             edges ARE the column edges) — re-own them above the plates, as
+             Figma draws the rails across the board band */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-px bg-[#e6e6e6]" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-px bg-[#e6e6e6]" />
 
           <div className="flex flex-col">
             {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
@@ -236,6 +241,10 @@ export default function Footer() {
             }}
           />
           <Wordmark className="absolute left-1/2 top-1/2 w-full max-w-[315px] -translate-x-1/2 -translate-y-1/2" />
+          {/* the opaque checker plane covers the column rails — re-own them
+             (Figma's mobile band keeps the rails visible over the board) */}
+          <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-px bg-[#e6e6e6]" />
+          <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-px bg-[#e6e6e6]" />
         </div>
       </Container>
     </footer>

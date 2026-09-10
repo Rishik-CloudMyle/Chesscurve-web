@@ -87,6 +87,12 @@ export default function FutureCTA() {
             </div>
           </Reveal>
         </div>
+
+        {/* the full-column #f5f5f5 panel sits exactly on PageGrid's rails on
+           mobile and paints them out — re-draw them above it at the same
+           gutter offsets (px-2 below lg, px-6 at lg, matching PageGrid). */}
+        <span aria-hidden className="pointer-events-none absolute inset-y-0 left-2 w-px bg-[#e6e6e6] lg:left-6" />
+        <span aria-hidden className="pointer-events-none absolute inset-y-0 right-2 w-px bg-[#e6e6e6] lg:right-6" />
       </div>
     </section>
   );

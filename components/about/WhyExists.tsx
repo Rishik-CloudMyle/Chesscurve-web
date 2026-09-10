@@ -123,7 +123,7 @@ export default function WhyExists() {
                 <div className="h-px w-full bg-white/25" />
                 <ul className="flex flex-col justify-end gap-4">
                   {SOLUTIONS.map((s) => (
-                    <li key={s} className="flex items-center gap-2 text-body-base">
+                    <li key={s} className="flex items-center gap-2 text-body-base text-white/90">
                       <span className="relative size-6 shrink-0 overflow-hidden">
                         <img
                           src="/assets/about/icon-check-white.svg"

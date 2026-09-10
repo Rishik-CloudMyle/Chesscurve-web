@@ -19,7 +19,9 @@ function GridBackdrop() {
   // rails above and below. Figma's "Pricing section" (5538:9695) has no BG
   // Pattern child, and PageGrid's chessboard also paints an opaque white plane
   // over the #fcfcfc page fill — so it's off here.
-  return <PageGrid chessboard={false} bottomRule mobileGutter />;
+  // topRule: Figma draws a full-bleed hairline at the section's top, 24px
+  // below the marquee strip's own bottom rule (desktop frame y=7191).
+  return <PageGrid chessboard={false} topRule bottomRule mobileGutter />;
 }
 
 type Variant = "blue" | "pink" | "purple" | "orange";
@@ -47,7 +49,9 @@ const VARIANT: Record<
     was: string;
     badge: string;
     blob: string;
-    blobRot: number;
+    /** Figma group bbox mapped to the card panel: left/width as % of the
+       384-ish panel; every blob group is clipped at the panel's top edge. */
+    blobClass: string;
     check: string;
   }
 > = {
@@ -62,8 +66,8 @@ const VARIANT: Record<
     price: "text-[#00063d]",
     was: "text-[#404040]",
     badge: "bg-[#1b38f5]",
-    blob: "/assets/pricing/blob-blue.svg",
-    blobRot: -55.56,
+    blob: "/assets/pricing/blob-blue-t.png",
+    blobClass: "left-[61.8%] w-[38.3%]",
     check: "/assets/pricing/check-blue.svg",
   },
   pink: {
@@ -74,8 +78,8 @@ const VARIANT: Record<
     price: "text-[#00063d]",
     was: "text-[#404040]",
     badge: "bg-[#ec1380]",
-    blob: "/assets/pricing/blob-pink.svg",
-    blobRot: -110.65,
+    blob: "/assets/pricing/blob-pink-t.png",
+    blobClass: "left-[71.7%] w-[28.3%]",
     check: "/assets/pricing/check-pink.svg",
   },
   purple: {
@@ -86,8 +90,8 @@ const VARIANT: Record<
     price: "text-[#00063d]",
     was: "text-[#404040]",
     badge: "bg-[#9c33ff]",
-    blob: "/assets/pricing/blob-purple.svg",
-    blobRot: -135,
+    blob: "/assets/pricing/blob-purple-t.png",
+    blobClass: "left-[61.9%] w-[38.2%]",
     check: "/assets/pricing/check-purple.svg",
   },
   orange: {
@@ -101,8 +105,8 @@ const VARIANT: Record<
     price: "text-white",
     was: "text-white/70",
     badge: "bg-[#0b0b0b]",
-    blob: "/assets/pricing/blob-orange.svg",
-    blobRot: 38.36,
+    blob: "/assets/pricing/blob-orange-t.png",
+    blobClass: "left-[68%] w-[52.5%]",
     check: "/assets/pricing/check-orange.svg",
   },
 };
@@ -206,12 +210,15 @@ function PlanCard({ plan }: { plan: Plan }) {
       )}
 
       <div className={`relative flex flex-col gap-5 overflow-hidden rounded-[12px] p-5 ${v.panelClass}`} style={v.panelStyle}>
+        {/* Figma's blob groups (5538:9795 / 10751 / 10811 / 10894) — solid
+           tinted fill + grain texture + offset dark outline, exported as
+           rendered (the old SVGs only carried the outline path, so the blob
+           showed as a faint line). Full opacity: the tint is baked in. */}
         <img
           src={v.blob}
           alt=""
           aria-hidden
-          className="pointer-events-none absolute right-[-44px] top-[-52px] w-[150px] opacity-60"
-          style={{ transform: `rotate(${v.blobRot}deg)` }}
+          className={`pointer-events-none absolute top-0 ${v.blobClass}`}
         />
 
         <div className="relative flex flex-col gap-1">

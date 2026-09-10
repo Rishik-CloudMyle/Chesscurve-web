@@ -56,12 +56,9 @@ export default function OurStory() {
                   </>
                 }
                 description={
-                  <>
-                    ChessCurve began with a simple belief:{" "}
-                    <span className="text-white">
-                      every child deserves a clear, meaningful, and inspiring journey in chess.
-                    </span>
-                  </>
+                  // one uniform light gray — the white second half read as two
+                  // different colours against the gray lead-in (user call)
+                  "ChessCurve began with a simple belief: every child deserves a clear, meaningful, and inspiring journey in chess."
                 }
               />
             </Reveal>
@@ -76,8 +73,10 @@ export default function OurStory() {
                column with `lg:order-*`. */}
             <div className="relative mx-auto flex w-full max-w-[1120px] flex-col items-center gap-6 px-4 lg:flex-row lg:gap-0 lg:px-0">
               <Reveal className="order-2 flex w-full min-w-0 flex-col gap-6 text-left lg:order-1 lg:flex-1 lg:p-10">
+                {/* white/70, matching the heading's on-dark description —
+                   solid white read too bright on the #0b0b0b panel */}
                 {PARAGRAPHS.map((p) => (
-                  <p key={p} className="max-w-[492px] text-body-base text-white">
+                  <p key={p} className="max-w-[492px] text-body-base text-white/70">
                     {p}
                   </p>
                 ))}

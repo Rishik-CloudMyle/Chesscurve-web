@@ -7,18 +7,22 @@ import type { ReactNode } from "react";
  * shadow. Replaces the old white `bg-white` + graduation-cap pill.
  *
  * tone "pink"   → #ec1380 fill, #ce0866 border  (Struggle / pain-point sections)
- * tone "purple" → #9c33ff fill, white border    (everything else)
- * tone "orange" → #ff6800 fill, white border    (footer "Our Promise")
- * tone "blue"   → #1425e1 fill, white border    (About "Meet Leaders")
+ * tone "purple" → #9c33ff fill, #7e22ce border  (everything else)
+ * tone "orange" → #ff6800 fill, #d95800 border  (footer "Our Promise", "WE BELIEVE")
+ * tone "blue"   → #1425e1 fill, #101cb4 border  (About "Meet Leaders")
+ *
+ * Purple/blue borders are the darker same-hue companions (user call,
+ * 2026-09-11 — matching pink's dark-rim pattern) rather than the component's
+ * white stroke.
  */
 
 type Tone = "pink" | "purple" | "orange" | "blue";
 
 const TONE: Record<Tone, { fill: string; border: string }> = {
   pink: { fill: "#ec1380", border: "#ce0866" },
-  purple: { fill: "#9c33ff", border: "#ffffff" },
-  orange: { fill: "#ff6800", border: "#ffffff" },
-  blue: { fill: "#1425e1", border: "#ffffff" },
+  purple: { fill: "#9c33ff", border: "#7e22ce" },
+  orange: { fill: "#ff6800", border: "#d95800" },
+  blue: { fill: "#1425e1", border: "#101cb4" },
 };
 
 /* Figma exports a 5-layer stack whose first layer is fully transparent

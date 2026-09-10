@@ -48,12 +48,14 @@ export default function Wordmark({ className = "" }: { className?: string }) {
       />
       {/* ™ sized to stay legible at the navbar's 175px box (~14px wide there)
          and scale proportionally in every larger placement. The old 5%-wide
-         22-unit viewBox left the glyph ~4px wide in the navbar — invisible. */}
+         22-unit viewBox left the glyph ~4px wide in the navbar — invisible.
+         Kept fully INSIDE the box (right 0, top 2%): the old -3.5%/-4%
+         overhang was clipped by overflow-hidden ancestors on tablets. */}
       <svg
         viewBox="0 0 12 12"
         aria-hidden
         className="absolute"
-        style={{ right: "-3.5%", top: "-4%", width: "8%" }}
+        style={{ right: "0%", top: "2%", width: "8%" }}
       >
         <text
           x="0"
