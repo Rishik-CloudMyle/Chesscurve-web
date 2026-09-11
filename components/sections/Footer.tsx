@@ -27,11 +27,12 @@ const COLUMNS = [
 ];
 
 const SOCIALS = [
-  { name: "Facebook", icon: "/assets/footer/facebook.svg" },
-  { name: "LinkedIn", icon: "/assets/footer/linkedin.svg" },
-  { name: "Instagram", icon: "/assets/footer/instagram.svg" },
-  { name: "YouTube", icon: "/assets/footer/youtube.svg" },
-  { name: "X", icon: "/assets/footer/x-twitter.svg" },
+  { name: "Facebook", icon: "/assets/footer/facebook.svg", href: "https://www.facebook.com/profile.php?id=61593788561299" },
+  // no LinkedIn profile yet — stays a dead link until one exists
+  { name: "LinkedIn", icon: "/assets/footer/linkedin.svg", href: "#" },
+  { name: "Instagram", icon: "/assets/footer/instagram.svg", href: "https://www.instagram.com/chesscurve/" },
+  { name: "YouTube", icon: "/assets/footer/youtube.svg", href: "https://www.youtube.com/@chesscurve" },
+  { name: "X", icon: "/assets/footer/x-twitter.svg", href: "https://x.com/Chesscurve" },
 ];
 
 export default function Footer() {
@@ -118,7 +119,8 @@ export default function Footer() {
                 {SOCIALS.map((s, i) => (
                   <a
                     key={s.name}
-                    href="#"
+                    href={s.href}
+                    {...(s.href !== "#" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     aria-label={s.name}
                     className={`flex size-12 items-center justify-center transition-colors ${
                       i % 2 === 1 ? "bg-[#f5f5f5] hover:bg-[#efefef]" : "bg-white hover:bg-[#fafafa]"
