@@ -28,8 +28,6 @@ const COLUMNS = [
 
 const SOCIALS = [
   { name: "Facebook", icon: "/assets/footer/facebook.svg", href: "https://www.facebook.com/profile.php?id=61593788561299" },
-  // no LinkedIn profile yet — stays a dead link until one exists
-  { name: "LinkedIn", icon: "/assets/footer/linkedin.svg", href: "#" },
   { name: "Instagram", icon: "/assets/footer/instagram.svg", href: "https://www.instagram.com/chesscurve/" },
   { name: "YouTube", icon: "/assets/footer/youtube.svg", href: "https://www.youtube.com/@chesscurve" },
   { name: "X", icon: "/assets/footer/x-twitter.svg", href: "https://x.com/Chesscurve" },
