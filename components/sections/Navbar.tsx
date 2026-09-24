@@ -15,17 +15,6 @@ import LeadCTA from "../LeadCTA";
 // another route they become `/#id` (see below). Only "Why ChessCurve"
 // (→ /about) is a separate route — Program targets the landing page's own
 // section.
-const SECTION_LINKS = [
-  { label: "Home", hash: "top" },
-  // Program points at the landing page's own section, not the /program route
-  { label: "Program", hash: "program" },
-  { label: "AI classroom", hash: "ai-classroom" },
-  { label: "Pricing", hash: "pricing" },
-  { label: "FAQs", hash: "faqs" },
-];
-
-const PAGE_LINKS = ["/about"];
-
 const CTA_BG =
   "linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%), linear-gradient(90deg, #ff6800, #ff6800)";
 
@@ -34,16 +23,21 @@ export default function Navbar() {
   const pathname = usePathname();
   const onLanding = pathname === "/";
 
-  // On `/` keep bare `#id` (Lenis handles the smooth scroll + offset); elsewhere
-  // point back at the landing page.
   const LINKS = [
-    SECTION_LINKS[0], // Home
+    { label: "About Us", href: "/about" },
+    { label: "Program", href: "/program" },
+    { label: "Technologies", href: `${onLanding ? "" : "/"}#ai-classroom` },
+    { label: "Game Zone", href: `${onLanding ? "" : "/"}#game-zone` },
     { label: "Why ChessCurve", href: "/about" },
-    ...SECTION_LINKS.slice(1), // Program, AI classroom, Pricing, FAQs
-  ].map((l) =>
-    "href" in l ? l : { label: l.label, href: `${onLanding ? "" : "/"}#${l.hash}` },
-  );
-  const isActive = (href: string) => PAGE_LINKS.includes(href) && pathname === href;
+    { label: "Pricing", href: `${onLanding ? "" : "/"}#pricing` },
+    { label: "FAQs", href: `${onLanding ? "" : "/"}#faqs` },
+  ];
+
+  const isActive = (href: string) => {
+    if (href === "/program") return pathname === "/program";
+    if (href === "/about") return pathname === "/about";
+    return false;
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -95,7 +89,7 @@ export default function Navbar() {
 
               {/* Figma Button: px-16 py-8 + inner Text p-2 → 18px / 10px effective */}
               <LeadCTA plan="navbar" className="hidden shrink-0 rounded-[10px] border border-white/[0.12] px-[18px] py-2.5 text-[15px] font-semibold leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99] lg:inline-flex" style={{ backgroundImage: CTA_BG }}>
-                Reserve my place
+                Book Your Free Demo
               </LeadCTA>
 
               <button
@@ -186,7 +180,7 @@ export default function Navbar() {
                       className="flex h-[46px] w-full items-center justify-center rounded-[10px] border border-white/[0.12] text-[15px] font-semibold leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316]"
                       style={{ backgroundImage: CTA_BG }}
                     >
-                      Reserve my place
+                      Book Your Free Demo
                     </LeadCTA>
                   </div>
                 </div>

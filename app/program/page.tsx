@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/sections/Navbar";
 import ProgramHero from "@/components/program/ProgramHero";
+import MarqueeStrip from "@/components/program/MarqueeStrip";
+import Philosophy from "@/components/program/Philosophy";
+import ProgramJourney from "@/components/program/ProgramJourney";
+import SemesterStructure from "@/components/program/SemesterStructure";
+import ChildReceives from "@/components/program/ChildReceives";
+import MilestonesCertificates from "@/components/program/MilestonesCertificates";
 import LearningFormats from "@/components/program/LearningFormats";
-import BeyondGraduation from "@/components/program/BeyondGraduation";
-import Certification from "@/components/program/Certification";
-import EcosystemGrid from "@/components/program/EcosystemGrid";
-import Programs from "@/components/sections/Programs";
-import ComparisonTable from "@/components/sections/ComparisonTable";
-import Scholarship from "@/components/sections/Scholarship";
-import FAQ from "@/components/sections/FAQ";
-import FinalCTA from "@/components/sections/FinalCTA";
+import SmartStart from "@/components/program/SmartStart";
 import Footer from "@/components/sections/Footer";
 import CopyRights from "@/components/sections/CopyRights";
 import SectionSpacer from "@/components/SectionSpacer";
@@ -17,7 +16,7 @@ import SectionSpacer from "@/components/SectionSpacer";
 export const metadata: Metadata = {
   title: "Program — ChessCurve",
   description:
-    "A complete academic pathway in chess: semester-based learning, AI-powered insights, expert coaching, assessments and officially recognised milestones.",
+    "From First Move to Grandmaster: A complete academic pathway in chess with semester-based learning, AI-powered insights, expert coaching, assessments, and real milestones.",
 };
 
 export default function ProgramPage() {
@@ -25,26 +24,38 @@ export default function ProgramPage() {
     <>
       <Navbar />
       <main>
-        {/* Figma "Program Page" (node 5273:1170). */}
+        {/* Hero Section with Dashboard & Cheeku */}
         <ProgramHero />
+
+        {/* Marquee Strip */}
+        <MarqueeStrip />
+
+        {/* Our Philosophy with Pedestal Chess Pieces */}
+        <Philosophy />
         <SectionSpacer />
+
+        {/* Choose Your Chess Journey - Graduation & Post Graduation Cards */}
+        <ProgramJourney />
+        <SectionSpacer />
+
+        {/* How Does a Semester Work? - 24 Chapters & Final Exam Flow */}
+        <SemesterStructure />
+        <SectionSpacer />
+
+        {/* What Does Your Child Receive? - Blue & Purple Cards */}
+        <ChildReceives />
+        <SectionSpacer />
+
+        {/* Official Academic Milestones, Recognised at Every Stage - 3 Certificates */}
+        <MilestonesCertificates />
+        <SectionSpacer />
+
+        {/* Choose Your Learning Format - 1-on-1, Buddy, Group Classes */}
         <LearningFormats />
         <SectionSpacer />
-        <BeyondGraduation />
-        <SectionSpacer />
-        <Certification />
-        <SectionSpacer />
-        <EcosystemGrid />
-        <SectionSpacer />
-        <Programs />
-        <SectionSpacer />
-        <ComparisonTable />
-        <SectionSpacer />
-        <Scholarship />
-        <SectionSpacer />
-        <FAQ />
-        <SectionSpacer />
-        <FinalCTA />
+
+        {/* Smart Start - Start at the Right Level. Not at the Beginning */}
+        <SmartStart />
         <SectionSpacer />
       </main>
       <Footer />

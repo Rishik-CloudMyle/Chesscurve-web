@@ -104,18 +104,6 @@ export default function AboutHero() {
                     className="absolute inset-0 h-full w-full object-cover"
                   />
 
-                  <button
-                    type="button"
-                    aria-label="Play the ChessCurve introduction"
-                    className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center rounded-[120px] border border-white/[0.12] p-3 shadow-[0px_24px_14px_rgba(0,0,0,0.05),0px_11px_11px_rgba(0,0,0,0.09),0px_3px_6px_rgba(0,0,0,0.1)] transition-transform hover:scale-105 active:scale-95 sm:p-4 lg:p-5"
-                    style={{
-                      backgroundImage:
-                        "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)",
-                    }}
-                  >
-                    <img src="/assets/about/icon-play.svg" alt="" aria-hidden className="size-6" />
-                  </button>
-
                   {/* desktop: dark translucent panel over the still */}
                   <p className="absolute bottom-10 left-1/2 hidden w-[92%] max-w-[605px] -translate-x-1/2 rounded-[16px] border border-[rgba(26,26,26,0.6)] bg-[rgba(26,26,26,0.7)] px-6 py-4 text-center font-hand text-body-base leading-5 text-white backdrop-blur-[14px] lg:block">
                     {QUOTE}
