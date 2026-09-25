@@ -1,342 +1,291 @@
-"use client";
-
-import React, { useState } from "react";
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
+import SectionHeading from "../SectionHeading";
+import SerifAccent from "../SerifAccent";
 import { Container } from "../ui";
 
-export default function SemesterStructure() {
-  const [selectedChapter, setSelectedChapter] = useState<number | null>(null);
+/* Figma "How Does a Semester Work?".
 
-  const CHAPTER_BLOCK_1 = [1, 2, 3, 4, 5, 6, 7, 8];
-  const CHAPTER_BLOCK_2 = [9, 10, 11, 12, 13, 14, 15, 16];
-  const CHAPTER_BLOCK_3 = [17, 18, 19, 20, 21, 22, 23, 24];
+   Heading box on the plain page ground, then three blocks 24px in from the
+   rails:
+   1. "Every chapter includes" — a flat #f5f5f5 panel with five white cards
+      (the design's own icons). On mobile the title and pill stack centred
+      and the cards become a sideways-scrolling row.
+   2. "Semester Math" — a white card: Cheeku with his cap, the pill, the
+      1 = 24 line and the 8 + 8 + 8 tiles, beside the orange panel of three
+      chapter blocks.
+   3. The final-examination flow — steps 01–04 and 05–07 on arcs around
+      Cheeku, each tied to him by a pink elbow connector. Every coordinate is
+      measured off the 1230 × 442 desktop card and laid out as a container-
+      scaled canvas, so the lines land on the robot at any desktop width;
+      below xl it becomes the mobile frame's numbered list. */
 
-  const CHAPTER_FEATURES = [
-    {
-      icon: (
-        <svg className="size-5" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
-        </svg>
-      ),
-      bg: "bg-[#9c33ff]",
-      text: "text-white",
-      shadow: "shadow-[0_4px_10px_rgba(156,51,255,0.3)]",
-      title: "45-minute class",
-      desc: "Live with your coach",
-    },
-    {
-      icon: (
-        <svg className="size-5" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4zm0 16V14h12v6H6zm12-8h-5V4h5v8z"/>
-        </svg>
-      ),
-      bg: "bg-[#fff4eb]",
-      text: "text-[#ff6800]",
-      shadow: "",
-      title: "Theory & notes",
-      desc: "Written for every chapter",
-    },
-    {
-      icon: (
-        <svg className="size-5" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
-        </svg>
-      ),
-      bg: "bg-[#eff6ff]",
-      text: "text-[#1b38f5]",
-      shadow: "",
-      title: "3-level homework",
-      desc: "Easy • Medium • Hard",
-    },
-    {
-      icon: (
-        <svg className="size-5" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
-        </svg>
-      ),
-      bg: "bg-[#ecfdf5]",
-      text: "text-[#059669]",
-      shadow: "",
-      title: "Doubt clearing",
-      desc: "During & after class",
-    },
-    {
-      icon: (
-        <svg className="size-5" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.38-1 1.72V7h4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3h4V5.72A2 2 0 0 1 10 4a2 2 0 0 1 2-2zm-4 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm8 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-6 5h4a1 1 0 0 1 0 2h-4a1 1 0 0 1 0-2z"/>
-        </svg>
-      ),
-      bg: "bg-[#f3e8ff]",
-      text: "text-[#9c33ff]",
-      shadow: "",
-      title: "24/7 AI support",
-      desc: "Whenever a student is stuck",
-    },
-  ];
+const FEATURES = [
+  { icon: "/assets/program/icon-class.png", title: "45-minute class", desc: "Live with your coach" },
+  { icon: "/assets/program/icon-notes.png", title: "Theory & learning notes", desc: "Written for every chapter" },
+  { icon: "/assets/program/icon-homework.png", title: "3-level homework", desc: "Easy · Medium · Hard" },
+  { icon: "/assets/program/icon-doubt.png", title: "Doubt clearing", desc: "During & after class" },
+  { icon: "/assets/program/icon-ai.png", title: "24/7 AI support", desc: "Whenever a student is stuck" },
+];
 
-  const EXAM_STEPS_LEFT = [
-    { num: "01", label: "Final Semester Examination" },
-    { num: "02", label: "Hall Ticket Released" },
-    { num: "03", label: "Exam Slot Booked" },
-    { num: "04", label: "Semester Examination" },
-  ];
+const BLOCKS = [
+  { title: "8 Chapters", range: "Chapters 1–8", exam: "Mid Exam 1", chapters: [1, 2, 3, 4, 5, 6, 7, 8] },
+  { title: "Next 8 Chapters", range: "Chapters 9–16", exam: "Mid Exam 2", chapters: [9, 10, 11, 12, 13, 14, 15, 16] },
+  { title: "Final 8 Chapters", range: "Chapters 17–24", exam: "Mid Exam 3", chapters: [17, 18, 19, 20, 21, 22, 23, 24] },
+];
 
-  const EXAM_STEPS_RIGHT = [
-    { num: "05", label: "Results" },
-    { num: "06", label: "Complete the Semester" },
-    { num: "07", label: "Promoted to the Next Semester" },
-  ];
+/* ── exam flow, in desktop-card px (card = 1230 × 442) ─────────────────── */
+const W = 1230;
+const H = 442;
+const cq = (px: number) => `${(px / W) * 100}cqw`;
+const pctX = (px: number) => `${(px / W) * 100}%`;
+const pctY = (px: number) => `${(px / H) * 100}%`;
 
+type Step = {
+  num: string;
+  label: string;
+  cy: number;
+  /** left steps: x where the label ends; right steps: x where it starts */
+  labelX: number;
+  numX: number;
+  /** connector polyline: dot → elbow → tip (the tip points at Cheeku) */
+  line: [number, number][];
+};
+
+const LEFT: Step[] = [
+  { num: "01", label: "Final Semester Examination", cy: 133, labelX: 328, numX: 348, line: [[410, 133], [452, 133], [466, 150]] },
+  { num: "02", label: "Hall Ticket Released", cy: 213, labelX: 260, numX: 280, line: [[358, 215], [396, 215], [413, 231]] },
+  { num: "03", label: "Exam Slot Booked", cy: 293, labelX: 263, numX: 284, line: [[358, 294], [396, 294], [413, 278]] },
+  { num: "04", label: "Semester Examination", cy: 373, labelX: 316, numX: 337, line: [[411, 373], [448, 373], [466, 357]] },
+];
+
+const RIGHT: Step[] = [
+  { num: "05", label: "Results", cy: 139, labelX: 883, numX: 823, line: [[798, 141], [757, 141], [742, 156]] },
+  { num: "06", label: "Complete the Semester", cy: 243, labelX: 909, numX: 850, line: [[823, 243], [785, 243], [770, 227]] },
+  { num: "07", label: "Promoted to the Next Semester", cy: 344, labelX: 878, numX: 823, line: [[796, 344], [758, 344], [743, 328]] },
+];
+
+const ALL_STEPS = [...LEFT, ...RIGHT];
+
+function ExamFlowDesktop() {
   return (
-    <section className="relative bg-[#fcfcfc]">
-      <PageGrid chessboard={false} bottomRule mobileGutter />
+    <div className="@container relative hidden w-full xl:block" style={{ aspectRatio: `${W} / ${H}` }}>
+      <h3
+        className="absolute inset-x-0 text-center font-medium text-[#0b0b0b]"
+        style={{ top: pctY(34), fontSize: cq(24), lineHeight: cq(30), letterSpacing: "-0.02em" }}
+      >
+        After chapter 24 — the final semester examination
+      </h3>
 
-      {/* Inset #f5f5f5 panel between the column rails, same as the landing Programs section */}
-      <Container className="relative" mobileGutter>
-        <div className="p-2 lg:p-4">
-          <div className="relative overflow-hidden bg-[#f5f5f5] px-2 py-12 lg:p-16">
-            {/* Section Header */}
-            <Reveal className="mx-auto flex max-w-[760px] flex-col items-center gap-5 text-center px-4 mb-12 sm:mb-16">
-              {/* Eyebrow Pill */}
-              <div className="inline-flex items-center rounded-full bg-[#9c33ff] px-4 py-1.5 shadow-[0px_4px_16px_rgba(156,51,255,0.35)]">
-                <span className="text-[13px] font-semibold text-white">How Does a Semester Work?</span>
+      <img
+        src="/assets/program/cheeku-diploma.webp"
+        alt="Cheeku in his graduation cap, holding a diploma"
+        className="absolute"
+        style={{ left: pctX(443), top: pctY(115), width: pctX(289) }}
+      />
+
+      <svg aria-hidden viewBox={`0 0 ${W} ${H}`} className="pointer-events-none absolute inset-0 size-full" fill="none">
+        {ALL_STEPS.map((s) => (
+          <g key={s.num}>
+            <polyline points={s.line.map((p) => p.join(",")).join(" ")} stroke="#ec1380" strokeWidth="1.2" />
+            <circle cx={s.line[0][0]} cy={s.line[0][1]} r="2.6" fill="#ec1380" />
+          </g>
+        ))}
+      </svg>
+
+      {LEFT.map((s) => (
+        <div key={s.num}>
+          <span
+            className="absolute -translate-y-1/2 whitespace-nowrap text-right text-[#0b0b0b]"
+            style={{ right: pctX(W - s.labelX), top: pctY(s.cy), fontSize: cq(18), lineHeight: 1.3 }}
+          >
+            {s.label}
+          </span>
+          <span
+            className="absolute -translate-y-1/2 font-light text-[#ec1380]"
+            style={{ left: pctX(s.numX), top: pctY(s.cy), fontSize: cq(32), lineHeight: 1 }}
+          >
+            {s.num}
+          </span>
+        </div>
+      ))}
+      {RIGHT.map((s) => (
+        <div key={s.num}>
+          <span
+            className="absolute -translate-y-1/2 font-light text-[#ec1380]"
+            style={{ left: pctX(s.numX), top: pctY(s.cy), fontSize: cq(32), lineHeight: 1 }}
+          >
+            {s.num}
+          </span>
+          <span
+            className="absolute -translate-y-1/2 whitespace-nowrap text-[#0b0b0b]"
+            style={{ left: pctX(s.labelX), top: pctY(s.cy), fontSize: cq(18), lineHeight: 1.3 }}
+          >
+            {s.label}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ExamFlowStacked() {
+  const steps = [...LEFT, ...RIGHT];
+  return (
+    <div className="flex flex-col items-center px-5 pb-8 pt-7 xl:hidden">
+      <h3 className="max-w-[300px] text-center text-[20px] font-medium leading-[27px] tracking-[-0.02em] text-[#0b0b0b] sm:max-w-none sm:text-[24px]">
+        After chapter 24 — the final semester examination
+      </h3>
+      <img
+        src="/assets/program/cheeku-diploma.webp"
+        alt="Cheeku in his graduation cap, holding a diploma"
+        className="mt-6 w-[200px] sm:w-[240px]"
+      />
+      <ol className="mt-2 flex w-full max-w-[420px] flex-col gap-3">
+        {steps.map((s) => (
+          <li key={s.num} className="flex items-center gap-5">
+            <span className="w-7 shrink-0 text-[20px] font-light leading-6 text-[#ec1380]">{s.num}</span>
+            <span className="text-[16px] leading-6 text-[#0b0b0b]">{s.label}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+export default function SemesterStructure() {
+  return (
+    <>
+      {/* heading band */}
+      <section className="relative bg-[#fcfcfc]">
+        <PageGrid chessboard={false} mobileGutter />
+        <Container className="relative" mobileGutter>
+          {/* column-width hairline (Figma does not run this one into the gutters) */}
+          <span aria-hidden className="absolute inset-x-2 bottom-0 h-px bg-[#e6e6e6] lg:inset-x-6" />
+          <Reveal className="pb-12 pt-[46px] lg:pb-[60px] lg:pt-20">
+            <SectionHeading
+              tone="purple"
+              eyebrow="How Does a Semester Work?"
+              title={
+                <>
+                  A Semester has a Beginning,{" "}
+                  <SerifAccent block={false} className="lg:block">
+                    a Structure and a Finish.
+                  </SerifAccent>
+                </>
+              }
+              description="Each semester is divided into 24 chapters."
+            />
+          </Reveal>
+        </Container>
+      </section>
+
+      <section className="relative bg-[#fcfcfc]">
+        <PageGrid chessboard={false} bottomRule mobileGutter />
+        <Container className="relative" mobileGutter>
+          <div className="flex flex-col gap-6 px-0 lg:px-6">
+            {/* 1 ── Every chapter includes */}
+            <Reveal className="bg-[#f5f5f5] pb-4 pt-5 lg:px-6 lg:pb-4 lg:pt-5">
+              <div className="flex flex-col items-center gap-2 px-4 lg:flex-row lg:justify-between lg:gap-3 lg:px-0">
+                <p className="text-[20px] font-medium leading-7 tracking-[-0.02em] text-[#0b0b0b] lg:text-[24px] lg:leading-[30px] lg:tracking-[-0.03em]">
+                  Every chapter includes
+                </p>
+                <span className="rounded-[8px] bg-[#faf5ff] px-3 py-1 text-[15px] leading-6 text-[#9c33ff]">
+                  Repeats for all 24 chapters
+                </span>
               </div>
 
-              {/* Heading */}
-              <h2 className="flex flex-col text-[34px] font-medium leading-[1.12] tracking-[-1px] text-[#0b0b0b] sm:text-[46px] lg:text-[54px] lg:leading-[1.1]">
-                <span>A Semester has a Beginning,</span>
-                <span
-                  className="bg-[linear-gradient(135deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic text-transparent font-normal"
-                  style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
-                >
-                  a Structure and a Finish.
-                </span>
-              </h2>
-
-              {/* Subtitle */}
-              <p className="max-w-[580px] text-[15px] leading-7 tracking-[-0.15px] text-[#535353] sm:text-[17px]">
-                Each semester is divided into 24 chapters.
-              </p>
+              <div className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:grid md:grid-cols-5 md:overflow-visible md:px-0 lg:mt-6 lg:gap-6 lg:pb-0">
+                {FEATURES.map((f) => (
+                  <div
+                    key={f.title}
+                    className="flex w-[205px] shrink-0 snap-start flex-col items-center rounded-[16px] border border-[#e6e6e6] bg-white px-4 pb-4 pt-5 text-center md:w-auto lg:px-6 lg:pb-6 lg:pt-7"
+                  >
+                    <img src={f.icon} alt="" className="size-10 lg:size-14" />
+                    <p className="mt-3 text-[15px] font-medium leading-5 text-[#0b0b0b] lg:mt-5 lg:text-[16px] lg:leading-6">{f.title}</p>
+                    <p className="mt-1 text-[13px] leading-[18px] text-[#535353] lg:text-[14px] lg:leading-5">{f.desc}</p>
+                  </div>
+                ))}
+              </div>
             </Reveal>
 
-            <div className="flex flex-col gap-8 lg:gap-10">
-              {/* ROW 1: 5 FEATURE CARDS */}
-              <Reveal>
-                <div className="flex flex-col gap-3">
-                  {/* Header row */}
-                  <div className="flex items-center justify-between px-1">
-                    <span className="text-[16px] font-semibold text-[#0b0b0b]">Every chapter includes</span>
-                    <span className="text-[13px] font-medium text-[#9c33ff]">Repeats for all 24 chapters</span>
-                  </div>
+            {/* 2 ── Semester math */}
+            <Reveal className="flex flex-col overflow-hidden rounded-[20px] border border-[#e6e6e6] bg-white lg:flex-row">
+              <div className="flex flex-col items-center px-5 pb-6 pt-6 text-center lg:flex-1 lg:items-start lg:justify-center lg:px-10 lg:py-10 lg:text-left">
+                <img src="/assets/program/graduation-bot.png" alt="Cheeku holding his graduation cap" className="w-[150px] lg:ml-4 lg:w-[132px]" />
 
-                  {/* 5 Cards Grid */}
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 sm:gap-4">
-                    {CHAPTER_FEATURES.map((feat, idx) => (
-                      <div
-                        key={idx}
-                        className={`${idx === 4 ? "col-span-2 sm:col-span-1" : ""} flex flex-col items-center text-center rounded-[18px] border border-[#e5e7eb] bg-white p-5 shadow-[0_4px_12px_rgba(0,0,0,0.02)] transition-transform hover:-translate-y-1`}
-                      >
-                        <div className={`flex size-11 items-center justify-center rounded-full ${feat.bg} ${feat.text} ${feat.shadow} mb-3`}>
-                          {feat.icon}
-                        </div>
-                        <h4 className="text-[14px] font-bold text-[#0b0b0b]">{feat.title}</h4>
-                        <p className="mt-1 text-[12px] text-[#666]">{feat.desc}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
+                <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-[120px] border border-[#e6e6e6] bg-white py-1.5 pl-1.5 pr-3 drop-shadow-[0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
+                  <span className="relative size-7 shrink-0 overflow-hidden rounded-[150px] border border-[#0b0b0b] bg-[#9c33ff] shadow-[0px_1.4px_0px_0px_#0b0b0b]">
+                    <span className="absolute left-1/2 top-1/2 size-[17.5px] -translate-x-1/2 -translate-y-1/2">
+                      <span className="absolute" style={{ inset: "0 -16.67% -51.67% -16.67%" }}>
+                        <img src="/assets/programs/icon-purple-badge.svg" alt="" className="block size-full max-w-none" />
+                      </span>
+                    </span>
+                  </span>
+                  <span className="text-[12px] font-semibold leading-3 text-[#9c33ff]">SEMESTER MATH</span>
+                </span>
 
-              {/* ROW 2: SEMESTER MATH & 24 CHAPTERS */}
-              <Reveal className="overflow-hidden rounded-[24px] border border-[#e5e7eb] bg-white p-6 sm:p-8 lg:p-10 shadow-[0px_16px_36px_-12px_rgba(0,0,0,0.04)]">
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-                  {/* Left Column: Mascot & Equation */}
-                  <div className="flex flex-col items-center text-center lg:items-start lg:text-left gap-5 lg:col-span-5">
-                    <div className="w-[110px] sm:w-[130px]">
-                      <img
-                        src="/assets/bot/bot-mascot.png"
-                        alt="Cheeku mascot"
-                        className="h-auto w-full drop-shadow-[0_10px_15px_rgba(0,0,0,0.15)]"
-                      />
-                    </div>
-
-                    <div className="inline-flex items-center gap-1.5 rounded-full bg-[#f3e8ff] border border-[#e9d5ff] px-3 py-1 text-[11px] font-bold text-[#9c33ff]">
-                      <span>🎓</span>
-                      <span>SEMESTER MATH</span>
-                    </div>
-
-                    <div>
-                      <h3 className="text-[24px] sm:text-[28px] font-bold tracking-tight text-[#0b0b0b]">
-                        1 Semester = 24 Chapters
-                      </h3>
-                      <p className="mt-1 text-[14px] text-[#666]">
-                        The same academic structure continues through every semester.
-                      </p>
-                    </div>
-
-                    {/* Equation blocks [8] + [8] + [8] */}
-                    <div className="flex items-center gap-3 pt-2">
-                      <div className="flex size-14 sm:size-16 items-center justify-center rounded-[16px] bg-[#0284c7] text-white shadow-[0_8px_16px_rgba(2,132,199,0.3)]">
-                        <span className="font-serif text-[28px] sm:text-[32px] italic">8</span>
-                      </div>
-                      <span className="text-[22px] font-bold text-[#555]">+</span>
-                      <div className="flex size-14 sm:size-16 items-center justify-center rounded-[16px] bg-[#0284c7] text-white shadow-[0_8px_16px_rgba(2,132,199,0.3)]">
-                        <span className="font-serif text-[28px] sm:text-[32px] italic">8</span>
-                      </div>
-                      <span className="text-[22px] font-bold text-[#555]">+</span>
-                      <div className="flex size-14 sm:size-16 items-center justify-center rounded-[16px] bg-[#0284c7] text-white shadow-[0_8px_16px_rgba(2,132,199,0.3)]">
-                        <span className="font-serif text-[28px] sm:text-[32px] italic">8</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Right Column: Orange Container with 3 Chapter Blocks */}
-                  <div className="lg:col-span-7 rounded-[22px] border-[2.5px] border-[#ff6800] bg-[#ff6800] p-3 sm:p-4 flex flex-col gap-3 shadow-md">
-                    {/* Block 1 */}
-                    <div className="rounded-[16px] bg-white p-4 shadow-sm">
-                      <div className="flex items-center justify-between mb-3">
-                        <div>
-                          <span className="text-[15px] font-bold text-[#0b0b0b]">8 Chapters</span>
-                          <span className="ml-2 text-[12px] text-[#777]">Chapters 1–8</span>
-                        </div>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#f3e8ff] px-2.5 py-1 text-[11px] font-semibold text-[#9c33ff]">
-                          <span>📖</span>
-                          <span>Mid Exam 1</span>
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-8 gap-1.5 sm:gap-2">
-                        {CHAPTER_BLOCK_1.map((num) => (
-                          <button
-                            key={num}
-                            type="button"
-                            onClick={() => setSelectedChapter(num)}
-                            className={`flex size-8 sm:size-9 items-center justify-center rounded-[8px] border text-[13px] font-semibold transition-all ${
-                              selectedChapter === num
-                                ? "border-[#ff6800] bg-[#ff6800] text-white shadow-sm"
-                                : "border-[#e5e7eb] bg-[#fbfbfb] text-[#333] hover:border-[#ff6800] hover:text-[#ff6800]"
-                            }`}
-                          >
-                            {num}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Block 2 */}
-                    <div className="rounded-[16px] bg-white p-4 shadow-sm">
-                      <div className="flex items-center justify-between mb-3">
-                        <div>
-                          <span className="text-[15px] font-bold text-[#0b0b0b]">Next 8 Chapters</span>
-                          <span className="ml-2 text-[12px] text-[#777]">Chapters 9–16</span>
-                        </div>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#f3e8ff] px-2.5 py-1 text-[11px] font-semibold text-[#9c33ff]">
-                          <span>📖</span>
-                          <span>Mid Exam 2</span>
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-8 gap-1.5 sm:gap-2">
-                        {CHAPTER_BLOCK_2.map((num) => (
-                          <button
-                            key={num}
-                            type="button"
-                            onClick={() => setSelectedChapter(num)}
-                            className={`flex size-8 sm:size-9 items-center justify-center rounded-[8px] border text-[13px] font-semibold transition-all ${
-                              selectedChapter === num
-                                ? "border-[#ff6800] bg-[#ff6800] text-white shadow-sm"
-                                : "border-[#e5e7eb] bg-[#fbfbfb] text-[#333] hover:border-[#ff6800] hover:text-[#ff6800]"
-                            }`}
-                          >
-                            {num}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Block 3 */}
-                    <div className="rounded-[16px] bg-white p-4 shadow-sm">
-                      <div className="flex items-center justify-between mb-3">
-                        <div>
-                          <span className="text-[15px] font-bold text-[#0b0b0b]">Final 8 Chapters</span>
-                          <span className="ml-2 text-[12px] text-[#777]">Chapters 17–24</span>
-                        </div>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#f3e8ff] px-2.5 py-1 text-[11px] font-semibold text-[#9c33ff]">
-                          <span>📖</span>
-                          <span>Mid Exam 3</span>
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-8 gap-1.5 sm:gap-2">
-                        {CHAPTER_BLOCK_3.map((num) => (
-                          <button
-                            key={num}
-                            type="button"
-                            onClick={() => setSelectedChapter(num)}
-                            className={`flex size-8 sm:size-9 items-center justify-center rounded-[8px] border text-[13px] font-semibold transition-all ${
-                              selectedChapter === num
-                                ? "border-[#ff6800] bg-[#ff6800] text-white shadow-sm"
-                                : "border-[#e5e7eb] bg-[#fbfbfb] text-[#333] hover:border-[#ff6800] hover:text-[#ff6800]"
-                            }`}
-                          >
-                            {num}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-
-              {/* ROW 3: FINAL SEMESTER EXAMINATION FLOW */}
-              <Reveal className="overflow-hidden rounded-[24px] border border-[#e5e7eb] bg-white p-6 sm:p-10 lg:p-12 shadow-[0px_16px_36px_-12px_rgba(0,0,0,0.04)]">
-                <h3 className="text-center text-[18px] sm:text-[22px] font-semibold text-[#0b0b0b] mb-10">
-                  After chapter 24 — the final semester examination
+                <h3 className="mt-5 text-[20px] font-medium leading-7 tracking-[-0.02em] text-[#0b0b0b] lg:text-[24px] lg:leading-[30px] lg:tracking-[-0.03em]">
+                  1 Semester = 24 Chapters
                 </h3>
+                <p className="mt-3 max-w-[420px] text-[15px] leading-6 text-[#535353] lg:text-[16px]">
+                  The same academic structure continues through every semester.
+                </p>
 
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-                  {/* Left Steps: 01 to 04 */}
-                  <div className="flex flex-col gap-6 lg:col-span-4 order-2 lg:order-1">
-                    {EXAM_STEPS_LEFT.map((step) => (
-                      <div key={step.num} className="flex items-center justify-between sm:justify-end gap-3 text-right">
-                        <span className="text-[14px] sm:text-[15px] font-medium text-[#111]">{step.label}</span>
-                        <span className="text-[20px] font-bold text-[#ec1380] shrink-0">{step.num}</span>
-                        <div className="hidden sm:flex items-center shrink-0">
-                          <div className="h-0.5 w-6 bg-[#f472b6]" />
-                          <div className="size-1.5 rounded-full bg-[#ec1380]" />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Center: Cheeku Robot in Graduation Cap */}
-                  <div className="flex justify-center lg:col-span-4 order-1 lg:order-2 my-4 lg:my-0">
-                    <div className="w-[160px] sm:w-[200px]">
-                      <img
-                        src="/assets/bot/bot-mascot.png"
-                        alt="Cheeku graduated mascot"
-                        className="h-auto w-full drop-shadow-[0_20px_25px_rgba(0,0,0,0.2)]"
-                      />
+                <div className="mt-7 flex items-center gap-2 lg:mt-10 lg:gap-4">
+                  {[0, 1, 2].map((i) => (
+                    <div key={i} className="flex items-center gap-2 lg:gap-4">
+                      {i > 0 && <span className="text-[30px] font-light leading-none text-[#0b0b0b]">+</span>}
+                      <span className="flex h-[52px] w-[62px] items-center justify-center rounded-[10px] border-2 border-[#0b0b0b] bg-[#1c85db] text-white shadow-[0_4px_0_#0b0b0b] lg:h-[56px] lg:w-[70px]">
+                        <span className="text-[34px] italic leading-none" style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}>
+                          8
+                        </span>
+                      </span>
                     </div>
-                  </div>
-
-                  {/* Right Steps: 05 to 07 */}
-                  <div className="flex flex-col gap-6 lg:col-span-4 order-3">
-                    {EXAM_STEPS_RIGHT.map((step) => (
-                      <div key={step.num} className="flex items-center gap-3">
-                        <div className="hidden sm:flex items-center shrink-0">
-                          <div className="size-1.5 rounded-full bg-[#ec1380]" />
-                          <div className="h-0.5 w-8 bg-[#f472b6]" />
-                        </div>
-                        <span className="text-[20px] font-bold text-[#ec1380] shrink-0">{step.num}</span>
-                        <span className="text-[14px] sm:text-[15px] font-medium text-[#111]">{step.label}</span>
-                      </div>
-                    ))}
-                  </div>
+                  ))}
                 </div>
-              </Reveal>
-            </div>
+              </div>
+
+              <div className="p-2 pt-0 lg:w-[685px] lg:shrink-0 lg:p-3">
+                <div className="flex flex-col gap-3 rounded-[16px] bg-[linear-gradient(180deg,#fe8532_0%,#ff6901_100%)] p-3 lg:gap-6 lg:rounded-[24px] lg:p-6">
+                  {BLOCKS.map((b) => (
+                    <div key={b.title} className="relative rounded-[12px] bg-white p-4 lg:p-5">
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <p className="text-[16px] leading-6 text-[#0b0b0b]">{b.title}</p>
+                          <p className="text-[14px] leading-5 text-[#535353]">{b.range}</p>
+                        </div>
+                        <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[8px] bg-[#ecebfc] px-2.5 py-1.5 text-[12px] font-semibold leading-4 text-[#0b0b3a] lg:absolute lg:right-5 lg:top-1/2 lg:-translate-y-1/2 lg:text-[13px]">
+                          <svg viewBox="0 0 24 24" className="size-4 text-[#7c3aed]" fill="currentColor" aria-hidden>
+                            <path d="M3 5.5C5.5 4 8.5 4 11 5.5V20c-2.5-1.5-5.5-1.5-8 0V5.5zm10 0c2.5-1.5 5.5-1.5 8 0V20c-2.5-1.5-5.5-1.5-8 0V5.5z" />
+                          </svg>
+                          {b.exam}
+                        </span>
+                      </div>
+                      <div className="mt-3 flex flex-wrap gap-2 lg:mt-3">
+                        {b.chapters.map((n) => (
+                          <span
+                            key={n}
+                            className="flex size-9 items-center justify-center rounded-[8px] border border-[#ececec] bg-white text-[14px] font-medium text-[#0b0b0b] shadow-[0_6px_14px_rgba(0,0,0,0.06)] lg:size-10"
+                          >
+                            {n}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+
+            {/* 3 ── Final semester examination */}
+            <Reveal className="overflow-hidden rounded-[20px] border border-[#e6e6e6] bg-white shadow-[0_24px_48px_-24px_rgba(0,0,0,0.08)]">
+              <ExamFlowDesktop />
+              <ExamFlowStacked />
+            </Reveal>
           </div>
-        </div>
-      </Container>
-    </section>
+        </Container>
+      </section>
+    </>
   );
 }

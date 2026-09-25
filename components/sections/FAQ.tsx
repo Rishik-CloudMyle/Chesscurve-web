@@ -42,7 +42,19 @@ const FAQS = [
   },
 ];
 
-export default function FAQ() {
+/* Defaults are the landing page's copy; /program passes its own heading and
+   program-specific questions. */
+export default function FAQ({
+  eyebrow = "FAQs",
+  titleTop = "Everything You",
+  titleAccent = "Need to Know.",
+  faqs = FAQS,
+}: {
+  eyebrow?: string;
+  titleTop?: string;
+  titleAccent?: string;
+  faqs?: { q: string; a: string }[];
+}) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
@@ -50,15 +62,15 @@ export default function FAQ() {
       <PageGrid chessboard={false} bottomRule mobileGutter />
       <Container className="relative flex flex-col items-center pt-12 text-center sm:pt-16" mobileGutter>
         <Reveal className="flex max-w-[768px] flex-col items-center gap-5 px-2 sm:px-10">
-          <SectionEyebrow tone="purple">FAQs</SectionEyebrow>
+          <SectionEyebrow tone="purple">{eyebrow}</SectionEyebrow>
           <div className="flex flex-col items-center gap-4">
             <h2 className="flex flex-col text-[32px] leading-[1.15] sm:text-[40px] lg:text-[48px] lg:leading-[1.1]">
-              <span className="font-medium tracking-[-0.03em] text-[#0b0b0b]">Everything You</span>
+              <span className="font-medium tracking-[-0.03em] text-[#0b0b0b]">{titleTop}</span>
               <span
                 className="bg-[linear-gradient(100deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.96px] text-transparent"
                 style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
               >
-                Need to Know.
+                {titleAccent}
               </span>
             </h2>
             <p className="w-full max-w-[622px] text-[16px] leading-6 tracking-[-0.16px] text-[#404040] sm:text-[18px] sm:leading-7 sm:tracking-[-0.18px]">
@@ -97,7 +109,7 @@ export default function FAQ() {
           delay={0.1}
           className="relative flex w-full max-w-[798px] flex-col gap-4 border-x border-[#e6e6e6] bg-[#f5f5f5] p-3 text-left sm:p-4"
         >
-          {FAQS.map((f, i) => {
+          {faqs.map((f, i) => {
             const isOpen = open === i;
             return (
               <div

@@ -18,7 +18,18 @@ import { Container } from "../ui";
 const SHEEN_ORANGE =
   "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)";
 
-export default function Scholarship() {
+const SHEEN_WHITE =
+  "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#fff,#fff)";
+
+/* /program uses the other variant of this panel: the orange serif accent and
+   the secondary "Check Guild" button. The landing page keeps its defaults. */
+export default function Scholarship({
+  accent = "black",
+  showGuide = false,
+}: {
+  accent?: "black" | "orange";
+  showGuide?: boolean;
+}) {
   return (
     <section className="relative bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule mobileGutter />
@@ -36,7 +47,11 @@ export default function Scholarship() {
                      headline spans are gray/1000; the orange gradient here was
                      carried over from other sections' accents. */}
                   <span
-                    className="italic tracking-[-0.02em] text-[#0b0b0b]"
+                    className={`italic tracking-[-0.02em] ${
+                      accent === "orange"
+                        ? "bg-[linear-gradient(100deg,#ff8633_5%,#ff6800_96%)] bg-clip-text text-transparent"
+                        : "text-[#0b0b0b]"
+                    }`}
                     style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
                   >
                     Assistance?
@@ -48,7 +63,13 @@ export default function Scholarship() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-3 md:justify-start">
+              {/* with the guide button (the /program variant) the pair stacks full-width
+                 on phones, as in the mobile frame */}
+              <div
+                className={`flex items-center justify-center gap-3 pt-3 md:justify-start ${
+                  showGuide ? "w-full flex-col items-stretch sm:w-auto sm:flex-row sm:items-center" : "flex-wrap"
+                }`}
+              >
                 <LeadCTA
                   plan="scholarship"
                   className="rounded-[10px] border border-white/[0.12] px-4 py-3 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
@@ -56,6 +77,15 @@ export default function Scholarship() {
                 >
                   Apply for Scholarship
                 </LeadCTA>
+                {showGuide && (
+                  <LeadCTA
+                    plan="scholarship-guide"
+                    className="rounded-[10px] border border-[#cccdd8] px-4 py-3 text-[16px] font-semibold leading-6 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-transform hover:scale-[1.02] active:scale-[0.99]"
+                    style={{ backgroundImage: SHEEN_WHITE }}
+                  >
+                    Check Guild
+                  </LeadCTA>
+                )}
               </div>
             </div>
 

@@ -1,167 +1,201 @@
-"use client";
-
-import React from "react";
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
+import SectionHeading from "../SectionHeading";
+import SerifAccent from "../SerifAccent";
 import { Container } from "../ui";
 
+/* Figma "What Does Your Child Receive?".
+
+   Heading box on the plain ground, then the two cards on a chessboard band,
+   24px in from the rails, with running rank numbers down both page gutters
+   (descending on the left, ascending on the right, one per 80px square).
+   Cards: solid #6185ff / #8c6ee4 with the outlined grain blob / starburst
+   bleeding off the top-right corner (the design's own art), a white pill, a 20px
+   title, and white rows with the matching check badge. */
+
 const DURING_JOURNEY = [
-  { label: "Semester Digital Books", emoji: "📚" },
-  { label: "Student ID Card", emoji: "🪪" },
-  { label: "Advanced AI Platform", emoji: "🤖" },
-  { label: "Dedicated Coach", emoji: "🏆" },
-  { label: "Mid-Semester Certificates", emoji: "📜" },
-  { label: "Weekly Tournaments", emoji: "⚔️" },
-  { label: "Multi-Level Homework", emoji: "📝" },
-  { label: "Monthly Parent-Teacher Meeting", emoji: "👨‍👩‍👧" },
-  { label: "Monthly Masterclass", emoji: "🎓" },
-  { label: "Strong Chess Community", emoji: "🤝" },
-  { label: "And Much More...", emoji: "✨" },
+  "Semester Digital Books",
+  "Student ID Card",
+  "Advanced AI Platform",
+  "Dedicated Coach",
+  "Mid-Semester Certificates",
+  "Weekly Tournaments",
+  "Multi-Level Homework",
+  "Monthly Parent–Teacher Meeting",
+  "Monthly Masterclass",
+  "Strong Chess Community",
+  "And Much More...",
 ];
 
 const AFTER_GRADUATION = [
-  { label: "Graduation Cap & Certificate", emoji: "🎓", highlight: false },
-  { label: "Graduation Ceremony", emoji: "🎉", highlight: false },
-  { label: "Life-time Live Passport", emoji: "🛂", highlight: false },
-  { label: "FIDE Rating", emoji: "♟️", highlight: true },
-  { label: "Tournament Experience", emoji: "🏅", highlight: false },
-  { label: "Promotion Opportunities", emoji: "📈", highlight: false },
-  { label: "Free Masterclasses", emoji: "🎯", highlight: false },
-  { label: "Mentorship for Lifetime", emoji: "💡", highlight: false },
-  { label: "Access to CC Content Lifetime", emoji: "♾️", highlight: false },
-  { label: "Free Entry for 4 National/International Tournaments", emoji: "🌍", highlight: false },
+  "Graduation Cap & Certificate",
+  "Graduation Ceremony",
+  "ChessCurve Passport",
+  "FIDE Rating",
+  "Tournament Experience",
+  "Promotion Opportunities",
+  "Free Masterclasses",
+  "Mentorship for Lifetime",
+  "Access to CC Content Lifetime",
+  "Free Entry for 4 National/International Tournaments",
 ];
+
+const CARDS = [
+  {
+    bg: "#6185ff",
+    pillIconBg: "#1425e1",
+    pillColor: "#1425e1",
+    pill: "DURING THE JOURNEY",
+    pillIcon: (
+      <path d="M12 2l1.8 5.6L19.5 9l-5.7 1.5L12 16l-1.8-5.5L4.5 9l5.7-1.4L12 2zm6 11l.9 2.6 2.6.9-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9L18 13z" />
+    ),
+    title: "AI-Powered Learning",
+    desc: "Live doubt solving, AI progress reports, and Cheeku AI guiding every step.",
+    items: DURING_JOURNEY,
+    check: "/assets/pricing/check-blue.svg",
+    art: { src: "/assets/program/receive-art-blue.png", w: 163 },
+  },
+  {
+    bg: "#8c6ee4",
+    pillIconBg: "#7c3aed",
+    pillColor: "#7c3aed",
+    pill: "AFTER GRADUATION",
+    pillIcon: <path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4L12 21l7-3.8v-4L12 17l-7-3.8z" />,
+    title: "Once Your Child Graduates",
+    desc: "Recognition, competition, and a place in the ChessCurve alumni network.",
+    items: AFTER_GRADUATION,
+    check: "/assets/pricing/check-purple.svg",
+    art: { src: "/assets/program/receive-art-purple.png", w: 175 },
+  },
+];
+
+/** The same running ranks, continued upward through the heading band: rows
+    sit on the band's bottom edge, so they line up with the board below. */
+function HeaderRanks({ side }: { side: "left" | "right" }) {
+  // bottom-up: 6, 7, 8, 1… on the left; 3, 2, 1, 8… on the right
+  const seq = Array.from({ length: 8 }, (_, i) => (side === "left" ? ((5 + i) % 8) + 1 : ((2 - i + 80) % 8) + 1));
+  return (
+    <div
+      aria-hidden
+      className={`pointer-events-none absolute inset-y-0 hidden flex-col-reverse overflow-hidden text-[15px] font-medium text-[#d3d3d3] lg:flex ${
+        side === "left" ? "-left-[18px]" : "-right-[18px]"
+      }`}
+    >
+      {seq.map((n, i) => (
+        <span key={i} className="flex h-20 shrink-0 items-center">
+          {n}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function GutterRanks({ side }: { side: "left" | "right" }) {
+  // the band's first square carries 5 on the left and 4 on the right
+  const seq = Array.from({ length: 14 }, (_, i) =>
+    side === "left" ? ((5 - i - 1 + 80) % 8) + 1 : ((4 + i - 1) % 8) + 1,
+  );
+  return (
+    <div
+      aria-hidden
+      className={`pointer-events-none absolute top-0 hidden h-full overflow-hidden text-[15px] font-medium text-[#d3d3d3] lg:block ${
+        side === "left" ? "-left-[18px]" : "-right-[18px]"
+      }`}
+    >
+      {seq.map((n, i) => (
+        <span key={i} className="flex h-20 items-center">
+          {n}
+        </span>
+      ))}
+    </div>
+  );
+}
 
 export default function ChildReceives() {
   return (
-    <section className="relative bg-[#fcfcfc]">
-      <PageGrid chessboard={false} bottomRule mobileGutter />
+    <>
+      {/* heading band */}
+      <section className="relative bg-[#fcfcfc]">
+        <PageGrid chessboard={false} mobileGutter />
+        <Container className="relative" mobileGutter>
+          <HeaderRanks side="left" />
+          <HeaderRanks side="right" />
+          {/* column-width hairline (Figma does not run this one into the gutters) */}
+          <span aria-hidden className="absolute inset-x-2 bottom-0 h-px bg-[#e6e6e6] lg:inset-x-6" />
+          <Reveal className="pb-12 pt-[46px] lg:pb-[60px] lg:pt-20">
+            <SectionHeading
+              tone="blue"
+              eyebrow="What Does Your Child Receive?"
+              title={
+                <>
+                  It is Much More than a
+                  <SerifAccent>Weekly Chess Class.</SerifAccent>
+                </>
+              }
+              description="The value starts on day one and continues long after the final semester examination."
+            />
+          </Reveal>
+        </Container>
+      </section>
 
-      {/* Inset #f5f5f5 panel between the column rails, same as the landing Programs section */}
-      <Container className="relative" mobileGutter>
-        <div className="p-2 lg:p-4">
-          <div className="relative overflow-hidden bg-[#f5f5f5] px-2 py-12 lg:p-16">
-            {/* Section Header */}
-            <Reveal className="mx-auto flex max-w-[760px] flex-col items-center gap-4 text-center px-4 mb-12 sm:mb-16">
-              <div className="inline-flex items-center rounded-full bg-[#1b38f5] px-4 py-1.5 shadow-[0px_4px_16px_rgba(27,56,245,0.3)]">
-                <span className="text-[13px] font-semibold text-white">What Does Your Child Receive?</span>
-              </div>
-
-              <h2 className="flex flex-col text-[34px] font-medium leading-[1.12] tracking-[-1px] text-[#0b0b0b] sm:text-[46px] lg:text-[54px] lg:leading-[1.1]">
-                <span>It is Much More than a</span>
-                <span
-                  className="bg-[linear-gradient(135deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic text-transparent font-normal"
-                  style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
+      {/* cards on the chessboard band */}
+      <section className="relative bg-[#fcfcfc]">
+        <PageGrid bottomRule mobileGutter />
+        <Container className="relative" mobileGutter>
+          <GutterRanks side="left" />
+          <GutterRanks side="right" />
+          <div className="grid grid-cols-1 gap-4 px-2 py-2 md:grid-cols-2 lg:gap-[26px] lg:px-6 lg:py-6">
+            {CARDS.map((c, idx) => (
+              <Reveal key={c.pill} delay={idx * 0.1}>
+                <div
+                  className="relative h-full overflow-hidden rounded-[16px] px-2 pb-2 pt-6 text-white lg:p-6"
+                  style={{ backgroundColor: c.bg }}
                 >
-                  Weekly Chess Class.
-                </span>
-              </h2>
-
-              <p className="max-w-[600px] text-[15px] leading-7 tracking-[-0.15px] text-[#535353] sm:text-[17px]">
-                The value starts on day one and continues long after the final semester examination.
-              </p>
-            </Reveal>
-
-            {/* 2 Side-by-Side Cards */}
-            <div className="mx-auto grid w-full max-w-[1140px] grid-cols-1 gap-6 lg:grid-cols-2">
-              {/* Card 1: Blue Card (DURING THE JOURNEY) */}
-              <Reveal className="relative overflow-hidden rounded-[24px] bg-[#335cff] p-6 text-white shadow-[0px_20px_48px_-15px_rgba(51,92,255,0.4)] sm:p-8">
-                {/* Decorative blobs */}
-                <div
+                {/* the design's own corner art, cut from the frame at the card's top-right */}
+                <img
+                  src={c.art.src}
+                  alt=""
                   aria-hidden
-                  className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-[#1e44e2] opacity-60 blur-[3px]"
-                />
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -left-10 -bottom-10 size-40 rounded-full bg-[#2449d8] opacity-40 blur-[2px]"
+                  className="pointer-events-none absolute right-0 top-0 max-lg:scale-[0.8] max-lg:origin-top-right"
+                  style={{ width: c.art.w }}
                 />
 
-                {/* Pill Badge */}
-                <div className="relative z-10 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 shadow-sm">
-                  <span className="flex size-5 items-center justify-center rounded-full bg-[#335cff] text-white">
-                    <svg className="size-3" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
-                    </svg>
-                  </span>
-                  <span className="text-[12px] font-bold tracking-wider text-[#335cff]">DURING THE JOURNEY</span>
-                </div>
-
-                {/* Title & Desc */}
-                <div className="relative z-10 mt-5 mb-6">
-                  <h3 className="text-[22px] font-bold text-white sm:text-[24px]">AI-Powered Learning</h3>
-                  <p className="mt-1.5 text-[14px] leading-relaxed text-white/80">
-                    Live doubt solving, AI progress reports, and Cheeku AI guiding every step.
-                  </p>
-                </div>
-
-                {/* Checklist Items */}
-                <div className="relative z-10 flex flex-col gap-2">
-                  {DURING_JOURNEY.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-center gap-3 rounded-full bg-white px-4 py-2.5 shadow-[0px_2px_6px_rgba(0,0,0,0.04)] transition-all hover:scale-[1.01] hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)]"
+                <div className="relative px-4 lg:px-0">
+                  <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e6e6e6] bg-white py-1.5 pl-1.5 pr-3">
+                    <span
+                      className="flex size-7 items-center justify-center rounded-full border border-[#0b0b0b] text-white shadow-[0px_1.4px_0px_0px_#0b0b0b]"
+                      style={{ backgroundColor: c.pillIconBg }}
                     >
-                      <span className="text-[16px] shrink-0 leading-none">{item.emoji}</span>
-                      <span className="text-[13.5px] font-medium tracking-tight text-[#111]">{item.label}</span>
-                    </div>
+                      <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
+                        {c.pillIcon}
+                      </svg>
+                    </span>
+                    <span className="text-[12px] font-semibold leading-3" style={{ color: c.pillColor }}>
+                      {c.pill}
+                    </span>
+                  </span>
+
+                  <h3 className="mt-5 text-[20px] font-medium leading-7 tracking-[-0.02em]">{c.title}</h3>
+                  <p className="mt-2 max-w-[330px] text-[15px] leading-6 text-white/85 lg:text-[16px]">{c.desc}</p>
+                </div>
+
+                <ul className="relative mt-8 flex flex-col gap-2 lg:mt-10">
+                  {c.items.map((item) => (
+                    <li
+                      key={item}
+                      className="flex min-h-[46px] items-center gap-3 rounded-[12px] bg-white px-5 py-2.5 text-[14px] leading-5 text-[#0b0b0b]"
+                    >
+                      <img src={c.check} alt="" className="size-[18px] shrink-0" />
+                      {item}
+                    </li>
                   ))}
+                </ul>
                 </div>
               </Reveal>
-
-              {/* Card 2: Purple Card (AFTER GRADUATION) */}
-              <Reveal delay={0.1} className="relative overflow-hidden rounded-[24px] bg-[#7c3aed] p-6 text-white shadow-[0px_20px_48px_-15px_rgba(124,58,237,0.4)] sm:p-8">
-                {/* Decorative blobs */}
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -right-14 -top-14 size-52 rounded-full bg-[#6d28d9] opacity-60 blur-[3px]"
-                />
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -left-10 -bottom-10 size-40 rounded-full bg-[#5b21b6] opacity-40 blur-[2px]"
-                />
-
-                {/* Pill Badge */}
-                <div className="relative z-10 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 shadow-sm">
-                  <span className="flex size-5 items-center justify-center rounded-full bg-[#7c3aed] text-white text-[11px]">
-                    🎓
-                  </span>
-                  <span className="text-[12px] font-bold tracking-wider text-[#7c3aed]">AFTER GRADUATION</span>
-                </div>
-
-                {/* Title & Desc */}
-                <div className="relative z-10 mt-5 mb-6">
-                  <h3 className="text-[22px] font-bold text-white sm:text-[24px]">Once Your Child Graduates</h3>
-                  <p className="mt-1.5 text-[14px] leading-relaxed text-white/80">
-                    Recognition, competition, and a place in the ChessCurve alumni network.
-                  </p>
-                </div>
-
-                {/* Checklist Items */}
-                <div className="relative z-10 flex flex-col gap-2">
-                  {AFTER_GRADUATION.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className={`flex items-center gap-3 rounded-full bg-white px-4 py-2.5 shadow-[0px_2px_6px_rgba(0,0,0,0.04)] transition-all hover:scale-[1.01] hover:shadow-[0_4px_12px_rgba(0,0,0,0.08)] ${
-                        item.highlight
-                          ? "ring-2 ring-[#38bdf8] ring-offset-2 ring-offset-[#7c3aed]"
-                          : ""
-                      }`}
-                    >
-                      <span className="text-[16px] shrink-0 leading-none">{item.emoji}</span>
-                      <span className="text-[13.5px] font-medium tracking-tight text-[#111]">{item.label}</span>
-                      {item.highlight && (
-                        <span className="ml-auto shrink-0 rounded-full bg-[#0ea5e9] px-2 py-0.5 text-[10px] font-bold text-white">
-                          FIDE
-                        </span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </Reveal>
-            </div>
+            ))}
           </div>
-        </div>
-      </Container>
-    </section>
+        </Container>
+      </section>
+    </>
   );
 }

@@ -156,7 +156,7 @@ function MobileShape({
   );
 }
 
-function MobilePanelDecoration({ variant }: { variant: "purple" | "pink" }) {
+export function MobilePanelDecoration({ variant }: { variant: "purple" | "pink" }) {
   return (
     <div className="pointer-events-none absolute inset-0 lg:hidden" aria-hidden>
       {variant === "purple" ? (
@@ -178,7 +178,15 @@ function MobilePanelDecoration({ variant }: { variant: "purple" | "pink" }) {
   );
 }
 
-function PanelDecoration({ variant }: { variant: "purple" | "pink" }) {
+export function PanelDecoration({
+  variant,
+  starCorner = false,
+}: {
+  variant: "purple" | "pink";
+  /** /program: the big purple star sits in the panel's bottom-right corner
+      (anchored to that corner, so it holds for any panel height) */
+  starCorner?: boolean;
+}) {
   if (variant === "purple") {
     return (
       <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden>
@@ -196,7 +204,11 @@ function PanelDecoration({ variant }: { variant: "purple" | "pink" }) {
         </div>
         <div
           className="pointer-events-none absolute grid place-items-center"
-          style={{ left: 200, top: 121, width: 561, height: 561 }}
+          style={
+            starCorner
+              ? { right: -227, bottom: -286, width: 561, height: 561 }
+              : { left: 200, top: 121, width: 561, height: 561 }
+          }
         >
           <img
             src="/assets/programs/blob-purple-2.svg"

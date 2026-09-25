@@ -7,7 +7,15 @@ const SHEEN_ORANGE =
 const SHEEN_WHITE =
   "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#fff,#fff)";
 
-export default function FinalCTA() {
+/* /program reuses this panel with its own primary label, and points "Talk to
+   Our Team" at the landing page's reserve form since it has none of its own. */
+export default function FinalCTA({
+  primaryLabel = "Reserve My Place",
+  teamHref = "#reserve",
+}: {
+  primaryLabel?: string;
+  teamHref?: string;
+}) {
   return (
     <section id="final-cta" className="relative bg-[#fcfcfc] text-white">
       {/* Figma runs one unbroken pair of vertical rails down the whole page
@@ -79,10 +87,10 @@ export default function FinalCTA() {
                   className="rounded-[10px] border border-white/[0.12] px-4 py-3 text-center text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99]"
                   style={{ backgroundImage: SHEEN_ORANGE }}
                 >
-                  Reserve My Place
+                  {primaryLabel}
                 </LeadCTA>
                 <a
-                  href="#reserve"
+                  href={teamHref}
                   className="rounded-[10px] border border-[#cccdd8] px-4 py-3 text-center text-[16px] font-semibold leading-6 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-transform hover:scale-[1.02] active:scale-[0.99]"
                   style={{ backgroundImage: SHEEN_WHITE }}
                 >

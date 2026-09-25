@@ -43,69 +43,40 @@ const MARQUEE_ITEMS = [
   {
     icon: (
       <svg className="size-5 text-[#ec1380]" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 2l2.4 7.4h7.6l-6.1 4.5 2.3 7.1L12 16.5 5.8 21l2.3-7.1-6.1-4.5h7.6z" />
+        <path d="M3 3h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8v2h4v2H7v-2h4v-2H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v9h16V5H4zm8 1.2a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zM9 13c0-1.6 1.4-2.4 3-2.4s3 .8 3 2.4H9z" />
       </svg>
     ),
     label: "Masterclasses",
     textColor: "text-[#0b0b0b]",
   },
-  {
-    icon: (
-      <svg className="size-5 text-[#0284c7]" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6A4.997 4.997 0 0 1 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z" />
-      </svg>
-    ),
-    label: "Doubt Clearing",
-    textColor: "text-[#0b0b0b]",
-  },
-  {
-    icon: (
-      <svg className="size-5 text-[#d97706]" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z" />
-      </svg>
-    ),
-    label: "FIDE Rating",
-    textColor: "text-[#0b0b0b]",
-  },
-  {
-    icon: (
-      <svg className="size-5 text-[#9c33ff]" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M20 6h-2.18c.07-.44.18-.86.18-1.3C18 2.13 15.87 0 13.3 0c-1.4 0-2.5.62-3.22 1.58L9 3 7.92 1.58C7.2.62 6.1 0 4.7 0 2.13 0 0 2.13 0 4.7c0 .44.11.86.18 1.3H0c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6.7-4c1.25 0 2.3 1.25 2.3 2.7 0 1.55-.85 2.3-2.3 2.3H13V4.7C13 3.25 14.05 2 15.3 2z" />
-      </svg>
-    ),
-    label: "Welcome Kit",
-    textColor: "text-[#0b0b0b]",
-  },
 ];
 
+/* Figma: the landing page's segmented chip row — alternating transparent
+   (top + bottom rule) and #f5f5f5 (full border) cells, 15px label, 20px colour
+   icon — hard-clipped at the column rails (no edge fade on this page). */
 export default function MarqueeStrip() {
+  // four copies of the five items: the track slides half (-50% = ten cells,
+  // an even count) per loop, so the alternating cell fills never jump at the seam
+  const loop = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
   return (
-    // Same frame as the landing marquee: rails continue through it and the
-    // track is clipped to the shared 1328 column instead of running full-bleed.
     <section className="relative bg-[#fcfcfc] py-6">
       <PageGrid chessboard={false} bottomRule mobileGutter />
 
-      <div
-        className="relative mx-auto w-full max-w-[1328px] overflow-hidden px-2 lg:w-[87.8%] lg:px-6"
-        style={{
-          maskImage:
-            "linear-gradient(to right, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to right, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%)",
-        }}
-      >
-        <div className="flex w-max animate-marquee items-center gap-4">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-            <div
-              key={idx}
-              className="flex items-center gap-2.5 rounded-[12px] border border-[#e5e7eb] bg-white px-4 py-2.5 shadow-[0px_2px_4px_rgba(0,0,0,0.02)] transition-transform hover:scale-105 hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)]"
-            >
-              <span className="shrink-0">{item.icon}</span>
-              <span className="whitespace-nowrap text-[14px] font-medium tracking-tight text-[#0b0b0b]">
+      <div className="relative mx-auto w-full max-w-[1328px] overflow-hidden px-2 lg:w-[87.8%] lg:px-6">
+        <div className="overflow-hidden">
+          <div className="flex w-max animate-marquee items-stretch">
+            {loop.map((item, idx) => (
+              <span
+                key={idx}
+                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap px-4 py-3 text-[15px] leading-5 tracking-[-0.15px] text-[#0b0b0b] ${
+                  idx % 2 === 0 ? "border-y border-[#e6e6e6]" : "border border-[#e6e6e6] bg-[#f5f5f5]"
+                }`}
+              >
+                <span className="shrink-0">{item.icon}</span>
                 {item.label}
               </span>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
