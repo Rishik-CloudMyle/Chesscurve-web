@@ -61,7 +61,10 @@ export default function ProgramPage() {
   return (
     <>
       <Navbar />
-      <main>
+      {/* Figma lays Geist out ~1.3% narrower than browsers do (same font file);
+         this inherited tracking puts phone line breaks where the mobile frame has
+         them. Text with its own tracking (all headings) is unaffected. */}
+      <main className="max-lg:tracking-[-0.013em]">
         {/* Hero Section with Dashboard & Cheeku */}
         <ProgramHero />
 
@@ -106,11 +109,13 @@ export default function ProgramPage() {
           titleTop="Everything About"
           titleAccent="How The Programs Work."
           faqs={PROGRAM_FAQS}
+          mobileText15
+          narrowDescription
         />
         <SectionSpacer />
 
         {/* Start Your Child's Chess Journey Today */}
-        <FinalCTA primaryLabel="Book Your Free Demo" teamHref="/#reserve" />
+        <FinalCTA primaryLabel="Book Your Free Demo" teamHref="/#reserve" largeMobileTitle />
         <SectionSpacer />
       </main>
       <Footer />

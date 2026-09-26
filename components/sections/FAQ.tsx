@@ -49,11 +49,17 @@ export default function FAQ({
   titleTop = "Everything You",
   titleAccent = "Need to Know.",
   faqs = FAQS,
+  mobileText15 = false,
+  narrowDescription = false,
 }: {
   eyebrow?: string;
   titleTop?: string;
   titleAccent?: string;
   faqs?: { q: string; a: string }[];
+  /** /program: the mobile frame sets questions and answers at 15px */
+  mobileText15?: boolean;
+  /** /program and /technology: the heading box caps the description at 500px */
+  narrowDescription?: boolean;
 }) {
   const [open, setOpen] = useState<number | null>(0);
 
@@ -73,7 +79,7 @@ export default function FAQ({
                 {titleAccent}
               </span>
             </h2>
-            <p className="w-full max-w-[622px] text-[16px] leading-6 tracking-[-0.16px] text-[#404040] sm:text-[18px] sm:leading-7 sm:tracking-[-0.18px]">
+            <p className={`w-full ${narrowDescription ? "max-w-[500px]" : "max-w-[622px]"} text-[16px] leading-6 tracking-[-0.16px] text-[#404040] sm:text-[18px] sm:leading-7 sm:tracking-[-0.18px]`}>
               Premium coaching, advanced technology, and a structured graduation system — at a
               price every family can access.
             </p>
@@ -124,11 +130,11 @@ export default function FAQ({
                   aria-expanded={isOpen}
                 >
                   <span className="flex flex-1 flex-col gap-2">
-                    <span className="text-[16px] font-medium leading-6 text-[#0b0b0b]">
+                    <span className={`text-[16px] font-medium leading-6 text-[#0b0b0b] ${mobileText15 ? "max-lg:text-[15px]" : ""}`}>
                       {f.q}
                     </span>
                     {isOpen && (
-                      <span className="text-[16px] font-normal leading-6 text-[#535353]">
+                      <span className={`text-[16px] font-normal leading-6 text-[#535353] ${mobileText15 ? "max-lg:text-[15px]" : ""}`}>
                         {f.a}
                       </span>
                     )}

@@ -10,10 +10,10 @@ import { Container } from "../ui";
 const FLOW = ["Live Class", "Chessboard", "Coach", "Cheeku", "Student Activity"];
 
 const CARDS = [
-  { label: "Interactive Chess Environment", body: "A focused digital space designed around active chess learning.", bg: "#fff7db", border: "#fdebb0", color: "#f59e0b", art: 1, artW: 85 },
-  { label: "Voice-Enabled Learning", body: "Learn through interactive voice experiences.", bg: "#e5e0fa", border: "#d6cff5", color: "#7c4ddb", art: 2, artW: 109 },
-  { label: "Integrated Learning Tools", body: "Keep lessons, practice, feedback, and learning activities connected.", bg: "#e6faef", border: "#cdf1dc", color: "#0f8a4f", art: 3, artW: 63 },
-  { label: "One Connected Ecosystem", body: "Coach, student, and parent experiences work together.", bg: "#ffeff9", border: "#fbd9ee", color: "#ec1380", art: 4, artW: 92 },
+  { label: "Interactive Chess Environment", body: "A focused digital space designed around active chess learning.", bg: "#fff7db", color: "#f59e0b", art: 1, artW: 83 },
+  { label: "Voice-Enabled Learning", body: "Learn through interactive voice experiences.", bg: "#e5e0fa", color: "#7c4ddb", art: 2, artW: 108 },
+  { label: "Integrated Learning Tools", body: "Keep lessons, practice, feedback, and learning activities connected.", bg: "#e6faef", color: "#0f8a4f", art: 3, artW: 62 },
+  { label: "One Connected Ecosystem", body: "Coach, student, and parent experiences work together.", bg: "#ffeff9", color: "#ec1380", art: 4, artW: 91 },
 ];
 
 export default function SmartClassroom() {
@@ -61,8 +61,7 @@ export default function SmartClassroom() {
             {CARDS.map((c, i) => (
               <Reveal key={c.label} delay={i * 0.08}>
                 <div
-                  className="relative h-full min-h-[190px] overflow-hidden rounded-[16px] border px-4 pb-6 pt-14 transition-shadow hover:shadow-[0_16px_32px_-12px_rgba(0,0,0,0.12)] lg:min-h-[212px] lg:px-6 lg:pt-8"
-                  style={{ backgroundColor: c.bg, borderColor: c.border }}
+                  className="relative h-full min-h-[190px] overflow-hidden rounded-[16px] border-2 border-white px-4 pb-6 pt-14 transition-shadow hover:shadow-[0_16px_32px_-12px_rgba(0,0,0,0.12)] lg:min-h-[212px] lg:px-6 lg:pt-8" style={{ backgroundColor: c.bg }}
                 >
                   <img
                     src={`/assets/technology/smart-art-${c.art}.png`}

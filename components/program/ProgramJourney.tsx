@@ -3,7 +3,8 @@ import PageGrid from "../PageGrid";
 import SectionHeading from "../SectionHeading";
 import SerifAccent from "../SerifAccent";
 import { Container } from "../ui";
-import { MobilePanelDecoration, PanelDecoration } from "../sections/Programs";
+import { CHESSBOARD_FIGMA_LIGHT } from "@/lib/patterns";
+import { PanelDecoration } from "../sections/Programs";
 
 /* Figma "Choose Your Chess Journey".
 
@@ -93,8 +94,8 @@ const CHIP: Record<string, { bg: string; fg: string }> = {
   purple: { bg: "#f9f4ff", fg: "#9c33ff" },
   orange: { bg: "#fff8ec", fg: "#ff6800" },
   blue: { bg: "#eef2ff", fg: "#1b38f5" },
-  green: { bg: "#edfcf4", fg: "#0f8a4f" },
-  amber: { bg: "#fffbea", fg: "#e67e00" },
+  green: { bg: "#edfcf4", fg: "#118a5b" },
+  amber: { bg: "#fffbea", fg: "#de7501" },
 };
 
 /* Stats cell fills: desktop is one row (white, grey, white, grey); the
@@ -108,8 +109,10 @@ export default function ProgramJourney() {
       <section id="journey" className="relative bg-[#fcfcfc]">
         <PageGrid chessboard={false} bottomRule mobileGutter />
         <Container className="relative" mobileGutter>
-          <Reveal className="pb-12 pt-[46px] lg:pb-[60px] lg:pt-24">
+          <Reveal className="pb-10 pt-12 lg:pb-[60px] lg:pt-24">
             <SectionHeading
+                descriptionClassName="tracking-[-0.01em]"
+                eyebrowClassName="max-lg:text-[14px] max-lg:leading-[18px]"
               tone="blue"
               eyebrow="Choose Your Chess Journey"
               title={
@@ -126,11 +129,11 @@ export default function ProgramJourney() {
 
       {/* cards on the chessboard band */}
       <section className="relative bg-[#fcfcfc]">
-        <PageGrid bottomRule mobileGutter />
+        <PageGrid bottomRule mobileGutter compactMobile pattern={CHESSBOARD_FIGMA_LIGHT} patternPosition="left top" />
         {/* the chessboard paints over PageGrid's own bottom rule inside the column — redraw it on top */}
         <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-px bg-[#e6e6e6]" />
         <Container className="relative" mobileGutter>
-          <div className="flex flex-col gap-6 px-2 py-2 lg:gap-8 lg:px-6 lg:py-6">
+          <div className="flex flex-col gap-3 p-3 lg:gap-8 lg:px-6 lg:py-6">
             {TIERS.map((tier) => (
               <Reveal
                 key={tier.badgeLabel}
@@ -139,7 +142,7 @@ export default function ProgramJourney() {
                 }`}
               >
                 {/* Copy column */}
-                <div className="flex min-w-0 flex-1 flex-col p-4 text-left sm:p-10">
+                <div className="flex min-w-0 flex-1 flex-col p-5 text-left sm:p-10">
                   <span className="inline-flex w-fit items-center gap-2 rounded-[120px] border border-[#e6e6e6] bg-white py-1.5 pl-1.5 pr-3 drop-shadow-[0px_31px_6px_rgba(0,0,0,0.01),0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
                     <span
                       className="relative size-7 shrink-0 overflow-hidden rounded-[150px] border border-[#0b0b0b] shadow-[0px_1.4px_0px_0px_#0b0b0b]"
@@ -156,31 +159,31 @@ export default function ProgramJourney() {
                     </span>
                   </span>
 
-                  <h3 className="mt-[22px] max-w-[320px] text-[20px] font-medium leading-[26px] tracking-[-0.02em] text-[#0b0b0b] lg:text-[24px] lg:leading-[28px] lg:tracking-[-0.03em]">
+                  <h3 className="mt-5 max-w-[320px] text-[20px] font-medium leading-7 tracking-[-0.03em] text-[#0b0b0b] lg:mt-[22px] lg:text-[24px] lg:leading-[28px]">
                     {tier.title}
                   </h3>
                   <p className="mt-3 max-w-[480px] text-[15px] leading-6 text-[#535353] lg:text-[16px]">{tier.desc}</p>
 
                   <div className="my-5 h-px w-full bg-[#ececec] lg:my-8" />
 
-                  <p className="text-[12px] font-medium uppercase leading-4 text-[#535353]">Include in graduation:</p>
-                  <div className="mt-3 grid grid-cols-2 overflow-hidden rounded-[12px] border border-[#e6e6e6] sm:grid-cols-4">
+                  <p className="text-[12px] font-medium uppercase leading-3 text-[#535353] lg:leading-4">Include in graduation:</p>
+                  <div className="mt-4 lg:mt-3 grid grid-cols-2 overflow-hidden rounded-[16px] border border-[#e6e6e6] sm:grid-cols-4 lg:rounded-[12px]">
                     {tier.stats.map((st, i) => (
-                      <div key={st.label} className={`flex flex-col gap-2 p-4 lg:p-6 ${CELL[i]}`}>
-                        <span className="text-[24px] leading-7 tracking-[-0.03em] text-[#0b0b0b]">{st.value}</span>
-                        <span className="text-[14px] leading-5 text-[#535353]">{st.label}</span>
+                      <div key={st.label} className={`flex flex-col gap-2 p-6 ${CELL[i]}`}>
+                        <span className="text-[20px] font-medium leading-7 tracking-[-0.03em] text-[#0b0b0b] lg:text-[24px] lg:font-normal">{st.value}</span>
+                        <span className="text-[14px] leading-[18px] text-[#404040] lg:leading-5">{st.label}</span>
                       </div>
                     ))}
                   </div>
 
                   <div className="my-5 h-px w-full bg-[#ececec] lg:my-8" />
 
-                  <p className="text-[12px] font-medium uppercase leading-4 text-[#535353]">Built for:</p>
+                  <p className="text-[12px] font-medium uppercase leading-3 text-[#535353] lg:leading-4">Built for:</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {tier.builtFor.map((b) => (
                       <span
                         key={b.label}
-                        className="rounded-[8px] px-2.5 py-1 text-[13px] leading-5 lg:px-3 lg:py-1.5 lg:text-[14px]"
+                        className="rounded-[10px] px-3 py-1.5 text-[14px] font-medium leading-[18px] lg:font-normal lg:leading-5"
                         style={{ backgroundColor: CHIP[b.tone].bg, color: CHIP[b.tone].fg }}
                       >
                         {b.label}
@@ -189,14 +192,28 @@ export default function ProgramJourney() {
                   </div>
                 </div>
 
+                {/* phones/tablets: the mobile frame's own stage panel (cards + shapes as drawn) */}
+                <div className="p-2 lg:hidden">
+                  <div className="relative h-[293px] overflow-hidden rounded-[8px]" style={{ backgroundColor: tier.panelBg }}>
+                    <img
+                      src={tier.variant === "purple" ? "/assets/program/m-stages-graduation.webp" : "/assets/program/m-stages-post.webp"}
+                      alt={tier.stages.map((s) => `${s.label}, ${s.range}, rating ${s.rating}`).join("; ")}
+                      className={
+                        tier.variant === "purple"
+                          ? "absolute left-0 top-0 h-full w-full object-cover object-left-top"
+                          : "absolute left-1/2 top-[calc(50%+0.5px)] h-[320px] w-[332px] max-w-none -translate-x-1/2 -translate-y-1/2 object-cover"
+                      }
+                    />
+                  </div>
+                </div>
+
                 {/* Tinted stage panel with the grained star / blob shapes */}
-                <div className="flex shrink-0 items-stretch p-2 lg:w-[520px] xl:w-[560px]">
+                <div className="hidden shrink-0 items-stretch p-2 lg:flex lg:w-[520px] xl:w-[560px]">
                   <div
                     className="relative flex min-h-[280px] w-full flex-1 flex-col items-center justify-center gap-4 overflow-hidden rounded-[8px] px-4 py-8 sm:px-8 lg:gap-6"
                     style={{ backgroundColor: tier.panelBg }}
                   >
                     <PanelDecoration variant={tier.variant} starCorner />
-                    <MobilePanelDecoration variant={tier.variant} />
                     {tier.stages.map((s) => (
                       <div
                         key={s.label}

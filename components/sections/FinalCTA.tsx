@@ -12,9 +12,12 @@ const SHEEN_WHITE =
 export default function FinalCTA({
   primaryLabel = "Reserve My Place",
   teamHref = "#reserve",
+  largeMobileTitle = false,
 }: {
   primaryLabel?: string;
   teamHref?: string;
+  /** /program: the mobile frame sets the headline at 38/46 */
+  largeMobileTitle?: boolean;
 }) {
   return (
     <section id="final-cta" className="relative bg-[#fcfcfc] text-white">
@@ -65,7 +68,7 @@ export default function FinalCTA({
               </span>
 
               <div className="flex w-full flex-col items-center gap-4 px-2 sm:px-8">
-                <h2 className="flex flex-col text-[34px] leading-[1.12] sm:text-[48px] lg:text-[64px] lg:leading-[1.1]">
+                <h2 className={`flex flex-col text-[34px] leading-[1.12] sm:text-[48px] lg:text-[64px] lg:leading-[1.1] ${largeMobileTitle ? "max-sm:text-[38px] max-sm:leading-[46px]" : ""}`}>
                   <span className="font-medium tracking-[-0.03em] text-white">
                     Start Your Child&apos;s
                   </span>

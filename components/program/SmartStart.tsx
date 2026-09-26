@@ -136,28 +136,26 @@ function ZigZagDesktop() {
   );
 }
 
+const M_ROT = [0, 4.27, -4.74, 0];
+const M_ARROWS = ["/assets/program/m-smart-arrow-1.svg", "/assets/program/m-smart-arrow-3.svg", "/assets/program/m-smart-arrow-5.svg"];
+
 function ZigZagStacked() {
   return (
-    <div className="mx-auto flex w-full max-w-[343px] flex-col items-center xl:hidden">
+    <div className="mx-auto grid w-full max-w-[342px] grid-cols-1 gap-y-3 px-[10px] pb-4 xl:hidden">
       {CARDS.map((c, i) => (
-        <div key={c.title} className="flex w-full flex-col items-center">
-          {i > 0 && (
-            <img
-              src="/assets/program/arrow-1.png"
-              alt=""
-              aria-hidden
-              className={`my-2 w-11 rotate-[20deg] ${i === 2 ? "-scale-x-100" : ""}`}
-            />
-          )}
+        <div key={c.title} className="contents">
+          {i > 0 && <img src={M_ARROWS[i - 1]} alt="" aria-hidden className="block h-[50.2px] w-full" />}
           <div
-            className={`w-full px-6 py-6 ${CARD_CLASS}`}
-            style={{ transform: `rotate(${c.rotate}deg)` }}
+            className="flex flex-col gap-5 rounded-[16px] border-2 border-dashed border-[#a3a3a3] bg-white p-6 shadow-[0px_2px_13px_-2px_rgba(0,0,0,0.25)]"
+            style={{ transform: `rotate(${M_ROT[i]}deg)` }}
           >
-            <div className="flex h-9 items-end">
-              <img src={c.icon} alt="" style={{ width: c.iconW * 0.8 }} />
+            <div className="flex size-[35px] items-center justify-center">
+              <img src={c.icon} alt="" className="max-h-full max-w-full" />
             </div>
-            <p className="mt-5 text-[18px] font-medium leading-6 tracking-[-0.02em] text-[#0b0b0b]">{c.title}</p>
-            <p className="mt-1.5 text-[15px] leading-[23px] text-[#535353]">{c.desc}</p>
+            <div className="flex flex-col gap-1.5">
+              <p className="text-[18px] font-medium leading-[22px] tracking-[-0.03em] text-[#0b0b0b]">{c.title}</p>
+              <p className="text-[15px] leading-6 text-[#535353]">{c.desc}</p>
+            </div>
           </div>
         </div>
       ))}
@@ -171,11 +169,14 @@ export default function SmartStart() {
       <PageGrid chessboard={false} bottomRule mobileGutter />
 
       <Container className="relative" mobileGutter>
-        <div className="px-2 pb-12 pt-16 lg:px-0 lg:pb-0 lg:pt-20">
+        <div className="px-4 pt-12 lg:px-0 lg:pb-0 lg:pt-20">
           <Reveal>
             <SectionHeading
+                descriptionClassName="tracking-[-0.01em]"
+                eyebrowClassName="max-lg:text-[14px] max-lg:leading-[18px]"
               tone="purple"
               eyebrow="Smart Start"
+              className="max-lg:max-w-[330px]"
               title={
                 <>
                   Start at the Right Level.
@@ -188,10 +189,22 @@ export default function SmartStart() {
 
           {/* Result banner */}
           <Reveal className="mx-auto mt-10 w-full max-w-[1032px] lg:mt-[60px]">
-            <div className="rounded-[20px] border-[3px] border-[#0b0b0b] bg-[#9933ff] px-3 py-3 text-center text-white shadow-[0_5px_0_#0b0b0b] lg:rounded-[24px] lg:py-[13px]">
-              <p className="text-[14px] leading-5 text-white/90 lg:text-[18px] lg:leading-6">Your Result</p>
+            {/* phones */}
+            <div className="flex flex-col items-center gap-2 rounded-[24px] bg-[#9c33ff] py-4 text-white shadow-[0_3px_0_4px_#0b0b0b] lg:hidden">
+              <p className="text-[14px] font-medium leading-[18px]">Your Result</p>
+              <div className="flex items-center gap-2" style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}>
+                <span className="whitespace-nowrap text-[14px] italic leading-[22px] tracking-[-0.03em]">Right Level</span>
+                <img src="/assets/program/m-smart-flow-arrow.svg" alt="" aria-hidden className="h-[9.6px] w-[13px]" />
+                <span className="whitespace-nowrap text-[14px] italic leading-[22px] tracking-[-0.03em]">Right Curriculum</span>
+                <img src="/assets/program/m-smart-flow-arrow.svg" alt="" aria-hidden className="h-[9.6px] w-[13px]" />
+                <span className="whitespace-nowrap text-[14px] italic leading-[22px] tracking-[-0.03em]">Right Training</span>
+              </div>
+            </div>
+            {/* desktop */}
+            <div className="hidden rounded-[24px] border-[3px] border-[#0b0b0b] bg-[#9933ff] px-3 py-[13px] text-center text-white shadow-[0_5px_0_#0b0b0b] lg:block">
+              <p className="text-[18px] leading-6 text-white/90">Your Result</p>
               <p
-                className="mt-1 whitespace-nowrap text-[13px] italic leading-5 sm:text-[20px] lg:text-[26px] lg:leading-8"
+                className="mt-1 whitespace-nowrap text-[26px] italic leading-8"
                 style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
               >
                 Right Level&nbsp;&nbsp;→&nbsp;&nbsp;Right Curriculum&nbsp;&nbsp;→&nbsp;&nbsp;Right Training

@@ -37,6 +37,8 @@ export default function Philosophy() {
 
             <Reveal className="relative">
               <SectionHeading
+                descriptionClassName="tracking-[-0.01em]"
+                eyebrowClassName="max-lg:text-[14px] max-lg:leading-[18px]"
                 tone="pink"
                 eyebrow="Our Philosophy"
                 title={

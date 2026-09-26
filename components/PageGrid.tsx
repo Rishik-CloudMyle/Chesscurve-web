@@ -30,6 +30,11 @@ export default function PageGrid({
   chessboardTop = 0,
   /** 8px column gutters below lg, matching Figma's mobile frames. See Container. */
   mobileGutter = false,
+  /** board fill — defaults to the site-wide board; /program passes the Figma pattern */
+  pattern = CHESSBOARD_LIGHT,
+  patternPosition = "center top",
+  /** 40px squares below lg, 80px from lg — the scale the Figma mobile frames use */
+  compactMobile = false,
 }: {
   className?: string;
   chessboard?: boolean;
@@ -38,6 +43,9 @@ export default function PageGrid({
   bottomRule?: boolean;
   chessboardTop?: number;
   mobileGutter?: boolean;
+  pattern?: string;
+  patternPosition?: string;
+  compactMobile?: boolean;
 }) {
   return (
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden>
@@ -53,13 +61,14 @@ export default function PageGrid({
         <div className="relative h-full">
           {chessboard && (
             <div
-              className="absolute inset-x-0 bottom-0"
+              className={`absolute inset-x-0 bottom-0 ${
+                compactMobile ? "[background-size:80px_80px] lg:[background-size:160px_160px]" : "[background-size:160px_160px]"
+              }`}
               style={{
                 top: chessboardTop,
                 backgroundColor: "#ffffff",
-                backgroundImage: CHESSBOARD_LIGHT,
-                backgroundSize: "160px 160px",
-                backgroundPosition: "center top",
+                backgroundImage: pattern,
+                backgroundPosition: patternPosition,
               }}
             />
           )}

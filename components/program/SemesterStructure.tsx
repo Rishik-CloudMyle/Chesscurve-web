@@ -78,10 +78,10 @@ function ExamFlowDesktop() {
       </h3>
 
       <img
-        src="/assets/program/cheeku-diploma.webp"
+        src="/assets/program/exam-bot.webp"
         alt="Cheeku in his graduation cap, holding a diploma"
         className="absolute"
-        style={{ left: pctX(443), top: pctY(115), width: pctX(289) }}
+        style={{ left: pctX(407), top: pctY(117), width: pctX(331), filter: "drop-shadow(-3px 9px 21px rgba(0,0,0,0.1)) drop-shadow(-10px 37px 39px rgba(0,0,0,0.09)) drop-shadow(-23px 84px 52px rgba(0,0,0,0.05))" }}
       />
 
       <svg aria-hidden viewBox={`0 0 ${W} ${H}`} className="pointer-events-none absolute inset-0 size-full" fill="none">
@@ -96,13 +96,13 @@ function ExamFlowDesktop() {
       {LEFT.map((s) => (
         <div key={s.num}>
           <span
-            className="absolute -translate-y-1/2 whitespace-nowrap text-right text-[#0b0b0b]"
+            className="absolute -translate-y-1/2 whitespace-nowrap text-right font-medium text-[#0b0b0b]"
             style={{ right: pctX(W - s.labelX), top: pctY(s.cy), fontSize: cq(18), lineHeight: 1.3 }}
           >
             {s.label}
           </span>
           <span
-            className="absolute -translate-y-1/2 font-normal text-[#ec1380]"
+            className="absolute -translate-y-1/2 font-medium text-[#fc38a4]"
             style={{ left: pctX(s.numX), top: pctY(s.cy), fontSize: cq(32), lineHeight: 1 }}
           >
             {s.num}
@@ -112,13 +112,13 @@ function ExamFlowDesktop() {
       {RIGHT.map((s) => (
         <div key={s.num}>
           <span
-            className="absolute -translate-y-1/2 font-normal text-[#ec1380]"
+            className="absolute -translate-y-1/2 font-medium text-[#fc38a4]"
             style={{ left: pctX(s.numX), top: pctY(s.cy), fontSize: cq(32), lineHeight: 1 }}
           >
             {s.num}
           </span>
           <span
-            className="absolute -translate-y-1/2 whitespace-nowrap text-[#0b0b0b]"
+            className="absolute -translate-y-1/2 whitespace-nowrap font-medium text-[#0b0b0b]"
             style={{ left: pctX(s.labelX), top: pctY(s.cy), fontSize: cq(18), lineHeight: 1.3 }}
           >
             {s.label}
@@ -132,20 +132,21 @@ function ExamFlowDesktop() {
 function ExamFlowStacked() {
   const steps = [...LEFT, ...RIGHT];
   return (
-    <div className="flex flex-col items-center px-5 pb-8 pt-7 xl:hidden">
-      <h3 className="max-w-[300px] text-center text-[20px] font-medium leading-[27px] tracking-[-0.02em] text-[#0b0b0b] sm:max-w-none sm:text-[24px]">
+    <div className="flex flex-col items-center gap-10 p-4 xl:hidden">
+      <h3 className="w-[266px] text-center text-[20px] font-medium leading-7 tracking-[-0.03em] text-[#0b0b0b] sm:w-auto sm:text-[24px]">
         After chapter 24 — the final semester examination
       </h3>
       <img
-        src="/assets/program/cheeku-diploma.webp"
+        src="/assets/program/m-exam-bot.webp"
         alt="Cheeku in his graduation cap, holding a diploma"
-        className="mt-6 w-[200px] sm:w-[240px]"
+        className="h-[165.6px] w-[198.6px] object-cover"
+        style={{ filter: "drop-shadow(-3px 9px 21px rgba(0,0,0,0.1)) drop-shadow(-10px 37px 39px rgba(0,0,0,0.09)) drop-shadow(-23px 84px 52px rgba(0,0,0,0.05))" }}
       />
-      <ol className="mt-2 flex w-full max-w-[420px] flex-col gap-3">
+      <ol className="flex flex-col gap-2">
         {steps.map((s) => (
-          <li key={s.num} className="flex items-center gap-5">
-            <span className="w-7 shrink-0 text-[20px] font-normal leading-6 text-[#ec1380]">{s.num}</span>
-            <span className="text-[16px] leading-6 text-[#0b0b0b]">{s.label}</span>
+          <li key={s.num} className="flex h-8 items-center gap-[19px]">
+            <span className="w-8 shrink-0 text-[20px] font-medium leading-7 tracking-[-0.03em] text-[#fc38a4]">{s.num}</span>
+            <span className="whitespace-nowrap text-[15px] font-medium leading-6 text-[#0b0b0b]">{s.label}</span>
           </li>
         ))}
       </ol>
@@ -160,10 +161,13 @@ export default function SemesterStructure() {
       <section className="relative bg-[#fcfcfc]">
         <PageGrid chessboard={false} bottomRule mobileGutter />
         <Container className="relative" mobileGutter>
-          <Reveal className="pb-12 pt-[46px] lg:pb-[60px] lg:pt-20">
+          <Reveal className="pb-10 pt-12 lg:pb-[60px] lg:pt-20">
             <SectionHeading
+                descriptionClassName="tracking-[-0.01em]"
+                eyebrowClassName="max-lg:text-[14px] max-lg:leading-[18px]"
               tone="purple"
               eyebrow="How Does a Semester Work?"
+              className="max-lg:max-w-[340px]"
               title={
                 <>
                   A Semester has a Beginning,{" "}
@@ -181,38 +185,48 @@ export default function SemesterStructure() {
       <section className="relative bg-[#fcfcfc]">
         <PageGrid chessboard={false} bottomRule mobileGutter />
         <Container className="relative" mobileGutter>
-          <div className="flex flex-col gap-6 px-0 lg:px-6">
+          <div className="flex flex-col gap-3 px-2 lg:gap-6 lg:px-6">
             {/* 1 ── Every chapter includes */}
-            <Reveal className="bg-[#f5f5f5] pb-4 pt-5 lg:px-6 lg:pb-4 lg:pt-5">
-              <div className="flex flex-col items-center gap-2 px-4 lg:flex-row lg:justify-between lg:gap-3 lg:px-0">
-                <p className="text-[20px] font-medium leading-7 tracking-[-0.02em] text-[#0b0b0b] lg:text-[24px] lg:leading-[30px] lg:tracking-[-0.03em]">
+            <Reveal className="bg-[#f5f5f5] p-2 lg:px-6 lg:pb-4 lg:pt-5">
+              <div className="flex flex-col items-center gap-1 pt-2 lg:flex-row lg:justify-between lg:gap-3 lg:pt-0">
+                <p className="text-[20px] font-medium leading-7 tracking-[-0.03em] text-[#0b0b0b] lg:text-[24px] lg:leading-[30px]">
                   Every chapter includes
                 </p>
-                <span className="rounded-[8px] bg-[#faf5ff] px-3 py-1 text-[15px] leading-6 text-[#9c33ff]">
+                <span className="rounded-[10px] bg-[#f9f4ff] px-3 py-1.5 text-[14px] font-medium leading-[18px] text-[#9c33ff] lg:rounded-[8px] lg:bg-[#faf5ff] lg:py-1 lg:text-[15px] lg:font-normal lg:leading-6">
                   Repeats for all 24 chapters
                 </span>
               </div>
 
-              <div className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:grid md:grid-cols-5 md:overflow-visible md:px-0 lg:mt-6 lg:gap-6 lg:pb-0">
+              <div className="mt-3 flex snap-x snap-mandatory items-start gap-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:items-stretch md:grid-cols-5 md:overflow-visible lg:mt-6 lg:gap-6">
                 {FEATURES.map((f) => (
                   <div
                     key={f.title}
-                    className="flex w-[205px] shrink-0 snap-start flex-col items-center rounded-[16px] border border-[#e6e6e6] bg-white px-4 pb-4 pt-5 text-center md:w-auto lg:px-6 lg:pb-6 lg:pt-7"
+                    className="flex w-max min-w-[218px] shrink-0 snap-start flex-col items-center gap-3 rounded-[16px] border border-[#e6e6e6] bg-white p-6 text-center md:w-auto md:min-w-0 lg:gap-0 lg:pb-6 lg:pt-7"
                   >
-                    <img src={f.icon} alt="" className="size-10 lg:size-14" />
-                    <p className="mt-3 text-[15px] font-medium leading-5 text-[#0b0b0b] lg:mt-5 lg:text-[16px] lg:leading-6">{f.title}</p>
-                    <p className="mt-1 text-[13px] leading-[18px] text-[#535353] lg:text-[14px] lg:leading-5">{f.desc}</p>
+                    <img src={f.icon} alt="" className="size-12 lg:size-14" />
+                    <div>
+                      <p className="text-[15px] font-medium leading-6 text-[#0b0b0b] max-md:whitespace-nowrap lg:mt-5 lg:text-[16px]">{f.title}</p>
+                      <p className="mt-1 text-[14px] leading-[18px] text-[#535353] max-md:whitespace-nowrap lg:leading-5">{f.desc}</p>
+                    </div>
                   </div>
                 ))}
               </div>
             </Reveal>
 
             {/* 2 ── Semester math */}
-            <Reveal className="flex flex-col overflow-hidden rounded-[20px] border border-[#e6e6e6] bg-white lg:flex-row">
-              <div className="flex flex-col items-center px-5 pb-6 pt-6 text-center lg:flex-1 lg:items-start lg:justify-center lg:px-10 lg:py-10 lg:text-left">
-                <img src="/assets/program/graduation-bot.png" alt="Cheeku holding his graduation cap" className="w-[150px] lg:ml-4 lg:w-[132px]" />
+            <Reveal className="flex flex-col gap-3 overflow-hidden rounded-[24px] border border-[#e6e6e6] bg-white p-3 lg:flex-row lg:gap-0 lg:rounded-[20px] lg:p-0">
+              <div className="flex flex-col items-center px-2 py-4 text-center lg:flex-1 lg:items-start lg:justify-center lg:px-10 lg:py-10 lg:text-left">
+                {/* phones: the mobile frame's own crop of Cheeku (142px box) */}
+                <div className="relative size-[142px] overflow-hidden lg:hidden">
+                  <img
+                    src="/assets/program/graduation-bot.png"
+                    alt="Cheeku holding his graduation cap"
+                    className="absolute left-[-11.11%] top-0 h-[108.91%] w-[123.23%] max-w-none"
+                  />
+                </div>
+                <img src="/assets/program/graduation-bot.png" alt="Cheeku holding his graduation cap" className="hidden lg:ml-4 lg:block lg:w-[132px]" />
 
-                <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-[120px] border border-[#e6e6e6] bg-white py-1.5 pl-1.5 pr-3 drop-shadow-[0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
+                <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-[120px] border border-[#e6e6e6] bg-white py-1.5 pl-1.5 pr-3 drop-shadow-[0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
                   <span className="relative size-7 shrink-0 overflow-hidden rounded-[150px] border border-[#0b0b0b] bg-[#9c33ff] shadow-[0px_1.4px_0px_0px_#0b0b0b]">
                     <span className="absolute left-1/2 top-1/2 size-[17.5px] -translate-x-1/2 -translate-y-1/2">
                       <span className="absolute" style={{ inset: "0 -16.67% -51.67% -16.67%" }}>
@@ -223,7 +237,7 @@ export default function SemesterStructure() {
                   <span className="text-[12px] font-semibold leading-3 text-[#9c33ff]">SEMESTER MATH</span>
                 </span>
 
-                <h3 className="mt-5 text-[20px] font-medium leading-7 tracking-[-0.02em] text-[#0b0b0b] lg:text-[24px] lg:leading-[30px] lg:tracking-[-0.03em]">
+                <h3 className="mt-5 text-[20px] font-medium leading-7 tracking-[-0.03em] text-[#0b0b0b] lg:text-[24px] lg:leading-[30px]">
                   1 Semester = 24 Chapters
                 </h3>
                 <p className="mt-3 max-w-[420px] text-[15px] leading-6 text-[#535353] lg:text-[16px]">
@@ -233,9 +247,10 @@ export default function SemesterStructure() {
                 <div className="mt-7 flex items-center gap-2 lg:mt-10 lg:gap-4">
                   {[0, 1, 2].map((i) => (
                     <div key={i} className="flex items-center gap-2 lg:gap-4">
-                      {i > 0 && <span className="text-[30px] font-light leading-none text-[#0b0b0b]">+</span>}
-                      <span className="flex h-[52px] w-[62px] items-center justify-center rounded-[10px] border-2 border-[#0b0b0b] bg-[#1c85db] text-white shadow-[0_4px_0_#0b0b0b] lg:h-[56px] lg:w-[70px]">
-                        <span className="text-[34px] italic leading-none" style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}>
+                      {i > 0 && <img src="/assets/program/icon-plus.svg" alt="" aria-hidden className="size-6 lg:hidden" />}
+                      {i > 0 && <span className="hidden text-[30px] font-light leading-none text-[#0b0b0b] lg:inline">+</span>}
+                      <span className="flex items-center justify-center rounded-[12px] bg-[#1c85db] px-5 py-1 text-white shadow-[0_3px_0_4px_#0b0b0b] lg:h-[56px] lg:w-[70px] lg:rounded-[10px] lg:border-2 lg:border-[#0b0b0b] lg:p-0 lg:shadow-[0_4px_0_#0b0b0b]">
+                        <span className="text-[26px] italic leading-8 tracking-[-0.03em] lg:text-[34px] lg:leading-none lg:tracking-normal" style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}>
                           8
                         </span>
                       </span>
@@ -244,19 +259,17 @@ export default function SemesterStructure() {
                 </div>
               </div>
 
-              <div className="p-2 pt-0 lg:w-[685px] lg:shrink-0 lg:p-3">
-                <div className="flex flex-col gap-3 rounded-[16px] bg-[linear-gradient(180deg,#fe8532_0%,#ff6901_100%)] p-3 lg:gap-6 lg:rounded-[24px] lg:p-6">
+              <div className="lg:w-[685px] lg:shrink-0 lg:p-3">
+                <div className="flex flex-col gap-3 rounded-[20px] border border-white/[0.12] bg-[linear-gradient(180deg,#fe8532_0%,#ff6901_100%)] p-3 lg:gap-6 lg:rounded-[24px] lg:border-0 lg:p-6">
                   {BLOCKS.map((b) => (
                     <div key={b.title} className="relative rounded-[12px] bg-white p-4 lg:p-5">
-                      <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center justify-between gap-3">
                         <div>
-                          <p className="text-[16px] leading-6 text-[#0b0b0b]">{b.title}</p>
-                          <p className="text-[14px] leading-5 text-[#535353]">{b.range}</p>
+                          <p className="text-[16px] font-medium leading-[1.2] tracking-[-0.02em] text-[#0b0b0b] lg:font-normal lg:leading-6 lg:tracking-normal">{b.title}</p>
+                          <p className="mt-1 text-[14px] leading-[18px] text-[#535353] lg:mt-0 lg:leading-5">{b.range}</p>
                         </div>
-                        <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[8px] bg-[#ecebfc] px-2.5 py-1.5 text-[12px] font-semibold leading-4 text-[#0b0b3a] lg:absolute lg:right-5 lg:top-1/2 lg:-translate-y-1/2 lg:text-[13px]">
-                          <svg viewBox="0 0 24 24" className="size-4 text-[#7c3aed]" fill="currentColor" aria-hidden>
-                            <path d="M3 5.5C5.5 4 8.5 4 11 5.5V20c-2.5-1.5-5.5-1.5-8 0V5.5zm10 0c2.5-1.5 5.5-1.5 8 0V20c-2.5-1.5-5.5-1.5-8 0V5.5z" />
-                          </svg>
+                        <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-[8px] bg-[#edebfc] px-2 py-1.5 text-[12px] font-semibold leading-3 text-[#00063d] lg:absolute lg:right-5 lg:top-1/2 lg:-translate-y-1/2 lg:text-[13px]">
+                          <img src="/assets/program/icon-book-open.svg" alt="" aria-hidden className="h-[12.2px] w-4" />
                           {b.exam}
                         </span>
                       </div>
@@ -264,7 +277,7 @@ export default function SemesterStructure() {
                         {b.chapters.map((n) => (
                           <span
                             key={n}
-                            className="flex size-9 items-center justify-center rounded-[8px] border border-[#ececec] bg-white text-[14px] font-medium text-[#0b0b0b] shadow-[0_6px_14px_rgba(0,0,0,0.06)] lg:size-10"
+                            className="flex size-9 items-center justify-center rounded-[8px] border-[0.58px] border-[#d4d4d4] bg-white text-[12px] font-medium leading-3 text-[#0a0a0a] shadow-[8px_16px_18px_rgba(0,0,0,0.04),2px_4px_10px_rgba(0,0,0,0.05)] lg:size-10 lg:border lg:border-[#ececec] lg:text-[14px] lg:text-[#0b0b0b] lg:shadow-[0_6px_14px_rgba(0,0,0,0.06)]"
                           >
                             {n}
                           </span>
@@ -277,7 +290,7 @@ export default function SemesterStructure() {
             </Reveal>
 
             {/* 3 ── Final semester examination */}
-            <Reveal className="overflow-hidden rounded-[20px] border border-[#e6e6e6] bg-white shadow-[0_24px_48px_-24px_rgba(0,0,0,0.08)]">
+            <Reveal className="overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white shadow-[0px_21px_10.5px_rgba(0,0,0,0.02),0px_5px_6px_rgba(0,0,0,0.02)] lg:rounded-[20px] lg:shadow-[0_24px_48px_-24px_rgba(0,0,0,0.08)]">
               <ExamFlowDesktop />
               <ExamFlowStacked />
             </Reveal>

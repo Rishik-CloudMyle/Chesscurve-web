@@ -45,7 +45,7 @@ export default function TechnologyPage() {
         <SectionSpacer />
         <SeeClassroom />
         <SectionSpacer />
-        <FAQ />
+        <FAQ narrowDescription />
         <SectionSpacer />
         <FinalCTA primaryLabel="Book Your Free Demo" teamHref="/#reserve" />
         <SectionSpacer />

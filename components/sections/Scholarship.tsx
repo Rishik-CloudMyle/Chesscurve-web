@@ -37,10 +37,16 @@ export default function Scholarship({
       <Container className="relative" mobileGutter>
         <div className="p-2 lg:p-4">
           <Reveal className="flex flex-col items-center gap-6 overflow-hidden bg-[#fff3eb] md:flex-row md:gap-0">
-            <div className="flex w-full max-w-[768px] flex-col items-center gap-5 p-6 text-center sm:p-10 md:w-[608px] md:max-w-none md:shrink-0 md:items-start md:px-16 md:py-20 md:text-left">
-              <SectionEyebrow tone="purple">Scholarship</SectionEyebrow>
+            <div
+              className={`flex w-full max-w-[768px] flex-col items-center gap-5 p-6 text-center sm:p-10 md:w-[608px] md:max-w-none md:shrink-0 md:items-start md:px-16 md:py-20 md:text-left ${
+                showGuide ? "max-sm:pt-[42px]" : ""
+              }`}
+            >
+              <SectionEyebrow tone="purple" className={showGuide ? "max-lg:text-[14px] max-lg:leading-[18px]" : ""}>
+                Scholarship
+              </SectionEyebrow>
 
-              <div className="flex flex-col items-center gap-4 md:items-start">
+              <div className={`flex flex-col items-center md:items-start ${showGuide ? "gap-2 lg:gap-4" : "gap-4"}`}>
                 <h2 className="flex flex-col text-[32px] font-medium leading-[38px] tracking-[-0.03em] text-[#0b0b0b] md:items-start lg:text-heading-large lg:leading-[54px]">
                   <span>Need Financial</span>
                   {/* Figma (5671:106436) keeps the serif accent BLACK — both
@@ -96,11 +102,15 @@ export default function Scholarship({
                and only background — the old PNG had #feeee0 baked in, giving
                the section two mismatched peaches. Desktop placement is the
                node's: 684 × 547 at left 50%-11px, top -4 in the 508 box. */}
-            <div className="relative h-[300px] w-full overflow-hidden md:h-[508px] md:flex-1">
+            <div
+              className={`relative w-full overflow-hidden md:h-[508px] md:flex-1 ${showGuide ? "h-[300px] max-sm:mt-[14px] max-sm:h-[267px]" : "h-[300px]"}`}
+            >
               <img
                 src="/assets/scholarship/graduate-transparent.webp"
                 alt="ChessCurve scholarship award"
-                className="absolute left-1/2 top-1/2 h-[360px] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 object-contain md:top-[-4px] md:left-[calc(50%-11px)] md:h-[547px] md:w-[684px] md:translate-y-0"
+                className={`absolute left-1/2 top-1/2 h-[360px] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 object-contain md:top-[-4px] md:left-[calc(50%-11px)] md:h-[547px] md:w-[684px] md:translate-y-0 ${
+                  showGuide ? "max-sm:top-[-16px] max-sm:h-[319px] max-sm:translate-y-0" : ""
+                }`}
               />
             </div>
           </Reveal>

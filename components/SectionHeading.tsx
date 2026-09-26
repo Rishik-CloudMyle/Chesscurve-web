@@ -34,6 +34,8 @@ export default function SectionHeading({
   slot,
   onDark = false,
   titleClassName = TITLE_DEFAULT,
+  descriptionClassName = "",
+  eyebrowClassName = "",
   className = "",
 }: {
   /** A string renders as a SectionEyebrow pill; pass a node for a custom one. */
@@ -48,6 +50,10 @@ export default function SectionHeading({
   onDark?: boolean;
   /** Overrides the title size; defaults to Figma's 32/38 mobile → 48/54 desktop. */
   titleClassName?: string;
+  /** extra classes on the description (e.g. Figma Body-medium's -1% tracking) */
+  descriptionClassName?: string;
+  /** extra classes on a string eyebrow pill */
+  eyebrowClassName?: string;
   className?: string;
 }) {
   const centred = align === "center";
@@ -58,7 +64,13 @@ export default function SectionHeading({
         centred ? "mx-auto max-w-[768px] items-center text-center" : "max-w-[448px] items-start text-left"
       } ${className}`}
     >
-      {typeof eyebrow === "string" ? <SectionEyebrow tone={tone}>{eyebrow}</SectionEyebrow> : eyebrow}
+      {typeof eyebrow === "string" ? (
+        <SectionEyebrow tone={tone} className={eyebrowClassName}>
+          {eyebrow}
+        </SectionEyebrow>
+      ) : (
+        eyebrow
+      )}
 
       <div className={`flex w-full flex-col gap-2 lg:gap-4 ${centred ? "items-center" : "items-start"}`}>
         <h2
@@ -71,7 +83,7 @@ export default function SectionHeading({
 
         {description && (
           <p
-            className={`w-full text-body-base lg:text-body-medium ${centred ? "max-w-[500px]" : "max-w-[416px]"} ${
+            className={`w-full text-body-base lg:text-body-medium ${descriptionClassName} ${centred ? "max-w-[500px]" : "max-w-[416px]"} ${
               onDark ? "text-white/70" : "text-[#404040]"
             }`}
           >

@@ -3,6 +3,7 @@ import PageGrid from "../PageGrid";
 import SectionHeading from "../SectionHeading";
 import SerifAccent from "../SerifAccent";
 import { Container } from "../ui";
+import { CHESSBOARD_FIGMA_LIGHT } from "@/lib/patterns";
 
 /* Figma "What Does Your Child Receive?".
 
@@ -50,7 +51,7 @@ const CARDS = [
     desc: "Live doubt solving, AI progress reports, and Cheeku AI guiding every step.",
     items: DURING_JOURNEY,
     check: "/assets/pricing/check-blue.svg",
-    art: { src: "/assets/program/receive-art-blue.png", w: 163 },
+    art: { src: "/assets/program/receive-art-blue.png", w: 163, m: "/assets/program/m-receive-art-blue.png", mw: 130 },
   },
   {
     bg: "#8c6ee4",
@@ -61,7 +62,7 @@ const CARDS = [
     desc: "Recognition, competition, and a place in the ChessCurve alumni network.",
     items: AFTER_GRADUATION,
     check: "/assets/pricing/check-purple.svg",
-    art: { src: "/assets/program/receive-art-purple.png", w: 175 },
+    art: { src: "/assets/program/receive-art-purple.png", w: 175, m: "/assets/program/m-receive-art-purple.png", mw: 109 },
   },
 ];
 
@@ -118,6 +119,8 @@ export default function ChildReceives() {
           <HeaderRanks side="right" />
           <Reveal className="pb-12 pt-[46px] lg:pb-[60px] lg:pt-20">
             <SectionHeading
+                descriptionClassName="tracking-[-0.01em]"
+                eyebrowClassName="max-lg:text-[14px] max-lg:leading-[18px]"
               tone="blue"
               eyebrow="What Does Your Child Receive?"
               title={
@@ -134,17 +137,17 @@ export default function ChildReceives() {
 
       {/* cards on the chessboard band */}
       <section className="relative bg-[#fcfcfc]">
-        <PageGrid bottomRule mobileGutter />
+        <PageGrid bottomRule mobileGutter compactMobile pattern={CHESSBOARD_FIGMA_LIGHT} patternPosition="left top" />
         {/* the chessboard paints over PageGrid's own bottom rule inside the column — redraw it on top */}
         <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-px bg-[#e6e6e6]" />
         <Container className="relative" mobileGutter>
           <GutterRanks side="left" />
           <GutterRanks side="right" />
-          <div className="grid grid-cols-1 gap-4 px-2 py-2 md:grid-cols-2 lg:gap-[26px] lg:px-6 lg:py-6">
+          <div className="grid grid-cols-1 gap-3 p-4 md:grid-cols-2 lg:gap-[26px] lg:px-6 lg:py-6">
             {CARDS.map((c, idx) => (
               <Reveal key={c.pill} delay={idx * 0.1}>
                 <div
-                  className="relative h-full overflow-hidden rounded-[16px] px-2 pb-2 pt-6 text-white lg:p-6"
+                  className="relative h-full overflow-hidden rounded-[16px] px-[9px] pb-[9px] pt-[25px] text-white lg:p-6"
                   style={{ backgroundColor: c.bg }}
                 >
                 {/* the design's own corner art, cut from the frame at the card's top-right */}
@@ -152,11 +155,19 @@ export default function ChildReceives() {
                   src={c.art.src}
                   alt=""
                   aria-hidden
-                  className="pointer-events-none absolute right-0 top-0 max-lg:scale-[0.8] max-lg:origin-top-right"
+                  className="pointer-events-none absolute right-0 top-0 hidden lg:block"
                   style={{ width: c.art.w }}
                 />
+                {/* phones: the mobile frame's own corner art (smaller, repositioned) */}
+                <img
+                  src={c.art.m}
+                  alt=""
+                  aria-hidden
+                  className="pointer-events-none absolute right-0 top-0 lg:hidden"
+                  style={{ width: c.art.mw }}
+                />
 
-                <div className="relative px-4 lg:px-0">
+                <div className="relative px-2 lg:px-0">
                   <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e6e6e6] bg-white py-1 pl-1 pr-3 shadow-[0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
                     {/* the design's own badge (circle, glyph and ink rim) */}
                     <img src={c.pillBadge} alt="" className="size-[30px]" />
@@ -165,17 +176,17 @@ export default function ChildReceives() {
                     </span>
                   </span>
 
-                  <h3 className="mt-5 text-[20px] font-medium leading-7 tracking-[-0.02em]">{c.title}</h3>
+                  <h3 className="mt-4 text-[20px] font-medium leading-7 tracking-[-0.02em] lg:mt-5">{c.title}</h3>
                   <p className="mt-2 max-w-[330px] text-[15px] leading-6 text-white/85 lg:text-[16px]">{c.desc}</p>
                 </div>
 
-                <ul className="relative mt-8 flex flex-col gap-2 lg:mt-10">
+                <ul className="relative mt-6 flex flex-col gap-2 lg:mt-10">
                   {c.items.map((item) => (
                     <li
                       key={item}
-                      className="flex min-h-[46px] items-center gap-3 rounded-[12px] bg-white px-5 py-2.5 text-[14px] leading-5 text-[#0b0b0b]"
+                      className="flex min-h-[46px] items-center gap-3 rounded-[12px] bg-white py-[13px] pl-[21px] pr-5 text-[14px] leading-5 text-[#0b0b0b] lg:px-5 lg:py-2.5"
                     >
-                      <img src={c.check} alt="" className="size-[18px] shrink-0" />
+                      <img src={c.check} alt="" className="size-5 shrink-0 lg:size-[18px]" />
                       {item}
                     </li>
                   ))}

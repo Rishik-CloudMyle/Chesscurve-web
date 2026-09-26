@@ -55,7 +55,7 @@ export default function Wordmark({ className = "" }: { className?: string }) {
         viewBox="0 0 12 12"
         aria-hidden
         className="absolute"
-        style={{ right: "0%", top: "2%", width: "8%" }}
+        style={{ left: "90.8%", top: "27.3%", width: "6.5%" }}
       >
         <text
           x="0"

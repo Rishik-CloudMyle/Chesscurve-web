@@ -17,7 +17,7 @@ const CIRCLES = [
 function Circle({ c }: { c: (typeof CIRCLES)[number] }) {
   return (
     <div
-      className="flex size-[236px] shrink-0 flex-col items-center justify-center rounded-full border px-5 text-center lg:size-[268px] lg:px-[66px]"
+      className="flex size-[236px] shrink-0 flex-col items-center justify-center rounded-full border px-6 text-center lg:size-[268px] lg:px-[66px]"
       style={{ backgroundColor: c.fill, borderColor: c.rim, boxShadow: `0 5px 0 ${c.drop}` }}
     >
       <p className="text-[20px] font-medium uppercase leading-7" style={{ color: c.color }}>

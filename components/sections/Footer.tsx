@@ -86,10 +86,10 @@ export default function Footer() {
                     i === COLUMNS.length - 1 ? "border-r sm:border-r-0" : i % 2 === 0 ? "border-r" : "sm:border-r"
                   } ${i < COLUMNS.length - 1 ? "border-b" : ""}`}
                 >
-                  <p className="text-[14px] leading-5 tracking-[-0.14px] text-[#80839e]">
+                  <p className="text-[14px] leading-5 tracking-[-0.14px] text-[#404040]">
                     {col.title.toUpperCase()}
                   </p>
-                  <ul className="flex flex-col gap-4 text-[16px] leading-6 tracking-[-0.16px] text-[#00063d]">
+                  <ul className="flex flex-col gap-4 text-[16px] leading-6 tracking-[-0.16px] text-[#0b0b0b]">
                     {col.links.map((l) => (
                       <li key={l}>
                         <a href="#" className="transition-colors hover:text-orange">
@@ -145,7 +145,7 @@ export default function Footer() {
             Let&rsquo;s
             <br />
             <span
-              className="bg-[linear-gradient(96deg,#ff8633_5%,#ff6800_96%)] bg-clip-text text-transparent"
+              className="bg-[linear-gradient(96deg,#ff8633_5%,#ff6800_96%)] bg-clip-text pb-[0.14em] -mb-[0.14em] pr-[0.06em] italic text-transparent"
               style={SERIF}
             >
               Connect
@@ -153,8 +153,8 @@ export default function Footer() {
           </p>
           <div className="flex flex-1 flex-col items-end justify-center gap-3 pl-10 pr-6 lg:border-l lg:border-[#e6e6e6] lg:py-14">
             <div className="flex w-[240px] flex-col gap-3">
-              <p className="text-[14px] leading-5 tracking-[-0.14px] text-[#80839e]">INDIA</p>
-              <p className="text-[16px] leading-6 tracking-[-0.16px] text-[#00063d]">
+              <p className="text-[14px] leading-5 tracking-[-0.14px] text-[#404040]">INDIA</p>
+              <p className="text-[16px] leading-6 tracking-[-0.16px] text-[#0b0b0b]">
                 21-B, Sri Ramnagar - Block C
                 <br />
                 Kondapur, Telangana 500084
@@ -236,7 +236,7 @@ export default function Footer() {
             style={{
               backgroundColor: "#ffffff",
               backgroundImage: MOBILE_CHESS,
-              backgroundSize: "160px 160px",
+              backgroundSize: "80px 80px",
               backgroundPosition: "left top",
             }}
           />

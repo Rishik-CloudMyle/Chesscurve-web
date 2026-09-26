@@ -12,8 +12,9 @@ import { Container } from "../ui";
    over the certificate itself. The certificate and the header icons are the
    design's own artwork, exported from the frame. */
 
+/* the design's dark tile: #222222 / #161616 squares, 80px (40px on phones) */
 const BOARD =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='80' width='80' height='80' fill='%23ffffff' fill-opacity='0.07'/%3E%3Crect y='80' width='80' height='80' fill='%23ffffff' fill-opacity='0.07'/%3E%3C/svg%3E\")";
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='160' height='160' fill='%23161616'/%3E%3Crect width='80' height='80' fill='%23222222'/%3E%3Crect x='80' y='80' width='80' height='80' fill='%23222222'/%3E%3C/svg%3E\")";
 const FADE = "linear-gradient(to bottom, rgba(11,11,11,0) 0%, rgba(11,11,11,0.55) 55%, #0b0b0b 100%)";
 
 const CERTIFICATES = [
@@ -31,14 +32,16 @@ export default function MilestonesCertificates() {
         <div className="p-2 lg:p-4">
           <div className="relative overflow-hidden bg-[#0b0b0b]">
             {/* heading area: board fading into the panel */}
-            <div className="relative border-b border-[#363636] px-2 pb-12 pt-12 lg:pb-[60px] lg:pt-20">
+            <div className="relative border-b border-white/20 px-2 pb-10 pt-12 lg:border-[#363636] lg:pb-[60px] lg:pt-20">
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-0"
-                style={{ backgroundImage: `${FADE}, ${BOARD}`, backgroundSize: "auto, 160px 160px", backgroundPosition: "left top" }}
+                className="pointer-events-none absolute inset-0 [background-size:auto,80px_80px] lg:[background-size:auto,160px_160px]"
+                style={{ backgroundImage: `${FADE}, ${BOARD}`, backgroundPosition: "left top" }}
               />
               <Reveal className="relative">
                 <SectionHeading
+                descriptionClassName="tracking-[-0.01em]"
+                eyebrowClassName="max-lg:text-[14px] max-lg:leading-[18px]"
                   tone="pink"
                   eyebrow="ChessCurve Graduation Certificates"
                   onDark
@@ -58,22 +61,31 @@ export default function MilestonesCertificates() {
             </div>
 
             {/* certificates */}
-            <div className="grid grid-cols-1 gap-4 p-4 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 p-4 md:grid-cols-3 md:gap-4">
               {CERTIFICATES.map((c, i) => (
                 <Reveal key={c.badge} delay={i * 0.1}>
-                  <div className="flex h-full flex-col rounded-[16px] border border-[#3a3a3a] bg-[#272727] p-3">
-                    <div className="flex items-center gap-3 px-2.5 pb-4 pt-3">
-                      <img src={c.icon} alt="" className="size-7" />
-                      <span className="text-[18px] leading-6 tracking-[-0.01em] text-white lg:text-[20px] lg:leading-7">
+                  {/* phones: Figma mobile card — 4px frame, 16px header, 224px image box
+                     holding the 318 × 219 certificate centred (2.5px low) */}
+                  <div className="flex h-full flex-col rounded-[16px] border border-white/20 bg-[#272727] p-1 md:border-[#3a3a3a] md:p-3">
+                    <div className="flex items-center gap-3 p-4 md:px-2.5 md:pb-4 md:pt-3">
+                      <img src={c.icon} alt="" className="size-6 md:size-7" />
+                      <span className="whitespace-nowrap text-[20px] font-medium leading-7 tracking-[-0.01em] text-white md:font-normal">
                         {c.badge}
                       </span>
+                    </div>
+                    <div className="relative h-[224px] overflow-hidden rounded-[12px] md:hidden">
+                      <img
+                        src="/assets/program/certificate.webp"
+                        alt={`ChessCurve ${c.badge.toLowerCase()} awarded to Priya Sharma`}
+                        className="absolute left-1/2 top-[calc(50%+2.5px)] h-[219px] w-[318px] max-w-none -translate-x-1/2 -translate-y-1/2 rounded-[8px] bg-white object-cover"
+                      />
                     </div>
                     <img
                       src="/assets/program/certificate.webp"
                       alt={`ChessCurve ${c.badge.toLowerCase()} awarded to Priya Sharma`}
                       width={736}
                       height={506}
-                      className="block h-auto w-full rounded-[4px]"
+                      className="hidden h-auto w-full rounded-[4px] md:block"
                     />
                   </div>
                 </Reveal>
