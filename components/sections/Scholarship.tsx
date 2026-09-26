@@ -49,7 +49,7 @@ export default function Scholarship({
                   <span
                     className={`italic tracking-[-0.02em] ${
                       accent === "orange"
-                        ? "bg-[linear-gradient(100deg,#ff8633_5%,#ff6800_96%)] bg-clip-text text-transparent"
+                        ? "bg-[linear-gradient(100deg,#ff8633_5%,#ff6800_96%)] bg-clip-text pb-[0.14em] -mb-[0.14em] text-transparent"
                         : "text-[#0b0b0b]"
                     }`}
                     style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}

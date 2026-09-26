@@ -102,7 +102,7 @@ function ExamFlowDesktop() {
             {s.label}
           </span>
           <span
-            className="absolute -translate-y-1/2 font-light text-[#ec1380]"
+            className="absolute -translate-y-1/2 font-normal text-[#ec1380]"
             style={{ left: pctX(s.numX), top: pctY(s.cy), fontSize: cq(32), lineHeight: 1 }}
           >
             {s.num}
@@ -112,7 +112,7 @@ function ExamFlowDesktop() {
       {RIGHT.map((s) => (
         <div key={s.num}>
           <span
-            className="absolute -translate-y-1/2 font-light text-[#ec1380]"
+            className="absolute -translate-y-1/2 font-normal text-[#ec1380]"
             style={{ left: pctX(s.numX), top: pctY(s.cy), fontSize: cq(32), lineHeight: 1 }}
           >
             {s.num}
@@ -144,7 +144,7 @@ function ExamFlowStacked() {
       <ol className="mt-2 flex w-full max-w-[420px] flex-col gap-3">
         {steps.map((s) => (
           <li key={s.num} className="flex items-center gap-5">
-            <span className="w-7 shrink-0 text-[20px] font-light leading-6 text-[#ec1380]">{s.num}</span>
+            <span className="w-7 shrink-0 text-[20px] font-normal leading-6 text-[#ec1380]">{s.num}</span>
             <span className="text-[16px] leading-6 text-[#0b0b0b]">{s.label}</span>
           </li>
         ))}
@@ -158,10 +158,8 @@ export default function SemesterStructure() {
     <>
       {/* heading band */}
       <section className="relative bg-[#fcfcfc]">
-        <PageGrid chessboard={false} mobileGutter />
+        <PageGrid chessboard={false} bottomRule mobileGutter />
         <Container className="relative" mobileGutter>
-          {/* column-width hairline (Figma does not run this one into the gutters) */}
-          <span aria-hidden className="absolute inset-x-2 bottom-0 h-px bg-[#e6e6e6] lg:inset-x-6" />
           <Reveal className="pb-12 pt-[46px] lg:pb-[60px] lg:pt-20">
             <SectionHeading
               tone="purple"
@@ -169,7 +167,7 @@ export default function SemesterStructure() {
               title={
                 <>
                   A Semester has a Beginning,{" "}
-                  <SerifAccent block={false} className="lg:block">
+                  <SerifAccent block={false} className="pb-[0.14em] -mb-[0.14em] lg:block">
                     a Structure and a Finish.
                   </SerifAccent>
                 </>
@@ -285,6 +283,8 @@ export default function SemesterStructure() {
             </Reveal>
           </div>
         </Container>
+        {/* on phones the feature cards scroll under the column edge — keep the rails on top */}
+        <PageGrid chessboard={false} className="z-10" mobileGutter />
       </section>
     </>
   );

@@ -43,12 +43,9 @@ const AFTER_GRADUATION = [
 const CARDS = [
   {
     bg: "#6185ff",
-    pillIconBg: "#1425e1",
+    pillBadge: "/assets/program/receive-pill-blue.png",
     pillColor: "#1425e1",
     pill: "DURING THE JOURNEY",
-    pillIcon: (
-      <path d="M12 2l1.8 5.6L19.5 9l-5.7 1.5L12 16l-1.8-5.5L4.5 9l5.7-1.4L12 2zm6 11l.9 2.6 2.6.9-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9L18 13z" />
-    ),
     title: "AI-Powered Learning",
     desc: "Live doubt solving, AI progress reports, and Cheeku AI guiding every step.",
     items: DURING_JOURNEY,
@@ -57,10 +54,9 @@ const CARDS = [
   },
   {
     bg: "#8c6ee4",
-    pillIconBg: "#7c3aed",
+    pillBadge: "/assets/program/receive-pill-purple.png",
     pillColor: "#7c3aed",
     pill: "AFTER GRADUATION",
-    pillIcon: <path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4L12 21l7-3.8v-4L12 17l-7-3.8z" />,
     title: "Once Your Child Graduates",
     desc: "Recognition, competition, and a place in the ChessCurve alumni network.",
     items: AFTER_GRADUATION,
@@ -116,12 +112,10 @@ export default function ChildReceives() {
     <>
       {/* heading band */}
       <section className="relative bg-[#fcfcfc]">
-        <PageGrid chessboard={false} mobileGutter />
+        <PageGrid chessboard={false} bottomRule mobileGutter />
         <Container className="relative" mobileGutter>
           <HeaderRanks side="left" />
           <HeaderRanks side="right" />
-          {/* column-width hairline (Figma does not run this one into the gutters) */}
-          <span aria-hidden className="absolute inset-x-2 bottom-0 h-px bg-[#e6e6e6] lg:inset-x-6" />
           <Reveal className="pb-12 pt-[46px] lg:pb-[60px] lg:pt-20">
             <SectionHeading
               tone="blue"
@@ -129,7 +123,7 @@ export default function ChildReceives() {
               title={
                 <>
                   It is Much More than a
-                  <SerifAccent>Weekly Chess Class.</SerifAccent>
+                  <SerifAccent className="pb-[0.14em] -mb-[0.14em]">Weekly Chess Class.</SerifAccent>
                 </>
               }
               description="The value starts on day one and continues long after the final semester examination."
@@ -141,6 +135,8 @@ export default function ChildReceives() {
       {/* cards on the chessboard band */}
       <section className="relative bg-[#fcfcfc]">
         <PageGrid bottomRule mobileGutter />
+        {/* the chessboard paints over PageGrid's own bottom rule inside the column — redraw it on top */}
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-px bg-[#e6e6e6]" />
         <Container className="relative" mobileGutter>
           <GutterRanks side="left" />
           <GutterRanks side="right" />
@@ -161,15 +157,9 @@ export default function ChildReceives() {
                 />
 
                 <div className="relative px-4 lg:px-0">
-                  <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e6e6e6] bg-white py-1.5 pl-1.5 pr-3">
-                    <span
-                      className="flex size-7 items-center justify-center rounded-full border border-[#0b0b0b] text-white shadow-[0px_1.4px_0px_0px_#0b0b0b]"
-                      style={{ backgroundColor: c.pillIconBg }}
-                    >
-                      <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
-                        {c.pillIcon}
-                      </svg>
-                    </span>
+                  <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e6e6e6] bg-white py-1 pl-1 pr-3 shadow-[0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
+                    {/* the design's own badge (circle, glyph and ink rim) */}
+                    <img src={c.pillBadge} alt="" className="size-[30px]" />
                     <span className="text-[12px] font-semibold leading-3" style={{ color: c.pillColor }}>
                       {c.pill}
                     </span>

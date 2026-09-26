@@ -106,10 +106,8 @@ export default function ProgramJourney() {
     <>
       {/* heading band */}
       <section id="journey" className="relative bg-[#fcfcfc]">
-        <PageGrid chessboard={false} mobileGutter />
+        <PageGrid chessboard={false} bottomRule mobileGutter />
         <Container className="relative" mobileGutter>
-          {/* column-width hairline (Figma does not run this one into the gutters) */}
-          <span aria-hidden className="absolute inset-x-2 bottom-0 h-px bg-[#e6e6e6] lg:inset-x-6" />
           <Reveal className="pb-12 pt-[46px] lg:pb-[60px] lg:pt-24">
             <SectionHeading
               tone="blue"
@@ -117,7 +115,7 @@ export default function ProgramJourney() {
               title={
                 <>
                   Two Structured Programs.
-                  <SerifAccent>One Clear Journey.</SerifAccent>
+                  <SerifAccent className="pb-[0.14em] -mb-[0.14em]">One Clear Journey.</SerifAccent>
                 </>
               }
               description="Graduation lays the foundation for advanced play, while Post-Graduation turns it into competitive strength—two linked stages of the ChessCurve system."
@@ -129,6 +127,8 @@ export default function ProgramJourney() {
       {/* cards on the chessboard band */}
       <section className="relative bg-[#fcfcfc]">
         <PageGrid bottomRule mobileGutter />
+        {/* the chessboard paints over PageGrid's own bottom rule inside the column — redraw it on top */}
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-px bg-[#e6e6e6]" />
         <Container className="relative" mobileGutter>
           <div className="flex flex-col gap-6 px-2 py-2 lg:gap-8 lg:px-6 lg:py-6">
             {TIERS.map((tier) => (

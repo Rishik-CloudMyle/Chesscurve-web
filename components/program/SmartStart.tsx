@@ -26,23 +26,21 @@ const pY = (px: number) => `${(px / H) * 100}%`;
 type Card = {
   title: string;
   desc: string;
-  icon: React.ReactNode;
+  /** the design's own icon, and its width in design px (heights follow) */
+  icon: string;
+  iconW: number;
   /** unrotated box in column px: left, top, and tilt */
   x: number;
   y: number;
   rotate: number;
 };
 
-const ICON = "size-full";
 const CARDS: Card[] = [
   {
     title: "Game Performance",
     desc: "How the student makes decisions during actual games.",
-    icon: (
-      <svg viewBox="0 0 24 24" className={`${ICON} text-[#ff5a1f]`} fill="currentColor" aria-hidden>
-        <path d="M7 6h10a5 5 0 0 1 4.9 6l-.8 4.2a2.6 2.6 0 0 1-4.5 1.2L14.4 15H9.6l-2.2 2.4a2.6 2.6 0 0 1-4.5-1.2L2.1 12A5 5 0 0 1 7 6zm0 3.2v1.3H5.7v1.4H7v1.3h1.4v-1.3h1.3v-1.4H8.4V9.2H7zm8.3 1.1a1 1 0 1 0 0 2h2.2a1 1 0 1 0 0-2h-2.2z" />
-      </svg>
-    ),
+    icon: "/assets/program/smart-icon-game.png",
+    iconW: 44,
     x: 36,
     y: 21,
     rotate: 0,
@@ -50,11 +48,8 @@ const CARDS: Card[] = [
   {
     title: "Puzzle Strength",
     desc: "How effectively the student identifies and solves tactical positions.",
-    icon: (
-      <svg viewBox="0 0 24 24" className={`${ICON} text-[#1e9e63]`} fill="currentColor" aria-hidden>
-        <path d="M19 12h-2V8a2 2 0 0 0-2-2h-4V4a2 2 0 0 0-4 0v2H3a2 2 0 0 0-2 2v4h2a2 2 0 0 1 0 4H1v4a2 2 0 0 0 2 2h4v-2a2 2 0 0 1 4 0v2h4a2 2 0 0 0 2-2v-4h2a2 2 0 0 0 0-4z" />
-      </svg>
-    ),
+    icon: "/assets/program/smart-icon-puzzle.png",
+    iconW: 40,
     x: 364,
     y: 162,
     rotate: 4,
@@ -62,13 +57,8 @@ const CARDS: Card[] = [
   {
     title: "Accuracy & Playing Patterns",
     desc: "Where the student's strengths, mistakes, and recurring patterns appear.",
-    icon: (
-      <span aria-hidden className="grid size-full grid-cols-5 grid-rows-5">
-        {Array.from({ length: 25 }).map((_, i) => (
-          <span key={i} className={(Math.floor(i / 5) + (i % 5)) % 2 === 0 ? "bg-[#ff9500]" : "bg-[#ffc46b]"} />
-        ))}
-      </span>
-    ),
+    icon: "/assets/program/smart-icon-accuracy.png",
+    iconW: 44.5,
     x: 718,
     y: 11,
     rotate: -4,
@@ -76,11 +66,8 @@ const CARDS: Card[] = [
   {
     title: "Coach Evaluation",
     desc: "An expert assessment of overall understanding and development needs.",
-    icon: (
-      <svg viewBox="0 0 24 24" className={`${ICON} text-[#1425e1]`} fill="currentColor" aria-hidden>
-        <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4 0-8 2-8 5.5V21h16v-1.5c0-3.5-4-5.5-8-5.5z" />
-      </svg>
-    ),
+    icon: "/assets/program/smart-icon-coach.png",
+    iconW: 38,
     x: 938,
     y: 251,
     rotate: 0,
@@ -123,7 +110,9 @@ function ZigZagDesktop() {
             transform: `rotate(${c.rotate}deg)`,
           }}
         >
-          <div style={{ width: cq(48), height: cq(42), marginTop: cq(4) }}>{c.icon}</div>
+          <div className="flex items-end" style={{ height: cq(46), marginTop: cq(2) }}>
+            <img src={c.icon} alt="" style={{ width: cq(c.iconW) }} />
+          </div>
           <p
             className="font-medium text-[#0b0b0b]"
             style={{ marginTop: cq(26), fontSize: cq(20), lineHeight: cq(26), letterSpacing: "-0.03em", whiteSpace: "nowrap" }}
@@ -164,7 +153,9 @@ function ZigZagStacked() {
             className={`w-full px-6 py-6 ${CARD_CLASS}`}
             style={{ transform: `rotate(${c.rotate}deg)` }}
           >
-            <div className="h-8 w-9">{c.icon}</div>
+            <div className="flex h-9 items-end">
+              <img src={c.icon} alt="" style={{ width: c.iconW * 0.8 }} />
+            </div>
             <p className="mt-5 text-[18px] font-medium leading-6 tracking-[-0.02em] text-[#0b0b0b]">{c.title}</p>
             <p className="mt-1.5 text-[15px] leading-[23px] text-[#535353]">{c.desc}</p>
           </div>
@@ -188,7 +179,7 @@ export default function SmartStart() {
               title={
                 <>
                   Start at the Right Level.
-                  <SerifAccent>Not at the Beginning.</SerifAccent>
+                  <SerifAccent className="pb-[0.14em] -mb-[0.14em]">Not at the Beginning.</SerifAccent>
                 </>
               }
               description="Every student is different. That's why ChessCurve doesn't assume where a student should start."

@@ -70,7 +70,7 @@ export default function FinalCTA({
                     Start Your Child&apos;s
                   </span>
                   <span
-                    className="bg-[linear-gradient(106deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.03em] text-transparent"
+                    className="-mb-[0.14em] bg-[linear-gradient(106deg,#ff8633_5%,#ff6800_96%)] bg-clip-text pb-[0.14em] italic tracking-[-0.03em] text-transparent"
                     style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
                   >
                     Chess Journey Today.

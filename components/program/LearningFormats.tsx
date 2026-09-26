@@ -57,7 +57,7 @@ export default function LearningFormats() {
                 title={
                   <>
                     Same Curriculum.
-                    <SerifAccent>Three Ways to Learn it.</SerifAccent>
+                    <SerifAccent className="pb-[0.14em] -mb-[0.14em]">Three Ways to Learn it.</SerifAccent>
                   </>
                 }
                 description="Every format follows the identical semester structure — only the classroom changes."

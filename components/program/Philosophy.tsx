@@ -42,7 +42,7 @@ export default function Philosophy() {
                 title={
                   <>
                     Learn with Purpose.
-                    <SerifAccent>Graduate with Pride.</SerifAccent>
+                    <SerifAccent className="pb-[0.14em] -mb-[0.14em]">Graduate with Pride.</SerifAccent>
                   </>
                 }
                 description="Chess should be learned like any great discipline, with structure, progression, practice, and mastery."

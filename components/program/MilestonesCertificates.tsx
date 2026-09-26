@@ -47,7 +47,7 @@ export default function MilestonesCertificates() {
                   title={
                     <>
                       Official Academic Milestones,{" "}
-                      <SerifAccent block={false} className="lg:block">
+                      <SerifAccent block={false} className="pb-[0.14em] -mb-[0.14em] lg:block">
                         Recognised at Every Stage.
                       </SerifAccent>
                     </>

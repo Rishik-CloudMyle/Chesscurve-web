@@ -57,7 +57,7 @@ export default function ProgramHero() {
 
           <h1 className="w-full max-w-[624px] text-[38px] font-medium leading-[46px] tracking-[-0.03em] text-[#0b0b0b] lg:text-heading-xlarge lg:leading-[70px]">
             From First Move to
-            <SerifAccent>Grandmaster</SerifAccent>
+            <SerifAccent className="pb-[0.14em] -mb-[0.14em]">Grandmaster</SerifAccent>
           </h1>
 
           <p className="w-full max-w-[500px] text-body-base text-[#404040] lg:max-w-[512px] lg:text-body-medium">
@@ -89,10 +89,10 @@ export default function ProgramHero() {
       <div className="relative hidden md:block">
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 h-px bg-[#e6e6e6]"
+          className="pointer-events-none absolute inset-x-0 z-10 h-px bg-[#e6e6e6]"
           style={{ top: `${(TOP_ROW / BAND_H) * 100}%` }}
         />
-        <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[#e6e6e6]" />
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 z-10 bottom-0 h-px bg-[#e6e6e6]" />
         <PageGrid chessboard={false} mobileGutter />
         <Container className="relative" mobileGutter>
           <div className="relative">
@@ -107,12 +107,14 @@ export default function ProgramHero() {
             />
           </div>
         </Container>
+        {/* column rails redrawn above the band artwork, which otherwise hides them */}
+        <PageGrid chessboard={false} className="z-10" mobileGutter />
       </div>
 
       {/* phone: the mobile frame's own band — board and dashboard only */}
       <div className="relative md:hidden">
-        <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[#e6e6e6]" />
-        <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[#e6e6e6]" />
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 z-10 top-0 h-px bg-[#e6e6e6]" />
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 z-10 bottom-0 h-px bg-[#e6e6e6]" />
         <PageGrid chessboard={false} mobileGutter />
         <Container className="relative" mobileGutter>
           <img
@@ -123,6 +125,8 @@ export default function ProgramHero() {
             className="block h-auto w-full"
           />
         </Container>
+        {/* column rails redrawn above the band artwork, which otherwise hides them */}
+        <PageGrid chessboard={false} className="z-10" mobileGutter />
       </div>
     </section>
   );

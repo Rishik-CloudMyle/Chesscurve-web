@@ -26,16 +26,18 @@ export default function Navbar() {
   const LINKS = [
     { label: "About Us", href: "/about" },
     { label: "Program", href: "/program" },
-    { label: "Technologies", href: `${onLanding ? "" : "/"}#ai-classroom` },
+    { label: "Technologies", href: "/technology" },
     { label: "Game Zone", href: `${onLanding ? "" : "/"}#game-zone` },
     { label: "Why ChessCurve", href: "/about" },
     { label: "Pricing", href: `${onLanding ? "" : "/"}#pricing` },
     { label: "FAQs", href: `${onLanding ? "" : "/"}#faqs` },
   ];
 
-  const isActive = (href: string) => {
+  // "Why ChessCurve" also points at /about; only "About Us" takes the active box there
+  const isActive = (href: string, label = "") => {
     if (href === "/program") return pathname === "/program";
-    if (href === "/about") return pathname === "/about";
+    if (href === "/about") return pathname === "/about" && label !== "Why ChessCurve";
+    if (href === "/technology") return pathname === "/technology";
     return false;
   };
 
@@ -56,6 +58,9 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 bg-[#fcfcfc]">
       <div className="relative pt-4 sm:pt-6">
         <PageGrid chessboardTop={24} topRule bottomRule mobileGutter />
+        {/* the chessboard strip paints over PageGrid's bottom rule inside the column, so the
+           line stopped at both rails — redraw it across the full width, on top */}
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-px bg-[#e6e6e6]" />
 
         <div className="relative mx-auto w-full max-w-[1328px] px-2 lg:w-[87.8%] sm:px-6">
           <div className="px-2 py-1 sm:px-4 sm:py-2">
@@ -77,9 +82,9 @@ export default function Navbar() {
                   <a
                     key={l.label}
                     href={l.href}
-                    aria-current={isActive(l.href) ? "page" : undefined}
-                    className={`whitespace-nowrap px-3 py-1 text-[15px] font-normal leading-5 transition-colors hover:text-[#ff6800] ${
-                      isActive(l.href) ? "text-[#ff6800]" : "text-[#0b0b0b]"
+                    aria-current={isActive(l.href, l.label) ? "page" : undefined}
+                    className={`whitespace-nowrap rounded-[8px] px-3 py-1.5 text-[15px] font-normal leading-5 transition-colors hover:text-[#ff6800] ${
+                      isActive(l.href, l.label) ? "bg-[#fff8ec] text-[#ff6800]" : "text-[#0b0b0b]"
                     }`}
                   >
                     {l.label}
@@ -155,9 +160,9 @@ export default function Navbar() {
                           key={l.label}
                           href={l.href}
                           onClick={() => setOpen(false)}
-                          aria-current={isActive(l.href) ? "page" : undefined}
+                          aria-current={isActive(l.href, l.label) ? "page" : undefined}
                           className={`rounded-[10px] p-3 text-[14px] font-normal leading-[18px] transition-colors active:bg-[#f5f5f5] ${
-                            isActive(l.href) ? "text-[#ff6800]" : "text-[#0b0b0b]"
+                            isActive(l.href, l.label) ? "bg-[#fff8ec] text-[#ff6800]" : "text-[#0b0b0b]"
                           }`}
                         >
                           {l.label}
