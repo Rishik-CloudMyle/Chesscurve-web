@@ -36,6 +36,13 @@ export default function Reveal({
     const el = ref.current;
     if (!el) return;
 
+    // Test hook: `?noreveal` renders content in its final (visible) state so a
+    // static full-page screenshot isn't blank below the fold. No effect on
+    // normal loads, where the param is absent.
+    if (typeof window !== "undefined" && new URLSearchParams(window.location.search).has("noreveal")) {
+      return;
+    }
+
     const targets = stagger ? Array.from(el.children) : el;
     gsap.set(targets, { opacity: 0, y });
 

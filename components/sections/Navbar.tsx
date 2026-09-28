@@ -27,7 +27,7 @@ export default function Navbar() {
     { label: "About Us", href: "/about" },
     { label: "Program", href: "/program" },
     { label: "Technologies", href: "/technology" },
-    { label: "Game Zone", href: `${onLanding ? "" : "/"}#game-zone` },
+    { label: "Game Zone", href: "/gamezone" },
     { label: "Why ChessCurve", href: "/about" },
     { label: "Pricing", href: `${onLanding ? "" : "/"}#pricing` },
     { label: "FAQs", href: `${onLanding ? "" : "/"}#faqs` },
@@ -38,6 +38,7 @@ export default function Navbar() {
     if (href === "/program") return pathname === "/program";
     if (href === "/about") return pathname === "/about" && label !== "Why ChessCurve";
     if (href === "/technology") return pathname === "/technology";
+    if (href === "/gamezone") return pathname === "/gamezone";
     return false;
   };
 

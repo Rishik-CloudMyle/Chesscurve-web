@@ -13,11 +13,20 @@ export default function FinalCTA({
   primaryLabel = "Reserve My Place",
   teamHref = "#reserve",
   largeMobileTitle = false,
+  titleTop = "Start Your Child's",
+  titleAccent = "Chess Journey Today.",
+  subtitle = "Book Your Free Demo. Experience the ChessCurve difference.",
+  secondaryLabel = "Talk to Our Team",
 }: {
   primaryLabel?: string;
   teamHref?: string;
   /** /program: the mobile frame sets the headline at 38/46 */
   largeMobileTitle?: boolean;
+  /** /gamezone passes its own headline, subtitle and secondary CTA label. */
+  titleTop?: string;
+  titleAccent?: string;
+  subtitle?: string;
+  secondaryLabel?: string;
 }) {
   return (
     <section id="final-cta" className="relative bg-[#fcfcfc] text-white">
@@ -70,17 +79,17 @@ export default function FinalCTA({
               <div className="flex w-full flex-col items-center gap-4 px-2 sm:px-8">
                 <h2 className={`flex flex-col text-[34px] leading-[1.12] sm:text-[48px] lg:text-[64px] lg:leading-[1.1] ${largeMobileTitle ? "max-sm:text-[38px] max-sm:leading-[46px]" : ""}`}>
                   <span className="font-medium tracking-[-0.03em] text-white">
-                    Start Your Child&apos;s
+                    {titleTop}
                   </span>
                   <span
                     className="-mb-[0.14em] bg-[linear-gradient(106deg,#ff8633_5%,#ff6800_96%)] bg-clip-text pb-[0.14em] italic tracking-[-0.03em] text-transparent"
                     style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
                   >
-                    Chess Journey Today.
+                    {titleAccent}
                   </span>
                 </h2>
                 <p className="w-[499px] max-w-full text-[18px] leading-7 tracking-[-0.18px] text-white/70">
-                  Book Your Free Demo. Experience the ChessCurve difference.
+                  {subtitle}
                 </p>
               </div>
 
@@ -97,7 +106,7 @@ export default function FinalCTA({
                   className="rounded-[10px] border border-[#cccdd8] px-4 py-3 text-center text-[16px] font-semibold leading-6 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-transform hover:scale-[1.02] active:scale-[0.99]"
                   style={{ backgroundImage: SHEEN_WHITE }}
                 >
-                  Talk to Our Team
+                  {secondaryLabel}
                 </a>
               </div>
             </Reveal>
