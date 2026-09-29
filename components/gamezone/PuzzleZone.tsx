@@ -4,23 +4,20 @@ import SectionEyebrow from "../SectionEyebrow";
 import SerifAccent from "../SerifAccent";
 import { Container } from "../ui";
 import PageGrid from "../PageGrid";
-import { BTN_ORANGE, DARK_BOARD, SHEEN_ORANGE } from "./shared";
+import { BTN_ORANGE, SHEEN_ORANGE } from "./shared";
 
-/* Small hand-drawn curl arrow used for the desktop annotations. `flip`/`rot`
-   orient it toward the board. */
-function Curl({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 60 40" fill="none" className={className} aria-hidden>
-      <path
-        d="M6 4c2 14 10 24 26 27"
-        stroke="#ffffff"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-      <path d="M26 24l6 7 8-3" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+/* Figma "Puzzle Zone" (desktop 6252:8134, mobile 6255:19914): black panel with
+   the dark 80px board (#161616 / #222222) fading to solid #0b0b0b from the
+   bottom, heading box, the practice-mode screenshot with its four handwritten
+   notes and arrows, and the CTA.
+
+   Desktop: the screenshot + notes are the design's own artwork, cropped
+   panel-wide from the frame with the dark ground keyed out, so every note,
+   arrow and angle sits exactly where Figma puts it. Mobile: the screenshot,
+   one arrow and the four notes stacked. */
+
+const DARK_SQUARES =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='160' height='160' fill='%23161616'/%3E%3Crect x='80' width='80' height='80' fill='%23222222'/%3E%3Crect y='80' width='80' height='80' fill='%23222222'/%3E%3C/svg%3E\")";
 
 const NOTES = [
   "Tactical Puzzles",
@@ -35,70 +32,59 @@ export default function PuzzleZone() {
       <PageGrid chessboard={false} bottomRule mobileGutter />
       <Container className="relative" mobileGutter>
         <div className="p-2 lg:p-4">
-        <div
-          className="relative overflow-hidden bg-[#0b0b0b]"
-          style={{ backgroundImage: DARK_BOARD, backgroundSize: "cover, cover, 160px 160px", backgroundPosition: "center top" }}
-        >
-          <div className="relative px-4 pb-14 pt-14 sm:px-8 lg:px-12 lg:pb-16 lg:pt-16">
-            <Reveal className="mx-auto flex max-w-[720px] flex-col items-center gap-5 text-center">
-              <SectionEyebrow tone="pink">Puzzle Zone</SectionEyebrow>
-              <h2 className="text-[34px] font-medium leading-[40px] tracking-[-0.03em] text-white lg:text-[52px] lg:leading-[58px]">
-                Train Your Brain Like a
-                <SerifAccent block className="pb-[0.14em] -mb-[0.14em]">
-                  Champion
-                </SerifAccent>
-              </h2>
-              <p className="max-w-[520px] text-body-base text-white/70 lg:text-body-medium">
-                Solve chess puzzles designed to improve tactics, calculation, and pattern recognition.
-              </p>
+          <div className="relative flex flex-col items-center gap-10 overflow-hidden bg-[#0b0b0b] pb-14 pt-12 lg:gap-14 lg:pt-20">
+            {/* board, then the fade to solid black (Figma: 65% solid from the bottom) */}
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-px h-[798px] lg:top-0 lg:h-full" style={{ backgroundImage: DARK_SQUARES, backgroundSize: "160px 160px", backgroundPosition: "left top" }} />
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[858px] bg-[linear-gradient(0deg,#0b0b0b_65.029%,rgba(10,10,10,0)_100%)] lg:h-[1082px]" />
+
+            <Reveal className="relative flex w-full max-w-[768px] flex-col items-center gap-5 px-4 text-center">
+              <SectionEyebrow tone="pink" className="!px-[11px] !py-[5px] max-lg:!py-1">Puzzle Zone</SectionEyebrow>
+              <div className="flex w-full max-w-[624px] flex-col items-center gap-2 lg:gap-4">
+                <h2 className="w-full text-[32px] font-medium leading-[38px] tracking-[-0.03em] text-white lg:text-[48px] lg:leading-[54px]">
+                  Train Your Brain Like a
+                  {/* the mobile frame sets the accent in white; desktop in the orange gradient */}
+                  <SerifAccent className="pb-[0.14em] -mb-[0.14em] max-lg:bg-none max-lg:text-white">Champion</SerifAccent>
+                </h2>
+                <p className="w-full max-w-[500px] text-[16px] leading-6 tracking-[-0.01em] text-white/70 lg:text-[18px] lg:leading-7">
+                  Solve chess puzzles designed to improve tactics, calculation, and pattern recognition.
+                </p>
+              </div>
             </Reveal>
 
-            {/* screenshot + annotations */}
-            <div className="relative mx-auto mt-10 max-w-[620px] lg:mt-12">
-              {/* desktop annotations — parked in the dark margin on either side */}
-              <span className="absolute left-[-190px] top-[8%] hidden w-[160px] flex-col items-start font-hand text-[18px] font-medium leading-tight text-white lg:flex">
-                Tactical Puzzles
-                <Curl className="mt-1 h-8 w-12" />
-              </span>
-              <span className="absolute left-[-190px] bottom-[10%] hidden w-[160px] flex-col items-start font-hand text-[18px] font-medium leading-tight text-white lg:flex">
-                <Curl className="mb-1 h-8 w-12 -scale-y-100" />
-                Focus on Real Game Situations
-              </span>
-              <span className="absolute right-[-190px] top-[34%] hidden w-[160px] flex-col items-end text-right font-hand text-[18px] font-medium leading-tight text-white lg:flex">
-                <Curl className="mb-1 h-8 w-12 -scale-x-100" />
-                Difficulty Progression System
-              </span>
-              <span className="absolute right-[-190px] bottom-[8%] hidden w-[160px] flex-col items-end text-right font-hand text-[18px] font-medium leading-tight text-white lg:flex">
-                <Curl className="mb-1 h-8 w-12 -scale-100" />
-                Puzzle Streaks & Achievements
-              </span>
+            {/* desktop: screenshot + notes, panel-wide artwork */}
+            <img
+              src="/assets/gamezone/puzzle-flex.webp"
+              alt="ChessCurve Practice Mode: a puzzle position with the revealed solution Qxf7+, a double attack rated Medium. Notes: Tactical Puzzles, Focus on Real Game Situations, Difficulty Progression System, Puzzle Streaks and Achievements."
+              width={1248}
+              height={529}
+              className="relative hidden h-auto w-full lg:block"
+            />
 
+            {/* mobile: screenshot, arrow, stacked notes */}
+            <div className="relative flex w-full flex-col items-center gap-6 lg:hidden">
               <img
-                src="/assets/gamezone/dark-screenshot.png"
-                alt="ChessCurve Practice Mode: a puzzle position with the revealed solution Qxf7+, a double attack rated Medium"
-                width={1500}
-                height={1080}
-                className="mx-auto block h-auto w-full rounded-[12px] shadow-[0px_30px_60px_rgba(0,0,0,0.4)]"
+                src="/assets/gamezone/puzzle-shot-m.webp"
+                alt="ChessCurve Practice Mode: a puzzle position with the revealed solution Qxf7+"
+                width={326}
+                height={236}
+                className="block h-auto w-full max-w-[326px] px-0"
               />
+              <div className="flex flex-col items-center gap-4">
+                <span className="flex size-11 items-center justify-center">
+                  <img src="/assets/gamezone/curl-arrow-m.svg" alt="" aria-hidden className="h-[14.9px] w-[47.4px] max-w-none -rotate-[135deg] -scale-y-100" />
+                </span>
+                {NOTES.map((n) => (
+                  <p key={n} className="whitespace-nowrap text-center font-hand text-[16px] font-medium leading-[1.2] tracking-normal text-white">
+                    {n}
+                  </p>
+                ))}
+              </div>
             </div>
 
-            {/* mobile annotation list */}
-            <div className="mt-8 flex flex-col items-center gap-3 lg:hidden">
-              <Curl className="h-8 w-12" />
-              {NOTES.map((n) => (
-                <p key={n} className="text-center font-hand text-[17px] font-medium text-white">
-                  {n}
-                </p>
-              ))}
-            </div>
-
-            <div className="mt-10 flex justify-center lg:mt-12">
-              <LeadCTA plan="gamezone-puzzle" className={BTN_ORANGE} style={{ backgroundImage: SHEEN_ORANGE }}>
-                Let&apos;s Solve This Puzzle
-              </LeadCTA>
-            </div>
+            <LeadCTA plan="gamezone-puzzle" className={`${BTN_ORANGE} relative`} style={{ backgroundImage: SHEEN_ORANGE }}>
+              Let’s Solve This Puzzle
+            </LeadCTA>
           </div>
-        </div>
         </div>
       </Container>
     </section>

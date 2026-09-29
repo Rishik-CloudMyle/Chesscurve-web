@@ -28,15 +28,15 @@ export default function Navbar() {
     { label: "Program", href: "/program" },
     { label: "Technologies", href: "/technology" },
     { label: "Game Zone", href: "/gamezone" },
-    { label: "Why ChessCurve", href: "/about" },
+    { label: "Why ChessCurve", href: "/why-chesscurve" },
     { label: "Pricing", href: `${onLanding ? "" : "/"}#pricing` },
     { label: "FAQs", href: `${onLanding ? "" : "/"}#faqs` },
   ];
 
-  // "Why ChessCurve" also points at /about; only "About Us" takes the active box there
-  const isActive = (href: string, label = "") => {
+  const isActive = (href: string) => {
     if (href === "/program") return pathname === "/program";
-    if (href === "/about") return pathname === "/about" && label !== "Why ChessCurve";
+    if (href === "/about") return pathname === "/about";
+    if (href === "/why-chesscurve") return pathname === "/why-chesscurve";
     if (href === "/technology") return pathname === "/technology";
     if (href === "/gamezone") return pathname === "/gamezone";
     return false;
@@ -83,9 +83,9 @@ export default function Navbar() {
                   <a
                     key={l.label}
                     href={l.href}
-                    aria-current={isActive(l.href, l.label) ? "page" : undefined}
+                    aria-current={isActive(l.href) ? "page" : undefined}
                     className={`whitespace-nowrap rounded-[8px] px-3 py-1.5 text-[15px] font-normal leading-5 transition-colors hover:text-[#ff6800] ${
-                      isActive(l.href, l.label) ? "bg-[#fff8ec] text-[#ff6800]" : "text-[#0b0b0b]"
+                      isActive(l.href) ? "bg-[#fff8ec] text-[#ff6800]" : "text-[#0b0b0b]"
                     }`}
                   >
                     {l.label}
@@ -161,9 +161,9 @@ export default function Navbar() {
                           key={l.label}
                           href={l.href}
                           onClick={() => setOpen(false)}
-                          aria-current={isActive(l.href, l.label) ? "page" : undefined}
+                          aria-current={isActive(l.href) ? "page" : undefined}
                           className={`rounded-[10px] p-3 text-[14px] font-normal leading-[18px] transition-colors active:bg-[#f5f5f5] ${
-                            isActive(l.href, l.label) ? "bg-[#fff8ec] text-[#ff6800]" : "text-[#0b0b0b]"
+                            isActive(l.href) ? "bg-[#fff8ec] text-[#ff6800]" : "text-[#0b0b0b]"
                           }`}
                         >
                           {l.label}

@@ -17,8 +17,7 @@ import { Container } from "../ui";
    The stats are Figma's `slot` on the heading box: full-width stacked cards on
    mobile (310 x 94, 32/38 values), a centred row from lg.
 
-   Rendered only by /about — app/about/page.tsx is its sole importer — so the
-   changes here cannot reach / or /program. */
+   Rendered by /about (defaults) and /why-chesscurve (`whyCopy`). */
 
 // fills per Figma node 5675:13059: sky-blue/500, yellow/500, pink/500
 const STATS = [
@@ -27,7 +26,14 @@ const STATS = [
   { value: "412", label: "Children sponsored", bg: "#fc38a4" },
 ];
 
-export default function CSRImpact() {
+export default function CSRImpact({
+  whyCopy = false,
+}: {
+  /** /why-chesscurve only: that frame's "Education with Purpose" copy (green
+      sans accent), 80px top padding and 48/54 stat values. /about keeps the
+      defaults. */
+  whyCopy?: boolean;
+} = {}) {
   return (
     <section className="relative bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule mobileGutter />
@@ -39,16 +45,26 @@ export default function CSRImpact() {
              #f97316 ring) — the old white cap-icon pill was a previous design.
              "Purpose." is the green serif accent, per the design export the
              client shared (the node metadata claims white — the export wins). */}
-          <div className="flex flex-col items-center gap-10 overflow-hidden bg-[#cef4e0] px-4 pt-12 lg:gap-14 lg:px-4 lg:pt-16">
+          <div className={`flex flex-col items-center gap-10 overflow-hidden bg-[#cef4e0] px-4 pt-12 lg:gap-14 lg:px-4 ${whyCopy ? "lg:pt-20" : "lg:pt-16"}`}>
             <Reveal className="w-full">
               <SectionHeading
-                eyebrow={<SectionEyebrow tone="orange">ChessCurve Foundation</SectionEyebrow>}
+                eyebrow={<SectionEyebrow tone="orange">{whyCopy ? "Education with Purpose" : "ChessCurve Foundation"}</SectionEyebrow>}
                 title={
-                  <>
-                    Learning with <SerifAccent tone="green">Purpose.</SerifAccent>
-                  </>
+                  whyCopy ? (
+                    <>
+                      Learning That Creates <span className="text-[#1eab71]">Impact Beyond the Board.</span>
+                    </>
+                  ) : (
+                    <>
+                      Learning with <SerifAccent tone="green">Purpose.</SerifAccent>
+                    </>
+                  )
                 }
-                description="A portion of every fee goes toward real social impact. When you choose ChessCurve, you're helping build a better future for many."
+                description={
+                  whyCopy
+                    ? "ChessCurve believes education should create positive change beyond its students."
+                    : "A portion of every fee goes toward real social impact. When you choose ChessCurve, you're helping build a better future for many."
+                }
                 slot={
                   /* Figma "Content" (5675:10591): gap-24, items-start,
                      justify-center, pt-20 at every width — cards hug their

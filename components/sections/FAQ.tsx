@@ -51,6 +51,8 @@ export default function FAQ({
   faqs = FAQS,
   mobileText15 = false,
   narrowDescription = false,
+  gameZone = false,
+  orangeAccent = false,
 }: {
   eyebrow?: string;
   titleTop?: string;
@@ -60,20 +62,27 @@ export default function FAQ({
   mobileText15?: boolean;
   /** /program and /technology: the heading box caps the description at 500px */
   narrowDescription?: boolean;
+  /** /gamezone only: that frame's exact box metrics — 96px (mobile 64px) above
+      the heading, a 32/30px eyebrow, 8px title→text gap and 38px title lines
+      on phones, the accent in ink on phones, and 80px (Figma inside-stroke)
+      question rows. Every other page keeps the defaults. */
+  gameZone?: boolean;
+  /** With gameZone: keep the orange accent on phones too (/why-chesscurve). */
+  orangeAccent?: boolean;
 }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
     <section id="faqs" className="relative bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule mobileGutter />
-      <Container className="relative flex flex-col items-center pt-12 text-center sm:pt-16" mobileGutter>
+      <Container className={`relative flex flex-col items-center text-center ${gameZone ? "pt-16 lg:pt-24" : "pt-12 sm:pt-16"}`} mobileGutter>
         <Reveal className="flex max-w-[768px] flex-col items-center gap-5 px-2 sm:px-10">
-          <SectionEyebrow tone="purple">{eyebrow}</SectionEyebrow>
-          <div className="flex flex-col items-center gap-4">
-            <h2 className="flex flex-col text-[32px] leading-[1.15] sm:text-[40px] lg:text-[48px] lg:leading-[1.1]">
+          <SectionEyebrow tone="purple" className={gameZone ? "!px-[11px] !py-[5px] max-lg:!py-1" : ""}>{eyebrow}</SectionEyebrow>
+          <div className={`flex flex-col items-center ${gameZone ? "gap-2 lg:gap-4" : "gap-4"}`}>
+            <h2 className={`flex flex-col text-[32px] leading-[1.15] sm:text-[40px] lg:text-[48px] lg:leading-[1.1] ${gameZone ? "max-sm:leading-[38px]" : ""}`}>
               <span className="font-medium tracking-[-0.03em] text-[#0b0b0b]">{titleTop}</span>
               <span
-                className="bg-[linear-gradient(100deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.96px] text-transparent"
+                className={`bg-[linear-gradient(100deg,#ff8633_5%,#ff6800_96%)] bg-clip-text italic tracking-[-0.96px] text-transparent ${gameZone && !orangeAccent ? "max-lg:bg-none max-lg:text-[#0b0b0b]" : ""}`}
                 style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
               >
                 {titleAccent}
@@ -124,7 +133,7 @@ export default function FAQ({
               >
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className={`flex w-full justify-between gap-3 px-4 py-4 text-left sm:gap-6 sm:px-6 ${
+                  className={`flex w-full justify-between gap-3 px-4 text-left sm:gap-6 sm:px-6 ${gameZone ? "py-[15px]" : "py-4"} ${
                     isOpen ? "items-start" : "items-center"
                   }`}
                   aria-expanded={isOpen}
@@ -145,7 +154,7 @@ export default function FAQ({
                     viewBox="0 0 24 24"
                     fill="none"
                     aria-hidden
-                    className="mt-0.5 shrink-0 text-[#0b0b0b]"
+                    className={`${gameZone ? "" : "mt-0.5"} shrink-0 text-[#0b0b0b]`}
                   >
                     <path d="M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                     {!isOpen && (

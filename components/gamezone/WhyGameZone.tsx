@@ -4,27 +4,17 @@ import SectionEyebrow from "../SectionEyebrow";
 import SerifAccent from "../SerifAccent";
 import { Container } from "../ui";
 
+/* Figma "Why Game Zone Matters" (desktop 6252:8291, mobile 6255:20167):
+   heading box, then a grey strip (hairline on top) holding four 290px cards —
+   a 150 × 100 illustration box, title and line. Mobile stacks the cards full
+   width. The illustrations are Figma's own 3x renders of those boxes — the
+   browser drew the vector versions with harder shadow edges. */
+
 const CARDS = [
-  {
-    icon: "/assets/gamezone/why-fun.png",
-    title: "Fun",
-    desc: "Practice sessions keep learners motivated and involved.",
-  },
-  {
-    icon: "/assets/gamezone/why-competitive.png",
-    title: "Competitive",
-    desc: "Students can test skills in a supportive environment.",
-  },
-  {
-    icon: "/assets/gamezone/why-consistent.png",
-    title: "Consistent",
-    desc: "Daily puzzles and streaks encourage regular practice.",
-  },
-  {
-    icon: "/assets/gamezone/why-measurable.png",
-    title: "Measurable",
-    desc: "Progress, XP and performance become visible.",
-  },
+  { icon: "/assets/gamezone/why-fun.png", title: "Fun", desc: "Practice sessions keep learners motivated and involved." },
+  { icon: "/assets/gamezone/why-competitive.png", title: "Competitive", desc: "Students can test skills in a supportive environment." },
+  { icon: "/assets/gamezone/why-consistent.png", title: "Consistent", desc: "Daily puzzles and streaks encourage regular practice." },
+  { icon: "/assets/gamezone/why-measurable.png", title: "Measurable", desc: "Progress, XP and performance become visible." },
 ];
 
 export default function WhyGameZone() {
@@ -32,35 +22,41 @@ export default function WhyGameZone() {
     <section className="relative bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule mobileGutter />
       <Container className="relative" mobileGutter>
-        <Reveal className="flex flex-col items-center gap-5 px-2 pt-14 text-center lg:pt-16">
-          <SectionEyebrow tone="purple">Why Game Zone Matters</SectionEyebrow>
-          <h2 className="max-w-[300px] text-[34px] font-medium leading-[40px] tracking-[-0.03em] text-[#0b0b0b] lg:max-w-none lg:text-[52px] lg:leading-[58px]">
-            Make practice fun,
-            <br className="hidden lg:block" /> competitive, and{" "}
-            <SerifAccent block={false} className="pb-[0.14em] -mb-[0.14em]">
-              measurable.
-            </SerifAccent>
-          </h2>
-          <p className="max-w-[520px] text-body-base text-[#404040] lg:text-body-medium">
-            Most students struggle due to lack of practice. ChessCurve makes practice engaging and structured.
-          </p>
-        </Reveal>
-
-        <Reveal
-          delay={0.1}
-          className="mt-10 grid grid-cols-1 gap-4 pb-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-5"
-        >
-          {CARDS.map((c) => (
-            <div
-              key={c.title}
-              className="flex flex-col items-center gap-3 rounded-[16px] border border-[#e6e6e6] bg-white px-5 py-9 text-center shadow-[0px_18px_18px_rgba(0,0,0,0.02)]"
-            >
-              <img src={c.icon} alt="" className="h-[72px] w-[72px] object-contain" />
-              <p className="mt-1 text-[18px] font-semibold leading-6 text-[#0b0b0b]">{c.title}</p>
-              <p className="max-w-[220px] text-[14px] leading-5 text-[#535353]">{c.desc}</p>
+        <div className="flex flex-col items-center gap-10 pt-12 lg:gap-14 lg:pt-20">
+          <Reveal className="flex w-full max-w-[768px] flex-col items-center gap-5 px-2 text-center lg:px-4">
+            <SectionEyebrow tone="purple" className="!px-[11px] !py-[5px] max-lg:!py-1">Why Game Zone Matters</SectionEyebrow>
+            <div className="flex w-full max-w-[624px] flex-col items-center gap-2 lg:gap-4">
+              <h2 className="w-full text-[32px] font-medium leading-[38px] tracking-[-0.03em] text-[#0b0b0b] lg:text-[48px] lg:leading-[54px]">
+                Make practice fun, competitive, and{" "}
+                {/* the mobile frame sets the accent in ink; desktop in the orange gradient */}
+                <SerifAccent block={false} className="pb-[0.14em] -mb-[0.14em] max-lg:bg-none max-lg:text-[#0b0b0b]">
+                  measurable.
+                </SerifAccent>
+              </h2>
+              <p className="w-full max-w-[500px] text-[16px] leading-6 tracking-[-0.01em] text-[#404040] lg:text-[18px] lg:leading-7">
+                Most students struggle due to lack of practice. ChessCurve makes practice engaging and structured.
+              </p>
             </div>
-          ))}
-        </Reveal>
+          </Reveal>
+
+          <Reveal
+            delay={0.1}
+            className="flex w-full flex-col gap-3 border-t border-[#e6e6e6] bg-[#f5f5f5] p-4 lg:flex-row lg:flex-wrap lg:items-start lg:justify-center lg:gap-6"
+          >
+            {CARDS.map((c) => (
+              <div
+                key={c.title}
+                className="flex w-full flex-col items-center gap-4 overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white px-6 py-4 text-center lg:w-[290px] lg:gap-5 lg:p-6"
+              >
+                <img src={c.icon} alt="" aria-hidden width={150} height={100} className="block h-[100px] w-[150px] shrink-0" />
+                <div className="flex w-full flex-col items-center gap-1">
+                  <p className="w-full text-[16px] font-medium leading-6 text-[#0b0b0b]">{c.title}</p>
+                  <p className="w-full text-[14px] leading-[18px] text-[#535353] lg:leading-5">{c.desc}</p>
+                </div>
+              </div>
+            ))}
+          </Reveal>
+        </div>
       </Container>
     </section>
   );
