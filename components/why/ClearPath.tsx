@@ -42,7 +42,7 @@ export default function ClearPath() {
       <PageGrid chessboard={false} bottomRule mobileGutter />
       <Container className="relative" mobileGutter>
         {/* graduate bot (desktop) — Figma group at x153 / y69 of the 1512 frame (the container starts at x92) */}
-        <div aria-hidden className="pointer-events-none absolute left-[61.4px] top-[68.7px] hidden h-[277px] w-[306px] lg:block">
+        <div aria-hidden className="pointer-events-none absolute left-[61.4px] top-[68.7px] hidden h-[277px] w-[306px] xl:block">
           <img
             src="/assets/why/path-bot-shadow.svg"
             alt=""
@@ -69,7 +69,7 @@ export default function ClearPath() {
           </Reveal>
 
           {/* desktop: rising bars */}
-          <Reveal className="hidden h-[312px] w-full items-end gap-4 px-4 lg:flex">
+          <Reveal className="hidden h-[312px] w-full items-end gap-4 px-4 xl:flex">
             {STAGES.map((s, i) => (
               <div key={s.title} className="relative flex min-w-0 flex-1 flex-col items-start justify-end gap-4">
                 <div
@@ -91,7 +91,7 @@ export default function ClearPath() {
           </Reveal>
 
           {/* phone / tablet: medal grid */}
-          <Reveal className="grid w-full grid-cols-2 gap-3 px-4 pt-4 lg:hidden">
+          <Reveal className="grid w-full grid-cols-2 gap-3 px-4 pt-4 md:grid-cols-4 xl:hidden">
             {STAGES.map((s, i) => (
               <div key={s.title} className="flex flex-col items-center gap-1">
                 <img src={`/assets/why/medal-${i + 1}.webp`} alt="" aria-hidden className="h-[47px] w-[51px]" />

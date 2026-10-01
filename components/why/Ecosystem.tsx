@@ -40,7 +40,7 @@ export default function Ecosystem() {
             {CARDS.map((c) => (
               <div
                 key={c.title}
-                className="flex w-full flex-col items-center gap-4 overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white px-6 py-4 text-center lg:w-[290px] lg:gap-5 lg:p-6"
+                className="flex w-full flex-col items-center gap-4 overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white px-6 py-4 text-center md:w-[calc(50%-6px)] lg:w-[290px] lg:gap-5 lg:p-6"
               >
                 <img src={`/assets/why/${c.icon}.png`} alt="" aria-hidden width={150} height={100} className="block h-[100px] w-[150px] shrink-0" />
                 <div className="flex w-full flex-col items-center gap-1">

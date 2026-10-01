@@ -78,7 +78,7 @@ export default function Navbar() {
                  It used to be absolutely centred on the pill, which ignores
                  those two and lets the links ride over them once the set grows
                  or the viewport narrows. */}
-              <nav className="hidden min-w-0 flex-1 items-center justify-center px-4 lg:flex">
+              <nav className="hidden min-w-0 flex-1 items-center justify-center px-4 xl:flex">
                 {LINKS.map((l) => (
                   <a
                     key={l.label}
@@ -94,7 +94,7 @@ export default function Navbar() {
               </nav>
 
               {/* Figma Button: px-16 py-8 + inner Text p-2 → 18px / 10px effective */}
-              <LeadCTA plan="navbar" className="hidden shrink-0 rounded-[10px] border border-white/[0.12] px-[18px] py-2.5 text-[15px] font-semibold leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99] lg:inline-flex" style={{ backgroundImage: CTA_BG }}>
+              <LeadCTA plan="navbar" className="hidden shrink-0 rounded-[10px] border border-white/[0.12] px-[18px] py-2.5 text-[15px] font-semibold leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99] xl:inline-flex" style={{ backgroundImage: CTA_BG }}>
                 Book Your Free Demo
               </LeadCTA>
 
@@ -103,7 +103,7 @@ export default function Navbar() {
                 onClick={() => setOpen((v) => !v)}
                 aria-label={open ? "Close menu" : "Open menu"}
                 aria-expanded={open}
-                className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-[#e6e6e6] bg-white text-[#00063d] transition-colors hover:bg-[#fafafa] lg:hidden"
+                className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-[#e6e6e6] bg-white text-[#00063d] transition-colors hover:bg-[#fafafa] xl:hidden"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                   {open ? (
@@ -120,7 +120,7 @@ export default function Navbar() {
                no scrim, no outside-click close and no scroll lock; every other
                overlay in the app has all four. */}
             {open && (
-              <div className="fixed inset-0 z-50 lg:hidden">
+              <div className="fixed inset-0 z-50 xl:hidden">
                 <div
                   className="absolute inset-0 bg-[#1a1a1a]/40 animate-[modal-fade_0.2s_ease-out]"
                   onClick={() => setOpen(false)}

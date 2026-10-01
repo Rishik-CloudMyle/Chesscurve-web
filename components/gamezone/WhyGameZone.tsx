@@ -41,12 +41,12 @@ export default function WhyGameZone() {
 
           <Reveal
             delay={0.1}
-            className="flex w-full flex-col gap-3 border-t border-[#e6e6e6] bg-[#f5f5f5] p-4 lg:flex-row lg:flex-wrap lg:items-start lg:justify-center lg:gap-6"
+            className="flex w-full flex-col gap-3 border-t border-[#e6e6e6] bg-[#f5f5f5] p-4 md:flex-row md:flex-wrap lg:flex-row lg:flex-wrap lg:items-start lg:justify-center lg:gap-6"
           >
             {CARDS.map((c) => (
               <div
                 key={c.title}
-                className="flex w-full flex-col items-center gap-4 overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white px-6 py-4 text-center lg:w-[290px] lg:gap-5 lg:p-6"
+                className="flex w-full flex-col items-center gap-4 overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white px-6 py-4 text-center md:w-[calc(50%-6px)] lg:w-[290px] lg:gap-5 lg:p-6"
               >
                 <img src={c.icon} alt="" aria-hidden width={150} height={100} className="block h-[100px] w-[150px] shrink-0" />
                 <div className="flex w-full flex-col items-center gap-1">
@@ -58,6 +58,8 @@ export default function WhyGameZone() {
           </Reveal>
         </div>
       </Container>
+      {/* rails + bottom rule redrawn above the section's opaque planes and artwork */}
+      <PageGrid chessboard={false} bottomRule className="z-10" mobileGutter />
     </section>
   );
 }

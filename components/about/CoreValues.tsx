@@ -76,6 +76,8 @@ export default function CoreValues() {
           </div>
         </div>
       </Container>
+      {/* rails + bottom rule redrawn above the section's opaque planes and artwork */}
+      <PageGrid chessboard={false} bottomRule className="z-10" mobileGutter />
     </section>
   );
 }

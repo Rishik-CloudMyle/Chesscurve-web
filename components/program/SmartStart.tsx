@@ -188,7 +188,7 @@ export default function SmartStart() {
           </Reveal>
 
           {/* Result banner */}
-          <Reveal className="mx-auto mt-10 w-full max-w-[1032px] lg:mt-[60px]">
+          <Reveal className="mx-auto mt-10 w-full max-w-[1032px] lg:mt-[60px] lg:w-[calc(100%-8px)]">
             {/* phones */}
             <div className="flex flex-col items-center gap-2 rounded-[24px] bg-[#9c33ff] py-4 text-white shadow-[0_3px_0_4px_#0b0b0b] lg:hidden">
               <p className="text-[14px] font-medium leading-[18px]">Your Result</p>
@@ -218,6 +218,8 @@ export default function SmartStart() {
           </div>
         </div>
       </Container>
+      {/* rails + bottom rule redrawn above the section's opaque planes and artwork */}
+      <PageGrid chessboard={false} bottomRule className="z-10" mobileGutter />
     </section>
   );
 }

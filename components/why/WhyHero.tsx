@@ -45,7 +45,7 @@ export default function WhyHero() {
 
           {/* video band */}
           <div className="relative flex w-full flex-col items-center gap-3 px-4 py-4 lg:gap-6 lg:px-6 lg:py-6">
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[348px] lg:h-[648px]">
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[348px] md:h-[588px] lg:h-[648px]">
               <div
                 className="absolute inset-x-px bottom-[43px] top-0 lg:inset-x-0 lg:bottom-px lg:top-6"
                 style={{ backgroundImage: CHESSBOARD_FIGMA_LIGHT, backgroundSize: "160px 160px", backgroundPosition: "left top" }}
@@ -53,11 +53,11 @@ export default function WhyHero() {
               <span className="absolute inset-x-0 top-0 h-px bg-[#e6e6e6]" />
             </div>
 
-            <Reveal className="relative h-[180px] w-full overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white lg:h-[600px]">
+            <Reveal className="relative h-[180px] w-full md:h-[420px] overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white lg:h-[600px]">
               <img
                 src="/assets/why/hero-photo2.webp"
                 alt="A young student smiling as he plays chess"
-                className="absolute left-1/2 top-[-1px] h-full w-[470px] max-w-none -translate-x-1/2 object-cover lg:left-[calc(50%+8px)] lg:w-[1568px]"
+                className="absolute left-1/2 top-[-1px] h-full w-[470px] max-w-none -translate-x-1/2 object-cover md:w-full lg:left-[calc(50%+8px)] lg:w-[1568px]"
               />
             </Reveal>
 
@@ -72,6 +72,8 @@ export default function WhyHero() {
           </div>
         </div>
       </Container>
+      {/* rails + bottom rule redrawn above the section's opaque planes and artwork */}
+      <PageGrid chessboard={false} bottomRule className="z-10" mobileGutter />
     </section>
   );
 }

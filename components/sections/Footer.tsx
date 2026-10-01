@@ -203,14 +203,14 @@ export default function Footer() {
              left-2/right-2 — 8px *inside* the board, overlapping the A and H
              files — and 14px low, because top-[38px] centred rank 1 at y=78
              while the first square's centre is 24 + 40 = 64. */}
-          <div className="absolute -left-[18px] top-[24px] grid h-[640px] grid-rows-8 text-[15px] font-medium text-[#d3d3d3]">
+          <div className="absolute -left-[18px] top-[24px] hidden h-[640px] grid-rows-8 lg:grid text-[15px] font-medium text-[#d3d3d3]">
             {RANKS.map((r) => (
               <span key={r} className="flex items-center">
                 {r}
               </span>
             ))}
           </div>
-          <div className="absolute -right-[18px] top-[24px] grid h-[640px] grid-rows-8 text-[15px] font-medium text-[#d3d3d3]">
+          <div className="absolute -right-[18px] top-[24px] hidden h-[640px] grid-rows-8 lg:grid text-[15px] font-medium text-[#d3d3d3]">
             {[...RANKS].reverse().map((r) => (
               <span key={r} className="flex items-center">
                 {r}

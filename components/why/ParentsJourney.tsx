@@ -26,20 +26,20 @@ const LABEL = "text-[11.3px] font-medium leading-[13.6px] text-[#d3d3d3]";
 
 function Card({ i, title, text, wide }: { i: number; title: string; text: string; wide?: boolean }) {
   return (
-    <div className={`flex w-full flex-col overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white ${wide ? "lg:col-span-2" : ""}`}>
-      <div className="relative h-[200px] w-full overflow-hidden lg:h-[314px]">
+    <div className={`flex w-full flex-col overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white ${wide ? "md:col-span-2" : ""}`}>
+      <div className={`relative h-[200px] w-full overflow-hidden ${wide ? "md:h-[314px]" : "lg:h-[314px]"}`}>
         <img
           src={`/assets/why/parents-${i}.webp`}
           alt=""
           aria-hidden
-          className="absolute left-0 top-0 hidden h-[314px] max-w-none lg:block"
+          className={`absolute left-0 top-0 hidden h-[314px] max-w-none ${wide ? "md:block" : "lg:block"}`}
           style={{ width: wide ? 811 : 392.67 }}
         />
         <img
           src={`/assets/why/parents-${i}-m.webp`}
           alt=""
           aria-hidden
-          className="absolute left-0 top-0 h-[200px] w-[340px] max-w-none lg:hidden"
+          className={`absolute left-0 top-0 h-[200px] w-[340px] max-w-none ${wide ? "md:hidden" : "lg:hidden"}`}
         />
       </div>
       <div className="flex flex-col gap-1.5 p-4 lg:gap-2 lg:p-6">
@@ -54,8 +54,6 @@ export default function ParentsJourney() {
   return (
     <section className="relative bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule mobileGutter />
-      {/* the grid box board paints over PageGrid's bottom rule — redraw it on top */}
-      <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-px bg-[#e6e6e6]" />
       <Container className="relative" mobileGutter>
         <div className="flex flex-col items-center gap-10 pt-12 lg:gap-14 lg:pt-20">
           <Reveal className="flex w-full justify-center">
@@ -104,7 +102,7 @@ export default function ParentsJourney() {
               ))}
             </div>
 
-            <Reveal className="relative grid grid-cols-1 gap-5 p-4 lg:grid-cols-3 lg:gap-6 lg:px-6 lg:py-12">
+            <Reveal className="relative grid grid-cols-1 gap-5 p-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6 lg:px-6 lg:py-12">
               {CARDS.map((c, i) => (
                 <Card key={c.title} i={i + 1} {...c} />
               ))}
@@ -112,6 +110,8 @@ export default function ParentsJourney() {
           </div>
         </div>
       </Container>
+      {/* rails + bottom rule redrawn above the section's opaque planes and artwork */}
+      <PageGrid chessboard={false} bottomRule className="z-10" mobileGutter />
     </section>
   );
 }

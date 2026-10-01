@@ -113,7 +113,7 @@ export default function FAQ({
           <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[#e6e6e6]" />
           {/* the band runs to the section's bottom edge, so its opaque plane
              also swallows PageGrid's bottomRule — re-own that too */}
-          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[#e6e6e6]" />
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-px bg-[#e6e6e6]" />
           {/* left/right margin rails — the opaque pattern base above paints
              over the section's PageGrid rails, so the band re-draws them on
              top (same fix as ChessBoardBand). */}

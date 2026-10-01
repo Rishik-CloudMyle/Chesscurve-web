@@ -28,8 +28,6 @@ export default function WorldClassCoaching() {
   return (
     <section className="relative bg-[#fcfcfc]">
       <PageGrid chessboard={false} bottomRule mobileGutter />
-      {/* the card column's board paints over PageGrid's bottom rule — redraw it on top */}
-      <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-px bg-[#e6e6e6]" />
       <Container className="relative" mobileGutter>
         <div className="flex flex-col items-start lg:flex-row">
           <Reveal className="flex w-full flex-col items-start px-4 py-12 lg:max-w-[576px] lg:flex-1 lg:px-16 lg:py-20">
@@ -81,6 +79,8 @@ export default function WorldClassCoaching() {
           </div>
         </div>
       </Container>
+      {/* rails + bottom rule redrawn above the section's opaque planes and artwork */}
+      <PageGrid chessboard={false} bottomRule className="z-10" mobileGutter />
     </section>
   );
 }
