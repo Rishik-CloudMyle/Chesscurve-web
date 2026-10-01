@@ -21,7 +21,7 @@ type Tone = "pink" | "purple" | "orange" | "blue";
 export function Accent({ children, block = false, className = "" }: { children: ReactNode; block?: boolean; className?: string }) {
   return (
     <span
-      className={`${block ? "block" : "inline"} -mb-[0.14em] bg-[linear-gradient(100deg,#ff8633_0%,#ff6800_100%)] bg-clip-text pb-[0.14em] font-serif font-normal italic tracking-[-0.03em] text-transparent ${className}`}
+      className={`${block ? "block" : "inline"} -mb-[0.14em] -mr-[0.2em] bg-[linear-gradient(100deg,#ff8633_0%,#ff6800_100%)] bg-clip-text pb-[0.14em] pr-[0.2em] font-serif font-normal italic tracking-[-0.03em] text-transparent [-webkit-box-decoration-break:clone] [box-decoration-break:clone] ${className}`}
     >
       {children}
     </span>
@@ -58,17 +58,15 @@ export function Heading({
       </SectionEyebrow>
       <div className="flex w-full max-w-[624px] flex-col items-center gap-2 lg:gap-4">
         <h2
-          className={`w-full text-[32px] font-medium leading-[38px] tracking-[-0.03em] lg:text-[48px] lg:leading-[54px] ${
-            onDark ? "text-white" : "text-[#0b0b0b]"
-          } ${titleClassName}`}
+          className={`w-full text-[32px] font-medium leading-[38px] tracking-[-0.03em] lg:text-[48px] lg:leading-[54px] ${onDark ? "text-white" : "text-[#0b0b0b]"
+            } ${titleClassName}`}
         >
           {title}
         </h2>
         {text && (
           <p
-            className={`w-full max-w-[500px] text-[16px] leading-6 tracking-[-0.01em] lg:text-[18px] lg:leading-7 ${
-              onDark ? "text-white/70" : "text-[#404040]"
-            } ${textClassName}`}
+            className={`w-full max-w-[500px] text-[16px] leading-6 tracking-[-0.01em] lg:text-[18px] lg:leading-7 ${onDark ? "text-white/70" : "text-[#404040]"
+              } ${textClassName}`}
           >
             {text}
           </p>

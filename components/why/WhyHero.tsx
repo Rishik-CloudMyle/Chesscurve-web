@@ -14,18 +14,6 @@ import { Accent, BTN_ORANGE, BTN_WHITE, SHEEN_ORANGE, SHEEN_WHITE } from "./shar
 const QUOTE =
   "“We turn chess into a structured learning journey, where every student doesn’t just learn the game. They build skills, track progress, compete with confidence, and grow with purpose.”";
 
-function PlayButton() {
-  return (
-    <span
-      aria-hidden
-      className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center rounded-[120px] border border-white/[0.12] p-5 shadow-[0px_43px_17px_0px_rgba(0,0,0,0.01),0px_24px_14px_0px_rgba(0,0,0,0.05),0px_11px_11px_0px_rgba(0,0,0,0.09),0px_3px_6px_0px_rgba(0,0,0,0.1)]"
-      style={{ backgroundImage: SHEEN_ORANGE }}
-    >
-      <img src="/assets/why/play.svg" alt="" className="size-6" />
-    </span>
-  );
-}
-
 export default function WhyHero() {
   return (
     <section id="top" className="relative bg-[#fcfcfc]">
@@ -71,7 +59,6 @@ export default function WhyHero() {
                 alt="A young student smiling as he plays chess"
                 className="absolute left-1/2 top-[-1px] h-full w-[470px] max-w-none -translate-x-1/2 object-cover lg:left-[calc(50%+8px)] lg:w-[1568px]"
               />
-              <PlayButton />
             </Reveal>
 
             {/* desktop: dark glass quote over the photo */}

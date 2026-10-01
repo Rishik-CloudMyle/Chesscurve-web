@@ -20,8 +20,11 @@ export default function MarqueeStrip({ dark = false }: { dark?: boolean }) {
     <section className={`relative py-6 ${dark ? "bg-[#00063d]" : "bg-[#fcfcfc]"}`}>
       {!dark && <PageGrid chessboard={false} bottomRule mobileGutter />}
 
+      {/* the padding sits outside the clipping box so the chips are cut exactly
+         on the column rails, not 24px beyond them */}
+      <div className="relative mx-auto w-full max-w-[1328px] px-2 lg:w-[87.8%] lg:px-6">
       <div
-        className="relative mx-auto w-full max-w-[1328px] overflow-hidden px-2 lg:w-[87.8%] lg:px-6"
+        className="overflow-hidden"
         style={{
           maskImage:
             "linear-gradient(to right, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%)",
@@ -49,6 +52,7 @@ export default function MarqueeStrip({ dark = false }: { dark?: boolean }) {
             </span>
           ))}
         </div>
+      </div>
       </div>
 
       <style>{`

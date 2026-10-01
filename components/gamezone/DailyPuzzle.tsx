@@ -30,9 +30,8 @@ function Ranks({ side }: { side: "left" | "right" }) {
   return (
     <div
       aria-hidden
-      className={`absolute hidden flex-col text-[15px] font-medium text-[#d3d3d3] lg:flex ${
-        side === "left" ? "-left-[18px]" : "-right-[18px]"
-      }`}
+      className={`absolute hidden flex-col text-[15px] font-medium text-[#d3d3d3] lg:flex ${side === "left" ? "-left-[18px]" : "-right-[18px]"
+        }`}
       style={{ top: `${(TOP_ROW / BAND_H) * 100}%`, height: `${(640 / BAND_H) * 100}%` }}
     >
       {ranks.map((r) => (
@@ -56,7 +55,7 @@ export default function DailyPuzzle() {
           <div className="flex w-full max-w-[624px] flex-col items-center gap-2 lg:gap-4">
             <h2 className="w-full text-[32px] font-medium leading-[38px] tracking-[-0.03em] text-[#0b0b0b] lg:text-[48px] lg:leading-[54px]">
               One Puzzle a Day.{" "}
-              <SerifAccent block={false} className="pb-[0.14em] -mb-[0.14em]">
+              <SerifAccent block={false} className="pb-[0.14em] -mb-[0.14em] [-webkit-box-decoration-break:clone] [box-decoration-break:clone]">
                 Continuous Growth Every Day.
               </SerifAccent>
             </h2>

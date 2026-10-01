@@ -268,8 +268,8 @@ function BoardBackdrop() {
       />
 
       {/* full-bleed horizontal rules */}
-      <span className="absolute inset-x-[-116px] top-0 h-px bg-[#e6e6e6]" />
-      <span className="absolute inset-x-[-116px] top-[640px] h-px bg-[#e6e6e6]" />
+      <span className="absolute inset-x-[-100vw] top-0 h-px bg-[#e6e6e6]" />
+      <span className="absolute inset-x-[-100vw] top-[640px] h-px bg-[#e6e6e6]" />
 
       {/* vertical rails — the opaque checker above paints over PageGrid's
          column rails (the stage edges ARE the column edges), so the band

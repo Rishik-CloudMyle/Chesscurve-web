@@ -55,6 +55,9 @@ export default function Ecosystem() {
           </Reveal>
         </div>
       </Container>
+      {/* the grey strip paints over the rails and bottom rule — redraw them on top */}
+      <PageGrid chessboard={false} bottomRule className="z-10" mobileGutter />
     </section>
+
   );
 }
