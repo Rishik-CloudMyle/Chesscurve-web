@@ -41,7 +41,7 @@ const LEADERS: Leader[] = [
     eyebrowColor: "#9c33ff",
     badgeIcon: "/assets/about/icon-badge-mentor.svg",
     badgeBg: "#9c33ff",
-    name: "GM Abhijeet Gupta",
+    name: "GM Abhijit Gupta",
     tags: [
       { label: "World Champion", bg: "#f9f4ff", color: "#9c33ff" },
       { label: "Arjuna Awardee", bg: "#fff8ec", color: "#ff6800" },
@@ -66,7 +66,7 @@ const LEADERS: Leader[] = [
       <span className="font-normal">Multiple National &amp; International Tournament Winner</span>,
     ],
     photo: "/assets/about/leaders-abhijeet.webp",
-    photoAlt: "GM Abhijeet Gupta",
+    photoAlt: "GM Abhijit Gupta",
     portraitHeight: 568,
   },
 ];
@@ -159,9 +159,8 @@ function LeaderCard({ leader }: { leader: Leader }) {
   return (
     <div className="mx-auto flex w-full max-w-[1120px] flex-col overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white lg:flex-row lg:items-start">
       <div
-        className={`order-2 flex min-w-0 flex-1 flex-col ${
-          leader.imageFirst ? "lg:order-2" : "lg:order-1"
-        }`}
+        className={`order-2 flex min-w-0 flex-1 flex-col ${leader.imageFirst ? "lg:order-2" : "lg:order-1"
+          }`}
       >
         {copy}
       </div>

@@ -111,7 +111,7 @@ function BadgeIcon({
 
 type CoachSlide = {
   name: string;
-  /** Prefix on the mobile name pill — Figma reads "GM Abhijeet Gupta" / "IM Vishal Sareen". */
+  /** Prefix on the mobile name pill — Figma reads "GM Abhijit Gupta" / "IM Vishal Sareen". */
   shortTitle: string;
   roleLabel: string;
   tagBox: string;
@@ -138,13 +138,13 @@ type CoachSlide = {
 
 const COACHES: CoachSlide[] = [
   {
-    name: "Abhijeet Gupta",
+    name: "Abhijit Gupta",
     shortTitle: "GM",
     roleLabel: "GRAND MASTER",
     tagBox: "#9c33ff",
     tagPill: "#39006e",
     photo: "/assets/hero/founder-abhijeet-gupta.png",
-    photoAlt: "GM Abhijeet Gupta",
+    photoAlt: "GM Abhijit Gupta",
     blob: "#89f0c7",
     badges: [
       {
@@ -176,13 +176,13 @@ const COACHES: CoachSlide[] = [
 ];
 
 const MENTOR_DETAILS: Record<string, MentorData> = {
-  "Abhijeet Gupta": {
-    name: "Abhijeet Gupta",
+  "Abhijit Gupta": {
+    name: "Abhijit Gupta",
     title: "Grand Master",
     titleColor: "#ff8633",
     blobColor: "#89f0c7",
     photo: "/assets/hero/modal/abhijeet-photo.png",
-    bio: "For over two decades, Abhijeet Gupta hasn't just built champions He's built the coaches and systems that produce them.",
+    bio: "For over two decades, Abhijit Gupta hasn't just built champions He's built the coaches and systems that produce them.",
     bullets: [
       { bold: "World Junior Champion", text: "(2008)" },
       { bold: "Arjuna Award Recipient", text: "— India's 2nd Highest Sporting Honour" },
@@ -291,7 +291,7 @@ export default function Hero() {
 
   useEffect(() => {
     // the slider holds still while a profile modal is open
-    // one mentor only (Abhijeet) — nothing to rotate
+    // one mentor only (Abhijit) — nothing to rotate
     if (COACHES.length < 2 || !inView || reduced || modalMentor) return;
     timerRef.current = setInterval(() => {
       setActive((v) => (v + 1) % COACHES.length);
@@ -539,7 +539,7 @@ export default function Hero() {
       </div>
 
       {/* ---------- stage (< lg): green disc + founder + name tag ----------
-          Mobile shows only the founder (Abhijeet) — no crossfade cycling. */}
+          Mobile shows only the founder (Abhijit) — no crossfade cycling. */}
       <div className="relative z-10 mx-auto mt-6 flex w-[92%] max-w-[400px] flex-col items-center px-2 pb-4 lg:hidden">
         {/* checker pattern + hairline — scoped to the stage's own box, not
            the whole section (Figma's "BG Pattern" only sits behind the image).

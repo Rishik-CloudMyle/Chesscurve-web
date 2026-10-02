@@ -21,9 +21,9 @@ import { Container } from "../ui";
 
 // fills per Figma node 5675:13059: sky-blue/500, yellow/500, pink/500
 const STATS = [
-  { value: "2,340", label: "Trees planted", bg: "#1c85db" },
-  { value: "18,700", label: "Meals donated", bg: "#fb9d05" },
-  { value: "412", label: "Children sponsored", bg: "#fc38a4" },
+  { value: "5", label: "Trees planted", bg: "#1c85db" },
+  { value: "50", label: "Meals donated", bg: "#fb9d05" },
+  { value: "2", label: "Children sponsored", bg: "#fc38a4" },
 ];
 
 export default function CSRImpact({
