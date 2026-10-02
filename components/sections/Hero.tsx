@@ -173,39 +173,6 @@ const COACHES: CoachSlide[] = [
       { img: "/assets/hero/chips/chip-world-junior.png", alt: "World Junior Champion", className: "left-[68.7%] top-[23.5%] w-[29.6%]" },
     ],
   },
-  {
-    name: "Vishal Sareen",
-    shortTitle: "IM",
-    roleLabel: "INTERNATIONAL MASTER",
-    tagBox: "#335cff",
-    tagPill: "#335cff",
-    photo: "/assets/hero/founder-vishal-sareen.png",
-    photoAlt: "IM Vishal Sareen",
-    blob: "#b199e0",
-    badges: [
-      {
-        icon: "crown",
-        tone: "orange",
-        // Figma "image 2643" (node 5549:5815) — flat crown + band tile
-        tileImg: "/assets/hero/icons/badge-crown-tile.png",
-        title: "GrandMaster Maker",
-      },
-      {
-        icon: "shield",
-        tone: "pink",
-        // Figma "image 2644" — scalloped seal with navy check on pink tile
-        tileImg: "/assets/hero/icons/badge-seal-tile.png",
-        title: "20+ years",
-        subtitle: "Coaching experience",
-      },
-    ],
-    mobileChips: [
-      // image 2644: x 1, y 19, 112 × 44
-      { img: "/assets/hero/chips/chip-20-years.png", alt: "20+ years coaching experience", className: "left-[0.3%] top-[5.2%] w-[31.3%]" },
-      // image 2643: x 251, y 78, 106.8 × 42
-      { img: "/assets/hero/chips/chip-grandmaster.png", alt: "GrandMaster Maker", className: "left-[70.1%] top-[21.3%] w-[29.8%]" },
-    ],
-  },
 ];
 
 const MENTOR_DETAILS: Record<string, MentorData> = {
@@ -224,21 +191,6 @@ const MENTOR_DETAILS: Record<string, MentorData> = {
       { bold: "Olympiad Silver", text: "Medallist" },
       { bold: "Champion of elite international tournaments", text: "across 5 Continents" },
       { text: "Multiple National & International Tournament Winner" },
-    ],
-  },
-  "Vishal Sareen": {
-    name: "Vishal Sareen",
-    title: "International Master",
-    titleColor: "#9c33ff",
-    blobColor: "#b199e0",
-    photo: "/assets/hero/modal/vishal-photo.png",
-    bio: "For over two decades, Vishal Sareen hasn't just built champions He's built the coaches and systems that produce them.",
-    bullets: [
-      { bold: "FIDE Senior Trainer (FST)", text: "" },
-      { bold: "20+ years", text: "of Elite Coaching Has guided India's National Cadet, Youth, Sub-Junior, Junior and Women's teams, along with international teams at World and Asian Championships." },
-      { bold: "FIDE Trainers' Commission Councillor", text: "" },
-      { text: "Chief Curriculum Architect — ChessCurve" },
-      { bold: "Mentor Behind Champions", text: "Has coached players including GM Abhijeet Gupta, GM Parimarjan Negi, GM Sahaj Grover and WGM/IM Tania Sachdev." },
     ],
   },
 };
@@ -339,7 +291,8 @@ export default function Hero() {
 
   useEffect(() => {
     // the slider holds still while a profile modal is open
-    if (!inView || reduced || modalMentor) return;
+    // one mentor only (Abhijeet) — nothing to rotate
+    if (COACHES.length < 2 || !inView || reduced || modalMentor) return;
     timerRef.current = setInterval(() => {
       setActive((v) => (v + 1) % COACHES.length);
       setCycleKey((k) => k + 1);

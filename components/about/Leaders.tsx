@@ -69,36 +69,6 @@ const LEADERS: Leader[] = [
     photoAlt: "GM Abhijeet Gupta",
     portraitHeight: 568,
   },
-  {
-    eyebrow: "Chief Curriculum Architect",
-    eyebrowColor: "#ec1380",
-    badgeIcon: "/assets/about/icon-badge-architect.svg",
-    badgeBg: "#ec1380",
-    name: "Vishal Sareen",
-    tags: [{ label: "FIDE Senior Trainer", bg: "#fff8ec", color: "#ff6800" }],
-    check: "/assets/about/icon-check-green.svg",
-    bullets: [
-      <>FIDE Senior Trainer (FST)</>,
-      <>
-        20+ years{" "}
-        <span className="font-normal">
-          of Elite Coaching Has guided India&apos;s National Cadet, Youth, Sub-Junior, Junior and
-          Women&apos;s teams, along with international teams at World and Asian Championships.
-        </span>
-      </>,
-      <>FIDE Trainers&apos; Commission Councillor</>,
-      <span className="font-normal">Chief Curriculum Architect — ChessCurve</span>,
-      <>
-        Mentor Behind Champions <span className="font-normal">has coached players including</span> GM
-        Abhijeet Gupta, GM Parimarjan Negi, GM Sahaj Grover <span className="font-normal">and</span>{" "}
-        WGM/IM Tania Sachdev.
-      </>,
-    ],
-    photo: "/assets/about/leaders-vishal.webp",
-    photoAlt: "Vishal Sareen",
-    portraitHeight: 592,
-    imageFirst: true,
-  },
 ];
 
 function Portrait({ src, alt, height, className = "" }: { src: string; alt: string; height: number; className?: string }) {
