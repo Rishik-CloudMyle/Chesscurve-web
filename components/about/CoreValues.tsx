@@ -60,7 +60,7 @@ export default function CoreValues() {
                   key={v.name}
                   className="flex w-[240px] shrink-0 snap-start flex-col items-center gap-5 overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white p-5 lg:w-full lg:max-w-[290px] lg:shrink lg:p-6"
                 >
-                  <img
+                  <img decoding="async"
                     src={`/assets/about/${v.icon}.svg`}
                     alt=""
                     aria-hidden

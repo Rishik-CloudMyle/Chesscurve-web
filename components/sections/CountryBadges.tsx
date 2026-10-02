@@ -76,7 +76,7 @@ function Chip({ name, i, cols }: { name: string; i: number; cols: number }) {
         shaded ? "bg-[#f5f5f5]" : "bg-white"
       }`}
     >
-      <img src={FLAG[name]} alt="" className="h-5 w-[27px] shrink-0 object-contain" />
+      <img decoding="async" src={FLAG[name]} alt="" className="h-5 w-[27px] shrink-0 object-contain" />
       {/* 14px doesn't fit "United Kingdom" in a ~97px mobile cell */}
       <p className="text-center text-[11px] leading-4 text-[#0b0b0b] sm:text-[14px] sm:leading-5">{name}</p>
     </div>

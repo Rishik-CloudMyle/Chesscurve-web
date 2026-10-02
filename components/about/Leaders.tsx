@@ -79,7 +79,7 @@ function Portrait({ src, alt, height, className = "" }: { src: string; alt: stri
     >
       {/* explicit width/height so a late-loading portrait can't shift layout
          past an already-fired ScrollTrigger and strand a Reveal at opacity 0 */}
-      <img
+      <img decoding="async"
         src={src}
         alt={alt}
         width={480}
@@ -100,7 +100,7 @@ function LeaderCard({ leader }: { leader: Leader }) {
             style={{ backgroundColor: leader.badgeBg }}
           >
             {/* centred on the glyph, not the shadow-padded SVG box */}
-            <img
+            <img decoding="async"
               src={leader.badgeIcon}
               alt=""
               className="absolute left-1/2 top-1/2 max-w-none"
@@ -131,14 +131,14 @@ function LeaderCard({ leader }: { leader: Leader }) {
         </div>
       </div>
 
-      <img src="/assets/about/separator-rule.svg" alt="" aria-hidden className="h-4 w-full max-w-[160px]" />
+      <img decoding="async" src="/assets/about/separator-rule.svg" alt="" aria-hidden className="h-4 w-full max-w-[160px]" />
 
       <div className="flex w-full flex-col gap-5">
         <p className="text-body-2xsmall-cap uppercase text-[#535353]">Why he is different:</p>
         <ul className="flex flex-col gap-3">
           {leader.bullets.map((b, i) => (
             <li key={i} className="flex items-start gap-3">
-              <img src={leader.check} alt="" aria-hidden className="size-6 shrink-0" />
+              <img decoding="async" src={leader.check} alt="" aria-hidden className="size-6 shrink-0" />
               <span className="min-w-0 flex-1 text-body-base font-semibold text-[#0b0b0b]">{b}</span>
             </li>
           ))}

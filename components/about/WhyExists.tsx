@@ -64,7 +64,7 @@ export default function WhyExists() {
                 <ul className="flex flex-col gap-4">
                   {PROBLEMS.map((p) => (
                     <li key={p} className="flex items-center gap-2 text-body-xsmall text-[#0b0b0b]">
-                      <img src="/assets/about/icon-x-badge.svg" alt="" className="size-6 shrink-0" />
+                      <img decoding="async" src="/assets/about/icon-x-badge.svg" alt="" className="size-6 shrink-0" />
                       {p}
                     </li>
                   ))}
@@ -88,7 +88,7 @@ export default function WhyExists() {
                       &ldquo;Is my child really progressing?&rdquo;
                     </p>
                   </div>
-                  <img
+                  <img decoding="async"
                     src="/assets/about/icon-parent-worried.svg"
                     alt=""
                     aria-hidden
@@ -109,10 +109,10 @@ export default function WhyExists() {
                      with width:auto ignores the opposing offset. */}
                   <div className="relative h-10 w-6">
                     <div className="absolute inset-[16.38%_0_0.11%_0]">
-                      <img src="/assets/about/icon-logo-pawn.svg" alt="" className="block h-full w-full" />
+                      <img decoding="async" src="/assets/about/icon-logo-pawn.svg" alt="" className="block h-full w-full" />
                     </div>
                     <div className="absolute inset-[0_18.91%_72.17%_8.32%]">
-                      <img src="/assets/about/icon-logo-cap.svg" alt="" className="block h-full w-full" />
+                      <img decoding="async" src="/assets/about/icon-logo-cap.svg" alt="" className="block h-full w-full" />
                     </div>
                   </div>
                 </div>
@@ -125,7 +125,7 @@ export default function WhyExists() {
                   {SOLUTIONS.map((s) => (
                     <li key={s} className="flex items-center gap-2 text-body-base text-white/90">
                       <span className="relative size-6 shrink-0 overflow-hidden">
-                        <img
+                        <img decoding="async"
                           src="/assets/about/icon-check-white.svg"
                           alt=""
                           className="absolute inset-[4.6%] block h-[90.8%] w-[90.8%]"

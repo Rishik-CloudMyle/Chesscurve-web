@@ -56,7 +56,7 @@ function BadgeIcon({
   if (tileImg) {
     return (
       <div className={size === 7 ? "relative size-7 shrink-0" : "relative size-12 shrink-0"}>
-        <img src={tileImg} alt="" className="absolute left-0 top-0 w-full max-w-none" />
+        <img decoding="async" src={tileImg} alt="" className="absolute left-0 top-0 w-full max-w-none" />
       </div>
     );
   }
@@ -95,7 +95,7 @@ function BadgeIcon({
       style={{ backgroundImage: TONE_BG[tone] }}
     >
       {img ? (
-        <img src={img} alt="" className={`pointer-events-none absolute max-w-none ${imgClass ?? ""}`} />
+        <img decoding="async" src={img} alt="" className={`pointer-events-none absolute max-w-none ${imgClass ?? ""}`} />
       ) : (
         <svg width={size === 7 ? 14 : 24} height={size === 7 ? 14 : 24} viewBox="0 0 24 24" fill="none">
           {paths[icon]}
@@ -143,7 +143,7 @@ const COACHES: CoachSlide[] = [
     roleLabel: "GRAND MASTER",
     tagBox: "#9c33ff",
     tagPill: "#39006e",
-    photo: "/assets/hero/founder-abhijeet-gupta.png",
+    photo: "/assets/hero/founder-abhijeet-gupta.webp",
     photoAlt: "GM Abhijit Gupta",
     blob: "#89f0c7",
     badges: [
@@ -181,7 +181,7 @@ const MENTOR_DETAILS: Record<string, MentorData> = {
     title: "Grand Master",
     titleColor: "#ff8633",
     blobColor: "#89f0c7",
-    photo: "/assets/hero/modal/abhijeet-photo.png",
+    photo: "/assets/hero/modal/abhijeet-photo.webp",
     bio: "For over two decades, Abhijit Gupta hasn't just built champions He's built the coaches and systems that produce them.",
     bullets: [
       { bold: "World Junior Champion", text: "(2008)" },
@@ -281,6 +281,16 @@ export default function Hero() {
   const [reduced, setReduced] = useState(false);
   const [sectionRef, inView] = useInView<HTMLElement>();
 
+  // fetch + decode the profile-popup portraits up front, so the photo is
+  // already there the moment the popup opens instead of popping in late
+  useEffect(() => {
+    for (const m of Object.values(MENTOR_DETAILS)) {
+      const img = new window.Image();
+      img.src = m.photo;
+      img.decode?.().catch(() => {});
+    }
+  }, []);
+
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => setReduced(mq.matches);
@@ -341,7 +351,7 @@ export default function Hero() {
                   {/* animation on the wrapper, filter on the image — together
                      they force a raster pass every frame */}
                   <span className="anim-hero-badge absolute left-0 top-1/2 -mt-[28.5px] block size-[57px] lg:-mt-[48.5px] lg:size-[97px]">
-                    <img
+                    <img decoding="async"
                       src="/assets/hero/badge-1st.png"
                       alt="1st"
                       className="size-full max-w-none"
@@ -448,18 +458,18 @@ export default function Hero() {
 
           {/* decorative chess pieces */}
           <div className="pointer-events-none absolute bottom-0 left-0 flex items-end gap-1">
-            <img src="/assets/hero/pieces/left-a-t.png" alt="" className="w-[89px]" />
-            <img src="/assets/hero/pieces/left-b-t.png" alt="" className="w-[89px]" />
-            <img src="/assets/hero/pieces/left-c-t.png" alt="" className="w-[89px]" />
+            <img decoding="async" src="/assets/hero/pieces/left-a-t.png" alt="" className="w-[89px]" />
+            <img decoding="async" src="/assets/hero/pieces/left-b-t.png" alt="" className="w-[89px]" />
+            <img decoding="async" src="/assets/hero/pieces/left-c-t.png" alt="" className="w-[89px]" />
           </div>
           <div className="pointer-events-none absolute bottom-0 right-0 flex items-end gap-1">
-            <img src="/assets/hero/pieces/right-f-t.png" alt="" className="w-[89px]" />
-            <img src="/assets/hero/pieces/right-e-t.png" alt="" className="w-[89px]" />
-            <img src="/assets/hero/pieces/right-d-t.png" alt="" className="w-[89px]" />
+            <img decoding="async" src="/assets/hero/pieces/right-f-t.png" alt="" className="w-[89px]" />
+            <img decoding="async" src="/assets/hero/pieces/right-e-t.png" alt="" className="w-[89px]" />
+            <img decoding="async" src="/assets/hero/pieces/right-d-t.png" alt="" className="w-[89px]" />
           </div>
 
           {/* starburst */}
-          <img src="/assets/hero/starburst.svg" alt="" aria-hidden className="absolute left-[377px] top-[275px] w-[92px]" />
+          <img decoding="async" src="/assets/hero/starburst.svg" alt="" aria-hidden className="absolute left-[377px] top-[275px] w-[92px]" />
 
           {/* Know More — opens the profile of whichever card is showing.
              Figma pins it 16px from the stage's right edge, 20px down
@@ -504,7 +514,7 @@ export default function Hero() {
             className="pointer-events-none absolute left-[773px] top-[228px] block w-[106px]"
             style={{ transform: "rotate(157.34deg)" }}
           >
-            <img
+            <img decoding="async"
               src="/assets/hero/arrow-curved.svg"
               alt=""
               className="animate-arrow-spin-in animate-arrow-wiggle block w-full"
@@ -600,7 +610,7 @@ export default function Hero() {
               {/* Figma's exact baked chip exports — see mobileChips on the
                  coach data. */}
               {c.mobileChips.map((chip) => (
-                <img
+                <img decoding="async"
                   key={chip.img}
                   src={chip.img}
                   alt={chip.alt}
@@ -627,7 +637,7 @@ export default function Hero() {
           ))}
 
           {/* starburst is the same on both slides, so it sits outside the fade */}
-          <img
+          <img decoding="async"
             src="/assets/hero/starburst.svg"
             alt=""
             aria-hidden

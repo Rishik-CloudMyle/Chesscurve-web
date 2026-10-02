@@ -65,7 +65,7 @@ export default function Rethought() {
                 <ul className="flex flex-col gap-4">
                   {OLD.map((t) => (
                     <li key={t} className="flex items-center gap-2">
-                      <img src="/assets/why/cross-grey.svg" alt="" aria-hidden className="size-6 shrink-0" />
+                      <img decoding="async" src="/assets/why/cross-grey.svg" alt="" aria-hidden className="size-6 shrink-0" />
                       <span className="min-w-0 flex-1 text-[14px] leading-[18px] text-[#0b0b0b] lg:leading-5">{t}</span>
                     </li>
                   ))}
@@ -80,7 +80,7 @@ export default function Rethought() {
                       “Is my child really progressing?”
                     </p>
                   </div>
-                  <img
+                  <img decoding="async"
                     src="/assets/why/parent-q.webp"
                     alt=""
                     aria-hidden
@@ -97,8 +97,8 @@ export default function Rethought() {
                 <span className="relative block size-16 shrink-0" style={{ filter: LOGO_SHADOW }}>
                   <span className="absolute inset-0 rounded-[20px] bg-white" />
                   <span className="absolute left-1/2 top-1/2 h-10 w-6 -translate-x-1/2 -translate-y-1/2">
-                    <img src="/assets/why/logo-body.svg" alt="" aria-hidden className="absolute left-0 top-[6.55px] h-[33.4px] w-6" />
-                    <img src="/assets/why/logo-cap.svg" alt="" aria-hidden className="absolute left-[2px] top-0 h-[11.13px] w-[17.46px]" />
+                    <img decoding="async" src="/assets/why/logo-body.svg" alt="" aria-hidden className="absolute left-0 top-[6.55px] h-[33.4px] w-6" />
+                    <img decoding="async" src="/assets/why/logo-cap.svg" alt="" aria-hidden className="absolute left-[2px] top-0 h-[11.13px] w-[17.46px]" />
                   </span>
                 </span>
                 <div className="flex flex-col gap-2 pt-2">
@@ -109,7 +109,7 @@ export default function Rethought() {
                 <ul className="flex flex-col gap-4">
                   {NEW.map((t) => (
                     <li key={t} className="flex items-center gap-2">
-                      <img src="/assets/why/check-white.svg" alt="" aria-hidden className="size-6 shrink-0 p-[1.1px]" />
+                      <img decoding="async" src="/assets/why/check-white.svg" alt="" aria-hidden className="size-6 shrink-0 p-[1.1px]" />
                       <span className={`min-w-0 flex-1 text-[15px] leading-6 text-white lg:text-[16px] ${t.startsWith("Education") ? "whitespace-nowrap" : ""}`}>{t}</span>
                     </li>
                   ))}

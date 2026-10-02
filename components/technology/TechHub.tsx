@@ -54,7 +54,7 @@ export default function TechHub() {
       <PanelSection className="bg-[#f5f5f5]">
         {/* desktop canvas */}
         <div className="@container relative hidden w-full xl:block" style={{ aspectRatio: `${PW} / ${PH}` }}>
-          <img src="/assets/technology/hub-art.webp" alt="" aria-hidden className="absolute inset-0 size-full" />
+          <img decoding="async" src="/assets/technology/hub-art.webp" alt="" aria-hidden className="absolute inset-0 size-full" />
           {ITEMS.map((it) => (
             <div
               key={it.key}
@@ -71,7 +71,7 @@ export default function TechHub() {
                 borderRadius: cq(16),
               }}
             >
-              <img src={`/assets/technology/hub-${it.key}.png`} alt="" style={{ width: cq(50), height: cq(50) }} />
+              <img decoding="async" src={`/assets/technology/hub-${it.key}.png`} alt="" style={{ width: cq(50), height: cq(50) }} />
               <div className="min-w-0 flex-1">
                 <p className="font-medium text-[#0b0b0b]" style={{ fontSize: cq(17.5), lineHeight: cq(26), letterSpacing: "-0.02em", whiteSpace: "nowrap" }}>
                   {it.title}
@@ -86,11 +86,11 @@ export default function TechHub() {
 
         {/* mobile / tablet */}
         <div className="flex flex-col items-center px-3 pb-6 pt-5 xl:hidden">
-          <img src="/assets/technology/m-hub-robot.png" alt="Cheeku, arms open" className="w-[210px]" />
+          <img decoding="async" src="/assets/technology/m-hub-robot.webp" alt="Cheeku, arms open" className="w-[210px]" />
           <ul className="mt-2 grid w-full grid-cols-1 gap-3 md:grid-cols-2">
             {ITEMS.map((it) => (
               <li key={it.key} className="flex items-center gap-3 rounded-[16px] border border-[#e6e6e6] bg-white px-3.5 py-4">
-                <img src={`/assets/technology/hub-${it.key}.png`} alt="" className="size-[46px] shrink-0" />
+                <img decoding="async" src={`/assets/technology/hub-${it.key}.png`} alt="" className="size-[46px] shrink-0" />
                 <div className="min-w-0">
                   <p className="text-[16px] font-medium leading-6 text-[#0b0b0b]">{it.title}</p>
                   <p className="text-[13px] leading-5 tracking-[-0.01em] text-[#535353]">{it.desc}</p>

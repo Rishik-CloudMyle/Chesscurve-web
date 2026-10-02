@@ -98,7 +98,7 @@ export default function ProgramHero() {
           <div className="relative">
             <Ranks side="left" />
             <Ranks side="right" />
-            <img
+            <img decoding="async"
               src="/assets/program/hero-band.webp"
               alt="The ChessCurve student dashboard on the Graduation tab, with Cheeku the mascot holding his diploma"
               width={1280}
@@ -117,7 +117,7 @@ export default function ProgramHero() {
         <span aria-hidden className="pointer-events-none absolute inset-x-0 z-10 bottom-0 h-px bg-[#e6e6e6]" />
         <PageGrid chessboard={false} mobileGutter />
         <Container className="relative" mobileGutter>
-          <img
+          <img decoding="async"
             src="/assets/program/hero-band-mobile.webp"
             alt="The ChessCurve student dashboard on the Graduation tab"
             width={359}

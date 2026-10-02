@@ -171,7 +171,7 @@ export default function Navbar() {
                       ))}
                     </nav>
 
-                    <img
+                    <img decoding="async"
                       src="/assets/nav/drawer-graduate.webp"
                       alt=""
                       aria-hidden

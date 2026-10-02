@@ -58,8 +58,8 @@ export default function WhyPreRegister() {
             {/* float on the wrapper, 40px-blur shadow on the image — on one
                element the blur was re-rasterised every frame */}
             <span className="anim-prereg-float block w-[78%] max-w-[460px]">
-              <img
-                src="/assets/prereg/gift-box.png"
+              <img decoding="async"
+                src="/assets/prereg/gift-box.webp"
                 alt="Your surprise is here"
                 className="w-full object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,0.12)]"
               />

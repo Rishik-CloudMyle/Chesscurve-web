@@ -61,7 +61,7 @@ export default function WorldClassCoaching() {
                   boxShadow: c.shadow ? CARD_SHADOW : undefined,
                 }}
               >
-                <img
+                <img decoding="async"
                   src={`/assets/why/coach-art-${i + 1}.webp`}
                   alt=""
                   aria-hidden

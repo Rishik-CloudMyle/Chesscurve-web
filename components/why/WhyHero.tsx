@@ -54,7 +54,7 @@ export default function WhyHero() {
             </div>
 
             <Reveal className="relative h-[180px] w-full md:h-[420px] overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white lg:h-[600px]">
-              <img
+              <img decoding="async"
                 src="/assets/why/hero-photo2.webp"
                 alt="A young student smiling as he plays chess"
                 className="absolute left-1/2 top-[-1px] h-full w-[470px] max-w-none -translate-x-1/2 object-cover md:w-full lg:left-[calc(50%+8px)] lg:w-[1568px]"
@@ -62,7 +62,7 @@ export default function WhyHero() {
             </Reveal>
 
             {/* desktop: dark glass quote over the photo */}
-            <p className="absolute bottom-10 left-[calc(50%+0.5px)] hidden w-[605px] -translate-x-1/2 rounded-[16px] border border-[rgba(26,26,26,0.6)] bg-[rgba(26,26,26,0.7)] px-6 py-4 text-center font-hand text-[16px] font-medium leading-5 text-white backdrop-blur-[14px] lg:block">
+            <p className="absolute bottom-10 left-[calc(50%+0.5px)] hidden w-[605px] -translate-x-1/2 rounded-[16px] border border-[rgba(26,26,26,0.6)] bg-[rgba(26,26,26,0.76)] px-6 py-4 text-center font-hand text-[16px] font-medium leading-5 text-white  lg:block">
               {QUOTE}
             </p>
             {/* phone: white card below the photo */}

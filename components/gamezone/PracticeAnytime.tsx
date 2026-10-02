@@ -31,7 +31,7 @@ export default function PracticeAnytime() {
         <div className="p-2 lg:p-4">
           <div className="relative flex flex-col items-center gap-10 bg-[#f5f5f5] px-2 pb-5 pt-12 lg:gap-14 lg:px-4 lg:pb-10 lg:pt-20">
             {/* desktop: mascot + badge + arrow, anchored to the panel centre as in the frame */}
-            <img
+            <img decoding="async"
               src="/assets/gamezone/pva-mascot.webp"
               alt="ChessCurve mascot: Choose Your Chess Challenge"
               width={400}
@@ -56,7 +56,7 @@ export default function PracticeAnytime() {
 
             <div className="flex w-full flex-col items-center gap-5 lg:gap-10">
               {/* mobile: the mascot sits in-flow above the tabs */}
-              <img
+              <img decoding="async"
                 src="/assets/gamezone/pva-mascot-m.webp"
                 alt="ChessCurve mascot: Choose Your Chess Challenge"
                 width={194}
@@ -94,14 +94,14 @@ export default function PracticeAnytime() {
                         <h3 className="text-[#0b0b0b]">Find the Best Move</h3>
                         <span className="text-[#ec1380]">+50 XP</span>
                       </div>
-                      <img
+                      <img decoding="async"
                         src="/assets/gamezone/pva-board.webp"
                         alt="A chess position: find the best move"
                         width={600}
                         height={587}
                         className="mt-[13px] hidden h-auto w-full lg:block"
                       />
-                      <img
+                      <img decoding="async"
                         src="/assets/gamezone/pva-board-m.webp"
                         alt="A chess position: find the best move"
                         width={326}
@@ -117,7 +117,7 @@ export default function PracticeAnytime() {
                           key={f.title}
                           className="flex items-center gap-3 rounded-[16px] border-2 border-dashed border-[#a3a3a3] bg-white px-[14px] py-[10px] shadow-[0px_2px_13px_-2px_rgba(0,0,0,0.25)] lg:gap-5 lg:p-[22px]"
                         >
-                          <img src={f.icon} alt="" aria-hidden className="size-[30px] shrink-0 lg:size-11" />
+                          <img decoding="async" src={f.icon} alt="" aria-hidden className="size-[30px] shrink-0 lg:size-11" />
                           <div className="flex min-w-0 flex-1 flex-col gap-1 lg:gap-1.5">
                             <p className="text-[16px] font-medium leading-7 tracking-[-0.01em] text-[#0b0b0b] lg:text-[20px] lg:leading-[22px] lg:tracking-[-0.03em]">
                               {f.title}

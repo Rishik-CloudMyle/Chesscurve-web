@@ -35,7 +35,7 @@ export default function MoreThanChess() {
 
             <Reveal className="flex w-full flex-col items-center gap-5 lg:flex-row lg:gap-10 lg:px-3 lg:pb-3 lg:pt-6">
               {/* board — desktop: the white 600px card; phones: the bare board */}
-              <img
+              <img decoding="async"
                 src="/assets/why/more-board.webp"
                 alt="A chessboard position from a ChessCurve lesson"
                 width={600}
@@ -43,7 +43,7 @@ export default function MoreThanChess() {
                 className="hidden h-[600px] w-[600px] max-w-[52%] shrink-0 object-contain lg:block"
               />
               <div className="relative aspect-square w-full max-w-[470px] overflow-hidden rounded-[12px] shadow-[0px_10px_7.5px_rgba(0,0,0,0.1),0px_4px_3px_rgba(0,0,0,0.1)] lg:hidden">
-                <img
+                <img decoding="async"
                   src="/assets/why/board.webp"
                   alt="A chessboard position from a ChessCurve lesson"
                   className="absolute left-0 top-0 h-full w-[102.29%] max-w-none"
@@ -57,7 +57,7 @@ export default function MoreThanChess() {
                     className="flex items-center gap-3 overflow-hidden rounded-[16px] bg-white p-4 shadow-[0px_2px_13px_-2px_rgba(0,0,0,0.15)] lg:gap-5"
                   >
                     <span className="relative size-[30px] shrink-0 lg:size-[38px]">
-                      <img src={`/assets/why/${it.icon}.svg`} alt="" aria-hidden className="absolute max-w-none" style={it.box} />
+                      <img decoding="async" src={`/assets/why/${it.icon}.svg`} alt="" aria-hidden className="absolute max-w-none" style={it.box} />
                     </span>
                     <p className="min-w-0 flex-1 text-[16px] font-medium leading-6 tracking-[-0.03em] text-[#0b0b0b] lg:text-[20px] lg:leading-[22px]">
                       {it.label}

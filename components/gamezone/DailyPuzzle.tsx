@@ -89,7 +89,7 @@ export default function DailyPuzzle() {
           <div className="relative">
             <Ranks side="left" />
             <Ranks side="right" />
-            <img
+            <img decoding="async"
               src="/assets/gamezone/daily-stage.webp"
               alt="A young student smiling while playing chess, with the Ready for a Challenge countdown and the daily-habit chips"
               width={1280}
@@ -106,7 +106,7 @@ export default function DailyPuzzle() {
       <div className="relative -mt-[11px] lg:hidden">
         <span aria-hidden className="pointer-events-none absolute inset-x-0 h-px bg-[#e6e6e6]" style={{ top: `${(41 / 923) * 100}%` }} />
         <Container className="relative" mobileGutter>
-          <img
+          <img decoding="async"
             src="/assets/gamezone/daily-stage-m.webp"
             alt="A young student smiling while playing chess, with the Ready for a Challenge countdown and the daily-habit chips"
             width={374}

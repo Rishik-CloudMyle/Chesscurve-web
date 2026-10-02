@@ -42,13 +42,13 @@ export default function SeeClassroom() {
 
         {/* desktop / tablet */}
         <div className="relative hidden md:block">
-          <img
-            src="/assets/technology/hello-robot.png"
+          <img decoding="async"
+            src="/assets/technology/hello-robot.webp"
             alt="Cheeku waving hello"
             className="pointer-events-none absolute"
             style={{ right: `${(63 / 1280) * 100}%`, bottom: `calc(100% - ${(5 / 560) * 100}%)`, width: `${(275 / 1280) * 100}%` }}
           />
-          <img
+          <img decoding="async"
             src="/assets/technology/classroom-band.webp"
             alt="The ChessCurve digital classroom during a live session"
             width={1280}
@@ -72,11 +72,11 @@ export default function SeeClassroom() {
 
         {/* phone */}
         <div className="flex flex-col items-center md:hidden">
-          <img src="/assets/technology/m-hello-robot.png" alt="Cheeku waving hello" className="w-[230px]" />
+          <img decoding="async" src="/assets/technology/m-hello-robot.webp" alt="Cheeku waving hello" className="w-[230px]" />
           <LeadCTA plan="technology-meet" className={`${MEET} -mt-1 ml-[70px]`} style={{ backgroundImage: SHEEN_PURPLE }}>
             Meet Me Now
           </LeadCTA>
-          <img
+          <img decoding="async"
             src="/assets/technology/m-classroom.webp"
             alt="The ChessCurve digital classroom during a live session"
             width={374}

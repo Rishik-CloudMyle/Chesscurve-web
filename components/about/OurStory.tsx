@@ -88,7 +88,7 @@ export default function OurStory() {
                     className="pointer-events-none absolute"
                     style={{ right: "8.2%", top: "12.3%", width: "26.4%", aspectRatio: "148.753 / 163.327" }}
                   >
-                    <img
+                    <img decoding="async"
                       src="/assets/about/story-blob.svg"
                       alt=""
                       aria-hidden
@@ -101,8 +101,8 @@ export default function OurStory() {
                     className="absolute overflow-hidden rounded-[20px] bg-white"
                     style={{ left: 0, top: 0, width: "68.75%", height: "63.75%" }}
                   >
-                    <img
-                      src="/assets/about/story-photo-1.png"
+                    <img decoding="async"
+                      src="/assets/about/story-photo-1.webp"
                       alt="Two kids playing chess together"
                       className="size-full object-cover"
                     />
@@ -111,8 +111,8 @@ export default function OurStory() {
                     className="absolute overflow-hidden rounded-[20px] border-[8px] border-[#0b0b0b] bg-white"
                     style={{ right: 0, bottom: 0, width: "57.7%", height: "53.5%" }}
                   >
-                    <img
-                      src="/assets/about/story-photo-2.png"
+                    <img decoding="async"
+                      src="/assets/about/story-photo-2.webp"
                       alt="A parent and a young student playing chess"
                       className="size-full object-cover"
                     />

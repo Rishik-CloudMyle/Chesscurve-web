@@ -150,7 +150,7 @@ export default function ProgramJourney() {
                     >
                       <span className="absolute left-1/2 top-1/2 size-[17.5px] -translate-x-1/2 -translate-y-1/2">
                         <span className="absolute" style={{ inset: tier.badgeIconInset }}>
-                          <img src={tier.badgeIcon} alt="" className="block size-full max-w-none" />
+                          <img decoding="async" src={tier.badgeIcon} alt="" className="block size-full max-w-none" />
                         </span>
                       </span>
                     </span>
@@ -195,7 +195,7 @@ export default function ProgramJourney() {
                 {/* phones/tablets: the mobile frame's own stage panel (cards + shapes as drawn) */}
                 <div className="p-2 lg:hidden">
                   <div className="relative h-[293px] overflow-hidden rounded-[8px]" style={{ backgroundColor: tier.panelBg }}>
-                    <img
+                    <img decoding="async"
                       src={tier.variant === "purple" ? "/assets/program/m-stages-graduation.webp" : "/assets/program/m-stages-post.webp"}
                       alt={tier.stages.map((s) => `${s.label}, ${s.range}, rating ${s.rating}`).join("; ")}
                       className={
@@ -229,7 +229,7 @@ export default function ProgramJourney() {
                           <p className="text-[10px] leading-4 text-[#535353] lg:text-[14px] lg:leading-5">{s.range}</p>
                         </div>
                         <span className="flex shrink-0 items-center gap-1 rounded-[8px] bg-[#ffd91f]/20 px-1.5 py-1 lg:px-2 lg:py-1.5">
-                          <img src="/assets/programs/icon-star.svg" alt="" className="size-3.5 lg:size-5" />
+                          <img decoding="async" src="/assets/programs/icon-star.svg" alt="" className="size-3.5 lg:size-5" />
                           <span className="text-[10px] font-semibold leading-3 text-[#00063d] lg:text-[12px]">
                             {s.rating}
                           </span>

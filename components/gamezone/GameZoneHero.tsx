@@ -84,7 +84,7 @@ export default function GameZoneHero() {
           <div className="relative">
             <Ranks side="left" />
             <Ranks side="right" />
-            <img
+            <img decoding="async"
               src="/assets/gamezone/hero-band.webp"
               alt="The ChessCurve app: My Games with the Choose Your Chess Game picker (Play Bots, Play With Computer, Play a Friends, Play a Coach, Spectator, Import Game)"
               width={1280}
@@ -103,7 +103,7 @@ export default function GameZoneHero() {
         <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-px bg-[#e6e6e6]" />
         <PageGrid chessboard={false} mobileGutter />
         <Container className="relative" mobileGutter>
-          <img
+          <img decoding="async"
             src="/assets/gamezone/hero-band-mobile.webp"
             alt="The ChessCurve app: My Games with the Choose Your Chess Game picker"
             width={374}

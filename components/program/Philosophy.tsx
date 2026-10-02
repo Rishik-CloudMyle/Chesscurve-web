@@ -18,7 +18,7 @@ export default function Philosophy() {
       <Container className="relative" mobileGutter>
         <div className="p-2 lg:p-4">
           <div className="relative overflow-hidden bg-[#f5f5f5] px-2 py-12 lg:px-4 lg:py-[120px]">
-            <img
+            <img decoding="async"
               src="/assets/program/pieces-phil-left.png"
               alt=""
               aria-hidden
@@ -26,7 +26,7 @@ export default function Philosophy() {
               height={302}
               className="pointer-events-none absolute bottom-4 left-4 hidden w-[160px] lg:block xl:w-[202px]"
             />
-            <img
+            <img decoding="async"
               src="/assets/program/pieces-phil-right.png"
               alt=""
               aria-hidden

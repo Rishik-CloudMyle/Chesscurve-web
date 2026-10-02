@@ -285,14 +285,14 @@ export default function FounderModal({
                card's BOTTOM, overhanging its 486px column 18px to the left
                (the old centred 420px cut-out floated small in the middle). */}
             <div className="relative flex-1 md:overflow-hidden">
-              <img
+              <img decoding="async"
                 src="/assets/bot/founder-banner.webp"
                 alt=""
                 aria-hidden
                 className="block aspect-[358/167] w-full object-cover md:hidden"
               />
-              <img
-                src="/assets/bot/founder-boy-tall.png"
+              <img decoding="async"
+                src="/assets/bot/founder-boy-tall.webp"
                 alt=""
                 aria-hidden
                 className="hidden max-w-none md:absolute md:bottom-0 md:left-[-18px] md:block md:w-[472px]"

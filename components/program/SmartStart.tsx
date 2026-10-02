@@ -87,7 +87,7 @@ function ZigZagDesktop() {
   return (
     <div className="@container relative hidden w-full xl:block" style={{ aspectRatio: `${W} / ${H}` }}>
       {ARROWS.map((a) => (
-        <img
+        <img decoding="async"
           key={a.src}
           src={a.src}
           alt=""
@@ -111,7 +111,7 @@ function ZigZagDesktop() {
           }}
         >
           <div className="flex items-end" style={{ height: cq(46), marginTop: cq(2) }}>
-            <img src={c.icon} alt="" style={{ width: cq(c.iconW) }} />
+            <img decoding="async" src={c.icon} alt="" style={{ width: cq(c.iconW) }} />
           </div>
           <p
             className="font-medium text-[#0b0b0b]"
@@ -125,7 +125,7 @@ function ZigZagDesktop() {
         </div>
       ))}
 
-      <img
+      <img decoding="async"
         src="/assets/program/pieces-smart.png"
         alt=""
         aria-hidden
@@ -144,13 +144,13 @@ function ZigZagStacked() {
     <div className="mx-auto grid w-full max-w-[342px] grid-cols-1 gap-y-3 px-[10px] pb-4 xl:hidden">
       {CARDS.map((c, i) => (
         <div key={c.title} className="contents">
-          {i > 0 && <img src={M_ARROWS[i - 1]} alt="" aria-hidden className="block h-[50.2px] w-full" />}
+          {i > 0 && <img decoding="async" src={M_ARROWS[i - 1]} alt="" aria-hidden className="block h-[50.2px] w-full" />}
           <div
             className="flex flex-col gap-5 rounded-[16px] border-2 border-dashed border-[#a3a3a3] bg-white p-6 shadow-[0px_2px_13px_-2px_rgba(0,0,0,0.25)]"
             style={{ transform: `rotate(${M_ROT[i]}deg)` }}
           >
             <div className="flex size-[35px] items-center justify-center">
-              <img src={c.icon} alt="" className="max-h-full max-w-full" />
+              <img decoding="async" src={c.icon} alt="" className="max-h-full max-w-full" />
             </div>
             <div className="flex flex-col gap-1.5">
               <p className="text-[18px] font-medium leading-[22px] tracking-[-0.03em] text-[#0b0b0b]">{c.title}</p>
@@ -194,9 +194,9 @@ export default function SmartStart() {
               <p className="text-[14px] font-medium leading-[18px]">Your Result</p>
               <div className="flex items-center gap-2" style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}>
                 <span className="whitespace-nowrap text-[14px] italic leading-[22px] tracking-[-0.03em]">Right Level</span>
-                <img src="/assets/program/m-smart-flow-arrow.svg" alt="" aria-hidden className="h-[9.6px] w-[13px]" />
+                <img decoding="async" src="/assets/program/m-smart-flow-arrow.svg" alt="" aria-hidden className="h-[9.6px] w-[13px]" />
                 <span className="whitespace-nowrap text-[14px] italic leading-[22px] tracking-[-0.03em]">Right Curriculum</span>
-                <img src="/assets/program/m-smart-flow-arrow.svg" alt="" aria-hidden className="h-[9.6px] w-[13px]" />
+                <img decoding="async" src="/assets/program/m-smart-flow-arrow.svg" alt="" aria-hidden className="h-[9.6px] w-[13px]" />
                 <span className="whitespace-nowrap text-[14px] italic leading-[22px] tracking-[-0.03em]">Right Training</span>
               </div>
             </div>

@@ -60,7 +60,7 @@ export default function TournamentZone() {
             className="pointer-events-none absolute inset-x-0 bottom-0"
             style={{ top: B(25), backgroundImage: BOARD, backgroundSize: "12.5% auto", backgroundPosition: "0 0" }}
           />
-          <img
+          <img decoding="async"
             src="/assets/technology/tournament-band.webp"
             alt="The ChessCurve Tournament Zone: tournament stats, filters, live arenas and recent activity"
             width={1280}
@@ -91,7 +91,7 @@ export default function TournamentZone() {
                   className="flex h-full flex-col items-center justify-center rounded-[12px] border border-[#d9d9d9] bg-white text-center"
                   style={{ height: B(149), gap: B(14) }}
                 >
-                  <img src={`/assets/technology/tour-icon-${i + 1}.png`} alt="" style={{ width: B(44), height: B(44) }} />
+                  <img decoding="async" src={`/assets/technology/tour-icon-${i + 1}.png`} alt="" style={{ width: B(44), height: B(44) }} />
                   <p className="text-[#0b0b0b]" style={{ fontSize: B(18), lineHeight: B(24), maxWidth: B(198) }}>
                     {f}
                   </p>
@@ -109,7 +109,7 @@ export default function TournamentZone() {
 
         {/* phone */}
         <div className="md:hidden">
-        <img
+        <img decoding="async"
           src="/assets/technology/m-tournament.webp"
           alt="The ChessCurve Tournament Zone"
           width={354}
@@ -121,7 +121,7 @@ export default function TournamentZone() {
           {FEATURES.map((f, i) => (
             <Reveal key={f} delay={i * 0.06}>
               <div className="flex h-full items-center gap-4 rounded-[12px] border border-[#d9d9d9] bg-white px-4 py-3">
-                <img src={`/assets/technology/tour-icon-${i + 1}.png`} alt="" className="size-9 shrink-0" />
+                <img decoding="async" src={`/assets/technology/tour-icon-${i + 1}.png`} alt="" className="size-9 shrink-0" />
                 <p className="text-[16px] leading-6 text-[#0b0b0b]">{f}</p>
               </div>
             </Reveal>

@@ -27,13 +27,13 @@ export default function EveryChild() {
       <PageGrid chessboard={false} bottomRule mobileGutter />
       <Container className="relative" mobileGutter>
         {/* pastel pieces standing on the section floor (desktop) */}
-        <img
+        <img decoding="async"
           src="/assets/why/pieces-left.webp"
           alt=""
           aria-hidden
           className="pointer-events-none absolute bottom-0 left-2 hidden h-[233px] w-[156px] lg:left-6 lg:block"
         />
-        <img
+        <img decoding="async"
           src="/assets/why/pieces-right.webp"
           alt=""
           aria-hidden
@@ -63,7 +63,7 @@ export default function EveryChild() {
                   }`}
                   style={i === 0 ? { filter: SELECTED_SHADOW } : undefined}
                 >
-                  <img
+                  <img decoding="async"
                     src={`/assets/why/${l.img}.webp`}
                     alt=""
                     aria-hidden
@@ -74,7 +74,7 @@ export default function EveryChild() {
                     {l.name}
                   </span>
                   {i === 0 && (
-                    <img
+                    <img decoding="async"
                       src="/assets/why/check-purple.svg"
                       alt=""
                       aria-hidden

@@ -151,7 +151,7 @@ export default function ChildReceives() {
                   style={{ backgroundColor: c.bg }}
                 >
                 {/* the design's own corner art, cut from the frame at the card's top-right */}
-                <img
+                <img decoding="async"
                   src={c.art.src}
                   alt=""
                   aria-hidden
@@ -159,7 +159,7 @@ export default function ChildReceives() {
                   style={{ width: c.art.w }}
                 />
                 {/* phones: the mobile frame's own corner art (smaller, repositioned) */}
-                <img
+                <img decoding="async"
                   src={c.art.m}
                   alt=""
                   aria-hidden
@@ -170,7 +170,7 @@ export default function ChildReceives() {
                 <div className="relative px-2 lg:px-0">
                   <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e6e6e6] bg-white py-1 pl-1 pr-3 shadow-[0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
                     {/* the design's own badge (circle, glyph and ink rim) */}
-                    <img src={c.pillBadge} alt="" className="size-[30px]" />
+                    <img decoding="async" src={c.pillBadge} alt="" className="size-[30px]" />
                     <span className="text-[12px] font-semibold leading-3" style={{ color: c.pillColor }}>
                       {c.pill}
                     </span>
@@ -186,7 +186,7 @@ export default function ChildReceives() {
                       key={item}
                       className="flex min-h-[46px] items-center gap-3 rounded-[12px] bg-white py-[13px] pl-[21px] pr-5 text-[14px] leading-5 text-[#0b0b0b] lg:px-5 lg:py-2.5"
                     >
-                      <img src={c.check} alt="" className="size-5 shrink-0 lg:size-[18px]" />
+                      <img decoding="async" src={c.check} alt="" className="size-5 shrink-0 lg:size-[18px]" />
                       {item}
                     </li>
                   ))}

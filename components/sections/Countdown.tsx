@@ -110,7 +110,7 @@ export default function Countdown() {
               <span className="relative mx-1.5 inline-block h-[1em] w-[1.6em] align-middle sm:w-[1.29em]">
                 {/* animation on the wrapper, filter on the image — see MascotBot */}
                 <span className="anim-emoji-lock absolute left-0 top-1/2 -mt-[0.8em] block size-[1.6em] sm:-mt-[0.645em] sm:size-[1.29em]">
-                  <img
+                  <img decoding="async"
                     src="/assets/countdown/emoji-lock.png"
                     alt="locked"
                     className="size-full max-w-none"
@@ -121,7 +121,7 @@ export default function Countdown() {
               for
               <span className="relative mx-1.5 inline-block h-[1em] w-[1.65em] align-middle sm:w-[1.33em]">
                 <span className="anim-emoji-flip absolute left-0 top-1/2 -mt-[0.825em] block size-[1.65em] sm:-mt-[0.665em] sm:size-[1.33em]">
-                  <img
+                  <img decoding="async"
                     src="/assets/countdown/emoji-12.png"
                     alt="12"
                     className="size-full max-w-none"

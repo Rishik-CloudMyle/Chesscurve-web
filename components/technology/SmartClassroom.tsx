@@ -63,7 +63,7 @@ export default function SmartClassroom() {
                 <div
                   className="relative h-full min-h-[190px] overflow-hidden rounded-[16px] border-2 border-white px-4 pb-6 pt-14 transition-shadow hover:shadow-[0_16px_32px_-12px_rgba(0,0,0,0.12)] lg:min-h-[212px] lg:px-6 lg:pt-8" style={{ backgroundColor: c.bg }}
                 >
-                  <img
+                  <img decoding="async"
                     src={`/assets/technology/smart-art-${c.art}.png`}
                     alt=""
                     aria-hidden

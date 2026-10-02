@@ -124,7 +124,7 @@ export default function Footer() {
                       i % 2 === 1 ? "bg-[#f5f5f5] hover:bg-[#efefef]" : "bg-white hover:bg-[#fafafa]"
                     } ${i > 0 ? "border-l border-[#e6e6e6]" : ""}`}
                   >
-                    <img src={s.icon} alt="" className="size-5" />
+                    <img decoding="async" src={s.icon} alt="" className="size-5" />
                   </a>
                 ))}
               </div>
@@ -179,7 +179,7 @@ export default function Footer() {
                 className="h-20 w-full"
                 style={i % 2 === 0 ? { transform: "scaleY(-1) rotate(180deg)" } : undefined}
               >
-                <img src="/assets/footerbar/plates.svg" alt="" className="h-full w-full" draggable={false} />
+                <img decoding="async" src="/assets/footerbar/plates.svg" alt="" className="h-full w-full" draggable={false} />
               </div>
             ))}
           </div>

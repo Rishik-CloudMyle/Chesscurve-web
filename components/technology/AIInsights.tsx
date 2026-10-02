@@ -44,17 +44,17 @@ export default function AIInsights() {
 
         <div className="mt-8 flex flex-col items-center gap-6 lg:mt-[60px] lg:flex-row lg:items-stretch lg:gap-10">
           <Reveal className="w-full max-w-[524px] lg:w-[524px] lg:shrink-0">
-            <img src="/assets/technology/ai-board.webp" alt="A game position analysed by ChessCurve AI" width={524} height={524} className="hidden h-auto w-full lg:block" />
-            <img src="/assets/technology/m-ai-board.webp" alt="A game position analysed by ChessCurve AI" width={326} height={326} className="h-auto w-full lg:hidden" />
+            <img decoding="async" src="/assets/technology/ai-board.webp" alt="A game position analysed by ChessCurve AI" width={524} height={524} className="hidden h-auto w-full lg:block" />
+            <img decoding="async" src="/assets/technology/m-ai-board.webp" alt="A game position analysed by ChessCurve AI" width={326} height={326} className="h-auto w-full lg:hidden" />
           </Reveal>
 
           <div className="flex w-full min-w-0 flex-1 flex-col items-center gap-6 lg:justify-between lg:gap-0">
-            <img
+            <img decoding="async"
               src="/assets/technology/ai-notes.png"
               alt="88% move accuracy · 1,882 performance score · F6 knight pattern"
               className="hidden w-full max-w-[560px] lg:-ml-5 lg:block lg:self-start"
             />
-            <img
+            <img decoding="async"
               src="/assets/technology/m-ai-notes.png"
               alt="88% move accuracy · 1,882 performance score · F6 knight pattern"
               className="w-[270px] lg:hidden"
@@ -63,7 +63,7 @@ export default function AIInsights() {
             <ul className="flex w-full flex-col gap-5 rounded-[16px] border border-[#3a3a3a] bg-[#272727] p-6 text-[17px] leading-6 text-white lg:gap-6 lg:text-[18px]">
               {POINTS.map((p) => (
                 <li key={p} className="flex items-center gap-3">
-                  <img src="/assets/pricing/check-pink.svg" alt="" className="size-6 shrink-0" />
+                  <img decoding="async" src="/assets/pricing/check-pink.svg" alt="" className="size-6 shrink-0" />
                   {p}
                 </li>
               ))}

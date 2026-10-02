@@ -46,8 +46,8 @@ export default function FinalCTA({
       <div className="relative mx-auto w-full max-w-[1328px] px-2 lg:w-[87.8%] lg:px-6">
         <div className="p-2 lg:p-4">
           <div className="relative flex items-center justify-center overflow-hidden bg-[#0b0b0b]">
-            <img
-              src="/assets/final-cta/background.png"
+            <img decoding="async"
+              src="/assets/final-cta/background.webp"
               alt=""
               aria-hidden
               className="absolute inset-0 h-full w-full object-cover"
@@ -67,13 +67,13 @@ export default function FinalCTA({
                   style={{ backgroundImage: "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)" }}
                 >
                   <span className="relative block size-5">
-                    <img
+                    <img decoding="async"
                       src="/assets/final-cta/badge-piece.svg"
                       alt=""
                       className="absolute"
                       style={{ left: "4.61px", top: "4.31px", width: "10.39px", height: "14.17px" }}
                     />
-                    <img
+                    <img decoding="async"
                       src="/assets/final-cta/badge-crown.svg"
                       alt=""
                       className="absolute"

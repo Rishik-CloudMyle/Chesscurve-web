@@ -17,7 +17,7 @@ const RIGHT = ["Cheeku AI Assistant", "Student, Parent & Coach Dashboards", "Int
 function Card({ label }: { label: string }) {
   return (
     <div className="flex w-full items-center gap-2 rounded-[16px] border border-white/20 bg-[#272727] p-4 xl:w-[293px] xl:p-6">
-      <img src="/assets/why/check-pink.svg" alt="" aria-hidden className="size-6 shrink-0 p-[1.1px] xl:size-7 xl:p-[1.3px]" />
+      <img decoding="async" src="/assets/why/check-pink.svg" alt="" aria-hidden className="size-6 shrink-0 p-[1.1px] xl:size-7 xl:p-[1.3px]" />
       <p className="min-w-0 flex-1 text-[15px] font-medium leading-6 text-white xl:text-[18px] xl:leading-7 xl:tracking-[-0.01em]">{label}</p>
     </div>
   );
@@ -26,7 +26,7 @@ function Card({ label }: { label: string }) {
 function Board({ className = "" }: { className?: string }) {
   return (
     <div className={`relative shrink-0 overflow-hidden ${className}`}>
-      <img
+      <img decoding="async"
         src="/assets/why/board.webp"
         alt="A chessboard position from a ChessCurve lesson"
         className="absolute left-0 top-0 h-full w-[102.29%] max-w-none"

@@ -47,7 +47,7 @@ export default function AboutHero() {
               description="ChessCurve sets a new chess education standard with structured learning, expert coaching, advanced tech, and AI insights in one platform."
               slot={
                 <div className="flex flex-col items-center gap-5">
-                  <img
+                  <img decoding="async"
                     src="/assets/about/separator-rule.svg"
                     alt=""
                     aria-hidden
@@ -98,14 +98,14 @@ export default function AboutHero() {
             <Reveal delay={0.1} className="relative w-full">
               <div className="relative w-full overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white">
                 <div className="relative aspect-[342/180] w-full lg:aspect-[1232/600]">
-                  <img
+                  <img decoding="async"
                     src="/assets/about/hero-video-still.webp"
                     alt="A student playing chess at a laptop during a ChessCurve session"
                     className="absolute inset-0 h-full w-full object-cover"
                   />
 
                   {/* desktop: dark translucent panel over the still */}
-                  <p className="absolute bottom-10 left-1/2 hidden w-[92%] max-w-[605px] -translate-x-1/2 rounded-[16px] border border-[rgba(26,26,26,0.6)] bg-[rgba(26,26,26,0.7)] px-6 py-4 text-center font-hand text-body-base leading-5 text-white backdrop-blur-[14px] lg:block">
+                  <p className="absolute bottom-10 left-1/2 hidden w-[92%] max-w-[605px] -translate-x-1/2 rounded-[16px] border border-[rgba(26,26,26,0.6)] bg-[rgba(26,26,26,0.76)] px-6 py-4 text-center font-hand text-body-base leading-5 text-white  lg:block">
                     {QUOTE}
                   </p>
                 </div>

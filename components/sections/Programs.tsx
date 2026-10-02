@@ -136,7 +136,7 @@ function MobileShape({
 }) {
   return (
     <div className={`absolute ${className}`} style={{ transform: `rotate(${rotate}deg)` }}>
-      <img src={src} alt="" className="block h-auto w-full" />
+      <img decoding="async" src={src} alt="" className="block h-auto w-full" />
       {mask && (
         <div
           className="pointer-events-none absolute inset-0 opacity-60 mix-blend-overlay"
@@ -158,7 +158,7 @@ function MobileShape({
 
 export function MobilePanelDecoration({ variant }: { variant: "purple" | "pink" }) {
   return (
-    <div className="pointer-events-none absolute inset-0 lg:hidden" aria-hidden>
+    <div className="pointer-events-none absolute inset-0 [contain:paint] [will-change:transform] lg:hidden" aria-hidden>
       {variant === "purple" ? (
         <>
           <MobileShape src="/assets/programs/blob-purple-1.svg" mask="/assets/programs/mask-purple-1.svg" rotate={-135} className="-left-[12%] -top-[14%] w-[46%]" />
@@ -189,12 +189,12 @@ export function PanelDecoration({
 }) {
   if (variant === "purple") {
     return (
-      <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden>
+      <div className="pointer-events-none absolute inset-0 hidden [contain:paint] [will-change:transform] lg:block" aria-hidden>
         <div
           className="pointer-events-none absolute grid place-items-center"
           style={{ left: -163, top: -178, width: 331, height: 331 }}
         >
-          <img
+          <img decoding="async"
             src="/assets/programs/blob-purple-1.svg"
             alt=""
             className="rotate-[-135deg]"
@@ -210,7 +210,7 @@ export function PanelDecoration({
               : { left: 200, top: 121, width: 561, height: 561 }
           }
         >
-          <img
+          <img decoding="async"
             src="/assets/programs/blob-purple-2.svg"
             alt=""
             className="rotate-[-135deg]"
@@ -223,12 +223,12 @@ export function PanelDecoration({
   }
 
   return (
-    <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden>
+    <div className="pointer-events-none absolute inset-0 hidden [contain:paint] [will-change:transform] lg:block" aria-hidden>
       <div
         className="pointer-events-none absolute flex items-center justify-center"
         style={{ left: -132, top: -155, width: 331, height: 331 }}
       >
-        <img
+        <img decoding="async"
           src="/assets/programs/blob-pink-1.svg"
           alt=""
           className="rotate-[-135deg]"
@@ -236,7 +236,7 @@ export function PanelDecoration({
         />
       </div>
       <div className="pointer-events-none absolute" style={{ left: 362, top: 67, width: 286, height: 277 }}>
-        <img src="/assets/programs/blob-pink-2.svg" alt="" style={{ width: 286, height: 277 }} />
+        <img decoding="async" src="/assets/programs/blob-pink-2.svg" alt="" style={{ width: 286, height: 277 }} />
         <div className="absolute inset-0">
           <Grain mask="/assets/programs/mask-pink-2.svg" width={286} height={277} />
         </div>
@@ -245,7 +245,7 @@ export function PanelDecoration({
         className="pointer-events-none absolute grid place-items-center"
         style={{ right: 302, top: 258, width: 406, height: 389 }}
       >
-        <img
+        <img decoding="async"
           src="/assets/programs/blob-pink-3.svg"
           alt=""
           className="rotate-[-110.65deg]"
@@ -316,7 +316,7 @@ export default function Programs() {
                              centre both. */}
                           <span className="absolute left-1/2 top-1/2 size-[17.5px] -translate-x-1/2 -translate-y-1/2">
                             <span className="absolute" style={{ inset: tier.badgeIconInset }}>
-                              <img src={tier.badgeIcon} alt="" className="block size-full max-w-none" />
+                              <img decoding="async" src={tier.badgeIcon} alt="" className="block size-full max-w-none" />
                             </span>
                           </span>
                         </span>
@@ -339,7 +339,7 @@ export default function Programs() {
                     <ul className="flex flex-col gap-2 pt-5">
                       {tier.checklist.map((item) => (
                         <li key={item} className="flex items-center gap-3">
-                          <img src={tier.checkIcon} alt="" className="size-6 shrink-0" />
+                          <img decoding="async" src={tier.checkIcon} alt="" className="size-6 shrink-0" />
                           <span className="text-[15px] leading-6 text-[#0b0b0b] lg:text-[16px]">
                             {item}
                           </span>
@@ -369,7 +369,7 @@ export default function Programs() {
                             </p>
                           </div>
                           <span className="flex shrink-0 items-center gap-1 rounded-[8px] bg-[#ffd91f]/20 px-2 py-1.5">
-                            <img src="/assets/programs/icon-star.svg" alt="" className="size-5" />
+                            <img decoding="async" src="/assets/programs/icon-star.svg" alt="" className="size-5" />
                             <span className="text-[12px] font-semibold leading-3 text-[#00063d]">
                               {s.rating}
                             </span>

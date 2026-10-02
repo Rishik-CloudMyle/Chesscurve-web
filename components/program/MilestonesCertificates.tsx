@@ -68,19 +68,19 @@ export default function MilestonesCertificates() {
                      holding the 318 × 219 certificate centred (2.5px low) */}
                   <div className="flex h-full flex-col rounded-[16px] border border-white/20 bg-[#272727] p-1 md:border-[#3a3a3a] md:p-3">
                     <div className="flex items-center gap-3 p-4 md:px-2.5 md:pb-4 md:pt-3">
-                      <img src={c.icon} alt="" className="size-6 md:size-7" />
+                      <img decoding="async" src={c.icon} alt="" className="size-6 md:size-7" />
                       <span className="whitespace-nowrap text-[20px] font-medium leading-7 tracking-[-0.01em] text-white md:font-normal">
                         {c.badge}
                       </span>
                     </div>
                     <div className="relative h-[224px] overflow-hidden rounded-[12px] md:hidden">
-                      <img
+                      <img decoding="async"
                         src="/assets/program/certificate.webp"
                         alt={`ChessCurve ${c.badge.toLowerCase()} awarded to Priya Sharma`}
                         className="absolute left-1/2 top-[calc(50%+2.5px)] h-[219px] w-[318px] max-w-none -translate-x-1/2 -translate-y-1/2 rounded-[8px] bg-white object-cover"
                       />
                     </div>
-                    <img
+                    <img decoding="async"
                       src="/assets/program/certificate.webp"
                       alt={`ChessCurve ${c.badge.toLowerCase()} awarded to Priya Sharma`}
                       width={736}

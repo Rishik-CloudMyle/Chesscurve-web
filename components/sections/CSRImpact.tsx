@@ -97,7 +97,7 @@ export default function CSRImpact({
                Rectangle 240648728: a #cef4e0 → transparent fade over the
                first ~100px (15% of the 670 block), done in CSS. */}
             <Reveal delay={0.15} className="relative w-full">
-              <img
+              <img decoding="async"
                 src="/assets/csr/illustration-mint.webp"
                 alt="ChessCurve Foundation kids celebrating together on a globe"
                 loading="lazy"

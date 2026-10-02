@@ -239,8 +239,8 @@ export default function ReserveForm() {
                    padding on its left, which pushed the visible art ~128px
                    away from the form and shrank it — the untrimmed box matched
                    Figma's geometry but not its visual. */}
-                <img
-                  src="/assets/prereg/reserve-boy-tight.png"
+                <img decoding="async"
+                  src="/assets/prereg/reserve-boy-tight.webp"
                   alt=""
                   aria-hidden
                   className="w-[280px] max-w-full object-contain sm:w-[360px] lg:w-[396px]"

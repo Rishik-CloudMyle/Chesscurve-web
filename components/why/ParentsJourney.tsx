@@ -28,14 +28,14 @@ function Card({ i, title, text, wide }: { i: number; title: string; text: string
   return (
     <div className={`flex w-full flex-col overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white ${wide ? "md:col-span-2" : ""}`}>
       <div className={`relative h-[200px] w-full overflow-hidden ${wide ? "md:h-[314px]" : "lg:h-[314px]"}`}>
-        <img
+        <img decoding="async"
           src={`/assets/why/parents-${i}.webp`}
           alt=""
           aria-hidden
           className={`absolute left-0 top-0 hidden h-[314px] max-w-none ${wide ? "md:block" : "lg:block"}`}
           style={{ width: wide ? 811 : 392.67 }}
         />
-        <img
+        <img decoding="async"
           src={`/assets/why/parents-${i}-m.webp`}
           alt=""
           aria-hidden

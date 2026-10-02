@@ -43,12 +43,12 @@ export default function ClearPath() {
       <Container className="relative" mobileGutter>
         {/* graduate bot (desktop) — Figma group at x153 / y69 of the 1512 frame (the container starts at x92) */}
         <div aria-hidden className="pointer-events-none absolute left-[61.4px] top-[68.7px] hidden h-[277px] w-[306px] xl:block">
-          <img
+          <img decoding="async"
             src="/assets/why/path-bot-shadow.svg"
             alt=""
             className="absolute left-[126.6px] top-[213.8px] h-[26.8px] w-[134px] max-w-none -rotate-[5.65deg]"
           />
-          <img
+          <img decoding="async"
             src="/assets/why/path-bot.webp"
             alt=""
             className="absolute left-[11.6px] top-[13.3px] h-[250.2px] w-[283.1px] max-w-none -rotate-[5.65deg]"
@@ -80,7 +80,7 @@ export default function ClearPath() {
                   }}
                 />
                 <Label {...s} />
-                <img
+                <img decoding="async"
                   src={`/assets/why/medal-${i + 1}.webp`}
                   alt=""
                   aria-hidden
@@ -94,7 +94,7 @@ export default function ClearPath() {
           <Reveal className="grid w-full grid-cols-2 gap-3 px-4 pt-4 md:grid-cols-4 xl:hidden">
             {STAGES.map((s, i) => (
               <div key={s.title} className="flex flex-col items-center gap-1">
-                <img src={`/assets/why/medal-${i + 1}.webp`} alt="" aria-hidden className="h-[47px] w-[51px]" />
+                <img decoding="async" src={`/assets/why/medal-${i + 1}.webp`} alt="" aria-hidden className="h-[47px] w-[51px]" />
                 <Label {...s} />
               </div>
             ))}

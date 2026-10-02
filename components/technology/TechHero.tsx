@@ -66,7 +66,7 @@ export default function TechHero() {
         <span aria-hidden className="pointer-events-none absolute inset-x-0 z-10 bottom-0 h-px bg-[#e6e6e6]" />
         <PageGrid chessboard={false} mobileGutter />
         <Container className="relative" mobileGutter>
-          <img
+          <img decoding="async"
             src="/assets/technology/hero-band.webp"
             alt="A live ChessCurve session: the coach's board, video call and move list, with Cheeku and ChessCurve AI feedback"
             width={1280}
@@ -82,7 +82,7 @@ export default function TechHero() {
         <span aria-hidden className="pointer-events-none absolute inset-x-0 z-10 bottom-0 h-px bg-[#e6e6e6]" />
         <PageGrid chessboard={false} mobileGutter />
         <Container className="relative" mobileGutter>
-          <img
+          <img decoding="async"
             src="/assets/technology/m-hero-band.webp"
             alt="A live ChessCurve session with the coach's board and video call"
             width={374}

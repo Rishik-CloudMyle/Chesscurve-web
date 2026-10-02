@@ -139,7 +139,7 @@ export default function WhoWeServe() {
                     className="pointer-events-none absolute hidden lg:block"
                     style={{ ...a.blobStyle, transform: `translate(50%,-50%) rotate(${a.rotate}deg)` }}
                   >
-                    <img src={a.blob} alt="" className="block h-full w-full" />
+                    <img decoding="async" src={a.blob} alt="" className="block h-full w-full" />
                     <Grain mask={a.mask} />
                   </div>
 

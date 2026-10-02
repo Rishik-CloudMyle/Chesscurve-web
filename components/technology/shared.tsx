@@ -66,7 +66,7 @@ export function PanelSection({
 export function CheckItem({ icon, children, className = "" }: { icon: string; children: React.ReactNode; className?: string }) {
   return (
     <li className={`flex items-center gap-3 ${className}`}>
-      <img src={icon} alt="" className="size-6 shrink-0" />
+      <img decoding="async" src={icon} alt="" className="size-6 shrink-0" />
       <span>{children}</span>
     </li>
   );

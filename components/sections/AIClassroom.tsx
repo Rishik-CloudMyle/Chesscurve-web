@@ -13,12 +13,12 @@ import SectionEyebrow from "../SectionEyebrow";
    the podium chess pieces and the green/orange blobs + starburst. */
 
 const TABS = [
-  { label: "Dashboard", image: "/assets/ai-classroom/tabs/dashboard.png" },
+  { label: "Dashboard", image: "/assets/ai-classroom/tabs/dashboard.webp" },
   { label: "Session", image: "/assets/ai-classroom/tabs/session.png" },
-  { label: "Chat Module", image: "/assets/ai-classroom/tabs/chat-module.png" },
-  { label: "AI Reports", image: "/assets/ai-classroom/tabs/ai-reports.png" },
-  { label: "Game zone", image: "/assets/ai-classroom/tabs/game-zone.png" },
-  { label: "Puzzle zone", image: "/assets/ai-classroom/tabs/puzzle-zone.png" },
+  { label: "Chat Module", image: "/assets/ai-classroom/tabs/chat-module.webp" },
+  { label: "AI Reports", image: "/assets/ai-classroom/tabs/ai-reports.webp" },
+  { label: "Game zone", image: "/assets/ai-classroom/tabs/game-zone.webp" },
+  { label: "Puzzle zone", image: "/assets/ai-classroom/tabs/puzzle-zone.webp" },
 ];
 
 const AUTO_MS = 2000;
@@ -177,13 +177,13 @@ export default function AIClassroom() {
                  back-computed unrotated corner (101.4, 13 → 7.92%, 2.33%) —
                  at (5%, -4.5%) the blob sat ~37px high-left, hiding most of it
                  under the stage clip and the mockup. */}
-              <img
+              <img decoding="async"
                 src="/assets/ai-classroom/deco/blob-left.svg"
                 alt=""
                 aria-hidden
                 className="pointer-events-none absolute left-[48.7%] top-[20px] w-[61.5%] sm:left-[7.92%] sm:top-[2.33%] sm:w-[22.4%] sm:-rotate-[18.7deg]"
               />
-              <img
+              <img decoding="async"
                 src="/assets/ai-classroom/deco/blob-right.svg"
                 alt=""
                 aria-hidden
@@ -193,7 +193,7 @@ export default function AIClassroom() {
                  Container — above the browser mockup — so its right half
                  overlaps the panel instead of hiding behind it. z-10 lifts it
                  over the mockup (which stays at z-auto). */}
-              <img
+              <img decoding="async"
                 src="/assets/ai-classroom/deco/star-small.svg"
                 alt=""
                 aria-hidden
@@ -207,12 +207,12 @@ export default function AIClassroom() {
                  hero's piece images, which showed seams between the baked
                  podium and its extension. */}
               <div className="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden>
-                <img
+                <img decoding="async"
                   src="/assets/ai-classroom/deco/pieces-left-t.png"
                   alt=""
                   className="absolute bottom-0 left-0 w-[12.5%]"
                 />
-                <img
+                <img decoding="async"
                   src="/assets/ai-classroom/deco/pieces-right-t.png"
                   alt=""
                   className="absolute bottom-0 right-0 w-[12.5%]"

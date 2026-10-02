@@ -40,7 +40,7 @@ export default function SeeTheJourney() {
             <Reveal className="flex w-full max-w-[1120px] flex-wrap items-start overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white">
               <div className="w-full shrink-0 p-2 lg:w-[560px]">
                 <div className="relative h-[432px] w-full overflow-hidden rounded-[8px] bg-[#fee5f5]">
-                  <img
+                  <img decoding="async"
                     src="/assets/why/journey-panel.webp"
                     alt="The ChessCurve student achievements dashboard: badges, certificates, milestones and performance stats"
                     width={544}
@@ -57,7 +57,7 @@ export default function SeeTheJourney() {
                 <ul className="flex w-full flex-col gap-2 pt-4">
                   {ITEMS.map((t) => (
                     <li key={t} className="flex items-center gap-3">
-                      <img src="/assets/why/check-pink-sm.svg" alt="" aria-hidden className="size-6 shrink-0 p-[1.1px]" />
+                      <img decoding="async" src="/assets/why/check-pink-sm.svg" alt="" aria-hidden className="size-6 shrink-0 p-[1.1px]" />
                       <span className="min-w-0 flex-1 text-[15px] leading-6 text-[#0b0b0b] lg:text-[16px]">{t}</span>
                     </li>
                   ))}

@@ -43,13 +43,13 @@ const DISCOUNT: Benefit = {
 const WELCOME_KIT: Benefit = {
   title: "Founding welcome kit",
   body: "A special welcome gift to begin your ChessCurve journey",
-  img: "/assets/prereg/benefit-welcome-kit.png",
+  img: "/assets/prereg/benefit-welcome-kit.webp",
 };
 
 const PRIORITY: Benefit = {
   title: "Priority access",
   body: "First access to the ChessCurve Graduation Program",
-  img: "/assets/prereg/benefit-priority.png",
+  img: "/assets/prereg/benefit-priority.webp",
 };
 
 /* ── shared bits ─────────────────────────────────────────────────────────── */
@@ -170,7 +170,7 @@ function DesktopStage({ onClose }: { onClose: () => void }) {
             <div className={`${CARD} h-full min-w-px flex-1`}>
               <CardHead b={FOUNDING_TAG} />
               <div className="relative h-[603px] w-full overflow-hidden">
-                <img
+                <img decoding="async"
                   src={FOUNDING_TAG.img}
                   alt=""
                   className="absolute inset-0 h-full w-full object-cover object-top"
@@ -183,14 +183,14 @@ function DesktopStage({ onClose }: { onClose: () => void }) {
               <div className={`${CARD} min-h-px w-full flex-1`}>
                 <CardHead b={DISCOUNT} />
                 <div className="relative min-h-px w-full flex-1 overflow-hidden">
-                  <img src={DISCOUNT.img} alt="" className="absolute left-0 top-0 w-full" />
+                  <img decoding="async" src={DISCOUNT.img} alt="" className="absolute left-0 top-0 w-full" />
                 </div>
               </div>
               <div className={`${CARD} min-h-px w-full flex-1`}>
                 <CardHead b={WELCOME_KIT} />
                 <div className="relative min-h-px w-full flex-1 overflow-hidden">
                   {/* image 2631 — 311 × 207, centred in the image area */}
-                  <img
+                  <img decoding="async"
                     src={WELCOME_KIT.img}
                     alt=""
                     className="absolute left-1/2 top-1/2 h-[207px] w-[311px] -translate-x-1/2 -translate-y-1/2 object-cover"
@@ -217,7 +217,7 @@ function DesktopStage({ onClose }: { onClose: () => void }) {
                 />
                 {/* image 2628 — a 351 × 610 render shown from 17.72% down */}
                 <div className="absolute left-1/2 top-[84px] h-[518px] w-[351px] -translate-x-1/2 overflow-hidden">
-                  <img
+                  <img decoding="async"
                     src={PRIORITY.img}
                     alt=""
                     className="absolute left-0 top-[-17.72%] h-[117.72%] w-full"
@@ -309,7 +309,7 @@ function BenefitRotator({ open }: { open: boolean }) {
             <div className={`${CARD} h-full min-h-0 w-full`}>
               <CardHead b={b} />
               <div className="relative min-h-[120px] w-full flex-1 overflow-hidden">
-                <img src={b.img} alt="" className="absolute inset-0 h-full w-full object-contain" />
+                <img decoding="async" src={b.img} alt="" className="absolute inset-0 h-full w-full object-contain" />
               </div>
             </div>
           </div>

@@ -65,8 +65,8 @@ export default function MascotBot() {
                never stops. Split, the image rasterises once and the wrapper's
                transform stays on the compositor. */}
             <span className="anim-mascot-float block">
-              <img
-                src="/assets/bot/bot-mascot.png"
+              <img decoding="async"
+                src="/assets/bot/bot-mascot.webp"
                 alt=""
                 className="h-[76px] w-auto drop-shadow-[0_18px_22px_rgba(0,0,0,0.25)] sm:h-[104px] md:h-[124px]"
               />

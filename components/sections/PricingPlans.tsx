@@ -214,7 +214,7 @@ function PlanCard({ plan }: { plan: Plan }) {
            tinted fill + grain texture + offset dark outline, exported as
            rendered (the old SVGs only carried the outline path, so the blob
            showed as a faint line). Full opacity: the tint is baked in. */}
-        <img
+        <img decoding="async"
           src={v.blob}
           alt=""
           aria-hidden
@@ -252,7 +252,7 @@ function PlanCard({ plan }: { plan: Plan }) {
       <ul className="flex flex-col gap-4 px-4">
         {plan.features.map((f) => (
           <li key={f} className="flex items-center gap-2">
-            <img src={v.check} alt="" className="size-5 shrink-0" />
+            <img decoding="async" src={v.check} alt="" className="size-5 shrink-0" />
             <span className="text-[14px] leading-5 text-[#404040]">{f}</span>
           </li>
         ))}
@@ -345,7 +345,7 @@ export default function PricingPlans() {
              inside a fixed-height ribbon. Figma sets 16px text in a 374 ribbon
              (79% of the width); ours is 342 wide, so ~15px keeps that ratio. */}
           <div className="relative mt-1 flex min-h-[49px] w-[calc(100%+16px)] max-w-[414px] items-center justify-center sm:min-h-[54px] sm:w-full">
-            <img src="/assets/pricing/ribbon-fide.svg" alt="" aria-hidden className="absolute inset-0 h-full w-full" />
+            <img decoding="async" src="/assets/pricing/ribbon-fide.svg" alt="" aria-hidden className="absolute inset-0 h-full w-full" />
             <p className="relative whitespace-nowrap px-4 text-center text-[15px] font-medium leading-6 tracking-[-0.18px] text-white sm:px-10 sm:text-[18px] sm:leading-7">
               Graduation Outcome = FIDE rated Player
             </p>
@@ -394,7 +394,7 @@ export default function PricingPlans() {
               </button>
             ))}
 
-            <img
+            <img decoding="async"
               src="/assets/pricing/arrow-yearly.svg"
               alt=""
               aria-hidden

@@ -61,13 +61,13 @@ export default function PainPoints() {
       <Container className="relative" mobileGutter>
         <div className="p-2 lg:p-4">
           <Reveal className="relative flex w-full flex-col items-center gap-10 overflow-hidden bg-[#f5f5f5] px-2 py-12 sm:gap-12 sm:px-10 sm:py-20 lg:gap-14 lg:px-16 lg:py-[120px]">
-            <img
+            <img decoding="async"
               src="/assets/pain-points/decor-left.webp"
               alt=""
               aria-hidden
               className="pointer-events-none absolute bottom-4 left-4 hidden w-[150px] sm:block sm:w-[180px] lg:w-[221px]"
             />
-            <img
+            <img decoding="async"
               src="/assets/pain-points/decor-right.webp"
               alt=""
               aria-hidden
@@ -117,8 +117,8 @@ export default function PainPoints() {
                 <p className="relative w-full text-[20px] font-medium leading-[1.2] tracking-[-0.6px] text-white sm:max-w-[240px] sm:text-[26px] sm:leading-8 sm:tracking-[-0.78px] lg:max-w-[260px] lg:text-[32px] lg:leading-9 lg:tracking-[-0.96px]">
                   ChessCurve was built to change that.
                 </p>
-                <img
-                  src="/assets/pain-points/mascot-crossed-arms.png"
+                <img decoding="async"
+                  src="/assets/pain-points/mascot-crossed-arms.webp"
                   alt=""
                   aria-hidden
                   className="relative h-[150px] w-auto shrink-0 object-contain sm:ml-auto sm:h-[130px] lg:h-[161px]"

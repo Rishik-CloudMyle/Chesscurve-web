@@ -105,7 +105,7 @@ export default function Scholarship({
             <div
               className={`relative w-full overflow-hidden md:h-[508px] md:flex-1 ${showGuide ? "h-[300px] max-sm:mt-[14px] max-sm:h-[267px]" : "h-[300px]"}`}
             >
-              <img
+              <img decoding="async"
                 src="/assets/scholarship/graduate-transparent.webp"
                 alt="ChessCurve scholarship award"
                 className={`absolute left-1/2 top-1/2 h-[360px] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 object-contain md:top-[-4px] md:left-[calc(50%-11px)] md:h-[547px] md:w-[684px] md:translate-y-0 ${

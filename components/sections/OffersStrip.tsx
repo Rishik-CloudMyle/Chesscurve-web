@@ -36,7 +36,7 @@ export default function OffersStrip() {
                   : "border border-[#e6e6e6] bg-[#f5f5f5]"
               }`}
             >
-              <img src={it.icon} alt="" className="h-5 w-5 object-contain" />
+              <img decoding="async" src={it.icon} alt="" className="h-5 w-5 object-contain" />
               {it.label}
             </span>
           ))}

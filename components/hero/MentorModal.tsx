@@ -92,15 +92,18 @@ export default function MentorModal({
          modal unreadable on a phone. */}
       <div className="fixed inset-0 z-[100] flex flex-col bg-white animate-[modal-fade_0.2s_ease-out] lg:hidden">
         <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain pt-14">
-          {/* portrait band — 390 × 323 in Figma */}
-          <div className="relative aspect-[390/323] w-full shrink-0 overflow-hidden bg-white">
+          {/* portrait band. Figma's 390 × 323 band clipped the top of the head (the
+             portrait is 2:3, so sized by width it overflowed the band) — the band
+             is now a fixed height and the portrait is sized by HEIGHT, so the
+             whole head always fits, on phones and tablets alike. */}
+          <div className="relative h-[400px] w-full shrink-0 overflow-hidden bg-white sm:h-[460px]">
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0"
               style={{ backgroundColor: "#ffffff", backgroundImage: CHESS, backgroundSize: "72px 72px" }}
             />
             <div
-              className="absolute bottom-[-8%] left-1/2 aspect-square w-[84.4%] -translate-x-1/2 overflow-hidden rounded-full"
+              className="absolute bottom-[-8%] left-1/2 aspect-square h-[83%] -translate-x-1/2 overflow-hidden rounded-full"
               style={{ backgroundColor: mentor.blobColor }}
             >
               <div
@@ -109,10 +112,10 @@ export default function MentorModal({
                 style={{ backgroundImage: `url("${GRAIN}")`, backgroundSize: "180px 180px" }}
               />
             </div>
-            <img
+            <img decoding="sync"
               src={mentor.photo}
               alt={mentor.name}
-              className="absolute bottom-0 left-1/2 w-[63.8%] max-w-none -translate-x-1/2 object-contain object-bottom"
+              className="absolute bottom-0 left-1/2 h-[94%] w-auto max-w-none -translate-x-1/2"
               style={{ filter: PHOTO_RIM }}
             />
           </div>
@@ -211,9 +214,9 @@ export default function MentorModal({
                 WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%)",
               }}
             />
-            {/* tinted blob (608 × 607, centre near panel-centre, bleeds off bottom) */}
+            {/* tinted blob — a full 520px circle centred in the 582px panel (Figma’s 608px blob was wider than the panel, so its sides and bottom were clipped) */}
             <div
-              className="absolute bottom-[-184px] left-[278px] h-[607px] w-[608px] -translate-x-1/2 overflow-hidden rounded-full"
+              className="absolute bottom-[24px] left-1/2 size-[520px] -translate-x-1/2 overflow-hidden rounded-full"
               style={{ backgroundColor: mentor.blobColor }}
             >
               <div
@@ -223,7 +226,7 @@ export default function MentorModal({
               />
             </div>
             {/* portrait — 460 × 690, anchored to the bottom, white sticker rim */}
-            <img
+            <img decoding="sync"
               src={mentor.photo}
               alt={mentor.name}
               className="absolute bottom-[-60px] left-1/2 h-[690px] w-[460px] max-w-none -translate-x-1/2 object-cover object-bottom"

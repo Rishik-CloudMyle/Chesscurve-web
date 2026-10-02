@@ -78,20 +78,20 @@ export default function LearningFormats() {
                         className="relative flex flex-col items-start overflow-hidden rounded-[12px] p-6 lg:min-h-[204px] lg:px-5 lg:pb-6 lg:pt-5"
                         style={{ backgroundColor: f.panelBg }}
                       >
-                        <img
+                        <img decoding="async"
                           src={`/assets/program/format-art-${f.id}.png`}
                           alt=""
                           aria-hidden
                           className="pointer-events-none absolute right-0 top-0 hidden lg:block lg:w-[130px]"
                         />
                         {/* phones: the mobile frame's own corner art, anchored top-right */}
-                        <img
+                        <img decoding="async"
                           src={`/assets/program/m-format-art-${f.id}.png`}
                           alt=""
                           aria-hidden
                           className="pointer-events-none absolute right-0 top-0 w-[332px] max-w-none lg:hidden"
                         />
-                        <img
+                        <img decoding="async"
                           src={`/assets/program/format-icon-${f.id}.png`}
                           alt=""
                           aria-hidden
@@ -108,7 +108,7 @@ export default function LearningFormats() {
                       <ul className="flex flex-col gap-4">
                         {f.checklist.map((item) => (
                           <li key={item} className="flex items-center gap-2 text-[14px] leading-[18px] text-[#404040] lg:gap-2.5 lg:text-[15px] lg:leading-5">
-                            <img src={f.check} alt="" className="size-5 shrink-0" />
+                            <img decoding="async" src={f.check} alt="" className="size-5 shrink-0" />
                             {item}
                           </li>
                         ))}

@@ -52,7 +52,7 @@ export default function PuzzleZone() {
             </Reveal>
 
             {/* desktop: screenshot + notes, panel-wide artwork */}
-            <img
+            <img decoding="async"
               src="/assets/gamezone/puzzle-flex.webp"
               alt="ChessCurve Practice Mode: a puzzle position with the revealed solution Qxf7+, a double attack rated Medium. Notes: Tactical Puzzles, Focus on Real Game Situations, Difficulty Progression System, Puzzle Streaks and Achievements."
               width={1248}
@@ -62,7 +62,7 @@ export default function PuzzleZone() {
 
             {/* mobile: screenshot, arrow, stacked notes */}
             <div className="relative flex w-full flex-col items-center gap-6 lg:hidden">
-              <img
+              <img decoding="async"
                 src="/assets/gamezone/puzzle-shot-m.webp"
                 alt="ChessCurve Practice Mode: a puzzle position with the revealed solution Qxf7+"
                 width={326}
@@ -71,7 +71,7 @@ export default function PuzzleZone() {
               />
               <div className="flex flex-col items-center gap-4">
                 <span className="flex size-11 items-center justify-center">
-                  <img src="/assets/gamezone/curl-arrow-m.svg" alt="" aria-hidden className="h-[14.9px] w-[47.4px] max-w-none -rotate-[135deg] -scale-y-100" />
+                  <img decoding="async" src="/assets/gamezone/curl-arrow-m.svg" alt="" aria-hidden className="h-[14.9px] w-[47.4px] max-w-none -rotate-[135deg] -scale-y-100" />
                 </span>
                 {NOTES.map((n) => (
                   <p key={n} className="whitespace-nowrap text-center font-hand text-[16px] font-medium leading-[1.2] tracking-normal text-white">

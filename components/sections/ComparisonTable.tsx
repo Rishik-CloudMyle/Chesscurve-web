@@ -29,7 +29,7 @@ const ROWS: readonly (readonly [string, false | string])[] = [
 
 function TheirsCell({ value }: { value: false | string }) {
   if (value === false) {
-    return <img src="/assets/comparison-table/x-mark.svg" alt="No" className="size-6" />;
+    return <img decoding="async" src="/assets/comparison-table/x-mark.svg" alt="No" className="size-6" />;
   }
   return <span className="text-[14px] leading-5 text-white">{value}</span>;
 }
@@ -107,7 +107,7 @@ export default function ComparisonTable() {
                       </th>
                       <th className="min-h-12 w-[180px] border-b border-white/[0.05] bg-white/[0.05] px-4 py-3 align-middle">
                         <span className="flex justify-center">
-                          <img
+                          <img decoding="async"
                             src="/assets/comparison-table/logo-chesscurve-dark.png"
                             alt="ChessCurve"
                             className="h-8 w-[140px] mix-blend-screen"
@@ -133,7 +133,7 @@ export default function ComparisonTable() {
                         </td>
                         <td className="min-h-12 border-b border-white/[0.05] bg-white/[0.05] px-4 py-3 align-middle">
                           <div className="flex justify-center">
-                            <img src="/assets/comparison-table/check-mark.svg" alt="Yes" className="size-5" />
+                            <img decoding="async" src="/assets/comparison-table/check-mark.svg" alt="Yes" className="size-5" />
                           </div>
                         </td>
                       </tr>

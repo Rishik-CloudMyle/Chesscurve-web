@@ -49,13 +49,13 @@ export default function VisionMission() {
           <div className="relative flex w-full flex-col items-center gap-10 overflow-hidden bg-[#f5f5f5] px-2 py-12 lg:gap-14 lg:px-4 lg:py-20">
             {/* Chess pieces stand on the panel floor at both corners, 160px
                wide, clipped by the panel's own overflow. */}
-            <img
+            <img decoding="async"
               src="/assets/about/vision-pieces-left.png"
               alt=""
               aria-hidden
               className="pointer-events-none absolute bottom-0 left-0 hidden lg:block lg:w-[160px]"
             />
-            <img
+            <img decoding="async"
               src="/assets/about/vision-pieces-right.png"
               alt=""
               aria-hidden
@@ -76,7 +76,7 @@ export default function VisionMission() {
                        element with width:auto ignores the opposing offset, so
                        insetting the image directly would not stretch it */}
                     <div className="absolute" style={c.iconStyle}>
-                      <img src={c.icon} alt="" className="block h-full w-full" />
+                      <img decoding="async" src={c.icon} alt="" className="block h-full w-full" />
                     </div>
                   </div>
                   <div className="flex flex-col gap-5">

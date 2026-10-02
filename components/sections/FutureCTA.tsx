@@ -31,13 +31,13 @@ export default function FutureCTA() {
               className="pointer-events-none absolute hidden lg:block"
               style={{ left: "0%", right: "74.36%", top: "36.64%", bottom: "0.11%" }}
             >
-              <img src="/assets/future/cta-piece-left.webp" alt="" className="h-full w-full object-contain object-bottom" />
+              <img decoding="async" src="/assets/future/cta-piece-left.webp" alt="" className="h-full w-full object-contain object-bottom" />
             </div>
             <div
               className="pointer-events-none absolute hidden lg:block"
               style={{ left: "87.82%", right: "0.02%", top: "29.26%", bottom: "-0.11%" }}
             >
-              <img src="/assets/future/cta-piece-right.webp" alt="" className="h-full w-full object-contain object-bottom" />
+              <img decoding="async" src="/assets/future/cta-piece-right.webp" alt="" className="h-full w-full object-contain object-bottom" />
             </div>
 
             {/* Content Box gap-16 (desc → buttons' pt-12 makes 28px total, per

@@ -77,7 +77,7 @@ function ExamFlowDesktop() {
         After chapter 24 — the final semester examination
       </h3>
 
-      <img
+      <img decoding="async"
         src="/assets/program/exam-bot.webp"
         alt="Cheeku in his graduation cap, holding a diploma"
         className="absolute"
@@ -136,7 +136,7 @@ function ExamFlowStacked() {
       <h3 className="w-[266px] text-center text-[20px] font-medium leading-7 tracking-[-0.03em] text-[#0b0b0b] sm:w-auto sm:text-[24px]">
         After chapter 24 — the final semester examination
       </h3>
-      <img
+      <img decoding="async"
         src="/assets/program/m-exam-bot.webp"
         alt="Cheeku in his graduation cap, holding a diploma"
         className="h-[165.6px] w-[198.6px] object-cover"
@@ -203,7 +203,7 @@ export default function SemesterStructure() {
                     key={f.title}
                     className="flex w-max min-w-[218px] shrink-0 snap-start flex-col items-center gap-3 rounded-[16px] border border-[#e6e6e6] bg-white p-6 text-center md:w-auto md:min-w-0 lg:gap-0 lg:pb-6 lg:pt-7"
                   >
-                    <img src={f.icon} alt="" className="size-12 lg:size-14" />
+                    <img decoding="async" src={f.icon} alt="" className="size-12 lg:size-14" />
                     <div>
                       <p className="text-[15px] font-medium leading-6 text-[#0b0b0b] max-md:whitespace-nowrap lg:mt-5 lg:text-[16px]">{f.title}</p>
                       <p className="mt-1 text-[14px] leading-[18px] text-[#535353] max-md:whitespace-nowrap lg:leading-5">{f.desc}</p>
@@ -218,19 +218,19 @@ export default function SemesterStructure() {
               <div className="flex flex-col items-center px-2 py-4 text-center lg:flex-1 lg:items-start lg:justify-center lg:px-10 lg:py-10 lg:text-left">
                 {/* phones: the mobile frame's own crop of Cheeku (142px box) */}
                 <div className="relative size-[142px] overflow-hidden lg:hidden">
-                  <img
-                    src="/assets/program/graduation-bot.png"
+                  <img decoding="async"
+                    src="/assets/program/graduation-bot.webp"
                     alt="Cheeku holding his graduation cap"
                     className="absolute left-[-11.11%] top-0 h-[108.91%] w-[123.23%] max-w-none"
                   />
                 </div>
-                <img src="/assets/program/graduation-bot.png" alt="Cheeku holding his graduation cap" className="hidden lg:ml-4 lg:block lg:w-[132px]" />
+                <img decoding="async" src="/assets/program/graduation-bot.webp" alt="Cheeku holding his graduation cap" className="hidden lg:ml-4 lg:block lg:w-[132px]" />
 
                 <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-[120px] border border-[#e6e6e6] bg-white py-1.5 pl-1.5 pr-3 drop-shadow-[0px_17px_5px_rgba(0,0,0,0.03),0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
                   <span className="relative size-7 shrink-0 overflow-hidden rounded-[150px] border border-[#0b0b0b] bg-[#9c33ff] shadow-[0px_1.4px_0px_0px_#0b0b0b]">
                     <span className="absolute left-1/2 top-1/2 size-[17.5px] -translate-x-1/2 -translate-y-1/2">
                       <span className="absolute" style={{ inset: "0 -16.67% -51.67% -16.67%" }}>
-                        <img src="/assets/programs/icon-purple-badge.svg" alt="" className="block size-full max-w-none" />
+                        <img decoding="async" src="/assets/programs/icon-purple-badge.svg" alt="" className="block size-full max-w-none" />
                       </span>
                     </span>
                   </span>
@@ -247,7 +247,7 @@ export default function SemesterStructure() {
                 <div className="mt-7 flex items-center gap-2 lg:mt-10 lg:gap-4">
                   {[0, 1, 2].map((i) => (
                     <div key={i} className="flex items-center gap-2 lg:gap-4">
-                      {i > 0 && <img src="/assets/program/icon-plus.svg" alt="" aria-hidden className="size-6 lg:hidden" />}
+                      {i > 0 && <img decoding="async" src="/assets/program/icon-plus.svg" alt="" aria-hidden className="size-6 lg:hidden" />}
                       {i > 0 && <span className="hidden text-[30px] font-light leading-none text-[#0b0b0b] lg:inline">+</span>}
                       <span className="flex items-center justify-center rounded-[12px] bg-[#1c85db] px-5 py-1 text-white shadow-[0_3px_0_4px_#0b0b0b] lg:h-[56px] lg:w-[70px] lg:rounded-[10px] lg:border-2 lg:border-[#0b0b0b] lg:p-0 lg:shadow-[0_4px_0_#0b0b0b]">
                         <span className="text-[26px] italic leading-8 tracking-[-0.03em] lg:text-[34px] lg:leading-none lg:tracking-normal" style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}>
@@ -269,7 +269,7 @@ export default function SemesterStructure() {
                           <p className="mt-1 text-[14px] leading-[18px] text-[#535353] lg:mt-0 lg:leading-5">{b.range}</p>
                         </div>
                         <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-[8px] bg-[#edebfc] px-2 py-1.5 text-[12px] font-semibold leading-3 text-[#00063d] lg:absolute lg:right-5 lg:top-1/2 lg:-translate-y-1/2 lg:text-[13px]">
-                          <img src="/assets/program/icon-book-open.svg" alt="" aria-hidden className="h-[12.2px] w-4" />
+                          <img decoding="async" src="/assets/program/icon-book-open.svg" alt="" aria-hidden className="h-[12.2px] w-4" />
                           {b.exam}
                         </span>
                       </div>

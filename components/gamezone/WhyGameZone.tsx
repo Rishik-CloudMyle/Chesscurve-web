@@ -48,7 +48,7 @@ export default function WhyGameZone() {
                 key={c.title}
                 className="flex w-full flex-col items-center gap-4 overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white px-6 py-4 text-center md:w-[calc(50%-6px)] lg:w-[290px] lg:gap-5 lg:p-6"
               >
-                <img src={c.icon} alt="" aria-hidden width={150} height={100} className="block h-[100px] w-[150px] shrink-0" />
+                <img decoding="async" src={c.icon} alt="" aria-hidden width={150} height={100} className="block h-[100px] w-[150px] shrink-0" />
                 <div className="flex w-full flex-col items-center gap-1">
                   <p className="w-full text-[16px] font-medium leading-6 text-[#0b0b0b]">{c.title}</p>
                   <p className="w-full text-[14px] leading-[18px] text-[#535353] lg:leading-5">{c.desc}</p>

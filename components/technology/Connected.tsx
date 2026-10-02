@@ -84,7 +84,7 @@ export default function Connected() {
                 <p className="text-[12px] font-semibold uppercase leading-4 text-[#f5a300]">Parents Questions</p>
                 <p className="mt-2 font-hand text-[16px] leading-[22px] text-[#0b0b0b] sm:text-[18px] sm:leading-6">Why is everything separate?</p>
               </div>
-              <img
+              <img decoding="async"
                 src="/assets/technology/parent-question.png"
                 alt="A parent looking at her phone, confused"
                 className="absolute bottom-0 right-1 w-[104px] sm:right-3 sm:w-[150px]"
@@ -94,7 +94,7 @@ export default function Connected() {
 
           {/* chesscurve */}
           <div className="rounded-[20px] bg-[linear-gradient(180deg,#ff812a_0%,#ff6902_100%)] px-5 pb-8 pt-6 text-white lg:w-[469px] lg:shrink-0 lg:px-8 lg:pb-12 lg:pt-8">
-            <img src="/assets/technology/logo-tile.png" alt="ChessCurve" className="size-16" />
+            <img decoding="async" src="/assets/technology/logo-tile.png" alt="ChessCurve" className="size-16" />
             <p className="mt-9 text-[16px] leading-6 text-white/85">With ChessCurve</p>
             <p className="mt-2 text-[20px] font-semibold leading-7">ChessCurve</p>
             <div className="my-6 h-px w-full bg-white/25" />

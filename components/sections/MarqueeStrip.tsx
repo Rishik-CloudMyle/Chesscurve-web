@@ -42,7 +42,7 @@ export default function MarqueeStrip({ dark = false }: { dark?: boolean }) {
                   : `text-[#0b0b0b] ${i % 2 === 0 ? "border-y border-[#e6e6e6]" : "border border-[#e6e6e6] bg-[#f5f5f5]"}`
               }`}
             >
-              <img
+              <img decoding="async"
                 src={it.icon}
                 alt=""
                 className="h-5 w-5 object-contain"

@@ -50,10 +50,14 @@ export default function Reveal({
       gsap.to(targets, {
         opacity: 1,
         y: 0,
-        duration: 0.9,
+        duration: 0.8,
         delay,
         ease: "power3.out",
         stagger: stagger ? 0.12 : 0,
+        // once the reveal has played, drop the inline transform/opacity so the
+        // section isn't left on its own GPU layer — ~100 Reveals per page kept
+        // promoted made scrolling stutter.
+        clearProps: "transform,opacity",
         scrollTrigger: {
           trigger: el,
           start: "top 85%",

@@ -80,7 +80,7 @@ export default function BuiltFor() {
                 <ul className="mt-6 flex flex-col gap-2 text-[16px] leading-6 text-[#0b0b0b] lg:mt-10 lg:text-[17px]">
                   {c.items.map((it) => (
                     <li key={it} className="flex items-center gap-3">
-                      <img src={c.check} alt="" className="size-6 shrink-0" />
+                      <img decoding="async" src={c.check} alt="" className="size-6 shrink-0" />
                       {it}
                     </li>
                   ))}
@@ -93,14 +93,14 @@ export default function BuiltFor() {
               </div>
 
               <div className="shrink-0 p-2 lg:w-[560px]">
-                <img
+                <img decoding="async"
                   src={`/assets/technology/panel-${c.key}.webp`}
                   alt={`The ChessCurve ${c.label.toLowerCase()} dashboard`}
                   width={544}
                   height={c.h}
                   className="hidden h-auto w-full rounded-[8px] lg:block"
                 />
-                <img
+                <img decoding="async"
                   src={`/assets/technology/m-panel-${c.key}.webp`}
                   alt={`The ChessCurve ${c.label.toLowerCase()} dashboard`}
                   width={324}
