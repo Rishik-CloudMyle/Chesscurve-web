@@ -25,7 +25,7 @@ const GAMEZONE_FAQS = [
   },
   {
     q: "What age group is ChessCurve suitable for?",
-    a: "ChessCurve is designed for students aged 4 and up, from complete beginners through to competitive, tournament-ready players.",
+    a: "ChessCurve is designed for students aged 4+, from complete beginners through to competitive, tournament-ready players.",
   },
   {
     q: "How does the Graduation & Post-Graduation Program work?",
