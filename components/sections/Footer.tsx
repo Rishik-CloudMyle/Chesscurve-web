@@ -22,9 +22,17 @@ const COLUMNS = [
   },
   {
     title: "Support",
-    links: ["Help center", "Pricing", "Scholarship", "Refund policy", "Terms", "Privacy"],
+    links: ["Help center", "Pricing", "Scholarship", "Refund policy", "Terms & Conditions", "Privacy", "Grievance redressal"],
   },
 ];
+
+// Footer links that have a page; the rest stay "#" until theirs exist.
+const LINK_HREFS: Record<string, string> = {
+  "Refund policy": "/refund-policy",
+  "Terms & Conditions": "/terms",
+  Privacy: "/privacy",
+  "Grievance redressal": "/grievance-redressal",
+};
 
 const SOCIALS = [
   { name: "Facebook", icon: "/assets/footer/facebook.svg", href: "https://www.facebook.com/profile.php?id=61593788561299" },
@@ -92,7 +100,7 @@ export default function Footer() {
                   <ul className="flex flex-col gap-4 text-[16px] leading-6 tracking-[-0.16px] text-[#0b0b0b]">
                     {col.links.map((l) => (
                       <li key={l}>
-                        <a href="#" className="transition-colors hover:text-orange">
+                        <a href={LINK_HREFS[l] ?? "#"} className="transition-colors hover:text-orange">
                           {l}
                         </a>
                       </li>

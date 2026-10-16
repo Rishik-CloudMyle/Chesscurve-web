@@ -3,16 +3,13 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Logo from "./Logo";
+import CountrySelect from "./CountrySelect";
+import { COUNTRIES } from "@/lib/countries";
 
 /* Figma "Banner Image" (node 5352:3591) — the "You're Becoming a Founder"
    lead-capture modal opened from the floating mascot — plus its success state
    (node 5357:1749). Portalled on <body>, data-lenis-prevent so the overlay
    scrolls on its own. */
-
-const COUNTRIES = [
-  "India", "United States", "United Kingdom", "Canada", "Australia", "United Arab Emirates",
-  "Singapore", "Germany", "France", "Spain", "Other",
-];
 
 const ORANGE =
   "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)";
@@ -68,6 +65,11 @@ export default function FounderModal({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({ parentName: "", whatsapp: "", country: "" });
+  // ISO code of the picked country — the API still receives its name in `country`
+  const [iso, setIso] = useState("");
+  const dial = COUNTRIES.find((c) => c.iso === iso)?.dial;
+  // Indian mobiles are 10 digits; elsewhere national numbers run 6–14
+  const india = iso === "" || iso === "IN";
 
   useEffect(() => setMounted(true), []);
 
@@ -235,32 +237,40 @@ export default function FounderModal({
                   <div className="flex flex-col gap-5 sm:flex-row sm:gap-4">
                     <label className="flex flex-1 flex-col gap-2">
                       <span className="text-[14px] font-medium text-[#0b0b0b]">WhatsApp Number*</span>
-                      <input
-                        className={INPUT}
-                        inputMode="numeric"
-                        pattern="[0-9]{10}"
-                        placeholder="10 digit number"
-                        required
-                        value={form.whatsapp}
-                        onChange={(e) => setForm((f) => ({ ...f, whatsapp: e.target.value }))}
-                      />
+                      <div className="relative">
+                        {dial && (
+                          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[14px] tabular-nums text-[#535353]">
+                            {dial}
+                          </span>
+                        )}
+                        <input
+                          className={INPUT}
+                          // clear the calling-code prefix: ~8px per character plus a gap
+                          style={dial ? { paddingLeft: 12 + dial.length * 8 + 6 } : undefined}
+                          inputMode="numeric"
+                          pattern={india ? "[0-9]{10}" : "[0-9]{6,14}"}
+                          title={india ? "Enter a 10 digit mobile number" : "Enter the number without the country code"}
+                          placeholder={india ? "10 digit number" : "WhatsApp number"}
+                          required
+                          value={form.whatsapp}
+                          onChange={(e) => setForm((f) => ({ ...f, whatsapp: e.target.value }))}
+                        />
+                      </div>
                     </label>
-                    <label className="flex flex-1 flex-col gap-2">
+                    {/* a div, not a label: the picker's trigger is a button, and
+                       a wrapping label would forward clicks on its text to it twice */}
+                    <div className="flex min-w-0 flex-1 flex-col gap-2">
                       <span className="text-[14px] font-medium text-[#0b0b0b]">Country*</span>
-                      <select
-                        className={`${INPUT} appearance-none`}
+                      <CountrySelect
+                        className={INPUT}
                         required
-                        value={form.country}
-                        onChange={(e) => setForm((f) => ({ ...f, country: e.target.value }))}
-                      >
-                        <option value="" disabled>
-                          Select country
-                        </option>
-                        {COUNTRIES.map((c) => (
-                          <option key={c}>{c}</option>
-                        ))}
-                      </select>
-                    </label>
+                        value={iso}
+                        onChange={(c) => {
+                          setIso(c.iso);
+                          setForm((f) => ({ ...f, country: c.name }));
+                        }}
+                      />
+                    </div>
                   </div>
                   {error && (
                     <p role="alert" className="text-[14px] font-medium text-[#ec1380]">
