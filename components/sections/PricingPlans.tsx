@@ -177,19 +177,19 @@ const TABS: { key: string; label: string; blurb: string; plans: Plan[] }[] = [
     key: "sem12",
     label: "Semester 1–2",
     blurb: "Learning solid chess foundations from Day One.",
-    plans: semesterPlans({ g: "₹1,699", gw: "₹4,249", b: "₹2,499", bw: "₹6,249", i: "₹4,099", iw: "₹10,249" }),
+    plans: semesterPlans({ g: "₹2,199", gw: "₹5,499", b: "₹2,999", bw: "₹7,499", i: "₹5,099", iw: "₹12,749" }),
   },
   {
     key: "sem34",
     label: "Semester 3-4",
     blurb: "Building strong concepts and a clear path towards FIDE rating.",
-    plans: semesterPlans({ g: "₹2,099", gw: "₹5,249", b: "₹2,899", bw: "₹7,249", i: "₹4,599", iw: "₹11,499" }),
+    plans: semesterPlans({ g: "₹2,599", gw: "₹6,499", b: "₹3,399", bw: "₹8,499", i: "₹5,599", iw: "₹13,999" }),
   },
   {
     key: "sem56",
     label: "Semester 5-6",
     blurb: "Tournament-focused training for FIDE-rated players and competitive chess.",
-    plans: semesterPlans({ g: "₹2,499", gw: "₹6,249", b: "₹3,699", bw: "₹9,249", i: "₹5,099", iw: "₹12,749" }),
+    plans: semesterPlans({ g: "₹2,999", gw: "₹7,499", b: "₹4,199", bw: "₹10,499", i: "₹6,099", iw: "₹15,249" }),
   },
 ];
 
