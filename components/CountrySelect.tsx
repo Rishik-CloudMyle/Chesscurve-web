@@ -3,6 +3,7 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { COUNTRIES, flagSrc, type Country } from "@/lib/countries";
+import { searchCountries } from "@/lib/countrySearch";
 
 /* Searchable country picker: flag, name and calling code per row, India pinned
    to the top. A native <select> can't show flag images (and Windows doesn't
@@ -62,11 +63,8 @@ export default function CountrySelect({
   const selected = COUNTRIES.find((c) => c.iso === value);
 
   const options = useMemo(() => {
-    const q = query.trim().toLowerCase().replace(/^\+/, "");
-    if (!q) return [...PINNED_ROWS, ...OTHER_ROWS];
-    return COUNTRIES.filter(
-      (c) => c.name.toLowerCase().includes(q) || c.iso.toLowerCase() === q || c.dial.slice(1).startsWith(q),
-    );
+    if (!query.trim()) return [...PINNED_ROWS, ...OTHER_ROWS];
+    return searchCountries(query);
   }, [query]);
 
   const close = (refocus = true) => {
