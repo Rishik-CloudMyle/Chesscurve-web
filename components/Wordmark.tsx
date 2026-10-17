@@ -1,68 +1,79 @@
 /**
- * The ChessCurve wordmark — cap, pawn, "chess", "curve".
+ * The ChessCurve wordmark — the orange app-icon logomark, then "chess",
+ * "curve" and a small ™.
  *
- * One component for every placement (navbar, footer, drawer) so the logo
- * cannot drift again: `public/assets/brand/logo.svg` had been left on the old
- * navy colourway (#00063D with the #EA6C23 → #F7964F gradient) while the
- * footer was updated to Figma's current #0B0B0B and #FF6800 → #FF8633.
+ * One component for every placement (navbar, drawer, footer, lead modal,
+ * comparison table) so the logo cannot drift between them.
  *
- * Carries a small ™ at the top-right — a client request (no TM exists in the
- * Figma file). It is an SVG sized as a percentage of the box, so it scales
- * with every placement instead of needing a per-size font override.
+ * Geometry is laid out on a 180 × 40 design box and expressed as percentages,
+ * so the caller sets only the width (or height) and the 4.5 aspect ratio
+ * holds at any size:
+ *   icon   34 × 34 at (0, 3) — the rounded orange square, cap and pawn inside
+ *   chess  starts 6px after the icon; "curve" and ™ keep their original
+ *          spacing from Figma's 175 × 40 Logo component (I5671:102646)
  *
- * Layout percentages come from Figma's 175 × 40 Logo component
- * (I5671:102646;5648:48205 renders the same artwork at 1111.25 × 254). The
- * caller sets the box; the 4.375 aspect ratio holds at any size.
+ * The ™ is a client request (no TM in the Figma file); it is an SVG sized as
+ * a percentage of the box so it scales with every placement.
+ *
+ * `tone="light"` turns "chess" and the ™ white for dark backgrounds; the icon
+ * and the orange "curve" read on both.
  */
-export default function Wordmark({ className = "" }: { className?: string }) {
+export default function Wordmark({
+  className = "",
+  tone = "dark",
+}: {
+  className?: string;
+  tone?: "dark" | "light";
+}) {
+  const light = tone === "light";
   return (
     <span
       className={`relative block ${className}`}
-      style={{ aspectRatio: "175 / 40" }}
+      style={{ aspectRatio: "180 / 40" }}
       role="img"
       aria-label="ChessCurve"
     >
-      <img decoding="async"
-        src="/assets/footerbar/logo/cap.svg"
+      <img
+        decoding="async"
+        src="/assets/brand/logo-icon.webp"
         alt=""
         className="absolute"
-        style={{ left: "3.217%", top: "10%", width: "8.156%", height: "22.293%" }}
+        style={{ left: "0%", top: "7.5%", width: "18.889%", height: "85%" }}
       />
-      <img decoding="async"
-        src="/assets/footerbar/logo/pawn.svg"
-        alt=""
-        className="absolute"
-        style={{ left: "2.286%", top: "23.118%", width: "11.208%", height: "66.881%" }}
-      />
-      <img decoding="async"
+      <img
+        decoding="async"
         src="/assets/footerbar/logo/chess-word.svg"
         alt=""
         className="absolute"
-        style={{ left: "18.514%", top: "31.591%", width: "38.396%", height: "48.535%" }}
+        style={{
+          left: "22.222%",
+          top: "31.591%",
+          width: "37.33%",
+          height: "48.535%",
+          ...(light ? { filter: "brightness(0) invert(1)" } : null),
+        }}
       />
-      <img decoding="async"
+      <img
+        decoding="async"
         src="/assets/footerbar/logo/curve-word.svg"
         alt=""
         className="absolute"
-        style={{ left: "59.048%", top: "44.744%", width: "38.202%", height: "35.377%" }}
+        style={{ left: "61.63%", top: "44.744%", width: "37.14%", height: "35.377%" }}
       />
-      {/* ™ sized to stay legible at the navbar's 175px box (~14px wide there)
-         and scale proportionally in every larger placement. The old 5%-wide
-         22-unit viewBox left the glyph ~4px wide in the navbar — invisible.
-         Kept fully INSIDE the box (right 0, top 2%): the old -3.5%/-4%
-         overhang was clipped by overflow-hidden ancestors on tablets. */}
+      {/* kept fully INSIDE the box: an overhang was clipped by
+         overflow-hidden ancestors on tablets */}
       <svg
         viewBox="0 0 12 12"
         aria-hidden
         className="absolute"
-        style={{ left: "90.8%", top: "27.3%", width: "6.5%" }}
+        style={{ left: "92.5%", top: "27.3%", width: "6.32%" }}
       >
         <text
           x="0"
           y="10"
           fontSize="12"
           fontWeight="600"
-          fill="#0b0b0b"
+          fill={light ? "#ffffff" : "#0b0b0b"}
           fontFamily="var(--font-geist), system-ui, sans-serif"
         >
           ™
