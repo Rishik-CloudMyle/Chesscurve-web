@@ -229,7 +229,7 @@ export default function Footer() {
           {/* Figma "BG Pattern" Logo (5648:48205): the wordmark box spans
              top 31.59% → bottom 31.44% of the 687px band, centred. */}
           <div className="absolute inset-x-0 bottom-[31.44%] top-[31.59%] flex items-center justify-center">
-            <Wordmark className="w-full max-w-[1111.25px]" />
+            <Wordmark mark="classic" className="w-full max-w-[1111.25px]" />
           </div>
         </div>
 
@@ -248,7 +248,7 @@ export default function Footer() {
               backgroundPosition: "left top",
             }}
           />
-          <Wordmark className="absolute left-1/2 top-1/2 w-full max-w-[315px] -translate-x-1/2 -translate-y-1/2" />
+          <Wordmark mark="classic" className="absolute left-1/2 top-1/2 w-full max-w-[315px] -translate-x-1/2 -translate-y-1/2" />
           {/* the opaque checker plane covers the column rails — re-own them
              (Figma's mobile band keeps the rails visible over the board) */}
           <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-px bg-[#e6e6e6]" />

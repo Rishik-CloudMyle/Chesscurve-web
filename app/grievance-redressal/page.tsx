@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
-import { A, DetailsCard, P, type LegalSection } from "@/components/legal/LegalContent";
+import BrandDetails from "@/components/legal/BrandDetails";
+import { A, P, type LegalSection } from "@/components/legal/LegalContent";
 
 export const metadata: Metadata = {
   title: "Grievance Redressal Policy — ChessCurve",
@@ -13,16 +14,10 @@ const PHONE = <A href="tel:+918106068181">+91 81060 68181</A>;
 const ADDRESS =
   "H. No. 2-22, Sivalayam Street, Varidhanam, Varidhanam Post, Palakollu (Mdl), West Godavari, Andhra Pradesh – 534260, India";
 
-const DETAILS = [
-  { label: "Legal Entity", value: "ChessCurve School of Excellence Private Limited" },
-  { label: "Website", value: <A href="https://www.chesscurve.com">www.chesscurve.com</A> },
-  { label: "Email", value: EMAIL },
-];
-
 const SECTIONS: LegalSection[] = [
   {
     id: "purpose",
-    title: "Purpose and Who May Complain",
+    title: "Purpose and who may complain",
     body: (
       <>
         <P>
@@ -40,7 +35,7 @@ const SECTIONS: LegalSection[] = [
   },
   {
     id: "official-brand-contact",
-    title: "Official Brand Contact",
+    title: "Official brand contact",
     body: (
       <>
         <P>
@@ -57,7 +52,7 @@ const SECTIONS: LegalSection[] = [
   },
   {
     id: "information-to-include",
-    title: "Information to Include",
+    title: "Information to include",
     body: (
       <>
         <P>
@@ -84,7 +79,9 @@ const SECTIONS: LegalSection[] = [
           Excellence Private Limited.
         </P>
         <P>
-          The relevant brand email and phone should be monitored and routed to the officer or
+          Before publishing, the Company must insert the responsible person&rsquo;s actual name and
+          confirm the required designation and contact particulars under applicable law. The
+          relevant brand email and phone should be monitored and routed to the officer or
           authorised grievance team.
         </P>
       </>
@@ -92,7 +89,7 @@ const SECTIONS: LegalSection[] = [
   },
   {
     id: "acknowledgement-and-resolution",
-    title: "Acknowledgement and Resolution",
+    title: "Acknowledgement and resolution",
     body: (
       <>
         <P>
@@ -114,7 +111,7 @@ const SECTIONS: LegalSection[] = [
   },
   {
     id: "investigation-escalation-and-records",
-    title: "Investigation, Escalation and Records",
+    title: "Investigation, escalation and records",
     body: (
       <>
         <P>
@@ -139,7 +136,7 @@ const SECTIONS: LegalSection[] = [
   },
   {
     id: "fair-treatment-and-external-redress",
-    title: "Fair Treatment and External Redress",
+    title: "Fair treatment and external redress",
     body: (
       <>
         <P>
@@ -163,19 +160,8 @@ export default function GrievanceRedressalPage() {
       eyebrow="Grievance Redressal"
       title="Grievance Redressal"
       accent="Policy"
-      intro="Customer, parent, learner, institutional and supplier complaint process."
-      preface={
-        <DetailsCard
-          rows={DETAILS}
-          footnote={
-            <>
-              <span className="font-medium text-[#0b0b0b]">Brand scope:</span> This document applies
-              specifically to ChessCurve. Customer and grievance requests for this brand must use{" "}
-              {EMAIL}.
-            </>
-          }
-        />
-      }
+      intro="Customer, parent, learner, institutional and supplier complaint process"
+      preface={<BrandDetails />}
       sections={SECTIONS}
     />
   );

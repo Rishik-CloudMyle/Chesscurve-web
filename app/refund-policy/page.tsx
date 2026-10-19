@@ -1,160 +1,174 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
-import { BulletList, P, type LegalSection } from "@/components/legal/LegalContent";
+import BrandDetails from "@/components/legal/BrandDetails";
+import { A, P, type LegalSection } from "@/components/legal/LegalContent";
 
 export const metadata: Metadata = {
-  title: "Refund Policy — ChessCurve",
+  title: "Cancellation, Rescheduling & Refund Policy — ChessCurve",
   description:
-    "The conditions under which refunds may be requested for ChessCurve programs, classes, and other paid services.",
+    "How cancellations, rescheduling, missed classes, the 14-day money-back request and other refunds work for paid ChessCurve programmes.",
 };
+
+const EMAIL = <A href="mailto:admin@chesscurve.com">admin@chesscurve.com</A>;
+const PHONE = <A href="tel:+918106068181">+91 81060 68181</A>;
 
 const SECTIONS: LegalSection[] = [
   {
-    id: "introduction",
-    title: "Introduction",
+    id: "scope-and-precedence",
+    title: "Scope and precedence",
     body: (
       <>
         <P>
-          At ChessCurve, we aim to provide a valuable and engaging chess learning experience. This
-          Refund Policy explains the conditions under which refunds may be requested for our
-          programs, classes, and other paid services.
+          This policy applies to paid programmes sold under the brand named on this document. The
+          programme page, checkout screen, written offer and enrolment confirmation should clearly
+          disclose the applicable refund conditions before payment.
         </P>
         <P>
-          By purchasing a ChessCurve program or service, you acknowledge this policy and the
-          applicable terms communicated during enrolment.
+          Where a specific offer or written programme agreement gives a more favourable refund
+          right, it will apply subject to applicable law. Nothing in this policy limits mandatory
+          consumer remedies.
         </P>
       </>
     ),
   },
   {
-    id: "refund-eligibility",
-    title: "Refund Eligibility",
+    id: "14-day-money-back",
+    title: "14-calendar-day money-back request if the learner does not continue",
     body: (
       <>
         <P>
-          Refund eligibility depends on the program purchased, the services already provided, and the
-          specific refund terms communicated at the time of enrolment.
+          Company policy: an eligible learner may request a refund if the learner decides not to
+          continue or return to the programme within 14 calendar days from the first scheduled paid
+          class or programme start date, whichever occurs first. The parent/guardian or adult
+          learner should email the relevant brand contact within that 14-day period.
         </P>
         <P>
-          Users should review the relevant program details and refund conditions before completing
-          payment.
+          The request should include the learner/customer name, registered email or phone,
+          enrolment/order ID, program name, payment reference and a clear statement that the learner
+          will not continue/return and is requesting the 14-day money-back refund.
+        </P>
+        <P>
+          For an eligible request made within the 14-day period, the Company will refund the
+          programme fee paid, subject only to deductions or exclusions that were clearly disclosed
+          before purchase, are permitted by law and do not contradict an advertised money-back
+          guarantee. No hidden restriction should be added after purchase.
+        </P>
+        <P>
+          The Company should acknowledge the request and confirm approval or explain the reason for
+          any refusal in writing. Non-attendance by itself may not notify the Company of a
+          cancellation; the customer should send the request within the stated window. Statutory
+          rights for deficient, misrepresented or undelivered services remain unaffected.
         </P>
       </>
     ),
   },
   {
-    id: "refund-requests",
-    title: "Refund Requests",
+    id: "after-the-14-day-window",
+    title: "Requests after the 14-day window",
     body: (
       <>
-        <BulletList
-          lead="To request a refund, users should contact ChessCurve through the official contact channels and provide the following information:"
-          items={[
-            "Student or registered user's name.",
-            "Registered email address or phone number.",
-            "Program or service purchased.",
-            "Payment or transaction reference.",
-            "Reason for the refund request.",
-          ]}
-        />
         <P>
-          Our team may request additional information where reasonably necessary to review the
-          request.
+          After the 14-day period, completed classes, completed assessments and
+          consumed/delivered/Non delivered digital services/Payment are not refundable unless the
+          specific program terms, the Company or applicable law provides otherwise.
+        </P>
+        <P>
+          The Company may, at its discretion, consider a partial refund, transfer or account credit
+          where the programme terms allow it. Any decision must be applied fairly and consistently
+          with the terms disclosed before payment and applicable law.
         </P>
       </>
     ),
   },
   {
-    id: "cancellation-by-chesscurve",
-    title: "Cancellation by ChessCurve",
-    body: (
-      <P>
-        If ChessCurve cancels a paid program or is unable to deliver a service for which payment has
-        been made, we will communicate the available options and provide an appropriate refund or
-        alternative remedy in accordance with the applicable enrolment terms and law.
-      </P>
-    ),
-  },
-  {
-    id: "duplicate-or-incorrect-payments",
-    title: "Duplicate or Incorrect Payments",
+    id: "cancellation-rescheduling-and-missed-classes",
+    title: "Cancellation, rescheduling and missed classes",
     body: (
       <>
         <P>
-          If a user is charged more than once for the same transaction or experiences a verified
-          payment error, they should contact us with the relevant transaction details.
-        </P>
-        <P>Verified duplicate payments or incorrect charges will be reviewed and addressed appropriately.</P>
-      </>
-    ),
-  },
-  {
-    id: "refund-processing",
-    title: "Refund Processing",
-    body: (
-      <>
-        <P>
-          Once a refund is approved, it will be processed through the original payment method
-          wherever possible.
+          Cancellation requests should be sent to the official brand email as early as possible.
+          The date the request is received should be recorded.
         </P>
         <P>
-          The time taken for the refund to appear in the user&apos;s account may depend on the
-          payment provider, bank, or financial institution.
-        </P>
-        <P>ChessCurve will communicate any relevant updates regarding the refund request.</P>
-      </>
-    ),
-  },
-  {
-    id: "non-refundable-situations",
-    title: "Non-Refundable Situations",
-    body: (
-      <BulletList
-        lead="Unless otherwise required by applicable law or expressly stated in the relevant program terms, refunds may not be available for:"
-        items={[
-          "Classes or services already delivered.",
-          "Learning materials or benefits already accessed.",
-          "Missed classes due to the student's absence.",
-          "Change of mind after access to a program has been provided.",
-        ]}
-      />
-    ),
-  },
-  {
-    id: "changes-to-this-policy",
-    title: "Changes to This Policy",
-    body: (
-      <>
-        <P>
-          ChessCurve may update this Refund Policy when necessary. Changes will be published on this
-          page with an updated revision date.
+          Rescheduling or make-up classes depend on coach, batch and calendar availability. Missed
+          classes do not automatically create unlimited make-up sessions or a cash refund outside the
+          applicable refund entitlement. Any notice period or limit must be disclosed before
+          purchase.
         </P>
         <P>
-          The policy and terms applicable to a purchase will be interpreted consistently with
-          applicable law and any specific commitments made at the time of enrolment.
+          If the Company cancels a class, it should offer a replacement session or reasonable
+          alternative. If the Company cancels a programme permanently or is materially unable to
+          deliver the paid service, it will offer an appropriate replacement, transfer, credit or
+          refund consistent with the contract and applicable law.
         </P>
       </>
     ),
   },
   {
-    id: "contact-us",
-    title: "Contact Us",
+    id: "duplicate-failed-or-incorrect-payments",
+    title: "Duplicate, failed or incorrect payments",
     body: (
-      <P>
-        For refund requests or questions regarding this policy, please contact ChessCurve through our
-        official website.
-      </P>
+      <>
+        <P>
+          Customers/Students should report duplicate, failed or incorrect transactions promptly with
+          the transaction ID, date, amount and proof of payment. Once validated, excess or erroneous
+          payments will be returned through the original payment method or another lawful method.
+        </P>
+        <P>
+          Approved refunds will be initiated within the time required by applicable law and
+          payment-system rules. The actual credit date may depend on the bank, card network, UPI
+          provider or payment gateway. The Company should keep a record of the refund initiation and
+          reference.
+        </P>
+      </>
+    ),
+  },
+  {
+    id: "fraud-prevention-and-statutory-rights",
+    title: "Fraud prevention and statutory rights",
+    body: (
+      <>
+        <P>
+          Fraudulent transactions or knowingly false refund claims may be investigated. This does
+          not prevent a customer from making a genuine claim or using statutory consumer remedies.
+        </P>
+        <P>
+          The Consumer Protection Act, 2019 and applicable rules may provide remedies for deficient
+          service, misleading representations, unfair trade practices or other legally recognised
+          grounds. This policy is not a waiver of those rights.
+        </P>
+      </>
+    ),
+  },
+  {
+    id: "how-to-request-a-refund",
+    title: "How to request a refund",
+    body: (
+      <>
+        <P>
+          Email the relevant brand contact and use the subject line &ldquo;Refund Request &ndash;
+          [Learner Name] &ndash; [Enrolment/Order ID]&rdquo;. Include the payment reference, program,
+          date of first scheduled paid class/programme start and a short explanation.
+        </P>
+        <P>
+          Brand contact for this policy: {EMAIL}. Phone: {PHONE}. If the request is not resolved, it
+          may be escalated under the brand&rsquo;s{" "}
+          <A href="/grievance-redressal">Grievance Redressal Policy</A>.
+        </P>
+      </>
     ),
   },
 ];
 
-// Figma "Refund Policy" (desktop 1512 / mobile 390 frames).
+// Figma "Refund Policy" frame (desktop 1512 / mobile 390); copy from the
+// "Cancellation, Rescheduling & Refund Policy" document.
 export default function RefundPolicyPage() {
   return (
     <LegalPage
       eyebrow="Refund Policy"
-      title="Refund"
-      accent="Policy"
+      title="Cancellation, Rescheduling &"
+      accent="Refund Policy"
+      preface={<BrandDetails />}
       sections={SECTIONS}
     />
   );
