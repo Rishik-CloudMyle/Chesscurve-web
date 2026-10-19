@@ -18,7 +18,7 @@ import { Container } from "../ui";
    it was clipped at the top and completely covered the play button. */
 
 const CHIPS = [
-  { label: "Ages 5+", bg: "#f9f4ff", color: "#9c33ff" },
+  { label: "Ages 4+", bg: "#f9f4ff", color: "#9c33ff" },
   { label: "Beginner to Advanced", bg: "#fff8ec", color: "#ff6800" },
   { label: "All Skill Levels", bg: "#eef2ff", color: "#1b38f5" },
 ];

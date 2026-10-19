@@ -5,7 +5,7 @@ import PageGrid from "../PageGrid";
    #f5f5f5 (full border) cells, 20px icon + 14px Geist label. */
 const ITEMS = [
   { label: "100% Risk free", icon: "/assets/offers/risk-free.svg" },
-  { label: "First demo class free", icon: "/assets/offers/demo-free.svg" },
+  { label: "First 2 sessions free", icon: "/assets/offers/demo-free.svg" },
   { label: "14-days money back guarantee", icon: "/assets/offers/money-back.svg" },
   { label: "Holiday pause up to 3 months", icon: "/assets/offers/holiday-pause.svg" },
   { label: "No hidden charges", icon: "/assets/offers/no-hidden.svg" },

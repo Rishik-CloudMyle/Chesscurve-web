@@ -137,7 +137,7 @@ const GROUP_FEATURES = [
   "Semester Curriculum",
   "Parent Progress Reports",
   "Graduation Ceremony",
-  "7 day Money Back Guarantee",
+  "14 day Money Back Guarantee",
 ];
 const BUDDY_FEATURES = [
   "Everything in Group +",

@@ -52,7 +52,7 @@ const WHY_FAQS = [
   },
   {
     q: "Do you offer a free trial and refund?",
-    a: "Yes — every plan includes a free trial class and a 14-day money-back guarantee.",
+    a: "Yes — every plan includes 2 free sessions and a 14-day money-back guarantee.",
   },
   {
     q: "Can my child join if they already have a FIDE rating?",
