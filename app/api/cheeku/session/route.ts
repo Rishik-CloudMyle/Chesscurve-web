@@ -5,6 +5,8 @@ import {
   SESSIONS_PER_WINDOW,
   SESSION_WINDOW_MS,
   TRANSCRIBE_MODEL,
+  TRANSCRIBE_PROMPT,
+  VAD,
   VOICE,
 } from "@/lib/cheeku/config";
 import { CHEEKU_INSTRUCTIONS, CHEEKU_TOOLS } from "@/lib/cheeku/instructions";
@@ -55,9 +57,18 @@ export async function POST(req: Request) {
   // Only this site's own pages may start sessions (blocks other sites from
   // spending the key through a visitor's browser).
   const origin = req.headers.get("origin");
-  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
-  if (origin && host && new URL(origin).host !== host) {
-    return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
+  // proxies may send a comma-separated list; the first entry is the client-facing host
+  const host = (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "").split(",")[0].trim();
+  if (origin && host) {
+    let originHost = "";
+    try {
+      originHost = new URL(origin).host; // "null" (sandboxed pages) fails to parse → rejected
+    } catch {
+      /* unparseable origin */
+    }
+    if (originHost !== host) {
+      return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
+    }
   }
 
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "local";
@@ -79,10 +90,14 @@ export async function POST(req: Request) {
           max_output_tokens: MAX_OUTPUT_TOKENS,
           audio: {
             input: {
+              // laptop / phone mics: trims room noise before turn detection sees it
+              noise_reduction: { type: "near_field" },
               // transcripts of what the visitor said, for the chat window
-              transcription: { model: TRANSCRIBE_MODEL },
+              transcription: { model: TRANSCRIBE_MODEL, prompt: TRANSCRIBE_PROMPT },
               // waits for the visitor to finish a thought, not just a pause
-              turn_detection: { type: "semantic_vad" },
+              // the browser creates each reply once the transcript is in (to pin the
+              // reply language); barge-in still interrupts Cheeku server-side
+              turn_detection: { type: "server_vad", ...VAD, create_response: false, interrupt_response: true },
             },
             output: { voice: process.env.CHEEKU_VOICE || VOICE },
           },

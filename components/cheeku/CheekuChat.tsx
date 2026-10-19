@@ -31,7 +31,7 @@ const STATUS_TEXT: Record<CheekuStatus, string> = {
   ready: "Online — type or tap the mic",
   listening: "Listening…",
   thinking: "Thinking…",
-  speaking: "Speaking…",
+  speaking: "Speaking… tap the mic to interrupt",
 };
 
 function StatusDot({ status }: { status: CheekuStatus }) {
@@ -91,9 +91,22 @@ export default function CheekuChat({ open, onClose }: { open: boolean; onClose: 
     onClose();
   };
 
+  // Connect as the chat opens: tapping the mic is then instant, and a parent who
+  // starts talking right away isn't cut off while the session is set up. An open
+  // session with no speech costs nothing and closes itself after the idle timeout.
+  useEffect(() => {
+    if (open) c.warmUp();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per open
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      // the Sign up pop-up (aria-modal) sits on top: Escape belongs to it, not the chat
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+      close();
+    };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- close is stable enough per open
@@ -245,17 +258,28 @@ export default function CheekuChat({ open, onClose }: { open: boolean; onClose: 
       >
         <button
           type="button"
-          onClick={() => (c.micOn ? c.stopMic() : c.startMic())}
-          aria-label={c.micOn ? "Stop talking to Cheeku" : "Talk to Cheeku"}
+          // While Cheeku talks the mic is paused (no echo); tapping it then
+          // interrupts Cheeku so the visitor can speak straight away.
+          onClick={() =>
+            c.micOn && c.status === "speaking" ? c.interrupt() : c.micOn ? c.stopMic() : c.startMic()
+          }
+          aria-label={
+            c.micOn && c.status === "speaking"
+              ? "Interrupt Cheeku and speak"
+              : c.micOn
+                ? "Stop talking to Cheeku"
+                : "Talk to Cheeku"
+          }
           aria-pressed={c.micOn}
-          disabled={c.status === "connecting"}
+          // usable while still connecting: startMic waits for the session, and the
+          // status line shows Connecting… → Listening…
           className={`relative flex size-11 shrink-0 items-center justify-center rounded-full text-white transition-transform active:scale-95 disabled:opacity-60 ${
             c.micOn ? "bg-[#ec1380]" : ""
           }`}
           style={c.micOn ? undefined : { backgroundImage: ORANGE }}
         >
           {c.micOn && c.status === "listening" && <span aria-hidden className="anim-cheeku-ring absolute inset-0 rounded-full" />}
-          <Icon d={c.micOn ? STOP : MIC} className="relative size-5" />
+          <Icon d={c.micOn && c.status !== "speaking" ? STOP : MIC} className="relative size-5" />
         </button>
         <input
           ref={inputRef}
