@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Reveal from "@/lib/Reveal";
+import { COUNTRIES } from "@/lib/countries";
+import CountrySelect from "../CountrySelect";
 import PageGrid from "../PageGrid";
 import SectionEyebrow from "../SectionEyebrow";
 
@@ -70,6 +72,12 @@ export default function ReserveForm() {
   const [sent, setSent] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // ISO code of the picked country (India by default); the API gets its name
+  const [iso, setIso] = useState("IN");
+  const country = COUNTRIES.find((c) => c.iso === iso);
+  const dial = country?.dial;
+  // Indian mobiles are 10 digits; elsewhere national numbers run 6–14
+  const india = iso === "IN";
 
   return (
     // Desktop-only per the Figma note ("not required for Mobile version").
@@ -125,6 +133,7 @@ export default function ReserveForm() {
                       body: JSON.stringify({
                         source: "reserve_form",
                         ...Object.fromEntries(fd.entries()),
+                        country: country?.name,
                         page: window.location.pathname,
                       }),
                     });
@@ -158,17 +167,34 @@ export default function ReserveForm() {
                         <Field label="Parent Name">
                           <input name="parentName" className={INPUT} placeholder="Enter your name" required />
                         </Field>
-                        <Field label="WhatsApp Number">
-                          <input
-                            className={INPUT}
-                            inputMode="numeric"
-                            name="whatsapp"
-                            placeholder="10 digit number"
-                            required
-                          />
-                        </Field>
-                        <Field label="Email Address" className="sm:col-span-2">
+                        <Field label="Email Address">
                           <input name="email" className={INPUT} type="email" placeholder="your@email.com" required />
+                        </Field>
+                        {/* a div, not a label: the picker's trigger is a button, and
+                           a wrapping label would forward clicks on its text to it twice */}
+                        <div className="flex min-w-0 flex-col gap-2">
+                          <span className="text-[14px] font-medium text-[#0b0b0b]">Country</span>
+                          <CountrySelect className={INPUT} required value={iso} onChange={(c) => setIso(c.iso)} />
+                        </div>
+                        <Field label="WhatsApp Number">
+                          <div className="relative">
+                            {dial && (
+                              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[14px] tabular-nums text-[#535353]">
+                                {dial}
+                              </span>
+                            )}
+                            <input
+                              className={INPUT}
+                              // clear the calling-code prefix: ~8px per character plus a gap
+                              style={dial ? { paddingLeft: 12 + dial.length * 8 + 6 } : undefined}
+                              inputMode="numeric"
+                              name="whatsapp"
+                              pattern={india ? "[0-9]{10}" : "[0-9]{6,14}"}
+                              title={india ? "Enter a 10 digit mobile number" : "Enter the number without the country code"}
+                              placeholder={india ? "10 digit number" : "WhatsApp number"}
+                              required
+                            />
+                          </div>
                         </Field>
                       </div>
                     </div>

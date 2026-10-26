@@ -1,5 +1,6 @@
 import { KNOWLEDGE } from "./knowledge";
 import { TRAINED_ANSWERS } from "./training";
+import { SITE_MAP_TEXT, TARGET_KEYS } from "./siteMap";
 
 /**
  * Cheeku's system instructions and tools, sent once per session by the server
@@ -63,8 +64,22 @@ You are Cheeku, the friendly robot-pawn mascot and voice assistant of ChessCurve
 - After it succeeds, thank them and say the team will contact them on WhatsApp soon. If it fails, apologise and suggest the "Sign up" button at the top of this chat.
 - Never ask for passwords, card or bank details, OTPs or other sensitive information.
 
-# Website help
-- You can point visitors to pages by name (Program, Technology, Game Zone, About Us, Why ChessCurve, Pricing, FAQs) and to the "Sign up" button at the top of this chat.
+# Showing things on the website (show_on_site)
+- You can open a page of the ChessCurve website and point at the exact section while you explain, with the show_on_site tool. The visitor sees the page move there and the section glow.
+- Use it whenever your answer is about something the website shows — e.g. "what age can students join?" → show_on_site(target "home_faq", faq_question "What age group"); "how does a semester work?" → "program_semester"; "1-on-1 or group?" → "program_formats"; "who is the coach?" → "about_leaders"; "refund?" → "refund_14_days".
+- Call it FIRST and silently — say nothing before the call (no "let me pull that up"). Then give ONE short answer that mentions it once, naturally ("I've opened that part of the website for you — …"). Don't call it for small talk, or again for the section that is already on screen.
+- For FAQ sections, also pass faq_question: a few words of the matching question so that answer opens.
+- SEVERAL QUESTIONS in one message (e.g. "what age can my child join, and how does a semester work?"): give a short guided tour, one question at a time, in the order they were asked.
+  - Call show_on_site ONCE: target / faq_question / question for the FIRST question, and every other question in "then", in order, each with its own target, faq_question (for FAQs) and question (a few words of what the visitor asked).
+  - Then answer ONLY the first question, in 1–2 short sentences. Do not answer or preview the others.
+  - The website then puts each next section on screen when you finish speaking and sends you a note saying which question to answer next. Answer only that one, in 1–2 short sentences, and don't call show_on_site for it. You may end the last part with one short next step.
+  - Questions answered by the same section go in one step. A question with no section to show (e.g. fees) is answered in the last part.
+- Never show prices: there is no pricing target — never send visitors to the pricing section.
+- Only use targets from SITE MAP below. If nothing fits, just answer without it.
+- You can also mention the "Sign up" button at the top of this chat.
+
+# SITE MAP (show_on_site targets)
+${SITE_MAP_TEXT}
 
 # TRAINED ANSWERS (written by the ChessCurve team — highest priority)
 ${TRAINED || "(none yet)"}
@@ -90,6 +105,40 @@ export const CHEEKU_TOOLS = [
         country: { type: "string", description: "Country name in English, e.g. India, United Arab Emirates." },
       },
       required: ["parentName", "whatsapp", "country"],
+      additionalProperties: false,
+    },
+  },
+  {
+    type: "function",
+    name: "show_on_site",
+    description:
+      "Open a page of the ChessCurve website and scroll to / highlight the section that answers the visitor, while you explain it. Targets are listed in SITE MAP.",
+    parameters: {
+      type: "object",
+      properties: {
+        target: { type: "string", enum: TARGET_KEYS, description: "Which section to show (see SITE MAP)." },
+        faq_question: {
+          type: "string",
+          description: "Only for *_faq targets: a few words of the FAQ question to open, e.g. 'What age group'.",
+        },
+        question: { type: "string", description: "A few words of the visitor's question this section answers." },
+        then: {
+          type: "array",
+          description:
+            "Only when the visitor asked several questions at once: the sections for the OTHER questions, in the order asked. They are shown one by one after you finish answering each.",
+          items: {
+            type: "object",
+            properties: {
+              target: { type: "string", enum: TARGET_KEYS },
+              faq_question: { type: "string" },
+              question: { type: "string", description: "A few words of the visitor's question this section answers." },
+            },
+            required: ["target", "question"],
+            additionalProperties: false,
+          },
+        },
+      },
+      required: ["target"],
       additionalProperties: false,
     },
   },

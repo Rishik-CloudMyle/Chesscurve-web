@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sendToTelecrm, type WebsiteLead } from "@/lib/telecrm";
 
 // needs the Node runtime for outbound fetch with a timeout, and must never be cached
 export const runtime = "nodejs";
@@ -13,6 +14,9 @@ export const dynamic = "force-dynamic";
  * exposed in client bundles, and if the contract changes it changes in one
  * place. The client components are unchanged — they already send exactly the
  * bodies the API documents.
+ *
+ * Every lead with a phone number is ALSO sent to TeleCRM (lib/telecrm.ts) for
+ * the sales team — Cheeku's enquiries included, since they come through here.
  *
  * This replaced a direct Postgres write (lib/db.ts). That connection — and the
  * DATABASE_URL it used — is no longer part of the lead path.
@@ -75,20 +79,35 @@ export async function POST(req: Request) {
     if (v !== undefined) payload[key] = v;
   }
 
+  // TeleCRM gets the lead in parallel with the ChessCurve API, so the sales
+  // team sees it without adding to the visitor's wait.
+  const telecrm = sendToTelecrm({ ...payload, source } as WebsiteLead).then((r) => {
+    if (!r.ok && !r.skipped) console.error("[leads] TeleCRM did not take the lead:", r.status ?? "", r.detail ?? "");
+    return r;
+  });
+
+  // The API's reserve_form contract has no country (the form only gained the
+  // question for TeleCRM's phone code) — keep its body exactly as documented.
+  const upstreamPayload = { ...payload };
+  if (source === "reserve_form") delete upstreamPayload.country;
+
   let upstream: Response;
   try {
     upstream = await fetch(LEADS_API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(upstreamPayload),
       cache: "no-store",
       // a hanging upstream must not hang the visitor's submit button
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
   } catch (err) {
     console.error("[leads] upstream unreachable:", err);
+    // the lead still counts as saved if TeleCRM has it — the sales team will call
+    if ((await telecrm).ok) return NextResponse.json({ ok: true }, { status: 200 });
     return NextResponse.json({ ok: false, error: "could not save" }, { status: 502 });
   }
+  const telecrmResult = await telecrm;
 
   const text = await upstream.text();
   let data: unknown = null;
@@ -115,5 +134,6 @@ export async function POST(req: Request) {
   }
 
   console.error("[leads] upstream error:", upstream.status, text.slice(0, 300));
+  if (telecrmResult.ok) return NextResponse.json({ ok: true }, { status: 200 }); // saved in TeleCRM
   return NextResponse.json({ ok: false, error: "could not save" }, { status: 502 });
 }

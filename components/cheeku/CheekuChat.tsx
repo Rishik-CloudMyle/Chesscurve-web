@@ -1,15 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useLeadModal } from "../LeadModalProvider";
 import { SIGN_IN_URL } from "@/lib/cheeku/config";
+import { showOnSite } from "@/lib/cheeku/siteNav";
 import { useCheeku, type CheekuStatus } from "@/lib/cheeku/useCheeku";
+import VoiceMode from "./VoiceMode";
 
 /* Cheeku's chat window — opened from the floating mascot.
 
    Top: Sign up (the site's registration pop-up) and Sign in. Then the
-   conversation, then the composer: mic (voice) + text box (typing). Voice and
-   typing share one live session; replies are spoken and transcribed.
+   conversation, then the composer, laid out like ChatGPT's:
+     [Cheeku button] [message box] [mic] [send]
+   - Cheeku button → voice mode: a hands-free call screen with an animated orb
+     (VoiceMode) — Cheeku listens, answers out loud, and listens again.
+   - mic → dictation: what the visitor says is typed into the message box,
+     to edit and send; Cheeku then answers in text.
+   Typing, dictation and voice mode share one conversation.
 
    Desktop/tablet: a 380px card above the mascot's corner. Phone: a bottom
    sheet the full width of the screen. The message list carries
@@ -28,11 +36,11 @@ const SUGGESTIONS = [
 const STATUS_TEXT: Record<CheekuStatus, string> = {
   idle: "Ask me anything about ChessCurve",
   connecting: "Connecting…",
-  ready: "Online — type, or tap the mic to ask by voice",
-  listening: "Listening… tap the mic when you're done",
+  ready: "Online — type, or talk to me by voice",
+  listening: "Listening…",
   transcribing: "Got it — understanding…",
   thinking: "Thinking…",
-  speaking: "Speaking… tap the mic to stop and ask",
+  speaking: "Speaking…",
 };
 
 function StatusDot({ status }: { status: CheekuStatus }) {
@@ -71,18 +79,37 @@ function Icon({ d, className = "size-5" }: { d: string; className?: string }) {
 
 const MIC = "M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3";
 const STOP = "M7 7h10v10H7z";
+const SPINNER = "M21 12a9 9 0 1 1-6.22-8.56";
 const SEND = "M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z";
 const CLOSE = "M18 6 6 18M6 6l12 12";
 const SPEAKER = "M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14";
 const SPEAKER_OFF = "M11 5 6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6";
 
 export default function CheekuChat({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const c = useCheeku();
-  const { open: openSignUp } = useLeadModal();
   const [draft, setDraft] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+  const router = useRouter();
+  // phones: while Cheeku shows part of the site, the chat shrinks to a slim bar
+  // so the page is visible; holds what's being shown (null = full chat)
+  const [peek, setPeek] = useState<string | null>(null);
+  const c = useCheeku({
+    // dictation lands in the message box (appended), ready to edit and send
+    onDictation: (text) => {
+      setDraft((d) => (d.trim() ? `${d.trim()} ${text}` : text));
+      inputRef.current?.focus();
+    },
+    // Cheeku's show_on_site: open the page, scroll to the section, highlight it
+    onShow: async (target, faqQuestion) => {
+      const phone = window.innerWidth < 640;
+      if (phone) setPeek("Opening…");
+      const result = await showOnSite(target, faqQuestion, (path) => router.push(path));
+      if (phone) setPeek(result.ok ? (result.showing ?? "") : null);
+      return result;
+    },
+  });
+  const { open: openSignUp } = useLeadModal();
   const [signInNote, setSignInNote] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
 
   // keep the newest line in view
   useEffect(() => {
@@ -104,12 +131,20 @@ export default function CheekuChat({ open, onClose }: { open: boolean; onClose: 
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per open
   }, [open]);
 
+  // Escape leaves voice mode first, then closes the chat (read via ref: the
+  // listener below is bound once per open)
+  const voiceModeRef = useRef(false);
+  voiceModeRef.current = c.voiceMode;
+  const exitVoiceRef = useRef(c.exitVoiceMode);
+  exitVoiceRef.current = c.exitVoiceMode;
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       // the Sign up pop-up (aria-modal) sits on top: Escape belongs to it, not the chat
       if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+      if (voiceModeRef.current) return exitVoiceRef.current();
       close();
     };
     document.addEventListener("keydown", onKey);
@@ -127,6 +162,57 @@ export default function CheekuChat({ open, onClose }: { open: boolean; onClose: 
 
   const hasChat = c.messages.some((m) => m.role === "user");
 
+  // Phone "peek" bar: the page Cheeku opened stays visible; the conversation
+  // (voice included) carries on, and one tap brings the full chat back.
+  if (peek !== null) {
+    const live = c.voiceMode ? (c.status === "speaking" ? c.outLevel : c.micLevel) : 0;
+    return (
+      <div
+        role="dialog"
+        aria-label="Chat with Cheeku"
+        className="anim-cheeku-in fixed inset-x-2 bottom-2 z-[95] flex items-center gap-3 rounded-full border border-[#e6e6e6] bg-white py-2 pl-2 pr-2 shadow-[0_18px_50px_-14px_rgba(0,0,0,0.35)]"
+      >
+        {c.voiceMode ? (
+          <span
+            aria-hidden
+            className="relative size-11 shrink-0 overflow-hidden rounded-full transition-transform duration-300"
+            style={{ transform: `scale(${1 + live * 0.12})` }}
+          >
+            <span
+              className="anim-cheeku-orb-spin absolute -inset-[30%] blur-[6px]"
+              style={{ background: "conic-gradient(from 0deg, #ff6800, #ffb27a, #b976ff, #ffd9bf, #ff8633, #ff6800)" }}
+            />
+          </span>
+        ) : (
+          <img src="/assets/bot/cheeku-avatar.webp" alt="" className="size-11 shrink-0 rounded-full bg-[#fff3eb] object-cover" />
+        )}
+        <div className="min-w-0 flex-1" aria-live="polite">
+          <p className="truncate text-[13px] font-semibold leading-4 text-[#0b0b0b]">
+            Cheeku · {c.voiceMode && c.voicePaused ? "Mic is off" : STATUS_TEXT[c.status]}
+          </p>
+          <p className="truncate text-[12px] leading-4 text-[#535353]">{peek ? `Showing: ${peek}` : "Opening…"}</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setPeek(null)}
+          aria-label="Open the chat"
+          className="flex h-10 shrink-0 items-center gap-1 rounded-full bg-[#0b0b0b] px-3.5 text-[13px] font-semibold text-white"
+        >
+          Chat
+          <Icon d="M18 15l-6-6-6 6" className="size-4" />
+        </button>
+        <button
+          type="button"
+          onClick={close}
+          aria-label="Close chat"
+          className="flex size-10 shrink-0 items-center justify-center rounded-full text-[#404040] hover:bg-[#f5f5f5]"
+        >
+          <Icon d={CLOSE} className="size-5" />
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div
       role="dialog"
@@ -139,8 +225,12 @@ export default function CheekuChat({ open, onClose }: { open: boolean; onClose: 
         <div className="min-w-0 flex-1">
           <p className="text-[16px] font-semibold leading-5 text-[#0b0b0b]">Cheeku</p>
           <p className="flex items-center gap-1.5 truncate text-[12px] leading-4 text-[#535353]" aria-live="polite">
-            <StatusDot status={c.status} />
-            {STATUS_TEXT[c.status]}
+            <StatusDot status={c.dictation === "recording" ? "listening" : c.dictation === "transcribing" ? "transcribing" : c.status} />
+            {c.dictation === "recording"
+              ? "Listening… tap the mic when you're done"
+              : c.dictation === "transcribing"
+                ? "Typing what you said…"
+                : STATUS_TEXT[c.status]}
           </p>
         </div>
         <button
@@ -201,8 +291,8 @@ export default function CheekuChat({ open, onClose }: { open: boolean; onClose: 
       <div ref={listRef} data-lenis-prevent className="flex min-h-[220px] flex-1 flex-col gap-3 overflow-y-auto overscroll-contain bg-[#fcfcfc] px-4 py-4">
         <Bubble role="assistant">
           Hi! I&rsquo;m Cheeku 👋 Ask me anything about ChessCurve — programs, classes, demos or
-          getting started. Type to chat, or tap the mic to ask by voice. I can chat in English, हिंदी,
-          తెలుగు and more!
+          getting started. Type your question, or tap my face below to talk to me by voice. I
+          can chat in English, हिंदी, తెలుగు and more!
         </Bubble>
 
         {!hasChat && (
@@ -261,46 +351,60 @@ export default function CheekuChat({ open, onClose }: { open: boolean; onClose: 
           inputRef.current?.focus();
         }}
       >
+        {/* Cheeku → voice mode (the orb call screen) */}
         <button
           type="button"
-          // Tap, speak, and the question is sent by itself after a short pause —
-          // or tap again to send straight away. Tapping while Cheeku is speaking
-          // stops Cheeku and starts listening. Works while still connecting:
-          // recording starts instantly and never waits for the session.
-          onClick={() => (c.micOn ? c.stopMic() : void c.startMic())}
-          aria-label={
-            c.status === "speaking"
-              ? "Stop Cheeku and ask something"
-              : c.micOn
-                ? "Send my question"
-                : "Ask Cheeku by voice"
-          }
-          aria-pressed={c.micOn}
-          disabled={c.status === "transcribing"}
-          className={`relative flex size-11 shrink-0 items-center justify-center rounded-full text-white transition-transform active:scale-95 disabled:opacity-60 ${
-            c.micOn ? "bg-[#ec1380]" : ""
-          }`}
-          style={c.micOn ? undefined : { backgroundImage: ORANGE }}
+          onClick={c.enterVoiceMode}
+          aria-label="Talk to Cheeku by voice"
+          title="Talk to Cheeku"
+          className="relative flex size-11 shrink-0 items-center justify-center rounded-full p-[2px] transition-transform hover:scale-105 active:scale-95"
+          style={{ backgroundImage: "conic-gradient(from 180deg, #ff6800, #ffb27a, #b976ff, #ff8633, #ff6800)" }}
         >
-          {/* live level ring: grows with the visitor's voice, so they can see they're heard */}
-          {c.micOn && (
-            <span
-              aria-hidden
-              className="absolute inset-0 rounded-full bg-[#ec1380]/30 transition-transform duration-75"
-              style={{ transform: `scale(${1 + c.level * 0.6})` }}
-            />
-          )}
-          <Icon d={c.micOn ? SEND : MIC} className="relative size-5" />
+          <img src="/assets/bot/cheeku-avatar.webp" alt="" className="size-full rounded-full bg-white object-cover" />
+          {/* little sound-wave badge: "this one talks" */}
+          <span aria-hidden className="absolute -bottom-0.5 -right-0.5 flex size-[18px] items-center justify-center rounded-full bg-[#ff6800] ring-2 ring-white">
+            <span className="flex h-2 items-end gap-[1.5px]">
+              <span className="h-1 w-[2px] rounded-full bg-white" />
+              <span className="h-2 w-[2px] rounded-full bg-white" />
+              <span className="h-1.5 w-[2px] rounded-full bg-white" />
+            </span>
+          </span>
         </button>
         <input
           ref={inputRef}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
-          placeholder="Type your question…"
+          placeholder={c.dictation === "recording" ? "Listening…" : "Type your question…"}
           aria-label="Type your question"
           maxLength={500}
           className="h-11 min-w-0 flex-1 rounded-full border border-[#e6e6e6] bg-[#fafafa] px-4 text-[14px] text-[#0b0b0b] outline-none placeholder:text-[#a3a3a3] focus:border-[#ff6800]"
         />
+        {/* mic → dictation: speech typed into the box above, to edit and send */}
+        <button
+          type="button"
+          onClick={c.toggleDictation}
+          aria-label={c.dictation === "recording" ? "Stop and type what I said" : "Dictate your question"}
+          aria-pressed={c.dictation === "recording"}
+          disabled={c.dictation === "transcribing"}
+          className={`relative flex size-11 shrink-0 items-center justify-center rounded-full transition-colors disabled:opacity-70 ${
+            c.dictation === "recording"
+              ? "bg-[#ec1380] text-white"
+              : "border border-[#e6e6e6] bg-white text-[#404040] hover:bg-[#fafafa]"
+          }`}
+        >
+          {/* live level ring while dictating, so the visitor can see they're heard */}
+          {c.dictation === "recording" && (
+            <span
+              aria-hidden
+              className="absolute inset-0 rounded-full bg-[#ec1380]/30 transition-transform duration-75"
+              style={{ transform: `scale(${1 + c.micLevel * 0.6})` }}
+            />
+          )}
+          <Icon
+            d={c.dictation === "recording" ? STOP : c.dictation === "transcribing" ? SPINNER : MIC}
+            className={`relative size-5 ${c.dictation === "transcribing" ? "animate-spin" : ""}`}
+          />
+        </button>
         <button
           type="submit"
           aria-label="Send"
@@ -318,6 +422,20 @@ export default function CheekuChat({ open, onClose }: { open: boolean; onClose: 
           </button>
         )}
       </div>
+
+      {c.voiceMode && (
+        <VoiceMode
+          status={c.status}
+          paused={c.voicePaused}
+          micLevel={c.micLevel}
+          outLevel={c.outLevel}
+          messages={c.messages}
+          error={c.error}
+          onTapOrb={c.tapOrb}
+          onToggleMic={c.toggleVoiceMic}
+          onEnd={c.exitVoiceMode}
+        />
+      )}
     </div>
   );
 }

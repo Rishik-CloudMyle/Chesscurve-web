@@ -26,6 +26,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     });
 
     lenis.on("scroll", ScrollTrigger.update);
+    // Cheeku's "show on site" scrolls through the same smooth scroller
+    window.__lenis = lenis;
 
     const raf = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
@@ -63,6 +65,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       document.removeEventListener("click", onAnchorClick);
       if (hashTimer) clearTimeout(hashTimer);
       gsap.ticker.remove(raf);
+      if (window.__lenis === lenis) delete window.__lenis;
       lenis.destroy();
     };
   }, []);
