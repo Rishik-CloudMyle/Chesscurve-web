@@ -28,10 +28,11 @@ const SUGGESTIONS = [
 const STATUS_TEXT: Record<CheekuStatus, string> = {
   idle: "Ask me anything about ChessCurve",
   connecting: "Connecting…",
-  ready: "Online — type or tap the mic",
-  listening: "Listening…",
+  ready: "Online — type, or tap the mic to ask by voice",
+  listening: "Listening… tap the mic when you're done",
+  transcribing: "Got it — understanding…",
   thinking: "Thinking…",
-  speaking: "Speaking… tap the mic to interrupt",
+  speaking: "Speaking… tap the mic to stop and ask",
 };
 
 function StatusDot({ status }: { status: CheekuStatus }) {
@@ -45,10 +46,14 @@ function StatusDot({ status }: { status: CheekuStatus }) {
     );
   }
   const color =
-    status === "listening" ? "bg-[#ec1380]" : status === "thinking" || status === "connecting" ? "bg-[#fb9d05]" : "bg-[#1eab71]";
+    status === "listening"
+      ? "bg-[#ec1380]"
+      : status === "thinking" || status === "connecting" || status === "transcribing"
+        ? "bg-[#fb9d05]"
+        : "bg-[#1eab71]";
   return (
     <span aria-hidden className="relative flex size-2">
-      {(status === "listening" || status === "thinking" || status === "connecting") && (
+      {(status === "listening" || status === "thinking" || status === "connecting" || status === "transcribing") && (
         <span className={`absolute inset-0 animate-ping rounded-full opacity-60 ${color}`} />
       )}
       <span className={`relative size-2 rounded-full ${color}`} />
@@ -196,7 +201,7 @@ export default function CheekuChat({ open, onClose }: { open: boolean; onClose: 
       <div ref={listRef} data-lenis-prevent className="flex min-h-[220px] flex-1 flex-col gap-3 overflow-y-auto overscroll-contain bg-[#fcfcfc] px-4 py-4">
         <Bubble role="assistant">
           Hi! I&rsquo;m Cheeku 👋 Ask me anything about ChessCurve — programs, classes, demos or
-          getting started. Tap the mic to talk, or type below. I can chat in English, हिंदी,
+          getting started. Type to chat, or tap the mic to ask by voice. I can chat in English, हिंदी,
           తెలుగు and more!
         </Bubble>
 
@@ -258,28 +263,34 @@ export default function CheekuChat({ open, onClose }: { open: boolean; onClose: 
       >
         <button
           type="button"
-          // While Cheeku talks the mic is paused (no echo); tapping it then
-          // interrupts Cheeku so the visitor can speak straight away.
-          onClick={() =>
-            c.micOn && c.status === "speaking" ? c.interrupt() : c.micOn ? c.stopMic() : c.startMic()
-          }
+          // Tap, speak, and the question is sent by itself after a short pause —
+          // or tap again to send straight away. Tapping while Cheeku is speaking
+          // stops Cheeku and starts listening. Works while still connecting:
+          // recording starts instantly and never waits for the session.
+          onClick={() => (c.micOn ? c.stopMic() : void c.startMic())}
           aria-label={
-            c.micOn && c.status === "speaking"
-              ? "Interrupt Cheeku and speak"
+            c.status === "speaking"
+              ? "Stop Cheeku and ask something"
               : c.micOn
-                ? "Stop talking to Cheeku"
-                : "Talk to Cheeku"
+                ? "Send my question"
+                : "Ask Cheeku by voice"
           }
           aria-pressed={c.micOn}
-          // usable while still connecting: startMic waits for the session, and the
-          // status line shows Connecting… → Listening…
+          disabled={c.status === "transcribing"}
           className={`relative flex size-11 shrink-0 items-center justify-center rounded-full text-white transition-transform active:scale-95 disabled:opacity-60 ${
             c.micOn ? "bg-[#ec1380]" : ""
           }`}
           style={c.micOn ? undefined : { backgroundImage: ORANGE }}
         >
-          {c.micOn && c.status === "listening" && <span aria-hidden className="anim-cheeku-ring absolute inset-0 rounded-full" />}
-          <Icon d={c.micOn && c.status !== "speaking" ? STOP : MIC} className="relative size-5" />
+          {/* live level ring: grows with the visitor's voice, so they can see they're heard */}
+          {c.micOn && (
+            <span
+              aria-hidden
+              className="absolute inset-0 rounded-full bg-[#ec1380]/30 transition-transform duration-75"
+              style={{ transform: `scale(${1 + c.level * 0.6})` }}
+            />
+          )}
+          <Icon d={c.micOn ? SEND : MIC} className="relative size-5" />
         </button>
         <input
           ref={inputRef}

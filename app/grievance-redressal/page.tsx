@@ -4,6 +4,7 @@ import BrandDetails from "@/components/legal/BrandDetails";
 import { A, P, type LegalSection } from "@/components/legal/LegalContent";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/grievance-redressal" },
   title: "Grievance Redressal Policy — ChessCurve",
   description:
     "How parents, learners, customers, schools, colleges, coaches, vendors and suppliers can raise a complaint with ChessCurve, and how it is acknowledged, investigated and resolved.",

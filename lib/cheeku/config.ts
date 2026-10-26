@@ -9,21 +9,33 @@
  */
 
 export const REALTIME_MODEL = "gpt-realtime-2.1";
-/** Full (not mini) model: noticeably better on Telugu, Hindi and other Indic speech. */
-export const TRANSCRIBE_MODEL = "gpt-4o-transcribe";
-/** Vocabulary + language hint for the on-screen transcript of what visitors say. */
-export const TRANSCRIBE_PROMPT =
-  "Parents asking a chess school about classes. Speech may be in English, Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi, Bengali or a mix (Hinglish). Names: ChessCurve, Cheeku, GM Abhijit Gupta, FIDE, Graduation, Post-Graduation, Smart Start.";
 export const VOICE = "marin";
 
-/**
- * Turn detection: a turn ends after this much silence. Fixed-silence VAD is
- * quick and predictable (the "semantic" mode on low eagerness could wait up to
- * 8s, which felt laggy). Mid-thought pauses are handled in the browser by a
- * short patience window that merges the next sentence into the same reply.
- * THRESHOLD: 0–1, higher = louder speech needed (ignores more background noise).
- */
-export const VAD = { threshold: 0.6, prefix_padding_ms: 300, silence_duration_ms: 600 } as const;
+/* ---------------- voice questions ----------------
+   Tap the mic → the browser records the whole question locally → the
+   complete recording is transcribed in one pass (/api/cheeku/transcribe) →
+   Cheeku answers that exact text out loud. */
+
+/** Most accurate OpenAI speech-to-text; strong on Hindi, Telugu and other Indic speech. */
+export const TRANSCRIBE_MODEL = "gpt-4o-transcribe";
+/** Context for the transcriber: who is speaking, which languages, which names. */
+export const TRANSCRIBE_PROMPT =
+  "A parent or student asking ChessCurve, an online chess school, about its classes. " +
+  "They may speak English, Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi, Bengali, or mix languages (Hinglish). " +
+  "Transcribe exactly what is said, in the language it is spoken. " +
+  "Names and terms: ChessCurve, Cheeku, GM Abhijit Gupta, FIDE, FIDE rating, Graduation, Post-Graduation, " +
+  "Smart Start, semester, demo, Group, Buddy, 1-on-1, Game Zone, WhatsApp.";
+
+/** After the visitor has spoken, this much silence ends the recording and sends it. */
+export const SILENCE_TO_SEND_MS = 1_800;
+/** Stop listening if nothing was said within this long after tapping the mic. */
+export const NO_SPEECH_TIMEOUT_MS = 8_000;
+/** Longest single voice question. */
+export const MAX_RECORDING_MS = 45_000;
+/** Upload limit for one recording (45s of Opus is well under 1 MB). */
+export const MAX_RECORDING_BYTES = 6 * 1024 * 1024;
+/** Voice questions one visitor (IP) may send per window. */
+export const TRANSCRIBES_PER_WINDOW = 60;
 
 /** Upper bound on one spoken/written answer — keeps replies short and cheap. */
 export const MAX_OUTPUT_TOKENS = 700;
@@ -34,7 +46,7 @@ export const IDLE_TIMEOUT_MS = 3 * 60_000;
 export const MAX_SESSION_MS = 15 * 60_000;
 
 /** Sessions one visitor (IP) may start per window, enforced by the server route. */
-export const SESSIONS_PER_WINDOW = 8;
+export const SESSIONS_PER_WINDOW = 20;
 export const SESSION_WINDOW_MS = 10 * 60_000;
 
 /**

@@ -17,6 +17,7 @@ import CopyRights from "@/components/sections/CopyRights";
 import SectionSpacer from "@/components/SectionSpacer";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/program" },
   title: "Program — ChessCurve",
   description:
     "From First Move to Grandmaster: A complete academic pathway in chess with semester-based learning, AI-powered insights, expert coaching, assessments, and real milestones.",

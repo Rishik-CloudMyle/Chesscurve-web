@@ -3,6 +3,7 @@ import LegalPage from "@/components/legal/LegalPage";
 import { BulletList, P, type LegalSection } from "@/components/legal/LegalContent";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy Policy — ChessCurve",
   description:
     "Learn how ChessCurve collects, uses, and protects your personal information to ensure a safe and trusted learning experience.",

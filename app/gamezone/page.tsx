@@ -12,6 +12,7 @@ import CopyRights from "@/components/sections/CopyRights";
 import SectionSpacer from "@/components/SectionSpacer";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/gamezone" },
   title: "Game Zone — ChessCurve",
   description:
     "Where practice is made fun and smart. Play AI opponents, solve daily puzzles, earn XP, and track progress in the ChessCurve Game Zone.",

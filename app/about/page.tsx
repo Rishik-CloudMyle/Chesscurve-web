@@ -14,6 +14,7 @@ import CopyRights from "@/components/sections/CopyRights";
 import SectionSpacer from "@/components/SectionSpacer";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About Us — ChessCurve",
   description:
     "The world's first digital Chess University. Structured learning, expert coaching, advanced technology, and AI insights in one platform.",

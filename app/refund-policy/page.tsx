@@ -4,6 +4,7 @@ import BrandDetails from "@/components/legal/BrandDetails";
 import { A, P, type LegalSection } from "@/components/legal/LegalContent";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/refund-policy" },
   title: "Cancellation, Rescheduling & Refund Policy — ChessCurve",
   description:
     "How cancellations, rescheduling, missed classes, the 14-day money-back request and other refunds work for paid ChessCurve programmes.",

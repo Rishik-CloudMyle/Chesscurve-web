@@ -19,6 +19,7 @@ import SectionSpacer from "@/components/SectionSpacer";
 import { shantellRegular } from "@/components/why/fonts";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/why-chesscurve" },
   title: "Why ChessCurve — More Than Chess. A Learning Ecosystem.",
   description:
     "A structured chess education: semester pathway, FIDE-rated coaches, AI insights, measurable progress, and a community built around every child.",

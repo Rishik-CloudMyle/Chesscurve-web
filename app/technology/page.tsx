@@ -16,6 +16,7 @@ import CopyRights from "@/components/sections/CopyRights";
 import SectionSpacer from "@/components/SectionSpacer";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/technology" },
   title: "Technology — ChessCurve",
   description:
     "The most advanced digital chess classroom: live coaching, AI learning, practice, tournaments, progress tracking and parent engagement in one platform.",

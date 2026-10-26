@@ -4,6 +4,7 @@ import BrandDetails from "@/components/legal/BrandDetails";
 import { A, P, type LegalSection } from "@/components/legal/LegalContent";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Company Policy & Terms and Conditions — ChessCurve",
   description:
     "The terms that govern use of the ChessCurve website, registration, enrolment, online classes, learning platforms, assessments, events and related services.",

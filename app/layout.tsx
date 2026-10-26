@@ -37,6 +37,12 @@ const shantell = localFont({
 });
 
 export const metadata: Metadata = {
+  // One official address. The site answers on both chesscurve.com and
+  // www.chesscurve.com, which search engines treat as two separate sites (two
+  // results, two favicons). Every page declares its canonical URL on the apex
+  // domain; pages override the "/" below with their own path.
+  metadataBase: new URL("https://chesscurve.com"),
+  alternates: { canonical: "/" },
   title: "ChessCurve — From your first move to Graduation",
   description:
     "World's first structured, semester-based chess program. Learn step by step with expert FIDE coaches, smart technology, and measurable progress.",
