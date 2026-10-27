@@ -13,7 +13,7 @@ export default function MobileBrandBand() {
       className="relative flex items-center justify-center border-t border-[#e6e6e6] bg-[#fcfcfc] py-10 lg:hidden"
       style={{ backgroundImage: CHESS, backgroundSize: "160px 160px", backgroundPosition: "left top" }}
     >
-      <Logo className="w-[234px]" />
+      <Logo className="w-[228px]" />
     </div>
   );
 }

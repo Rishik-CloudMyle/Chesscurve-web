@@ -94,10 +94,7 @@ export default function Connected() {
 
           {/* chesscurve */}
           <div className="rounded-[20px] bg-[linear-gradient(180deg,#ff812a_0%,#ff6902_100%)] px-5 pb-8 pt-6 text-white lg:w-[469px] lg:shrink-0 lg:px-8 lg:pb-12 lg:pt-8">
-            {/* white tile, orange logomark inset — same treatment as /about and /why-chesscurve */}
-            <span className="flex size-16 items-center justify-center rounded-[20px] bg-white" role="img" aria-label="ChessCurve">
-              <img decoding="async" src="/assets/brand/logo-icon.webp" alt="" className="size-12" />
-            </span>
+            <img decoding="async" src="/assets/technology/logo-tile.png" alt="ChessCurve" className="size-16" />
             <p className="mt-9 text-[16px] leading-6 text-white/85">With ChessCurve</p>
             <p className="mt-2 text-[20px] font-semibold leading-7">ChessCurve</p>
             <div className="my-6 h-px w-full bg-white/25" />

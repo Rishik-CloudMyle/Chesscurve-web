@@ -1,7 +1,6 @@
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
 import SectionEyebrow from "../SectionEyebrow";
-import Wordmark from "../Wordmark";
 
 /* Figma "Win Section" (node 5317:6355): a full-width #0b0b0b block whose dark
    chessboard (exported "Dark Background" pattern) shows through the header and
@@ -108,7 +107,11 @@ export default function ComparisonTable() {
                       </th>
                       <th className="min-h-12 w-[180px] border-b border-white/[0.05] bg-white/[0.05] px-4 py-3 align-middle">
                         <span className="flex justify-center">
-                          <Wordmark tone="light" className="w-[144px]" />
+                          <img decoding="async"
+                            src="/assets/comparison-table/logo-chesscurve-dark.png"
+                            alt="ChessCurve"
+                            className="h-8 w-[140px] mix-blend-screen"
+                          />
                         </span>
                       </th>
                     </tr>

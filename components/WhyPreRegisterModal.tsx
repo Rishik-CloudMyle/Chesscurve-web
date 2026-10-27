@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import SectionEyebrow from "./SectionEyebrow";
+import { lockPageScroll } from "@/lib/scrollLock";
 
 /* Figma "Div" (node 5538:11567) — the founding-student benefits overlay that
    opens from the "Tap Me" button. Rendered through a portal on <body> and
@@ -32,12 +33,6 @@ const FOUNDING_TAG: Benefit = {
   title: "Founding student tag",
   body: "15+ exclusive benefits throughout your ChessCurve journey",
   img: "/assets/prereg/benefit-founding-tag.png",
-};
-
-const DISCOUNT: Benefit = {
-  title: "60% launch discount",
-  body: "Exclusive 60% launch discount across all semesters",
-  img: "/assets/prereg/benefit-discount.png",
 };
 
 const WELCOME_KIT: Benefit = {
@@ -178,24 +173,18 @@ function DesktopStage({ onClose }: { onClose: () => void }) {
               </div>
             </div>
 
-            {/* Middle column — two half-height cards */}
-            <div className="flex h-full min-w-px flex-1 flex-col items-start justify-center gap-6">
-              <div className={`${CARD} min-h-px w-full flex-1`}>
-                <CardHead b={DISCOUNT} />
-                <div className="relative min-h-px w-full flex-1 overflow-hidden">
-                  <img decoding="async" src={DISCOUNT.img} alt="" className="absolute left-0 top-0 w-full" />
-                </div>
-              </div>
-              <div className={`${CARD} min-h-px w-full flex-1`}>
-                <CardHead b={WELCOME_KIT} />
-                <div className="relative min-h-px w-full flex-1 overflow-hidden">
-                  {/* image 2631 — 311 × 207, centred in the image area */}
-                  <img decoding="async"
-                    src={WELCOME_KIT.img}
-                    alt=""
-                    className="absolute left-1/2 top-1/2 h-[207px] w-[311px] -translate-x-1/2 -translate-y-1/2 object-cover"
-                  />
-                </div>
+            {/* Middle column — the welcome kit, full height (the "60% launch
+               discount" card above it was removed: no prices or discounts on
+               the site, at the client's request) */}
+            <div className={`${CARD} h-full min-w-px flex-1`}>
+              <CardHead b={WELCOME_KIT} />
+              <div className="relative min-h-px w-full flex-1 overflow-hidden">
+                {/* image 2631 — 311 × 207 at Figma size; shown larger in the taller card */}
+                <img decoding="async"
+                  src={WELCOME_KIT.img}
+                  alt=""
+                  className="absolute left-1/2 top-1/2 h-[249px] w-[373px] -translate-x-1/2 -translate-y-1/2 object-cover"
+                />
               </div>
             </div>
 
@@ -240,7 +229,7 @@ function DesktopStage({ onClose }: { onClose: () => void }) {
 
 /* ── mobile: one card at a time ──────────────────────────────────────────── */
 
-const ROTATION = [FOUNDING_TAG, DISCOUNT, WELCOME_KIT, PRIORITY];
+const ROTATION = [FOUNDING_TAG, WELCOME_KIT, PRIORITY];
 const CARD_MS = 2000;
 
 /**
@@ -339,13 +328,12 @@ export default function WhyPreRegisterModal({ open, onClose }: { open: boolean; 
     };
     document.addEventListener("keydown", onKey);
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const unlock = lockPageScroll();
 
     return () => {
       cancelAnimationFrame(raf);
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
+      unlock();
       setVisible(false);
     };
   }, [open, onClose]);

@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Logo from "./Logo";
 import CountrySelect from "./CountrySelect";
 import { COUNTRIES } from "@/lib/countries";
+import { lockPageScroll } from "@/lib/scrollLock";
 
 /* Figma "Banner Image" (node 5352:3591) — the "You're Becoming a Founder"
    lead-capture modal opened from the floating mascot — plus its success state
@@ -81,12 +82,11 @@ export default function FounderModal({
     const raf = requestAnimationFrame(() => setVisible(true));
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const unlock = lockPageScroll();
     return () => {
       cancelAnimationFrame(raf);
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
+      unlock();
       setVisible(false);
     };
   }, [open, onClose]);
@@ -172,7 +172,7 @@ export default function FounderModal({
             {/* form — Figma "Model inner" (5538:11687): 454px column, 40px
                padding, 175×40 logo with 56px below it */}
             <div className="flex flex-col gap-6 p-6 sm:gap-7 sm:p-9 md:w-[454px] md:shrink-0 md:gap-14 md:p-10">
-              <Logo className="w-[162px] md:w-[180px]" />
+              <Logo className="w-[160px] md:w-[175px]" />
               <div className="flex flex-col gap-6">
                 <div className="flex flex-col gap-2">
                   <h3 className="flex flex-col text-[26px] font-medium leading-[1.15] tracking-[-0.96px] text-[#0b0b0b] sm:text-[32px] sm:leading-9">

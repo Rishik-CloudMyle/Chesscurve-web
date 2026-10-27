@@ -96,7 +96,10 @@ export default function Rethought() {
               >
                 <span className="relative block size-16 shrink-0" style={{ filter: LOGO_SHADOW }}>
                   <span className="absolute inset-0 rounded-[20px] bg-white" />
-                  <img decoding="async" src="/assets/brand/logo-icon.webp" alt="" aria-hidden className="absolute left-1/2 top-1/2 size-12 -translate-x-1/2 -translate-y-1/2" />
+                  <span className="absolute left-1/2 top-1/2 h-10 w-6 -translate-x-1/2 -translate-y-1/2">
+                    <img decoding="async" src="/assets/why/logo-body.svg" alt="" aria-hidden className="absolute left-0 top-[6.55px] h-[33.4px] w-6" />
+                    <img decoding="async" src="/assets/why/logo-cap.svg" alt="" aria-hidden className="absolute left-[2px] top-0 h-[11.13px] w-[17.46px]" />
+                  </span>
                 </span>
                 <div className="flex flex-col gap-2 pt-2">
                   <p className="text-[15px] leading-6 text-white/90 lg:text-[16px]">With ChessCurve</p>

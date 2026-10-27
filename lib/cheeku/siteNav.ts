@@ -13,7 +13,11 @@ import { SITE_TARGETS, type SiteTarget } from "./siteMap";
 declare global {
   interface Window {
     /** the site's Lenis smooth-scroll instance (lib/SmoothScroll.tsx) */
-    __lenis?: { scrollTo: (target: HTMLElement | number, opts?: { offset?: number; duration?: number }) => void };
+    __lenis?: {
+      scrollTo: (target: HTMLElement | number, opts?: { offset?: number; duration?: number }) => void;
+      stop?: () => void;
+      start?: () => void;
+    };
   }
 }
 

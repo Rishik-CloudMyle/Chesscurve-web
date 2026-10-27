@@ -103,7 +103,18 @@ export default function WhyExists() {
                 style={{ backgroundImage: SHEEN_ORANGE, border: "1px solid rgba(255,255,255,0.12)" }}
               >
                 <div className="flex size-16 shrink-0 items-center justify-center rounded-[20px] bg-white shadow-[0px_19px_5.5px_rgba(0,0,0,0.03),0px_9px_4.5px_rgba(0,0,0,0.04),0px_2px_2.5px_rgba(0,0,0,0.05)]">
-                  <img decoding="async" src="/assets/brand/logo-icon.webp" alt="" className="size-12" />
+                  {/* Figma's 24 x 40 logomark: the pawn starts 16.38% down, it
+                     does not fill the box. Stretching it to inset-0 made the
+                     piece ~20% too tall. Insets go on wrappers because an <img>
+                     with width:auto ignores the opposing offset. */}
+                  <div className="relative h-10 w-6">
+                    <div className="absolute inset-[16.38%_0_0.11%_0]">
+                      <img decoding="async" src="/assets/about/icon-logo-pawn.svg" alt="" className="block h-full w-full" />
+                    </div>
+                    <div className="absolute inset-[0_18.91%_72.17%_8.32%]">
+                      <img decoding="async" src="/assets/about/icon-logo-cap.svg" alt="" className="block h-full w-full" />
+                    </div>
+                  </div>
                 </div>
                 <div className="flex flex-col gap-2 pt-2">
                   <p className="max-w-[536px] text-body-base text-white/90">With ChessCurve</p>

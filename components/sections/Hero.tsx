@@ -390,7 +390,7 @@ export default function Hero() {
               Reserve my place
             </LeadCTA>
             <a
-              href="#programs"
+              href="#program"
               className="rounded-[10px] border border-[#d3d3d3] bg-white px-5 py-3 text-center text-[16px] font-semibold leading-6 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa]"
             >
               Explore graduation

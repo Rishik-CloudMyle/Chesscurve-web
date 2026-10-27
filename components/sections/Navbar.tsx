@@ -10,7 +10,7 @@ import LeadCTA from "../LeadCTA";
 // (node 5452:1030) is a compact pill: logo left, hamburger right, links behind
 // a dropdown. Styling (pill, padding, type) follows the Figma node; the link
 // set stays the site's own (Home, Why ChessCurve, Program, AI classroom,
-// Pricing, FAQs). Section links are bare `#id` so Lenis' anchor handler gives
+// FAQs — Pricing was removed at the client's request). Section links are bare `#id` so Lenis' anchor handler gives
 // them a smooth scroll and the −92px sticky offset on the landing page; from
 // another route they become `/#id` (see below). Only "Why ChessCurve"
 // (→ /about) is a separate route — Program targets the landing page's own
@@ -29,7 +29,6 @@ export default function Navbar() {
     { label: "Technologies", href: "/technology" },
     { label: "Game Zone", href: "/gamezone" },
     { label: "Why ChessCurve", href: "/why-chesscurve" },
-    { label: "Pricing", href: `${onLanding ? "" : "/"}#pricing` },
     { label: "FAQs", href: `${onLanding ? "" : "/"}#faqs` },
   ];
 

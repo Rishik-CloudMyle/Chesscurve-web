@@ -97,7 +97,9 @@ const VOICE_IDLE_LISTEN_MS = 30_000;
 /** voice mode: gap after Cheeku stops before listening again (speaker tail) */
 const RELISTEN_DELAY_MS = 350;
 /** guided tour: pause after Cheeku finishes speaking one part before showing the next */
-const TOUR_GAP_MS = 500;
+const TOUR_GAP_MS = 250;
+/** guided tour: longest wait for the next page before asking for the next part */
+const TOUR_SHOW_WAIT_MS = 600;
 /** guided tour, typed: time to read one written part before the page moves on */
 const readingMs = (text: string) => Math.min(10_000, Math.max(3_000, text.split(/\s+/).length * 280));
 
@@ -192,6 +194,12 @@ export function useCheeku(
   const skipReplayIdRef = useRef<string | null>(null); // the message about to be sent itself
   const recRef = useRef<Recording | null>(null);
   const startingMicRef = useRef(false);
+  /* Voice mode keeps ONE mic stream for the whole call instead of opening and
+     closing the mic every turn: each open/close switches Bluetooth earphones
+     between music and "call" quality and makes Windows duck other sounds —
+     both heard as Cheeku's voice breaking up. Released when the call ends or
+     the visitor switches the mic off. */
+  const voiceStreamRef = useRef<MediaStream | null>(null);
   const voiceModeRef = useRef(false);
   const voicePausedRef = useRef(false);
   const phantomStreakRef = useRef(0);
@@ -317,12 +325,18 @@ export function useCheeku(
     tour.done++;
     tour.answered = false;
     setStatus("thinking");
-    let shown: Awaited<ReturnType<ShowOnSite>> = { ok: false, reason: "can't show pages here" };
-    try {
-      if (onShowRef.current) shown = await onShowRef.current(step.target, step.faq_question);
-    } catch {
-      shown = { ok: false, reason: "couldn't open that part of the website" };
-    }
+    // Open the next section and ask for the next part at the same time: Cheeku
+    // takes ~0.7 s to start talking, so waiting for a page change first left a
+    // long silence between parts. Past TOUR_SHOW_WAIT_MS the reply is asked
+    // for anyway (the page keeps moving in the background).
+    type Shown = Awaited<ReturnType<ShowOnSite>>;
+    const showing: Promise<Shown> = onShowRef.current
+      ? onShowRef.current(step.target, step.faq_question).catch(() => ({ ok: false, reason: "couldn't open that part of the website" }))
+      : Promise.resolve({ ok: false, reason: "can't show pages here" });
+    const shown: Shown = await Promise.race([
+      showing,
+      new Promise<Shown>((r) => setTimeout(() => r({ ok: true, showing: "the next section (opening now)" }), TOUR_SHOW_WAIT_MS)),
+    ]);
     if (tourRef.current !== tour) return; // cancelled while the page was moving
     const question = step.question ? `the visitor's question "${step.question}"` : "the visitor's next question";
     send({
@@ -448,13 +462,14 @@ export function useCheeku(
           tour.done++;
           tour.answered = false;
         } else if (tour) cancelTour();
-        try {
-          output = onShowRef.current && args.target
-            ? await onShowRef.current(args.target, args.faq_question)
-            : { ok: false, reason: "can't show pages here" };
-        } catch {
-          output = { ok: false, reason: "couldn't open that part of the website" };
-        }
+        // don't hold Cheeku's answer for a slow page change (see nextStop)
+        const showing = onShowRef.current && args.target
+          ? onShowRef.current(args.target, args.faq_question).catch(() => ({ ok: false, reason: "couldn't open that part of the website" }))
+          : Promise.resolve({ ok: false, reason: "can't show pages here" });
+        output = await Promise.race([
+          showing,
+          new Promise<Record<string, unknown>>((r) => setTimeout(() => r({ ok: true, showing: "that part of the website (opening now)" }), TOUR_SHOW_WAIT_MS)),
+        ]);
         if (more.length) {
           const total = more.length + 1;
           tourRef.current = { steps: more, total, done: 1, answered: false, mode: lastModeRef.current };
@@ -764,6 +779,11 @@ export function useCheeku(
 
   /* ---------------- recording (dictation + voice mode) ---------------- */
 
+  const releaseVoiceMic = useCallback(() => {
+    voiceStreamRef.current?.getTracks().forEach((t) => t.stop());
+    voiceStreamRef.current = null;
+  }, []);
+
   /** Stop recording; `sendIt` processes it, otherwise it's discarded. */
   const finishRecording = useCallback(
     (sendIt: boolean, reason?: string) => {
@@ -776,7 +796,8 @@ export function useCheeku(
       const use = sendIt && Date.now() - r.startedAt >= MIN_RECORDING_MS;
       if (r.purpose === "dictate") setDictation(use ? "transcribing" : "idle");
       const done = () => {
-        r.stream.getTracks().forEach((t) => t.stop());
+        // the voice call's shared mic stays open between turns
+        if (r.stream !== voiceStreamRef.current) r.stream.getTracks().forEach((t) => t.stop());
         if (use && r.chunks.length) {
           handleRef.current(new Blob(r.chunks, { type: r.recorder.mimeType || "audio/webm" }), r.purpose);
         }
@@ -802,10 +823,18 @@ export function useCheeku(
           return;
         }
         let stream: MediaStream;
+        const kept = voiceStreamRef.current;
         try {
-          stream = await navigator.mediaDevices.getUserMedia({
-            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
-          });
+          stream =
+            purpose === "voice" && kept?.getAudioTracks().some((t) => t.readyState === "live")
+              ? kept
+              : await navigator.mediaDevices.getUserMedia({
+                  audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
+                });
+          if (purpose === "voice" && stream !== kept) {
+            kept?.getTracks().forEach((t) => t.stop());
+            voiceStreamRef.current = stream;
+          }
         } catch (err) {
           const name = err instanceof DOMException ? err.name : "";
           setError(
@@ -823,7 +852,7 @@ export function useCheeku(
         }
         // ended / paused while the permission prompt was up
         if (purpose === "voice" && (!voiceModeRef.current || voicePausedRef.current)) {
-          stream.getTracks().forEach((t) => t.stop());
+          releaseVoiceMic();
           return;
         }
 
@@ -881,7 +910,9 @@ export function useCheeku(
           if (elapsed < 150) return; // let the mic settle
           if (level > threshold) {
             voicedMs += 50;
-            if (voicedMs >= 250) heard = true; // a click or mic tap is shorter
+            // a click, tap or short cough is shorter; anything that still slips
+            // through is caught by the transcriber's confidence check (server)
+            if (voicedMs >= 300) heard = true;
             lastVoice = now;
           } else if (heard && level > threshold * 0.6) {
             lastVoice = now; // trailing-off syllables still count as talking
@@ -893,6 +924,7 @@ export function useCheeku(
             if (purpose === "voice") {
               // nobody spoke for a while: switch the mic off; the orb shows "tap to talk"
               finishRecording(false);
+              releaseVoiceMic();
               voicePausedRef.current = true;
               setVoicePaused(true);
             } else finishRecording(false, "no_speech");
@@ -908,7 +940,7 @@ export function useCheeku(
         startingMicRef.current = false;
       }
     },
-    [bumpIdle, connect, finishRecording, setStatus],
+    [bumpIdle, connect, finishRecording, releaseVoiceMic, setStatus],
   );
   startRecRef.current = (purpose) => void startRecording(purpose);
 
@@ -952,6 +984,12 @@ export function useCheeku(
       }
       if ("error" in r || isPhantom(r.text)) {
         setMessages((m) => m.filter((x) => x.id !== id));
+        // only noise (a cough, a click — the server returns no text): not a turn, just keep listening
+        if (!("error" in r) && !r.text) {
+          settle();
+          scheduleRelisten(100);
+          return;
+        }
         // a cough / "hmm" / a blip: keep the call going quietly (a couple of times)
         if (!("error" in r) && phantomStreakRef.current < 2) {
           phantomStreakRef.current++;
@@ -1036,10 +1074,11 @@ export function useCheeku(
     setVoiceMode(false);
     if (relistenTimer.current) clearTimeout(relistenTimer.current);
     if (recRef.current?.purpose === "voice") finishRecording(false);
+    releaseVoiceMic();
     interrupt();
     stopOutMeter();
     settle();
-  }, [finishRecording, interrupt, settle, stopOutMeter]);
+  }, [finishRecording, interrupt, releaseVoiceMic, settle, stopOutMeter]);
 
   /** voice mode: mic on/off */
   const toggleVoiceMic = useCallback(() => {
@@ -1048,13 +1087,14 @@ export function useCheeku(
       setVoicePaused(true);
       if (relistenTimer.current) clearTimeout(relistenTimer.current);
       if (recRef.current?.purpose === "voice") finishRecording(false);
+      releaseVoiceMic(); // "mic off" really frees the microphone
       return;
     }
     voicePausedRef.current = false;
     setVoicePaused(false);
     primeAudio();
     if (!speakingRef.current && !responseActiveRef.current) void startRecording("voice");
-  }, [finishRecording, primeAudio, startRecording]);
+  }, [finishRecording, primeAudio, releaseVoiceMic, startRecording]);
 
   /** voice mode: tapping the orb — interrupt Cheeku / send now / resume */
   const tapOrb = useCallback(() => {
@@ -1084,12 +1124,13 @@ export function useCheeku(
       setVoiceMode(false);
       stopOutMeter();
       finishRecording(false);
+      releaseVoiceMic();
       setDictation("idle");
       teardown();
       setStatus("idle");
       if (wasLive && closing) note(closing);
     },
-    [finishRecording, note, setStatus, stopOutMeter, teardown],
+    [finishRecording, note, releaseVoiceMic, setStatus, stopOutMeter, teardown],
   );
   endRef.current = end;
 
@@ -1100,10 +1141,11 @@ export function useCheeku(
   useEffect(
     () => () => {
       finishRecording(false);
+      releaseVoiceMic();
       stopOutMeter();
       teardown();
     },
-    [finishRecording, stopOutMeter, teardown],
+    [finishRecording, releaseVoiceMic, stopOutMeter, teardown],
   );
 
   return {

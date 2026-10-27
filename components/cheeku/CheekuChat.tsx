@@ -78,6 +78,8 @@ function Icon({ d, className = "size-5" }: { d: string; className?: string }) {
 }
 
 const MIC = "M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3";
+const MIC_OFF =
+  "M2 2l20 20M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V5a3 3 0 0 0-5.94-.6M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23M12 19v3";
 const STOP = "M7 7h10v10H7z";
 const SPINNER = "M21 12a9 9 0 1 1-6.22-8.56";
 const SEND = "M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z";
@@ -99,11 +101,15 @@ export default function CheekuChat({ open, onClose }: { open: boolean; onClose: 
       inputRef.current?.focus();
     },
     // Cheeku's show_on_site: open the page, scroll to the section, highlight it
+    // While Cheeku shows something, the chat shrinks to a slim bar so the page
+    // is actually visible: always during a voice call (the full card hid the
+    // section on laptops), and for typed chat on phones and tablets, where the
+    // card covers most of the screen.
     onShow: async (target, faqQuestion) => {
-      const phone = window.innerWidth < 640;
-      if (phone) setPeek("Opening…");
+      const compact = voiceModeRef.current || window.innerWidth < 1024;
+      if (compact) setPeek("Opening…");
       const result = await showOnSite(target, faqQuestion, (path) => router.push(path));
-      if (phone) setPeek(result.ok ? (result.showing ?? "") : null);
+      if (compact) setPeek(result.ok ? (result.showing ?? "") : null);
       return result;
     },
   });
@@ -162,36 +168,60 @@ export default function CheekuChat({ open, onClose }: { open: boolean; onClose: 
 
   const hasChat = c.messages.some((m) => m.role === "user");
 
-  // Phone "peek" bar: the page Cheeku opened stays visible; the conversation
-  // (voice included) carries on, and one tap brings the full chat back.
+  // "Peek" bar: the page Cheeku opened stays visible; the conversation (voice
+  // included) carries on here, and one tap brings the full chat back.
   if (peek !== null) {
-    const live = c.voiceMode ? (c.status === "speaking" ? c.outLevel : c.micLevel) : 0;
+    const speakingNow = c.voiceMode && c.status === "speaking";
+    const saying = speakingNow ? [...c.messages].reverse().find((m) => m.role === "assistant")?.text : undefined;
     return (
       <div
         role="dialog"
         aria-label="Chat with Cheeku"
-        className="anim-cheeku-in fixed inset-x-2 bottom-2 z-[95] flex items-center gap-3 rounded-full border border-[#e6e6e6] bg-white py-2 pl-2 pr-2 shadow-[0_18px_50px_-14px_rgba(0,0,0,0.35)]"
+        className="anim-cheeku-in fixed inset-x-2 bottom-2 z-[95] flex items-center gap-2.5 rounded-[22px] border border-[#e6e6e6] bg-white/95 p-2 shadow-[0_18px_50px_-14px_rgba(0,0,0,0.35)] backdrop-blur sm:inset-x-auto sm:bottom-4 sm:right-4 sm:w-[440px]"
       >
         {c.voiceMode ? (
-          <span
-            aria-hidden
-            className="relative size-11 shrink-0 overflow-hidden rounded-full transition-transform duration-300"
-            style={{ transform: `scale(${1 + live * 0.12})` }}
+          <button
+            type="button"
+            onClick={c.tapOrb}
+            aria-label={speakingNow ? "Interrupt Cheeku" : "Cheeku"}
+            className="size-12 shrink-0 rounded-full"
           >
+            {/* the voice screen's orb in miniature (same swirl) */}
             <span
-              className="anim-cheeku-orb-spin absolute -inset-[30%] blur-[6px]"
-              style={{ background: "conic-gradient(from 0deg, #ff6800, #ffb27a, #b976ff, #ffd9bf, #ff8633, #ff6800)" }}
-            />
-          </span>
+              className={`relative block size-12 overflow-hidden rounded-full transition-transform duration-300 ${c.voicePaused ? "grayscale-[0.85]" : ""}`}
+              style={{ transform: `scale(${1 + (c.status === "speaking" ? c.outLevel : c.micLevel) * 0.1})` }}
+            >
+              <span
+                className="anim-cheeku-orb-spin absolute -inset-[30%] blur-[6px]"
+                style={{ background: "conic-gradient(from 0deg, #ff6800, #ffb27a, #b976ff, #ffd9bf, #ff8633, #ff6800)" }}
+              />
+              <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_32%_26%,rgba(255,255,255,0.85)_0%,rgba(255,255,255,0)_45%)]" />
+            </span>
+          </button>
         ) : (
-          <img src="/assets/bot/cheeku-avatar.webp" alt="" className="size-11 shrink-0 rounded-full bg-[#fff3eb] object-cover" />
+          <img src="/assets/bot/cheeku-avatar.webp" alt="" className="size-12 shrink-0 rounded-full bg-[#fff3eb] object-cover" />
         )}
         <div className="min-w-0 flex-1" aria-live="polite">
           <p className="truncate text-[13px] font-semibold leading-4 text-[#0b0b0b]">
             Cheeku · {c.voiceMode && c.voicePaused ? "Mic is off" : STATUS_TEXT[c.status]}
           </p>
-          <p className="truncate text-[12px] leading-4 text-[#535353]">{peek ? `Showing: ${peek}` : "Opening…"}</p>
+          <p className="mt-0.5 line-clamp-2 text-[12px] leading-4 text-[#535353]">
+            {saying || (peek ? `Showing: ${peek}` : "Opening…")}
+          </p>
         </div>
+        {c.voiceMode && (
+          <button
+            type="button"
+            onClick={c.toggleVoiceMic}
+            aria-label={c.voicePaused ? "Turn the mic on" : "Turn the mic off"}
+            aria-pressed={!c.voicePaused}
+            className={`flex size-10 shrink-0 items-center justify-center rounded-full transition-colors ${
+              c.voicePaused ? "bg-[#0b0b0b]/[0.07] text-[#0b0b0b]" : "text-[#0b0b0b] hover:bg-[#f5f5f5]"
+            }`}
+          >
+            <Icon d={c.voicePaused ? MIC_OFF : MIC} className="size-5" />
+          </button>
+        )}
         <button
           type="button"
           onClick={() => setPeek(null)}
@@ -203,9 +233,11 @@ export default function CheekuChat({ open, onClose }: { open: boolean; onClose: 
         </button>
         <button
           type="button"
-          onClick={close}
-          aria-label="Close chat"
-          className="flex size-10 shrink-0 items-center justify-center rounded-full text-[#404040] hover:bg-[#f5f5f5]"
+          onClick={c.voiceMode ? c.exitVoiceMode : close}
+          aria-label={c.voiceMode ? "End voice conversation" : "Close chat"}
+          className={`flex size-10 shrink-0 items-center justify-center rounded-full ${
+            c.voiceMode ? "text-[#dc2626] hover:bg-[#dc2626]/[0.08]" : "text-[#404040] hover:bg-[#f5f5f5]"
+          }`}
         >
           <Icon d={CLOSE} className="size-5" />
         </button>

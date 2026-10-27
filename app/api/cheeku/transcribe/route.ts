@@ -64,6 +64,7 @@ export async function POST(req: Request) {
   body.append("prompt", TRANSCRIBE_PROMPT);
   body.append("response_format", "json");
   body.append("temperature", "0");
+  body.append("include[]", "logprobs"); // confidence per token — see heardNoise()
 
   const upstream = await fetchRetry(
     TRANSCRIBE_URL,
@@ -72,11 +73,33 @@ export async function POST(req: Request) {
   );
   if (!upstream) return fail("upstream", 502);
 
-  const data = (await upstream.json().catch(() => null)) as { text?: string } | null;
+  const data = (await upstream.json().catch(() => null)) as { text?: string; logprobs?: { logprob?: number }[] } | null;
   if (!upstream.ok || typeof data?.text !== "string") {
     console.error("[cheeku] transcription refused:", upstream.status, JSON.stringify(data).slice(0, 400));
     return fail(upstream.status === 400 ? "bad_audio" : "upstream", upstream.status === 400 ? 400 : 502);
   }
 
-  return NextResponse.json({ ok: true, text: data.text.trim() }, { headers: { "Cache-Control": "no-store" } });
+  // a cough, click or breath comes back as an invented question — answer it with "nothing heard"
+  const text = heardNoise(data.logprobs) ? "" : data.text.trim();
+  return NextResponse.json({ ok: true, text }, { headers: { "Cache-Control": "no-store" } });
+}
+
+/**
+ * gpt-4o-transcribe never returns "nothing": given only a click, a cough, a
+ * breath or room hiss it invents a sentence — and with our ChessCurve prompt
+ * a plausible one ("What is the duration of each class?", "What is the fee for
+ * the classes?"), which Cheeku then answered, sometimes in another language.
+ * Those inventions are low-confidence throughout. Measured (scratch tests,
+ * 15 noise clips vs 42 real questions in English / Hindi / Hinglish / Telugu /
+ * Tenglish / Tamil / Kannada / Malayalam, clean, quiet and noisy):
+ *   noise:  mean token logprob −0.47 … −0.96, worst token −1.75 … −2.4
+ *   speech: mean  0.00 … −0.78 (one-word "haan"), worst token  0.00 … −1.22
+ * Both must be low to count as noise, so a short real "haan" (low mean, no
+ * very unsure token) still gets through.
+ */
+function heardNoise(logprobs: { logprob?: number }[] | undefined): boolean {
+  const lp = (logprobs ?? []).map((t) => t.logprob).filter((v): v is number => typeof v === "number");
+  if (!lp.length) return false; // no confidence data: trust the text
+  const mean = lp.reduce((a, b) => a + b, 0) / lp.length;
+  return mean < -0.4 && Math.min(...lp) < -1.5;
 }

@@ -4,15 +4,19 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import Reveal from "@/lib/Reveal";
 import PageGrid from "../PageGrid";
 import ChessBoardBand from "../ChessBoardBand";
-import SectionEyebrow from "../SectionEyebrow";
+import SectionHeading from "../SectionHeading";
+import SerifAccent from "../SerifAccent";
 import LeadCTA from "../LeadCTA";
 
 /* Figma "Pricing section" redesign (nodes 5416:1841 / 5416:2148 / 5416:2699 /
-   5416:3004): eyebrow + two-tone headline + FIDE ribbon, then a chessboard
-   band holding a tab switcher (Foundation / Semester 1–2 / 3-4 / 5-6), a
-   per-tab blurb and the plan card(s), closing with "* No Extra Charges".
-   Foundation shows one blue card; each semester shows Group / Buddy /
-   Individual with the semester's 60%-off pricing. */
+   5416:3004): heading + FIDE ribbon, then a chessboard band holding a tab
+   switcher (Foundation / Semester 1–2 / 3-4 / 5-6), a per-tab blurb and the
+   plan card(s). Foundation shows one blue card; each semester shows Group /
+   Buddy / Individual.
+
+   Client request: no prices, discounts or "60% off" on the site — the team
+   shares fees personally after the free demo. The heading is the /program
+   page's "Choose Your Learning Format" one. */
 
 function GridBackdrop() {
   // Rails only, spanning the whole section so they connect to the SectionSpacer
@@ -29,9 +33,6 @@ type Variant = "blue" | "pink" | "purple" | "orange";
 type Plan = {
   name: string;
   tag: string;
-  price: string;
-  was: string;
-  period: string;
   cta: string;
   variant: Variant;
   recommended?: boolean;
@@ -45,9 +46,6 @@ const VARIANT: Record<
     panelClass: string;
     text: string;
     sub: string;
-    price: string;
-    was: string;
-    badge: string;
     blob: string;
     /** Figma group bbox mapped to the card panel: left/width as % of the
        384-ish panel; every blob group is clipped at the panel's top edge. */
@@ -63,9 +61,6 @@ const VARIANT: Record<
     panelClass: "border border-white/[0.12]",
     text: "text-[#0b0b0b]",
     sub: "text-[#535353]",
-    price: "text-[#00063d]",
-    was: "text-[#404040]",
-    badge: "bg-[#1b38f5]",
     blob: "/assets/pricing/blob-blue-t.png",
     blobClass: "left-[61.8%] w-[38.3%]",
     check: "/assets/pricing/check-blue.svg",
@@ -75,9 +70,6 @@ const VARIANT: Record<
     panelClass: "border border-white/[0.12]",
     text: "text-[#0b0b0b]",
     sub: "text-[#535353]",
-    price: "text-[#00063d]",
-    was: "text-[#404040]",
-    badge: "bg-[#ec1380]",
     blob: "/assets/pricing/blob-pink-t.png",
     blobClass: "left-[71.7%] w-[28.3%]",
     check: "/assets/pricing/check-pink.svg",
@@ -87,9 +79,6 @@ const VARIANT: Record<
     panelClass: "border border-white/[0.12]",
     text: "text-[#0b0b0b]",
     sub: "text-[#535353]",
-    price: "text-[#00063d]",
-    was: "text-[#404040]",
-    badge: "bg-[#9c33ff]",
     blob: "/assets/pricing/blob-purple-t.png",
     blobClass: "left-[61.9%] w-[38.2%]",
     check: "/assets/pricing/check-purple.svg",
@@ -102,9 +91,6 @@ const VARIANT: Record<
     panelClass: "border border-white/[0.12] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316]",
     text: "text-white",
     sub: "text-white/80",
-    price: "text-white",
-    was: "text-white/70",
-    badge: "bg-[#0b0b0b]",
     blob: "/assets/pricing/blob-orange-t.png",
     blobClass: "left-[68%] w-[52.5%]",
     check: "/assets/pricing/check-orange.svg",
@@ -114,9 +100,6 @@ const VARIANT: Record<
 const FOUNDATION: Plan = {
   name: "Foundation Plan",
   tag: "Collaborative learning",
-  price: "₹499",
-  was: "₹1,249",
-  period: "/month",
   cta: "Choose plan",
   variant: "blue",
   features: [
@@ -158,13 +141,11 @@ const INDIVIDUAL_FEATURES = [
   "14 day Money Back Guarantee",
 ];
 
-function semesterPlans(p: { g: string; gw: string; b: string; bw: string; i: string; iw: string }): Plan[] {
-  return [
-    { name: "Group Plan", tag: "Collaborative learning", price: p.g, was: p.gw, period: "/month", cta: "Choose group plan", variant: "pink", features: GROUP_FEATURES },
-    { name: "Buddy Plan", tag: "Learn together. Grow together.", price: p.b, was: p.bw, period: "/month", cta: "Choose buddy plan", variant: "purple", features: BUDDY_FEATURES },
-    { name: "Individual Plan", tag: "Fastest, most personal path", price: p.i, was: p.iw, period: "/month", cta: "Choose individual plan", variant: "orange", recommended: true, features: INDIVIDUAL_FEATURES },
-  ];
-}
+const SEMESTER_PLANS: Plan[] = [
+  { name: "Group Plan", tag: "Collaborative learning", cta: "Choose group plan", variant: "pink", features: GROUP_FEATURES },
+  { name: "Buddy Plan", tag: "Learn together. Grow together.", cta: "Choose buddy plan", variant: "purple", features: BUDDY_FEATURES },
+  { name: "Individual Plan", tag: "Fastest, most personal path", cta: "Choose individual plan", variant: "orange", recommended: true, features: INDIVIDUAL_FEATURES },
+];
 
 const TABS: { key: string; label: string; blurb: string; plans: Plan[] }[] = [
   {
@@ -177,19 +158,19 @@ const TABS: { key: string; label: string; blurb: string; plans: Plan[] }[] = [
     key: "sem12",
     label: "Semester 1–2",
     blurb: "Learning solid chess foundations from Day One.",
-    plans: semesterPlans({ g: "₹2,199", gw: "₹5,499", b: "₹2,999", bw: "₹7,499", i: "₹5,099", iw: "₹12,749" }),
+    plans: SEMESTER_PLANS,
   },
   {
     key: "sem34",
     label: "Semester 3-4",
     blurb: "Building strong concepts and a clear path towards FIDE rating.",
-    plans: semesterPlans({ g: "₹2,599", gw: "₹6,499", b: "₹3,399", bw: "₹8,499", i: "₹5,599", iw: "₹13,999" }),
+    plans: SEMESTER_PLANS,
   },
   {
     key: "sem56",
     label: "Semester 5-6",
     blurb: "Tournament-focused training for FIDE-rated players and competitive chess.",
-    plans: semesterPlans({ g: "₹2,999", gw: "₹7,499", b: "₹4,199", bw: "₹10,499", i: "₹6,099", iw: "₹15,249" }),
+    plans: SEMESTER_PLANS,
   },
 ];
 
@@ -224,21 +205,6 @@ function PlanCard({ plan }: { plan: Plan }) {
         <div className="relative flex flex-col gap-1">
           <p className={`text-[18px] font-semibold leading-7 tracking-[-0.18px] ${v.text}`}>{plan.name}</p>
           <p className={`text-[14px] leading-5 ${v.sub}`}>{plan.tag}</p>
-        </div>
-
-        <div className="relative flex flex-col gap-2">
-          <div className="flex items-center gap-2">
-            <span className={`text-[32px] font-medium leading-[1.1] tracking-[-0.96px] ${v.price}`}>{plan.price}</span>
-            <span className={`text-[14px] leading-5 tracking-[-0.14px] line-through ${v.was}`}>{plan.was}</span>
-          </div>
-          <div className="flex items-start gap-1">
-            <span className={`text-[14px] leading-5 tracking-[-0.14px] ${v.was}`}>{plan.period}</span>
-            <span
-              className={`rounded-[120px] border border-white/[0.12] px-1.5 py-1 text-[12px] font-medium uppercase leading-3 tracking-[0.48px] text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] ${v.badge}`}
-            >
-              60% OFF
-            </span>
-          </div>
         </div>
 
         <LeadCTA
@@ -307,22 +273,21 @@ export default function PricingPlans() {
       <GridBackdrop />
 
       <div className="relative mx-auto flex w-full max-w-[1328px] flex-col items-center px-2 text-center lg:w-[87.8%] lg:px-6">
-        <Reveal className="flex max-w-[600px] flex-col items-center gap-5 px-2 pt-8 sm:px-10">
-          <SectionEyebrow tone="purple">ChessCurve Launch Offer</SectionEyebrow>
-          <div className="flex flex-col items-center gap-4">
-            <h2 className="flex flex-col text-[30px] leading-[1.15] sm:text-[40px] lg:text-[48px] lg:leading-[54px]">
-              <span className="font-medium tracking-[-1.44px] text-[#0b0b0b]">Your First Move Comes</span>
-              <span
-                className="bg-[linear-gradient(137deg,#ff8633_0%,#ff6800_100%)] bg-clip-text italic tracking-[-1.44px] text-transparent"
-                style={{ fontFamily: "var(--font-dm-serif), Georgia, serif" }}
-              >
-                with 60% OFF.
-              </span>
-            </h2>
-            <p className="max-w-[300px] text-[14px] leading-6 tracking-[-0.14px] text-[#535353] sm:max-w-none sm:text-[18px] sm:leading-7 sm:tracking-[-0.18px]">
-              Limited slots. No payment required to pre-register.
-            </p>
-          </div>
+        <Reveal className="flex max-w-[768px] flex-col items-center gap-5 px-2 pt-8 sm:px-10">
+          {/* same heading as /program's "Choose Your Learning Format" */}
+          <SectionHeading
+            descriptionClassName="tracking-[-0.01em]"
+            eyebrowClassName="max-lg:text-[14px] max-lg:leading-[18px]"
+            tone="blue"
+            eyebrow="Choose Your Learning Format"
+            title={
+              <>
+                Same Curriculum.
+                <SerifAccent className="pb-[0.14em] -mb-[0.14em]">Three Ways to Learn it.</SerifAccent>
+              </>
+            }
+            description="Every format follows the identical semester structure — only the classroom changes."
+          />
 
           {/* FIDE ribbon — Figma "Frame 2147236023" (node 5538:12783): the strip
              spans its row edge to edge and the label sits on ONE line.
@@ -393,26 +358,6 @@ export default function PricingPlans() {
                 {t.label}
               </button>
             ))}
-
-            <img decoding="async"
-              src="/assets/pricing/arrow-yearly.svg"
-              alt=""
-              aria-hidden
-              className="pointer-events-none absolute right-[-58px] top-1/2 hidden h-[27px] w-[58px] -translate-y-1/2 lg:block"
-              style={{ transform: "rotate(169.88deg) scaleY(-1)" }}
-            />
-            <p
-              className="pointer-events-none absolute right-[-176px] top-1 hidden w-[116px] font-hand text-sm leading-5 lg:block"
-              style={{
-                transform: "rotate(-2deg)",
-                backgroundImage: "linear-gradient(117deg, #ff8633 0%, #ff6800 100%)",
-                WebkitBackgroundClip: "text",
-                backgroundClip: "text",
-                color: "transparent",
-              }}
-            >
-              Get 60% off on all Plans
-            </p>
           </div>
 
           {/* Figma draws the per-tab blurb in plain black (gray/1000), not the
@@ -424,10 +369,6 @@ export default function PricingPlans() {
               <PlanCard key={p.name} plan={p} />
             ))}
           </div>
-
-            <p className="max-w-[480px] text-[18px] font-semibold leading-7 tracking-[-0.18px] text-[#0b0b0b]">
-              * No Extra Charges
-            </p>
           </Reveal>
         </div>
       </div>

@@ -7,10 +7,12 @@ import type { CSSProperties } from "react";
  * comparison table) so the logo cannot drift between them.
  *
  * Two logomarks:
- *   mark="icon"     the orange app-icon square (cap and pawn inside) — the
- *                   default; used at the top of the page and elsewhere
  *   mark="classic"  the original black pawn with the graduation cap, drawn
- *                   straight on the background — the footer's big band
+ *                   straight on the background — the default, used everywhere
+ *                   on the site (client request)
+ *   mark="icon"     the orange app-icon square (cap and pawn inside) — kept
+ *                   for reference; the orange icon is only the favicon /
+ *                   search-result icon (app/icon.png, app/favicon.ico)
  *
  * Each mark has its own design box, expressed as percentages so the caller
  * sets only the width (or height) and the aspect ratio holds at any size:
@@ -54,7 +56,7 @@ const LAYOUT: Record<
 export default function Wordmark({
   className = "",
   tone = "dark",
-  mark = "icon",
+  mark = "classic",
 }: {
   className?: string;
   tone?: "dark" | "light";
