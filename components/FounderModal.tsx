@@ -108,7 +108,7 @@ export default function FounderModal({
          too (358 wide, 16px margins, 24px radius) — not a full-screen sheet. */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`relative my-auto overflow-y-auto overflow-x-hidden rounded-[24px] bg-white shadow-[0_40px_120px_-24px_rgba(0,0,0,0.5)] transition-transform duration-300 ${
+        className={`page-zoom relative my-auto overflow-y-auto overflow-x-hidden rounded-[24px] bg-white shadow-[0_40px_120px_-24px_rgba(0,0,0,0.5)] transition-transform duration-300 ${
           sent
             ? "w-full max-w-[660px]"
             : "max-h-[92dvh] w-full max-w-[358px] md:h-[660px] md:max-w-[940px]"

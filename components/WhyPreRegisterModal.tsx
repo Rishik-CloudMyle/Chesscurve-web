@@ -357,10 +357,13 @@ export default function WhyPreRegisterModal({ open, onClose }: { open: boolean; 
       {/* Never more than 90% of the viewport in either direction. From lg the
          width is additionally clamped to the height × the frame's aspect ratio,
          so the panel hugs the design instead of leaving dead margins on a wide
-         screen — `dvh`/`dvw` so Safari's collapsing toolbars are accounted for. */}
+         screen — `dvh`/`dvw` so Safari's collapsing toolbars are accounted for.
+         Desktop uses 81% (90% × 0.9) to match the site's 90% page zoom; the
+         card itself isn't zoomed because FitStage already scales its content
+         to the card, and zooming as well shrank the content twice. */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`relative h-[90dvh] w-[90dvw] overflow-hidden rounded-[24px] bg-[#fafafa] shadow-[0_40px_120px_-24px_rgba(0,0,0,0.5)] transition-transform duration-300 lg:h-auto lg:w-[min(90dvw,calc(90dvh*1280/1158))] lg:aspect-[1280/1158] ${
+        className={`relative h-[90dvh] w-[90dvw] overflow-hidden rounded-[24px] bg-[#fafafa] shadow-[0_40px_120px_-24px_rgba(0,0,0,0.5)] transition-transform duration-300 lg:h-auto lg:w-[min(81dvw,calc(81dvh*1280/1158))] lg:aspect-[1280/1158] ${
           visible ? "translate-y-0" : "translate-y-2"
         }`}
       >

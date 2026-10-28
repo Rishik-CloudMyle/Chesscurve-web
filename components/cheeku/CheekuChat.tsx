@@ -7,6 +7,7 @@ import { SIGN_IN_URL } from "@/lib/cheeku/config";
 import { showOnSite } from "@/lib/cheeku/siteNav";
 import { useCheeku, type CheekuStatus } from "@/lib/cheeku/useCheeku";
 import VoiceMode from "./VoiceMode";
+import SoftOrb from "./SoftOrb";
 
 /* Cheeku's chat window — opened from the floating mascot.
 
@@ -186,17 +187,14 @@ export default function CheekuChat({ open, onClose }: { open: boolean; onClose: 
             aria-label={speakingNow ? "Interrupt Cheeku" : "Cheeku"}
             className="size-12 shrink-0 rounded-full"
           >
-            {/* the voice screen's orb in miniature (same swirl) */}
-            <span
-              className={`relative block size-12 overflow-hidden rounded-full transition-transform duration-300 ${c.voicePaused ? "grayscale-[0.85]" : ""}`}
-              style={{ transform: `scale(${1 + (c.status === "speaking" ? c.outLevel : c.micLevel) * 0.1})` }}
-            >
-              <span
-                className="anim-cheeku-orb-spin absolute -inset-[30%] blur-[6px]"
-                style={{ background: "conic-gradient(from 0deg, #ff6800, #ffb27a, #b976ff, #ffd9bf, #ff8633, #ff6800)" }}
-              />
-              <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_32%_26%,rgba(255,255,255,0.85)_0%,rgba(255,255,255,0)_45%)]" />
-            </span>
+            {/* the voice screen's orb in miniature */}
+            <SoftOrb
+              small
+              speed={c.status === "speaking" ? 1.8 : c.status === "thinking" || c.status === "transcribing" ? 2.2 : 1}
+              level={c.status === "speaking" ? c.outLevel : c.micLevel}
+              dimmed={c.voicePaused}
+              className="size-12"
+            />
           </button>
         ) : (
           <img src="/assets/bot/cheeku-avatar.webp" alt="" className="size-12 shrink-0 rounded-full bg-[#fff3eb] object-cover" />
@@ -465,6 +463,7 @@ export default function CheekuChat({ open, onClose }: { open: boolean; onClose: 
           error={c.error}
           onTapOrb={c.tapOrb}
           onToggleMic={c.toggleVoiceMic}
+          onSendText={(t) => void c.sendText(t)}
           onEnd={c.exitVoiceMode}
         />
       )}

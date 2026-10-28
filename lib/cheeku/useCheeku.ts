@@ -1040,9 +1040,13 @@ export function useCheeku(
       setMessages((m) => [...m, { id, role: "user", text: t }]);
       if (!(await connect())) return;
       interrupt();
-      ask(t, "text"); // typed question → written answer, no voice
+      if (voiceModeRef.current) {
+        // typed during a voice call: drop what the mic was catching, answer out loud
+        if (recRef.current?.purpose === "voice") finishRecording(false);
+        ask(t, "audio");
+      } else ask(t, "text"); // typed question → written answer, no voice
     },
-    [ask, connect, interrupt],
+    [ask, connect, finishRecording, interrupt],
   );
 
   /** composer mic: tap to dictate, tap again (or pause) to drop the words into the box */
