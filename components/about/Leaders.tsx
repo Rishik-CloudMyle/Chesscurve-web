@@ -65,7 +65,7 @@ const LEADERS: Leader[] = [
       </>,
       <span className="font-normal">Multiple National &amp; International Tournament Winner</span>,
     ],
-    photo: "/assets/about/leaders-abhijeet.webp",
+    photo: "/assets/about/leaders-abhijit-2026.webp",
     photoAlt: "GM Abhijit Gupta",
     portraitHeight: 568,
   },

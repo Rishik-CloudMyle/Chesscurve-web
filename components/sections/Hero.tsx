@@ -143,7 +143,7 @@ const COACHES: CoachSlide[] = [
     roleLabel: "GRAND MASTER",
     tagBox: "#9c33ff",
     tagPill: "#39006e",
-    photo: "/assets/hero/founder-abhijeet-gupta.webp",
+    photo: "/assets/hero/founder-abhijit-gupta-2026.webp",
     photoAlt: "GM Abhijit Gupta",
     blob: "#89f0c7",
     badges: [
@@ -181,7 +181,7 @@ const MENTOR_DETAILS: Record<string, MentorData> = {
     title: "Grand Master",
     titleColor: "#ff8633",
     blobColor: "#89f0c7",
-    photo: "/assets/hero/modal/abhijeet-photo.webp",
+    photo: "/assets/hero/modal/abhijit-photo-2026.webp",
     bio: "For over two decades, Abhijit Gupta hasn't just built champions He's built the coaches and systems that produce them.",
     bullets: [
       { bold: "World Junior Champion", text: "(2008)" },
