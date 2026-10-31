@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Logo from "../Logo";
 import PageGrid from "../PageGrid";
 import LeadCTA from "../LeadCTA";
+import AnnouncementBar from "./AnnouncementBar";
 
 // Figma "Navbar" (node 5538:8323) — desktop is a 1328-max pill; mobile
 // (node 5452:1030) is a compact pill: logo left, hamburger right, links behind
@@ -55,6 +56,9 @@ export default function Navbar() {
   }, [open]);
 
   return (
+    <>
+    {/* offer strip — scrolls away; the header below stays pinned */}
+    <AnnouncementBar />
     <header className="sticky top-0 z-40 bg-[#fcfcfc]">
       <div className="relative pt-4 sm:pt-6">
         <PageGrid chessboardTop={24} topRule bottomRule mobileGutter />
@@ -195,5 +199,6 @@ export default function Navbar() {
         </div>
       </div>
     </header>
+    </>
   );
 }
