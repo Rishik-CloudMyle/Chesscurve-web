@@ -33,6 +33,43 @@ const TENGLISH = new Set(
 
 export type ReplyLanguage = { name: string; instruction: string };
 
+/** The assistant's language menu (like ElevenLabs'). "auto" follows each
+ *  message; any other choice pins Cheeku's replies AND the speech-to-text
+ *  language, which stops a short or accented phrase being heard as a
+ *  neighbouring language (Telugu read as Kannada, Malayalam as Tamil). */
+export type LanguageChoice = {
+  code: string; // "auto" or an ISO-639-1 code for the transcriber
+  name: string;
+  native: string;
+  flag: string | null; // ISO country code for /assets/flags
+};
+
+export const LANGUAGES: LanguageChoice[] = [
+  { code: "auto", name: "Auto-detect", native: "Auto-detect", flag: null },
+  { code: "en", name: "English", native: "English", flag: "gb" },
+  { code: "hi", name: "Hindi", native: "हिन्दी", flag: "in" },
+  { code: "te", name: "Telugu", native: "తెలుగు", flag: "in" },
+  { code: "ta", name: "Tamil", native: "தமிழ்", flag: "in" },
+  { code: "kn", name: "Kannada", native: "ಕನ್ನಡ", flag: "in" },
+  { code: "ml", name: "Malayalam", native: "മലയാളം", flag: "in" },
+  { code: "mr", name: "Marathi", native: "मराठी", flag: "in" },
+  { code: "bn", name: "Bengali", native: "বাংলা", flag: "in" },
+  { code: "gu", name: "Gujarati", native: "ગુજરાતી", flag: "in" },
+  { code: "pa", name: "Punjabi", native: "ਪੰਜਾਬੀ", flag: "in" },
+];
+
+/** reply instruction for a language picked in the menu */
+export function chosenLanguage(code: string): ReplyLanguage | null {
+  const l = LANGUAGES.find((x) => x.code === code);
+  if (!l || l.code === "auto") return null;
+  return {
+    name: l.name,
+    instruction: `The visitor chose ${l.name} in the language menu. Reply ONLY in ${l.name}${
+      l.code === "en" ? "" : ` (${l.native} script)`
+    }, whatever language earlier messages used.`,
+  };
+}
+
 export function replyLanguage(text: string): ReplyLanguage | null {
   const t = text.trim();
   if (!t) return null;

@@ -31,6 +31,6 @@ export const TRAINED_ANSWERS: TrainedAnswer[] = [
     question:
       "How much does it cost? / What are the fees? / Price of the classes / Group, Buddy or 1-on-1 price / Is there a discount?",
     answer:
-      "Fees depend on the program and class format that suit your child, so our team shares them personally. Please register for a free demo — tap Sign up at the top, or I can take your details right here and the team will contact you.",
+      "Fees depend on the program and class format that suit your child, so our team shares them personally. Please register for a free demo — tap “Book Your Free Demo” at the top of the website, or I can take your details right here and the team will contact you.",
   },
 ];

@@ -44,10 +44,14 @@ export async function POST(req: Request) {
   if (!allow(clientIp(req))) return fail("rate_limited", 429);
 
   let audio: File | null = null;
+  let language: string | null = null;
   try {
     const form = await req.formData();
     const v = form.get("audio");
     audio = v instanceof File ? v : null;
+    // the assistant's language menu; only plain ISO-639-1 codes are passed on
+    const l = form.get("language");
+    language = typeof l === "string" && /^[a-z]{2}$/.test(l) ? l : null;
   } catch {
     /* not multipart */
   }
@@ -65,6 +69,7 @@ export async function POST(req: Request) {
   body.append("response_format", "json");
   body.append("temperature", "0");
   body.append("include[]", "logprobs"); // confidence per token — see heardNoise()
+  if (language) body.append("language", language); // visitor picked a language
 
   const upstream = await fetchRetry(
     TRANSCRIBE_URL,

@@ -426,8 +426,19 @@ h2 em {
 }
 .cheeku-spotlight { animation: cheeku-spotlight 4s ease-out; border-radius: 14px; }
 .anim-cheeku-bar { height: 4px; animation: cheeku-bar 0.8s ease-in-out infinite; }
+/* assistant (ElevenLabs-style): typing dots and message pop-in */
+@keyframes cheeku-typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}
+.anim-cheeku-typing { animation: cheeku-typing 1.1s ease-in-out infinite; }
+@keyframes cheeku-msg {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+.anim-cheeku-msg { animation: cheeku-msg 0.2s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
-  .anim-cheeku-in, .anim-cheeku-bar, .anim-cheeku-blob-a, .anim-cheeku-blob-b, .anim-cheeku-blob-c { animation: none; }
+  .anim-cheeku-in, .anim-cheeku-bar, .anim-cheeku-blob-a, .anim-cheeku-blob-b, .anim-cheeku-blob-c, .anim-cheeku-typing, .anim-cheeku-msg { animation: none; }
 }
 
 /* FounderModal success card — confetti celebration. Each piece pops in with

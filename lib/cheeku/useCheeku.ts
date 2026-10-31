@@ -8,7 +8,8 @@ import {
   NO_SPEECH_TIMEOUT_MS,
   SILENCE_TO_SEND_MS,
 } from "./config";
-import { replyLanguage } from "./language";
+import { chosenLanguage, replyLanguage } from "./language";
+import { greetingFor } from "./greetings";
 
 /**
  * Cheeku's brain on the page. Three ways to talk to Cheeku, all of which reach
@@ -93,13 +94,23 @@ const DISCONNECT_GRACE_MS = 5_000;
 /** shortest recording worth sending (a mis-tap is shorter) */
 const MIN_RECORDING_MS = 400;
 /** voice mode: pause the mic if nobody speaks for this long (saves battery, no cost) */
-const VOICE_IDLE_LISTEN_MS = 30_000;
+/** voice call, like ElevenLabs' turn timeout: this long without the visitor
+ *  speaking → Cheeku checks in ("are you still there?"); a second time in a
+ *  row → the call ends ("The agent ended the conversation") */
+const TURN_TIMEOUT_MS = 8_000;
+/** longest single spoken turn on a call (dictation keeps MAX_RECORDING_MS) */
+const MAX_TURN_MS = 20_000;
+/** talk to interrupt: the visitor's voice must be this loud (RMS, after the
+ *  browser's echo cancellation) for BARGE_MS to stop Cheeku */
+const BARGE_LEVEL = 0.035;
+const BARGE_MS = 300;
 /** voice mode: gap after Cheeku stops before listening again (speaker tail) */
 const RELISTEN_DELAY_MS = 350;
 /** guided tour: pause after Cheeku finishes speaking one part before showing the next */
 const TOUR_GAP_MS = 250;
-/** guided tour: longest wait for the next page before asking for the next part */
-const TOUR_SHOW_WAIT_MS = 600;
+/** longest wait for a page change before Cheeku is told to answer (the page
+ *  keeps moving in the background) — every ms here is silence on the call */
+const TOUR_SHOW_WAIT_MS = 250;
 /** guided tour, typed: time to read one written part before the page moves on */
 const readingMs = (text: string) => Math.min(10_000, Math.max(3_000, text.split(/\s+/).length * 280));
 
@@ -128,7 +139,7 @@ const rms = (an: AnalyserNode, buf: Float32Array<ArrayBuffer>) => {
 };
 
 const FRIENDLY: Record<string, string> = {
-  not_configured: "Cheeku's voice is being set up and will be live very soon. Meanwhile, tap “Sign up” above and our team will call you.",
+  not_configured: "Cheeku's voice is being set up and will be live very soon. Meanwhile, tap “Book Your Free Demo” at the top of the page and our team will call you.",
   rate_limited: "Cheeku is chatting with a lot of families right now. Please try again in a few minutes.",
   forbidden: "Cheeku can only be used on chesscurve.com.",
   upstream: "Cheeku couldn't connect just now. Please check your internet and try again.",
@@ -175,6 +186,8 @@ export function useCheeku(
   const [micLevel, setMicLevel] = useState(0); // 0–1 visitor loudness while recording
   const [outLevel, setOutLevel] = useState(0); // 0–1 Cheeku's loudness while speaking (voice mode)
   const [muted, setMuted] = useState(false);
+  // language menu: "auto" follows each message, otherwise pinned (see chosenLanguage)
+  const [language, setLanguageState] = useState("auto");
 
   const pcRef = useRef<RTCPeerConnection | null>(null);
   const dcRef = useRef<RTCDataChannel | null>(null);
@@ -186,7 +199,15 @@ export function useCheeku(
   const genRef = useRef(0); // bumped by teardown; stale connect attempts check it
   const statusRef = useRef<CheekuStatus>("idle");
   const mutedRef = useRef(false);
+  const languageRef = useRef("auto");
   const speakingRef = useRef(false); // Cheeku's audio is playing
+  const silenceStreakRef = useRef(0); // voice call: turns in a row with no speech
+  const onSilenceRef = useRef<() => void>(() => {});
+  const greetRef = useRef<() => void>(() => {});
+  const greetAudioRef = useRef<HTMLAudioElement | null>(null); // the pre-recorded first message
+  const bargeRef = useRef<{ timer: ReturnType<typeof setInterval>; src: MediaStreamAudioSourceNode } | null>(null);
+  const bargeInRef = useRef<() => void>(() => {});
+  const stopBargeInRef = useRef<() => void>(() => {});
   const responseActiveRef = useRef(false);
   const pendingCreateRef = useRef<ReplyMode | null>(null); // a reply waiting for the active one to finish
   const lastModeRef = useRef<ReplyMode>("text");
@@ -280,7 +301,7 @@ export function useCheeku(
   const ask = useCallback(
     (text: string, mode: ReplyMode) => {
       send({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text }] } });
-      const lang = replyLanguage(text);
+      const lang = chosenLanguage(languageRef.current) ?? replyLanguage(text);
       if (lang) {
         send({
           type: "conversation.item.create",
@@ -514,6 +535,61 @@ export function useCheeku(
     [cancelTour, note, requestResponse, send],
   );
 
+  /* ---------------- talk to interrupt ----------------
+     While Cheeku speaks on a call, the call's open mic is watched: sustained
+     speech clearly above the echo the browser leaves after its echo
+     cancellation stops Cheeku and starts listening (ElevenLabs' "Talk to
+     interrupt"). The echo estimate starts from the first moments of Cheeku's
+     speech and keeps adapting on quieter frames. */
+
+  const stopBargeIn = useCallback(() => {
+    const b = bargeRef.current;
+    if (!b) return;
+    clearInterval(b.timer);
+    b.src.disconnect();
+    bargeRef.current = null;
+  }, []);
+
+  const startBargeIn = useCallback(() => {
+    stopBargeIn();
+    const stream = voiceStreamRef.current;
+    const ctx = audioCtxRef.current;
+    if (!voiceModeRef.current || voicePausedRef.current || !stream || !ctx) return;
+    let src: MediaStreamAudioSourceNode;
+    let an: AnalyserNode;
+    try {
+      src = ctx.createMediaStreamSource(stream);
+      an = ctx.createAnalyser();
+      an.fftSize = 1024;
+      src.connect(an);
+    } catch {
+      return;
+    }
+    const buf = new Float32Array(an.fftSize);
+    const t0 = Date.now();
+    let echo = 0.004;
+    let voiced = 0;
+    const timer = setInterval(() => {
+      const level = rms(an, buf);
+      if (Date.now() - t0 < 250) {
+        echo = Math.max(echo, level); // calibrate on the first moments
+        return;
+      }
+      if (level > Math.max(BARGE_LEVEL, echo * 3)) {
+        voiced += 50;
+        if (voiced >= BARGE_MS) {
+          stopBargeIn();
+          bargeInRef.current();
+        }
+      } else {
+        voiced = Math.max(0, voiced - 50);
+        echo = echo * 0.97 + level * 0.03;
+      }
+    }, 50);
+    bargeRef.current = { timer, src };
+  }, [stopBargeIn]);
+  stopBargeInRef.current = stopBargeIn;
+
   /* ---------------- server events ---------------- */
 
   const onEvent = useCallback(
@@ -553,11 +629,15 @@ export function useCheeku(
         }
         case "output_audio_buffer.started":
           speakingRef.current = true;
+          // e.g. the greeting while the mic had just opened: nothing said yet
+          if (recRef.current?.purpose === "voice") finishRecording(false);
           setStatus("speaking");
+          startBargeIn();
           break;
         case "output_audio_buffer.stopped":
         case "output_audio_buffer.cleared":
           speakingRef.current = false;
+          stopBargeIn();
           bumpIdle();
           settle();
           // mid-tour: show the next part; otherwise (voice mode) back to listening
@@ -621,6 +701,9 @@ export function useCheeku(
   const teardown = useCallback(() => {
     genRef.current++; // any connect attempt still in flight is now stale
     cancelTour();
+    stopBargeIn();
+    greetAudioRef.current?.pause();
+    greetAudioRef.current = null;
     for (const t of [idleTimer, sessionTimer, disconnectTimer, relistenTimer]) if (t.current) clearTimeout(t.current);
     speakingRef.current = false;
     responseActiveRef.current = false;
@@ -855,6 +938,12 @@ export function useCheeku(
           releaseVoiceMic();
           return;
         }
+        // Cheeku is already talking (the greeting beat the permission prompt):
+        // listen for an interruption instead; the turn starts when it finishes
+        if (purpose === "voice" && speakingRef.current) {
+          startBargeIn();
+          return;
+        }
 
         void connect(); // warm the reply session in parallel — recording never waits
 
@@ -888,16 +977,18 @@ export function useCheeku(
         }
         const buf = analyser ? new Float32Array(analyser.fftSize) : null;
         const startedAt = Date.now();
-        const noSpeechMs = purpose === "voice" ? VOICE_IDLE_LISTEN_MS : NO_SPEECH_TIMEOUT_MS;
+        const noSpeechMs = purpose === "voice" ? TURN_TIMEOUT_MS : NO_SPEECH_TIMEOUT_MS;
+        const maxMs = purpose === "voice" ? MAX_TURN_MS : MAX_RECORDING_MS;
         let floor = 0.003; // background noise estimate (RMS)
         let shown = 0; // smoothed level for the UI
         let voicedMs = 0;
         let heard = false;
+        const recent: number[] = []; // the last ~3s of levels, for the room level
         let lastVoice = startedAt;
         const meter = setInterval(() => {
           const now = Date.now();
           const elapsed = now - startedAt;
-          if (elapsed >= MAX_RECORDING_MS) return finishRecording(true);
+          if (elapsed >= maxMs) return finishRecording(true);
           if (!analyser || !buf) return; // no meter: the visitor taps to finish
           const level = rms(analyser, buf);
           shown = shown * 0.55 + Math.min(1, level * 14) * 0.45;
@@ -908,13 +999,22 @@ export function useCheeku(
           if (level < floor) floor = floor * 0.5 + level * 0.5; // room got quieter: follow at once
           else if (level < threshold) floor = floor * 0.98 + level * 0.02; // slow creep, non-speech only
           if (elapsed < 150) return; // let the mic settle
-          if (level > threshold) {
+          // The room's own level = the quietest fifth of the last ~3s. Steady
+          // noise (a fan, traffic, a TV) is learned however loud it is — the
+          // floor above can't climb past the soft-voice cap, so such noise used
+          // to count as talking and held the mic open until the time cap. Being
+          // relative to the room, not to the voice, it also survives the
+          // browser's auto-gain turning the mic down mid-sentence.
+          recent.push(level);
+          if (recent.length > 60) recent.shift();
+          const room = [...recent].sort((a, b) => a - b)[Math.floor(recent.length * 0.2)];
+          if (level > Math.max(threshold, room * 2.2)) {
             voicedMs += 50;
             // a click, tap or short cough is shorter; anything that still slips
             // through is caught by the transcriber's confidence check (server)
             if (voicedMs >= 300) heard = true;
             lastVoice = now;
-          } else if (heard && level > threshold * 0.6) {
+          } else if (heard && level > Math.max(threshold * 0.6, room * 1.6)) {
             lastVoice = now; // trailing-off syllables still count as talking
           } else if (!heard) {
             voicedMs = Math.max(0, voicedMs - 25);
@@ -922,11 +1022,9 @@ export function useCheeku(
           if (heard && now - lastVoice >= SILENCE_TO_SEND_MS) finishRecording(true);
           else if (!heard && elapsed >= noSpeechMs) {
             if (purpose === "voice") {
-              // nobody spoke for a while: switch the mic off; the orb shows "tap to talk"
+              // nobody spoke: Cheeku checks in, and ends the call the second time
               finishRecording(false);
-              releaseVoiceMic();
-              voicePausedRef.current = true;
-              setVoicePaused(true);
+              onSilenceRef.current();
             } else finishRecording(false, "no_speech");
           }
         }, 50);
@@ -950,6 +1048,7 @@ export function useCheeku(
       const ext = blob.type.includes("mp4") ? "mp4" : blob.type.includes("ogg") ? "ogg" : "webm";
       const form = new FormData();
       form.append("audio", blob, `question.${ext}`);
+      if (languageRef.current !== "auto") form.append("language", languageRef.current);
       const res = await fetch("/api/cheeku/transcribe", { method: "POST", body: form });
       const data = await res.json().catch(() => null);
       if (!res.ok || typeof data?.text !== "string") return { error: data?.error ?? "upstream" };
@@ -1004,6 +1103,7 @@ export function useCheeku(
         return;
       }
       phantomStreakRef.current = 0;
+      silenceStreakRef.current = 0;
       setMessages((m) => m.map((x) => (x.id === id ? { ...x, text: r.text, pending: false } : x)));
       if (!(await connect()) || !voiceModeRef.current) return;
       cancelTour(); // a new question replaces any tour in progress
@@ -1023,6 +1123,12 @@ export function useCheeku(
   /** Stop Cheeku mid-answer. */
   const interrupt = useCallback(() => {
     cancelTour();
+    const g = greetAudioRef.current;
+    if (g) {
+      greetAudioRef.current = null;
+      g.pause();
+      speakingRef.current = false;
+    }
     if (!speakingRef.current && !responseActiveRef.current) return;
     pendingCreateRef.current = null;
     if (responseActiveRef.current) send({ type: "response.cancel" });
@@ -1038,6 +1144,7 @@ export function useCheeku(
       const id = localId();
       skipReplayIdRef.current = id;
       setMessages((m) => [...m, { id, role: "user", text: t }]);
+      silenceStreakRef.current = 0;
       if (!(await connect())) return;
       interrupt();
       if (voiceModeRef.current) {
@@ -1069,8 +1176,37 @@ export function useCheeku(
     setError(null);
     interrupt();
     ensureOutMeter();
+    silenceStreakRef.current = 0;
+    // Like an ElevenLabs agent's "first message", Cheeku greets a new call at
+    // once — a pre-recorded line in Cheeku's voice (lib/cheeku/greetings.ts),
+    // started inside the tap so iOS allows it. The mic opens meanwhile, but
+    // only listens for an interruption until the greeting ends.
+    const fresh = !messagesRef.current.some((m) => m.role === "user" || m.role === "assistant");
+    if (fresh) {
+      const g = greetingFor(languageRef.current);
+      const a = new Audio(g.audio);
+      a.muted = mutedRef.current;
+      greetAudioRef.current = a;
+      speakingRef.current = true;
+      setStatus("speaking");
+      setMessages((m) => [...m, { id: localId(), role: "assistant", text: g.text }]);
+      const done = () => {
+        if (greetAudioRef.current !== a) return; // interrupted
+        greetAudioRef.current = null;
+        speakingRef.current = false;
+        stopBargeInRef.current();
+        settle();
+        scheduleRelisten();
+      };
+      a.onended = done;
+      a.onerror = done;
+      a.play().catch(done);
+      void connect().then((ok) => {
+        if (ok && voiceModeRef.current) greetRef.current();
+      });
+    }
     void startRecording("voice");
-  }, [ensureOutMeter, finishRecording, interrupt, primeAudio, startRecording]);
+  }, [connect, ensureOutMeter, finishRecording, interrupt, primeAudio, scheduleRelisten, setStatus, settle, startRecording]);
 
   /** end the call: stop listening and stop Cheeku talking; the transcript stays */
   const exitVoiceMode = useCallback(() => {
@@ -1078,11 +1214,12 @@ export function useCheeku(
     setVoiceMode(false);
     if (relistenTimer.current) clearTimeout(relistenTimer.current);
     if (recRef.current?.purpose === "voice") finishRecording(false);
+    stopBargeIn();
     releaseVoiceMic();
-    interrupt();
+    interrupt(); // also stops the greeting
     stopOutMeter();
     settle();
-  }, [finishRecording, interrupt, releaseVoiceMic, settle, stopOutMeter]);
+  }, [finishRecording, interrupt, releaseVoiceMic, settle, stopBargeIn, stopOutMeter]);
 
   /** voice mode: mic on/off */
   const toggleVoiceMic = useCallback(() => {
@@ -1091,6 +1228,7 @@ export function useCheeku(
       setVoicePaused(true);
       if (relistenTimer.current) clearTimeout(relistenTimer.current);
       if (recRef.current?.purpose === "voice") finishRecording(false);
+      stopBargeIn();
       releaseVoiceMic(); // "mic off" really frees the microphone
       return;
     }
@@ -1138,6 +1276,60 @@ export function useCheeku(
   );
   endRef.current = end;
 
+  /* ---------------- call turn-taking (ElevenLabs-style) ---------------- */
+
+  /** a one-off instruction for the next reply, then the spoken reply */
+  const sayNow = (instruction: string) => {
+    send({
+      type: "conversation.item.create",
+      item: { type: "message", role: "system", content: [{ type: "input_text", text: instruction }] },
+    });
+    requestResponse("audio");
+    setStatus("thinking");
+  };
+  const languageHint = () =>
+    chosenLanguage(languageRef.current)?.instruction ??
+    "Use the language of the visitor's latest message; if there is none yet, English.";
+
+  // a new call: the greeting was played from a recording — tell the model
+  greetRef.current = () =>
+    send({
+      type: "conversation.item.create",
+      item: {
+        type: "message",
+        role: "system",
+        content: [
+          {
+            type: "input_text",
+            text: `A voice call has started and you (Cheeku) have ALREADY greeted the visitor out loud with: "${greetingFor(languageRef.current).text}". Don't greet again — just answer what they ask.`,
+          },
+        ],
+      },
+    });
+
+  // TURN_TIMEOUT_MS of silence: check in once; the second time, end the call
+  onSilenceRef.current = () => {
+    if (!voiceModeRef.current) return;
+    silenceStreakRef.current++;
+    if (silenceStreakRef.current >= 2) {
+      end("The agent ended the conversation");
+      return;
+    }
+    void connect().then((ok) => {
+      if (!ok || !voiceModeRef.current) return;
+      sayNow(
+        `The visitor has been quiet for a few seconds. In ONE short sentence, ask whether they are still there or if there is anything else you can help with. ${languageHint()}`,
+      );
+    });
+  };
+
+  // the visitor talked over Cheeku: stop and listen
+  bargeInRef.current = () => {
+    if (!voiceModeRef.current || voicePausedRef.current) return;
+    interrupt();
+    void startRecording("voice");
+  };
+
   useEffect(() => {
     messagesRef.current = messages;
   }, [messages]);
@@ -1176,6 +1368,13 @@ export function useCheeku(
     interrupt,
     toggleMute,
     end: () => end("Conversation ended. Type or tap the mic any time to start again."),
+    /** the visitor ended it (assistant's end button): close the session, note it */
+    endConversation: () => end("You ended the conversation"),
+    language,
+    setLanguage: (code: string) => {
+      languageRef.current = code;
+      setLanguageState(code);
+    },
     dismissError: () => setError(null),
   };
 }

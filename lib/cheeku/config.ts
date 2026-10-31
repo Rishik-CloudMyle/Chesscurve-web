@@ -26,8 +26,11 @@ export const TRANSCRIBE_PROMPT =
   "Names and terms: ChessCurve, Cheeku, GM Abhijit Gupta, FIDE, FIDE rating, Graduation, Post-Graduation, " +
   "Smart Start, semester, demo, Group, Buddy, 1-on-1, Game Zone, WhatsApp.";
 
-/** After the visitor has spoken, this much silence ends the recording and sends it. */
-export const SILENCE_TO_SEND_MS = 1_800;
+/** After the visitor has spoken, this much silence ends the recording and sends
+ *  it — about a second, like the ElevenLabs assistant (1.8s felt slow).
+ *  Trailing-off syllables still count as talking, so a short pause between
+ *  words doesn't cut a sentence. */
+export const SILENCE_TO_SEND_MS = 1_000;
 /** Stop listening if nothing was said within this long after tapping the mic. */
 export const NO_SPEECH_TIMEOUT_MS = 8_000;
 /** Longest single voice question. */
