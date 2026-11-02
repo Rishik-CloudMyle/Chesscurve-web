@@ -1,312 +1,213 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import SectionEyebrow from "./SectionEyebrow";
+import LeadCTA from "./LeadCTA";
 import { lockPageScroll } from "@/lib/scrollLock";
 
-/* Figma "Div" (node 5538:11567) — the founding-student benefits overlay that
-   opens from the "Tap Me" button. Rendered through a portal on <body> and
-   marked data-lenis-prevent so the Lenis smooth-scroll wrapper doesn't drive
-   the page behind the open dialog. */
+/* "Why Pre-Register?" — the founding-student benefits overlay that opens from
+   the "Tap Me" button. Rendered through a portal on <body> and marked
+   data-lenis-prevent so the Lenis smooth-scroll wrapper doesn't drive the page
+   behind the open dialog.
 
-const CHESS =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect x='80' width='80' height='80' fill='%23f0f0f0'/%3E%3Crect y='80' width='80' height='80' fill='%23f0f0f0'/%3E%3C/svg%3E\")";
+   Client feedback: the four benefit cards sit in one horizontal row that
+   slides card by card with the arrow buttons (or a swipe / trackpad scroll),
+   at real text sizes — the earlier version scaled a 1280px Figma frame down
+   to the dialog, which made every font too small to read — with the "60%
+   launch discount" card back and a "Reserve my place" button that opens the
+   sign-up form. */
 
 const PURPLE_BG =
   "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)";
-
-/* The Figma frame's intrinsic size. Header block 242 + 56 gap + (780 image
-   band + 80 button container) = 1158 at a 1280 width. Everything inside the
-   stage is laid out in these exact pixels and the whole stage is then scaled
-   to fit the dialog, so the design never reflows. */
-const STAGE_W = 1280;
-const STAGE_H = 1158;
 
 type Benefit = {
   title: string;
   body: string;
   img: string;
+  /** how the artwork sits in the card's picture area */
+  fit: string;
 };
 
-const FOUNDING_TAG: Benefit = {
-  title: "Founding student tag",
-  body: "15+ exclusive benefits throughout your ChessCurve journey",
-  img: "/assets/prereg/benefit-founding-tag.png",
-};
+const BENEFITS: Benefit[] = [
+  {
+    title: "Founding student tag",
+    body: "15+ exclusive benefits throughout your ChessCurve journey",
+    img: "/assets/prereg/benefit-founding-tag.png",
+    fit: "object-cover object-top",
+  },
+  {
+    title: "60% launch discount",
+    body: "Exclusive 60% launch discount across all semesters",
+    img: "/assets/prereg/benefit-discount.png",
+    fit: "object-contain px-5",
+  },
+  {
+    title: "Founding welcome kit",
+    body: "A special welcome gift to begin your ChessCurve journey",
+    img: "/assets/prereg/benefit-welcome-kit.webp",
+    fit: "object-contain px-3",
+  },
+  {
+    title: "Priority access",
+    body: "First access to the ChessCurve Graduation Program",
+    img: "/assets/prereg/benefit-priority.webp",
+    fit: "object-contain py-3",
+  },
+];
 
-const WELCOME_KIT: Benefit = {
-  title: "Founding welcome kit",
-  body: "A special welcome gift to begin your ChessCurve journey",
-  img: "/assets/prereg/benefit-welcome-kit.webp",
-};
-
-const PRIORITY: Benefit = {
-  title: "Priority access",
-  body: "First access to the ChessCurve Graduation Program",
-  img: "/assets/prereg/benefit-priority.webp",
-};
-
-/* ── shared bits ─────────────────────────────────────────────────────────── */
-
-// Figma "Title + Text" (5538:11583): 24px padding, 4px gap, 18/28 title,
-// 16/24 body capped at 340px. Identical in all four cards.
-function CardHead({ b }: { b: Benefit }) {
+function Arrow({ dir, disabled, onClick }: { dir: "prev" | "next"; disabled: boolean; onClick: () => void }) {
   return (
-    <div className="flex w-full shrink-0 flex-col items-start gap-1 p-6">
-      <p className="w-full text-[18px] font-medium leading-7 tracking-[-0.18px] text-[#0b0b0b]">{b.title}</p>
-      <p className="w-full max-w-[340px] text-[16px] leading-6 text-[#535353]">{b.body}</p>
-    </div>
-  );
-}
-
-const CARD = "flex flex-col items-start overflow-hidden rounded-[16px] border border-[#e6e6e6] bg-white";
-
-// Figma draws these as zero-height nodes with the 1px rule bleeding upward, so
-// they must not contribute to the stage's height.
-function Rule() {
-  return (
-    <div className="relative h-0 w-full shrink-0">
-      <div className="absolute inset-x-0 -top-px h-px bg-[#e6e6e6]" />
-    </div>
-  );
-}
-
-function GrabButton({ onClose }: { onClose: () => void }) {
-  return (
-    <a
-      href="#reserve"
-      onClick={onClose}
-      className="rounded-[10px] border border-white/[0.12] px-4 py-2 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff] transition-transform hover:scale-[1.03] active:scale-[0.98]"
-      style={{ backgroundImage: PURPLE_BG }}
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={dir === "prev" ? "Previous benefit" : "Next benefit"}
+      className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[#e6e6e6] bg-white text-[#0b0b0b] shadow-[0_6px_18px_-8px_rgba(0,0,0,0.3)] transition-[opacity,transform] hover:scale-105 active:scale-95 disabled:pointer-events-none disabled:opacity-35"
     >
-      Grab the offer now
-    </a>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path
+          d={dir === "prev" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"}
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </button>
   );
 }
 
-/* ── desktop: the Figma frame at 1:1, scaled to fit ──────────────────────── */
+const GAP = 16; // px between cards
+
+/** cards in view: 3 on desktop, 2 on tablets, 1 on phones */
+function usePerView() {
+  const [n, setN] = useState(1);
+  useEffect(() => {
+    const lg = window.matchMedia("(min-width: 1024px)");
+    const sm = window.matchMedia("(min-width: 640px)");
+    const update = () => setN(lg.matches ? 3 : sm.matches ? 2 : 1);
+    update();
+    lg.addEventListener("change", update);
+    sm.addEventListener("change", update);
+    return () => {
+      lg.removeEventListener("change", update);
+      sm.removeEventListener("change", update);
+    };
+  }, []);
+  return n;
+}
 
 /**
- * Renders a fixed STAGE_W × STAGE_H box scaled by `min(w/W, h/H)` of whatever
- * space it's given.
+ * The four cards in a row that slides one card per arrow press (or swipe).
  *
- * The design is 1280 × 1158 and can't be reflowed into a laptop-height dialog
- * without either scrolling or collapsing the artwork — both of which we've
- * ruled out. Scaling keeps every coordinate, image crop and font size exactly
- * as drawn; only the zoom level changes.
+ * Cards are sized to exactly 1/n of the visible width, so whole cards always
+ * fill the view — none is left half cut off at the edge — and the row moves by
+ * one card + gap on an eased transform, so the transition is a clean slide.
+ * The arrows step from the current position (the old version jumped to a card
+ * index the row couldn't scroll to, so "previous" seemed dead).
  */
-function FitStage({ children }: { children: React.ReactNode }) {
-  const boxRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0);
+function BenefitSlider({ open }: { open: boolean }) {
+  const perView = usePerView();
+  const last = Math.max(0, BENEFITS.length - perView); // furthest position
+  const [pos, setPos] = useState(0);
+  const viewRef = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(0);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
-    const el = boxRef.current;
+    const el = viewRef.current;
     if (!el) return;
-    const measure = () => {
-      const { width, height } = el.getBoundingClientRect();
-      setScale(Math.min(width / STAGE_W, height / STAGE_H));
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
+    const ro = new ResizeObserver(() => setWidth(el.clientWidth));
     ro.observe(el);
+    setWidth(el.clientWidth);
     return () => ro.disconnect();
   }, []);
 
-  return (
-    <div ref={boxRef} className="relative h-full w-full overflow-hidden">
-      <div
-        className="absolute left-1/2 top-1/2 origin-center"
-        style={{
-          width: STAGE_W,
-          height: STAGE_H,
-          transform: `translate(-50%, -50%) scale(${scale})`,
-          // don't flash the unscaled 1280px frame before the first measure
-          visibility: scale ? "visible" : "hidden",
-        }}
-      >
-        {children}
-      </div>
-    </div>
-  );
-}
+  // back to the first card each time the overlay opens; stay in range on resize
+  useEffect(() => {
+    if (open) setPos(0);
+  }, [open]);
+  useEffect(() => setPos((p) => Math.min(p, last)), [last]);
 
-function DesktopStage({ onClose }: { onClose: () => void }) {
+  const go = useCallback((p: number) => setPos(Math.max(0, Math.min(last, p))), [last]);
+  const step = (width + GAP) / perView; // one card + one gap
+
   return (
-    <div className="flex size-full flex-col items-center justify-center gap-14">
-      {/* Content Box (5538:11568) */}
-      <div className="flex w-full max-w-[768px] shrink-0 flex-col items-center gap-5 px-10 pt-16">
-        <SectionEyebrow tone="purple">Founding student benefits</SectionEyebrow>
-        <div className="flex w-full flex-col items-center gap-4 px-8 text-center">
-          <p className="w-[572px] text-[48px] font-medium leading-[54px] tracking-[-1.44px] text-[#0b0b0b]">
-            Why Pre-Register?
-          </p>
-          <p className="max-w-[460px] text-[18px] leading-7 tracking-[-0.18px] text-[#404040]">
-            Early access. Exclusive benefits. A place in ChessCurve&rsquo;s first chapter.
-          </p>
+    <div className="flex w-full flex-col items-center gap-5">
+      <div className="flex w-full items-center gap-3">
+        <div className="hidden sm:block">
+          <Arrow dir="prev" disabled={pos === 0} onClick={() => go(pos - 1)} />
         </div>
-      </div>
-
-      {/* Div (5538:11575) */}
-      <div className="flex w-full flex-col items-center">
-        <Rule />
-
-        {/* Image band (5538:11578) — 780px tall, checkerboard fading to #fafafa */}
-        <div className="relative h-[780px] w-full shrink-0 overflow-hidden">
+        <div
+          ref={viewRef}
+          className="min-w-0 flex-1 overflow-hidden rounded-[18px]"
+          onPointerDown={(e) => (swipe.current = { x: e.clientX, y: e.clientY })}
+          onPointerUp={(e) => {
+            const s = swipe.current;
+            swipe.current = null;
+            if (!s) return;
+            const dx = e.clientX - s.x;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - s.y)) go(pos + (dx < 0 ? 1 : -1));
+          }}
+          onPointerCancel={() => (swipe.current = null)}
+          style={{ touchAction: "pan-y" }}
+        >
           <div
-            className="absolute left-0 top-0 h-[620px] w-[1280px]"
-            style={{ backgroundImage: CHESS, backgroundSize: "160px 160px", backgroundPosition: "left top" }}
-          />
-          <div className="absolute left-0 top-0 h-[780px] w-[1280px] bg-gradient-to-b from-[rgba(250,250,250,0)] to-[#fafafa]" />
-
-          {/* Flex (5538:11581) */}
-          <div className="absolute left-6 top-6 flex h-[732px] w-[1232px] items-start gap-6">
-            {/* Founding student tag — full-height card */}
-            <div className={`${CARD} h-full min-w-px flex-1`}>
-              <CardHead b={FOUNDING_TAG} />
-              <div className="relative h-[603px] w-full overflow-hidden">
-                <img decoding="async"
-                  src={FOUNDING_TAG.img}
-                  alt=""
-                  className="absolute inset-0 h-full w-full object-cover object-top"
-                />
-              </div>
-            </div>
-
-            {/* Middle column — the welcome kit, full height (the "60% launch
-               discount" card above it was removed: no prices or discounts on
-               the site, at the client's request) */}
-            <div className={`${CARD} h-full min-w-px flex-1`}>
-              <CardHead b={WELCOME_KIT} />
-              <div className="relative min-h-px w-full flex-1 overflow-hidden">
-                {/* image 2631 — 311 × 207 at Figma size; shown larger in the taller card */}
-                <img decoding="async"
-                  src={WELCOME_KIT.img}
-                  alt=""
-                  className="absolute left-1/2 top-1/2 h-[249px] w-[373px] -translate-x-1/2 -translate-y-1/2 object-cover"
-                />
-              </div>
-            </div>
-
-            {/* Priority access — full-height card */}
-            <div className={`${CARD} h-full min-w-px flex-1`}>
-              <CardHead b={PRIORITY} />
-              <div className="relative min-h-px w-full flex-1 overflow-hidden">
-                <div
-                  className="absolute left-1/2 top-1/2 h-[602px] w-[489px] -translate-x-1/2 -translate-y-1/2"
-                  style={{ backgroundImage: CHESS, backgroundSize: "160px 160px", backgroundPosition: "left top" }}
-                />
-                {/* the radial wash that fades the checker out behind the podium */}
-                <div
-                  className="absolute left-0 top-0 h-[602px] w-[393px]"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse 196.5px 301px at 50% 50%, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 100%)",
-                  }}
-                />
-                {/* image 2628 — a 351 × 610 render shown from 17.72% down */}
-                <div className="absolute left-1/2 top-[84px] h-[518px] w-[351px] -translate-x-1/2 overflow-hidden">
-                  <img decoding="async"
-                    src={PRIORITY.img}
+            className="flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            style={{ gap: GAP, transform: `translate3d(${-pos * step}px, 0, 0)` }}
+          >
+            {BENEFITS.map((b, i) => (
+              <article
+                key={b.title}
+                aria-hidden={i < pos || i >= pos + perView}
+                className="flex shrink-0 select-none flex-col overflow-hidden rounded-[18px] border border-[#e6e6e6] bg-white"
+                style={{ width: `calc((100% - ${(perView - 1) * GAP}px) / ${perView})` }}
+              >
+                <div className="flex min-h-[120px] flex-col gap-1.5 p-5">
+                  <h3 className="text-[20px] font-semibold leading-7 tracking-[-0.2px] text-[#0b0b0b]">{b.title}</h3>
+                  <p className="text-[16px] leading-6 text-[#404040]">{b.body}</p>
+                </div>
+                <div className="relative h-[230px] w-full overflow-hidden bg-[#fafafa] sm:h-[260px]">
+                  <img
+                    decoding="async"
+                    draggable={false}
+                    src={b.img}
                     alt=""
-                    className="absolute left-0 top-[-17.72%] h-[117.72%] w-full"
+                    className={`absolute inset-0 h-full w-full ${b.fit}`}
                   />
                 </div>
-              </div>
-            </div>
+              </article>
+            ))}
           </div>
         </div>
-
-        <Rule />
-
-        <div className="flex w-full shrink-0 items-center justify-center py-4">
-          <GrabButton onClose={onClose} />
+        <div className="hidden sm:block">
+          <Arrow dir="next" disabled={pos === last} onClick={() => go(pos + 1)} />
         </div>
       </div>
-    </div>
-  );
-}
 
-/* ── mobile: one card at a time ──────────────────────────────────────────── */
-
-const ROTATION = [FOUNDING_TAG, WELCOME_KIT, PRIORITY];
-const CARD_MS = 2000;
-
-/**
- * Mobile benefits rotator: one card on screen at a time, cross-fading on a 3s
- * timer, filling whatever height the header and CTA leave over.
- *
- * Press and hold anywhere on the card to pause — the timer resets on release,
- * so you always get a full interval to finish reading rather than the tail of
- * one. Also pauses while the tab is hidden, so a backgrounded tab doesn't leave
- * the reader somewhere unexpected on return.
- */
-function BenefitRotator({ open }: { open: boolean }) {
-  const [index, setIndex] = useState(0);
-  const [held, setHeld] = useState(false);
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduced(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-
-  // restart from the first benefit each time the overlay is opened
-  useEffect(() => {
-    if (open) setIndex(0);
-  }, [open]);
-
-  useEffect(() => {
-    if (!open || held || reduced) return;
-    const id = setInterval(() => setIndex((i) => (i + 1) % ROTATION.length), CARD_MS);
-    return () => clearInterval(id);
-    // `index` is a dep so releasing a hold restarts the full interval
-  }, [open, held, reduced, index]);
-
-  useEffect(() => {
-    const onVisibility = () => setHeld(document.hidden);
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => document.removeEventListener("visibilitychange", onVisibility);
-  }, []);
-
-  const hold = () => setHeld(true);
-  const release = () => setHeld(false);
-
-  return (
-    <div
-      className="relative flex min-h-0 w-full flex-1 flex-col py-4"
-      onPointerDown={hold}
-      onPointerUp={release}
-      onPointerCancel={release}
-      onPointerLeave={release}
-      // holding shouldn't start a text selection or the iOS callout
-      style={{ WebkitUserSelect: "none", userSelect: "none", WebkitTouchCallout: "none" }}
-    >
-      {/* Every card is absolutely positioned inside this box, so switching can't
-         change the dialog's height and nothing below it shifts. */}
-      <div className="relative min-h-0 flex-1">
-        {ROTATION.map((b, i) => (
-          <div
-            key={b.title}
-            aria-hidden={i !== index}
-            className="absolute inset-0 transition-opacity duration-[350ms] ease-out motion-reduce:transition-none"
-            style={{ opacity: i === index ? 1 : 0, pointerEvents: i === index ? "auto" : "none" }}
-          >
-            <div className={`${CARD} h-full min-h-0 w-full`}>
-              <CardHead b={b} />
-              <div className="relative min-h-[120px] w-full flex-1 overflow-hidden">
-                <img decoding="async" src={b.img} alt="" className="absolute inset-0 h-full w-full object-contain" />
-              </div>
-            </div>
-          </div>
-        ))}
+      {/* dots (one per position); on phones the arrows sit beside them */}
+      <div className="flex items-center gap-4">
+        <div className="sm:hidden">
+          <Arrow dir="prev" disabled={pos === 0} onClick={() => go(pos - 1)} />
+        </div>
+        <div className="flex items-center gap-2" role="tablist" aria-label="Benefits">
+          {Array.from({ length: last + 1 }, (_, i) => (
+            <button
+              key={i}
+              type="button"
+              role="tab"
+              aria-selected={i === pos}
+              aria-label={`Show ${BENEFITS[i].title}`}
+              onClick={() => go(i)}
+              className={`h-2 rounded-full transition-all duration-300 ${i === pos ? "w-6 bg-[#9c33ff]" : "w-2 bg-[#d4d4d4]"}`}
+            />
+          ))}
+        </div>
+        <div className="sm:hidden">
+          <Arrow dir="next" disabled={pos === last} onClick={() => go(pos + 1)} />
+        </div>
       </div>
-      <p className="shrink-0 pt-2 text-center text-[13px] text-[#535353]">
-        {held ? "Paused — release to continue" : "Touch and hold to pause"}
-      </p>
     </div>
   );
 }
@@ -341,29 +242,20 @@ export default function WhyPreRegisterModal({ open, onClose }: { open: boolean; 
   if (!mounted || !open) return null;
 
   return createPortal(
-    /* A dialog over a translucent scrim, not a full-bleed sheet — this used to
-       be an opaque #fafafa `inset-0`, which hid the page entirely. Clicking the
-       scrim closes it. */
+    /* A dialog over a translucent scrim; clicking the scrim closes it. */
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Why Pre-Register?"
       data-lenis-prevent
       onClick={onClose}
-      className={`fixed inset-0 z-[100] flex items-center justify-center overscroll-contain bg-[#1a1a1a]/70 transition-opacity duration-300 ${
+      className={`fixed inset-0 z-[100] flex items-center justify-center overscroll-contain bg-[#1a1a1a]/70 p-3 transition-opacity duration-300 sm:p-6 ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
-      {/* Never more than 90% of the viewport in either direction. From lg the
-         width is additionally clamped to the height × the frame's aspect ratio,
-         so the panel hugs the design instead of leaving dead margins on a wide
-         screen — `dvh`/`dvw` so Safari's collapsing toolbars are accounted for.
-         Desktop uses 81% (90% × 0.9) to match the site's 90% page zoom; the
-         card itself isn't zoomed because FitStage already scales its content
-         to the card, and zooming as well shrank the content twice. */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`relative h-[90dvh] w-[90dvw] overflow-hidden rounded-[24px] bg-[#fafafa] shadow-[0_40px_120px_-24px_rgba(0,0,0,0.5)] transition-transform duration-300 lg:h-auto lg:w-[min(81dvw,calc(81dvh*1280/1158))] lg:aspect-[1280/1158] ${
+        className={`relative max-h-[94dvh] w-full max-w-[1080px] overflow-y-auto overscroll-contain rounded-[24px] bg-[#fafafa] shadow-[0_40px_120px_-24px_rgba(0,0,0,0.5)] transition-transform duration-300 ${
           visible ? "translate-y-0" : "translate-y-2"
         }`}
       >
@@ -378,30 +270,27 @@ export default function WhyPreRegisterModal({ open, onClose }: { open: boolean; 
           </svg>
         </button>
 
-        {/* Mobile: a single auto-advancing card — the 1280px frame has nothing
-           sensible to scale down to at phone width. */}
-        <div className="flex h-full w-full flex-col items-center px-5 pt-12 lg:hidden">
-          <div className="flex shrink-0 flex-col items-center gap-2 px-2 text-center">
+        <div className="flex flex-col items-center gap-6 px-4 pb-6 pt-12 sm:gap-8 sm:px-8 sm:pb-8 sm:pt-12">
+          <div className="flex flex-col items-center gap-3 text-center">
             <SectionEyebrow tone="purple">Founding student benefits</SectionEyebrow>
-            <h2 className="text-[30px] font-medium leading-[1.15] tracking-[-1.2px] text-[#0b0b0b] sm:text-[40px]">
+            <h2 className="text-[32px] font-medium leading-[1.15] tracking-[-1.2px] text-[#0b0b0b] sm:text-[44px]">
               Why Pre-Register?
             </h2>
-            <p className="max-w-[460px] text-[16px] leading-7 tracking-[-0.18px] text-[#404040] sm:text-[18px]">
+            <p className="max-w-[520px] text-[17px] leading-7 text-[#404040] sm:text-[19px]">
               Early access. Exclusive benefits. A place in ChessCurve&rsquo;s first chapter.
             </p>
           </div>
-          <div className="mt-4 w-full shrink-0 border-t border-[#e6e6e6]" />
-          <BenefitRotator open={open} />
-          <div className="w-full shrink-0 border-t border-[#e6e6e6]" />
-          <div className="flex w-full shrink-0 items-center justify-center py-3">
-            <GrabButton onClose={onClose} />
-          </div>
-        </div>
 
-        <div className="hidden h-full w-full lg:block">
-          <FitStage>
-            <DesktopStage onClose={onClose} />
-          </FitStage>
+          <BenefitSlider open={open} />
+
+          <LeadCTA
+            plan="why-preregister"
+            onClick={onClose}
+            className="rounded-[12px] border border-white/[0.12] px-7 py-3.5 text-[17px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff] transition-transform hover:scale-[1.03] active:scale-[0.98]"
+            style={{ backgroundImage: PURPLE_BG }}
+          >
+            Reserve my place
+          </LeadCTA>
         </div>
       </div>
     </div>,

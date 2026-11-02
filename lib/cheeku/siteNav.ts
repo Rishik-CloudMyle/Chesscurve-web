@@ -117,7 +117,7 @@ export async function showOnSite(target: string, faqQuestion: string | undefined
 }
 
 /** where the target should end up: just below the sticky navbar */
-const TOP_GAP = 110;
+const TOP_GAP = 146; // pinned header (incl. the offer bar) + a little air
 
 /** Scroll so `el` sits TOP_GAP px from the top of the screen, then re-measure
  *  and correct once: images loading and sections animating in after a page

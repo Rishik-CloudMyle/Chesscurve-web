@@ -214,7 +214,7 @@ summary {
   [id^="ai-"],
   #top,
   #faqs {
-    scroll-margin-top: 100px;
+    scroll-margin-top: 136px; /* pinned header incl. the 36px offer bar */
   }
 }
 

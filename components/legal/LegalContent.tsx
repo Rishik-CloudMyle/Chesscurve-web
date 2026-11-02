@@ -124,14 +124,14 @@ export default function LegalContent({
       <Container className="relative" mobileGutter>
         <div className="flex flex-col gap-10 px-4 pb-10 pt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_294px] lg:items-start lg:gap-6 lg:pb-16 lg:pt-16">
           {/* lg:order-2 puts the card in the right column; below lg it leads */}
-          <aside className="lg:sticky lg:top-[112px] lg:order-2">
+          <aside className="lg:sticky lg:top-[148px] lg:order-2">
             <QuickLinks sections={sections} />
           </aside>
 
           <div className="flex max-w-[930px] flex-col gap-14">
             {preface}
             {sections.map((s, i) => (
-              <article key={s.id} id={s.id} className="flex scroll-mt-[112px] flex-col gap-5">
+              <article key={s.id} id={s.id} className="flex scroll-mt-[148px] flex-col gap-5">
                 <div className="flex flex-col gap-2">
                   <span className="text-[14px] font-medium leading-5 text-orange">{num(i)}</span>
                   <h2 className="text-[28px] font-medium leading-[34px] tracking-[-0.02em] text-[#0b0b0b] lg:text-[32px] lg:leading-[38px]">

@@ -22,7 +22,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       smoothWheel: true,
       syncTouch: false,
       wheelMultiplier: 1,
-      anchors: { offset: -92 }, // clear the sticky navbar on #hash jumps
+      anchors: { offset: -138 }, // clear the sticky navbar on #hash jumps
     });
 
     lenis.on("scroll", ScrollTrigger.update);
@@ -40,7 +40,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     if (window.location.hash.length > 1) {
       hashTimer = setTimeout(() => {
         const el = document.querySelector(window.location.hash);
-        if (el) lenis.scrollTo(el as HTMLElement, { offset: -92, immediate: false });
+        if (el) lenis.scrollTo(el as HTMLElement, { offset: -138, immediate: false });
       }, 120);
     }
 
@@ -57,7 +57,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       const fallback = document.getElementById("final-cta");
       if (!fallback) return;
       e.preventDefault();
-      lenis.scrollTo(fallback, { offset: -92, immediate: false });
+      lenis.scrollTo(fallback, { offset: -138, immediate: false });
     };
     document.addEventListener("click", onAnchorClick);
 

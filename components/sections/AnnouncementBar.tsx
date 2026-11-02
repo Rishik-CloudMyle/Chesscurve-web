@@ -6,9 +6,9 @@ import LeadCTA from "../LeadCTA";
    size, like a ticker (pauses on hover; with reduced motion it stays still and
    can be swiped instead). "AVAIL NOW!" opens the sign-up form.
 
-   It sits above the sticky header and scrolls away with the page, so the
-   header's height — and every in-page scroll offset tuned to it — is
-   unchanged. */
+   It sits at the top of the sticky header, so it stays in view while the
+   page scrolls (every scroll offset that clears the header includes its
+   36px). */
 
 const ORANGE = "text-[#ff8633]";
 

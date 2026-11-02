@@ -117,13 +117,16 @@ export default function ReserveForm() {
                  the 1120 row — the old max-w-[798px] let the form eat the
                  image column's share and squeezed the illustration against it. */}
               <form
+                // no browser autofill of the previous visitor's details
+                autoComplete="off"
                 className="flex w-full min-w-0 flex-1 flex-col items-center gap-8"
                 onSubmit={async (e) => {
                   e.preventDefault();
                   if (saving) return;
                   // Fields are uncontrolled, so read them straight off the form
                   // rather than mirroring nine inputs into state.
-                  const fd = new FormData(e.currentTarget);
+                  const formEl = e.currentTarget;
+                  const fd = new FormData(formEl);
                   setSaving(true);
                   setError(null);
                   try {
@@ -145,6 +148,7 @@ export default function ReserveForm() {
                           .catch(() => null);
                         throw new Error(detail ?? "");
                       }
+                    formEl.reset(); // nothing left behind for the next visitor
                     setSent(true);
                   } catch (err) {
                     setError(err instanceof Error && err.message ? err.message : "Something went wrong. Please try again.");

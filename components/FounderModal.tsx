@@ -79,6 +79,10 @@ export default function FounderModal({
     setSent(false);
     setError(null);
     setSaving(false);
+    // every opening starts empty — the last visitor's name and number used to
+    // still be in the fields (client feedback)
+    setForm({ parentName: "", whatsapp: "", country: "" });
+    setIso("");
     const raf = requestAnimationFrame(() => setVisible(true));
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
@@ -190,6 +194,8 @@ export default function FounderModal({
                 </div>
 
                 <form
+                  // no browser autofill of the previous visitor's details
+                  autoComplete="off"
                   className="flex flex-col gap-5"
                   onSubmit={async (e) => {
                     e.preventDefault();

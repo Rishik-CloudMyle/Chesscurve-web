@@ -56,10 +56,12 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <>
-    {/* offer strip — scrolls away; the header below stays pinned */}
-    <AnnouncementBar />
+    // The offer strip rides in the pinned header, so it stays in view while
+    // scrolling (client request). Every scroll offset that clears the header
+    // (SmoothScroll, globals.css scroll-margin, legal pages, Cheeku) includes
+    // its 36px.
     <header className="sticky top-0 z-40 bg-[#fcfcfc]">
+      <AnnouncementBar />
       <div className="relative pt-4 sm:pt-6">
         <PageGrid chessboardTop={24} topRule bottomRule mobileGutter />
         {/* the chessboard strip paints over PageGrid's bottom rule inside the column, so the
@@ -199,6 +201,5 @@ export default function Navbar() {
         </div>
       </div>
     </header>
-    </>
   );
 }
