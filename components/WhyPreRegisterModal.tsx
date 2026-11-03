@@ -33,26 +33,26 @@ const BENEFITS: Benefit[] = [
   {
     title: "Founding student tag",
     body: "15+ exclusive benefits throughout your ChessCurve journey",
-    img: "/assets/prereg/benefit-founding-tag.png",
-    fit: "object-cover object-top",
+    img: "/assets/prereg/benefit-founding-tag-crop.webp", // the tag's artwork, without the lanyard
+    fit: "object-contain p-3",
   },
   {
     title: "60% launch discount",
     body: "Exclusive 60% launch discount across all semesters",
     img: "/assets/prereg/benefit-discount.png",
-    fit: "object-contain px-5",
+    fit: "object-contain p-3",
   },
   {
     title: "Founding welcome kit",
     body: "A special welcome gift to begin your ChessCurve journey",
     img: "/assets/prereg/benefit-welcome-kit.webp",
-    fit: "object-contain px-3",
+    fit: "object-contain p-3",
   },
   {
     title: "Priority access",
     body: "First access to the ChessCurve Graduation Program",
-    img: "/assets/prereg/benefit-priority.webp",
-    fit: "object-contain py-3",
+    img: "/assets/prereg/benefit-priority-crop.webp", // trimmed to the podium
+    fit: "object-contain p-3",
   },
 ];
 
@@ -63,9 +63,9 @@ function Arrow({ dir, disabled, onClick }: { dir: "prev" | "next"; disabled: boo
       onClick={onClick}
       disabled={disabled}
       aria-label={dir === "prev" ? "Previous benefit" : "Next benefit"}
-      className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[#e6e6e6] bg-white text-[#0b0b0b] shadow-[0_6px_18px_-8px_rgba(0,0,0,0.3)] transition-[opacity,transform] hover:scale-105 active:scale-95 disabled:pointer-events-none disabled:opacity-35"
+      className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[#e6e6e6] bg-white text-[#0b0b0b] shadow-[0_4px_12px_-6px_rgba(0,0,0,0.3)] transition-[opacity,transform] hover:scale-105 active:scale-95 disabled:pointer-events-none disabled:opacity-35"
     >
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
         <path
           d={dir === "prev" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"}
           stroke="currentColor"
@@ -78,7 +78,7 @@ function Arrow({ dir, disabled, onClick }: { dir: "prev" | "next"; disabled: boo
   );
 }
 
-const GAP = 16; // px between cards
+const GAP = 14; // px between cards
 
 /** cards in view: 3 on desktop, 2 on tablets, 1 on phones */
 function usePerView() {
@@ -134,7 +134,7 @@ function BenefitSlider({ open }: { open: boolean }) {
   const step = (width + GAP) / perView; // one card + one gap
 
   return (
-    <div className="flex w-full flex-col items-center gap-5">
+    <div className="flex w-full flex-col items-center gap-4">
       <div className="flex w-full items-center gap-3">
         <div className="hidden sm:block">
           <Arrow dir="prev" disabled={pos === 0} onClick={() => go(pos - 1)} />
@@ -164,11 +164,12 @@ function BenefitSlider({ open }: { open: boolean }) {
                 className="flex shrink-0 select-none flex-col overflow-hidden rounded-[18px] border border-[#e6e6e6] bg-white"
                 style={{ width: `calc((100% - ${(perView - 1) * GAP}px) / ${perView})` }}
               >
-                <div className="flex min-h-[120px] flex-col gap-1.5 p-5">
-                  <h3 className="text-[20px] font-semibold leading-7 tracking-[-0.2px] text-[#0b0b0b]">{b.title}</h3>
-                  <p className="text-[16px] leading-6 text-[#404040]">{b.body}</p>
+                <div className="flex min-h-[84px] flex-col gap-1 px-4 pb-2.5 pt-3.5">
+                  <h3 className="text-[16px] font-semibold leading-[22px] tracking-[-0.16px] text-[#0b0b0b]">{b.title}</h3>
+                  <p className="text-[13.5px] leading-5 text-[#404040]">{b.body}</p>
                 </div>
-                <div className="relative h-[230px] w-full overflow-hidden bg-[#fafafa] sm:h-[260px]">
+                {/* picture height follows the screen height, so the pop-up always fits */}
+                <div className="relative h-[clamp(110px,22dvh,180px)] w-full overflow-hidden bg-[#fafafa]">
                   <img
                     decoding="async"
                     draggable={false}
@@ -255,7 +256,7 @@ export default function WhyPreRegisterModal({ open, onClose }: { open: boolean; 
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`relative max-h-[94dvh] w-full max-w-[1080px] overflow-y-auto overscroll-contain rounded-[24px] bg-[#fafafa] shadow-[0_40px_120px_-24px_rgba(0,0,0,0.5)] transition-transform duration-300 ${
+        className={`relative w-full max-w-[760px] overflow-hidden rounded-[22px] bg-[#fafafa] shadow-[0_40px_120px_-24px_rgba(0,0,0,0.5)] transition-transform duration-300 ${
           visible ? "translate-y-0" : "translate-y-2"
         }`}
       >
@@ -270,13 +271,13 @@ export default function WhyPreRegisterModal({ open, onClose }: { open: boolean; 
           </svg>
         </button>
 
-        <div className="flex flex-col items-center gap-6 px-4 pb-6 pt-12 sm:gap-8 sm:px-8 sm:pb-8 sm:pt-12">
-          <div className="flex flex-col items-center gap-3 text-center">
+        <div className="flex flex-col items-center gap-[clamp(12px,2dvh,18px)] px-4 pb-5 pt-9 sm:px-6">
+          <div className="flex flex-col items-center gap-2 text-center">
             <SectionEyebrow tone="purple">Founding student benefits</SectionEyebrow>
-            <h2 className="text-[32px] font-medium leading-[1.15] tracking-[-1.2px] text-[#0b0b0b] sm:text-[44px]">
+            <h2 className="text-[26px] font-medium leading-[1.15] tracking-[-0.9px] text-[#0b0b0b] sm:text-[30px]">
               Why Pre-Register?
             </h2>
-            <p className="max-w-[520px] text-[17px] leading-7 text-[#404040] sm:text-[19px]">
+            <p className="max-w-[440px] text-[14.5px] leading-[22px] text-[#404040] sm:text-[15px]">
               Early access. Exclusive benefits. A place in ChessCurve&rsquo;s first chapter.
             </p>
           </div>
@@ -286,7 +287,7 @@ export default function WhyPreRegisterModal({ open, onClose }: { open: boolean; 
           <LeadCTA
             plan="why-preregister"
             onClick={onClose}
-            className="rounded-[12px] border border-white/[0.12] px-7 py-3.5 text-[17px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff] transition-transform hover:scale-[1.03] active:scale-[0.98]"
+            className="rounded-[10px] border border-white/[0.12] px-6 py-2.5 text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff] transition-transform hover:scale-[1.03] active:scale-[0.98]"
             style={{ backgroundImage: PURPLE_BG }}
           >
             Reserve my place
