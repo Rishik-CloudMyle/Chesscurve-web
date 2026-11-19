@@ -39,10 +39,10 @@ const UNITS: Omit<UnitStyle, "num">[] = [
    8px gap); fixed widths from sm up as before */
 function Card({ unit, value }: { unit: Omit<UnitStyle, "num">; value: string }) {
   return (
-    <div className="flex min-w-0 flex-1 flex-col rounded-[16px] border border-[#e6e6e6] bg-white p-1 shadow-[0px_18px_18px_rgba(0,0,0,0.04),0px_5px_10px_rgba(0,0,0,0.05)] sm:w-[164px] sm:flex-none sm:shrink-0 sm:rounded-[24px] lg:w-[230px]">
+    <div className="flex min-w-0 flex-1 flex-col rounded-[16px] border border-[#e6e6e6] bg-white p-1 shadow-[0px_18px_18px_rgba(0,0,0,0.04),0px_5px_10px_rgba(0,0,0,0.05)] sm:w-[164px] sm:flex-none sm:shrink-0 sm:rounded-[24px] xl:w-[230px]">
       {/* colored flip panel */}
       <div
-        className="relative flex h-[68px] items-center justify-center overflow-hidden rounded-[12px] border drop-shadow-[0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)] sm:h-[96px] sm:rounded-[20px] lg:h-[107px]"
+        className="relative flex h-[68px] items-center justify-center overflow-hidden rounded-[12px] border drop-shadow-[0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)] sm:h-[96px] sm:rounded-[20px] xl:h-[107px]"
         style={{ backgroundColor: unit.tint, borderColor: unit.ring }}
       >
         {/* bottom-half sheen */}
@@ -51,7 +51,7 @@ function Card({ unit, value }: { unit: Omit<UnitStyle, "num">; value: string }) 
           style={{ backgroundImage: `linear-gradient(to bottom, #ffffff00, ${unit.ring}b3)` }}
         />
         <span
-          className="relative text-[30px] font-medium leading-[44px] tabular-nums tracking-[-0.9px] sm:text-[52px] sm:leading-[70px] sm:tracking-[-1.56px] lg:text-[64px] lg:tracking-[-1.92px]"
+          className="relative text-[30px] font-medium leading-[44px] tabular-nums tracking-[-0.9px] sm:text-[52px] sm:leading-[70px] sm:tracking-[-1.56px] xl:text-[64px] xl:tracking-[-1.92px]"
           style={{ color: unit.grad }}
         >
           {value}
@@ -67,7 +67,7 @@ function Card({ unit, value }: { unit: Omit<UnitStyle, "num">; value: string }) 
           style={{ borderColor: unit.ring }}
         />
       </div>
-      <p className="px-1 py-2 text-center text-[12px] font-medium text-[#0b0b0b] sm:px-2 sm:py-3 sm:text-[15px] lg:text-[16px]">
+      <p className="px-1 py-2 text-center text-[12px] font-medium text-[#0b0b0b] sm:px-2 sm:py-3 sm:text-[15px] xl:text-[16px]">
         {unit.label}
       </p>
     </div>
@@ -140,12 +140,12 @@ export default function Countdown() {
 
             {/* One row of four at every width. Figma mobile drops the ":"
                separators entirely and lets the cards share the 358px row. */}
-            <div className="flex w-full items-start justify-center gap-2 sm:w-auto sm:flex-wrap sm:gap-x-3 sm:gap-y-5 lg:gap-x-6">
+            <div className="flex w-full items-start justify-center gap-2 sm:w-auto sm:flex-wrap sm:gap-x-3 sm:gap-y-5 xl:gap-x-6">
               {UNITS.map((u, i) => (
                 <div key={u.label} className="flex min-w-0 flex-1 items-start sm:flex-none">
                   <Card unit={u} value={values[i]} />
                   {i < UNITS.length - 1 && (
-                    <span className="hidden h-[108px] w-5 items-center justify-center text-[52px] font-medium leading-[70px] text-[#a3a3a3] sm:flex lg:h-[112px] lg:text-[64px]">
+                    <span className="hidden h-[108px] w-5 items-center justify-center text-[52px] font-medium leading-[70px] text-[#a3a3a3] sm:flex xl:h-[112px] xl:text-[64px]">
                       :
                     </span>
                   )}

@@ -141,10 +141,11 @@ const M_ARROWS = ["/assets/program/m-smart-arrow-1.svg", "/assets/program/m-smar
 
 function ZigZagStacked() {
   return (
-    <div className="mx-auto grid w-full max-w-[342px] grid-cols-1 gap-y-3 px-[10px] pb-4 xl:hidden">
+    <div className="mx-auto grid w-full max-w-[342px] grid-cols-1 gap-y-3 px-[10px] pb-4 md:max-w-[720px] md:grid-cols-2 md:gap-x-6 md:gap-y-8 md:pt-4 xl:hidden">
       {CARDS.map((c, i) => (
         <div key={c.title} className="contents">
-          {i > 0 && <img decoding="async" src={M_ARROWS[i - 1]} alt="" aria-hidden className="block h-[50.2px] w-full" />}
+          {/* tablets show the cards 2 x 2, without the vertical connector arrows */}
+          {i > 0 && <img decoding="async" src={M_ARROWS[i - 1]} alt="" aria-hidden className="block h-[50.2px] w-full md:hidden" />}
           <div
             className="flex flex-col gap-5 rounded-[16px] border-2 border-dashed border-[#a3a3a3] bg-white p-6 shadow-[0px_2px_13px_-2px_rgba(0,0,0,0.25)]"
             style={{ transform: `rotate(${M_ROT[i]}deg)` }}
@@ -176,7 +177,7 @@ export default function SmartStart() {
                 eyebrowClassName="max-lg:text-[14px] max-lg:leading-[18px]"
               tone="purple"
               eyebrow="Smart Start"
-              className="max-lg:max-w-[330px]"
+              className="max-md:max-w-[330px]"
               title={
                 <>
                   Start at the Right Level.

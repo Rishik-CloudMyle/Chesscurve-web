@@ -348,7 +348,7 @@ export default function Programs() {
                     </ul>
                   </div>
 
-                  <div className="flex shrink-0 items-stretch p-2 lg:w-[560px]">
+                  <div className="flex shrink-0 items-stretch p-2 lg:w-[46%] xl:w-[560px]">
                     <div
                       className="relative flex w-full flex-1 flex-col items-center justify-center gap-[27px] overflow-hidden rounded-[8px] px-4 py-8 sm:px-8 sm:py-10"
                       style={{ backgroundColor: tier.panelBg }}

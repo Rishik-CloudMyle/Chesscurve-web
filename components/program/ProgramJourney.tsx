@@ -208,7 +208,7 @@ export default function ProgramJourney() {
                 </div>
 
                 {/* Tinted stage panel with the grained star / blob shapes */}
-                <div className="hidden shrink-0 items-stretch p-2 lg:flex lg:w-[520px] xl:w-[560px]">
+                <div className="hidden shrink-0 items-stretch p-2 lg:flex lg:w-[42%] xl:w-[560px]">
                   <div
                     className="relative flex min-h-[280px] w-full flex-1 flex-col items-center justify-center gap-4 overflow-hidden rounded-[8px] px-4 py-8 sm:px-8 lg:gap-6"
                     style={{ backgroundColor: tier.panelBg }}

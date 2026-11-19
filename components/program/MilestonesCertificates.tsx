@@ -69,7 +69,7 @@ export default function MilestonesCertificates() {
                   <div className="flex h-full flex-col rounded-[16px] border border-white/20 bg-[#272727] p-1 md:border-[#3a3a3a] md:p-3">
                     <div className="flex items-center gap-3 p-4 md:px-2.5 md:pb-4 md:pt-3">
                       <img decoding="async" src={c.icon} alt="" className="size-6 md:size-7" />
-                      <span className="whitespace-nowrap text-[20px] font-medium leading-7 tracking-[-0.01em] text-white md:font-normal">
+                      <span className="whitespace-nowrap text-[20px] font-medium leading-7 tracking-[-0.01em] text-white md:text-[15px] md:font-normal lg:text-[17px] xl:text-[20px]">
                         {c.badge}
                       </span>
                     </div>

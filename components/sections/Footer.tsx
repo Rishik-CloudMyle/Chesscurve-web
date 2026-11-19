@@ -53,7 +53,7 @@ export default function Footer() {
            the columns equal-height and the dividers full-height without it. */}
         <div className="flex flex-col border-b border-line lg:flex-row lg:divide-x lg:divide-line">
           {/* Figma "flex" column is 468px wide (node 5671:102646) */}
-          <div className="flex flex-col lg:w-[468px] lg:shrink-0">
+          <div className="flex flex-col lg:w-[38%] lg:shrink-0 xl:w-[468px]">
             {/* flex-1 per Figma's "content" (flex-[1_0_0]): the quote block
                absorbs the column's spare height so the newsletter row below is
                pushed to the column's BOTTOM — its underside lands on the same

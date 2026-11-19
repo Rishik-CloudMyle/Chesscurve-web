@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import useInView from "@/lib/useInView";
 import PageGrid from "../PageGrid";
@@ -203,6 +203,33 @@ const RANKS = [1, 2, 3, 4, 5, 6, 7, 8];
    #e6e6e6 hairlines, with file letters (A–H twice) at y −21 / 642 and rank
    numbers (1–8) at x −10 / 1290 in #d3d3d3. The section-level <PageGrid>
    supplies the vertical column rails. */
+/**
+ * The desktop scene is drawn in fixed Figma pixels for a 1280 x 640 stage.
+ * Where the column is narrower (tablets in landscape, small laptops) the
+ * whole scene is scaled down evenly instead of letting its right side — the
+ * name tag and the Know More button — run off the edge.
+ */
+function ScaledStage({ children }: { children: React.ReactNode }) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useLayoutEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const measure = () => setScale(Math.min(1, el.clientWidth / 1280));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={boxRef} className="relative mx-auto hidden w-[calc(87.8%-48px)] max-w-[1280px] lg:block" style={{ height: 640 * scale }}>
+      <div className="absolute left-0 top-0 h-[640px] w-[1280px] origin-top-left" style={{ transform: `scale(${scale})` }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 function BoardBackdrop() {
   return (
     <div className="pointer-events-none absolute inset-x-0 top-0 h-[640px]" aria-hidden>
@@ -407,7 +434,7 @@ export default function Hero() {
       {/* Stage width tracks the content column (87.8% less the 2×24px inset),
          capped at Figma's 1280, so the board lines up with the page rails at
          every width instead of overhanging them below 1512. */}
-      <div className="relative mx-auto hidden h-[640px] w-[calc(87.8%-48px)] max-w-[1280px] lg:block">
+      <ScaledStage>
         <BoardBackdrop />
 
         <div className="relative h-[640px] overflow-hidden">
@@ -546,11 +573,11 @@ export default function Hero() {
             </button>
           ))}
         </div>
-      </div>
+      </ScaledStage>
 
       {/* ---------- stage (< lg): green disc + founder + name tag ----------
           Mobile shows only the founder (Abhijit) — no crossfade cycling. */}
-      <div className="relative z-10 mx-auto mt-6 flex w-[92%] max-w-[400px] flex-col items-center px-2 pb-4 lg:hidden">
+      <div className="relative z-10 mx-auto mt-6 flex w-[92%] max-w-[400px] flex-col items-center px-2 pb-4 md:max-w-[580px] lg:hidden">
         {/* checker pattern + hairline — scoped to the stage's own box, not
            the whole section (Figma's "BG Pattern" only sits behind the image).
            The white base is what makes the #f5f5f5 squares readable; without it
