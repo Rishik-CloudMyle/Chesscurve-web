@@ -57,13 +57,35 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+/** Google Tag Manager container (client: ChessCurve) */
+const GTM_ID = "GTM-N7LHX9M8";
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
       className={`${geist.variable} ${dmSerif.variable} ${shantell.variable} antialiased`}
     >
+      <head>
+        {/* Google Tag Manager — the client's container; GA, Meta Pixel and
+           conversion tags are configured inside GTM, not in this code. Lives
+           in the root layout so it is on every page exactly once. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`,
+          }}
+        />
+      </head>
       <body>
+        {/* Google Tag Manager (noscript) — right after <body> */}
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         {/* one shared lead-capture modal for every reserve/book CTA on the page */}
         <LeadModalProvider>
           {/* .page-zoom renders the site at 90% on desktop — see globals.css */}
