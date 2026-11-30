@@ -41,6 +41,9 @@ export default function CountrySelect({
   className = "",
   required = false,
   placeholder = "Select country",
+  display = "full",
+  leading,
+  ariaLabel,
 }: {
   /** ISO code of the selected country, or "" */
   value: string;
@@ -49,6 +52,11 @@ export default function CountrySelect({
   className?: string;
   required?: boolean;
   placeholder?: string;
+  /** what the closed trigger shows: "full" = flag, name (+dial); "dial" = flag +dial; "name" = flag, name */
+  display?: "full" | "dial" | "name";
+  /** an icon before the flag (e.g. a globe or WhatsApp mark) */
+  leading?: React.ReactNode;
+  ariaLabel?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -159,6 +167,7 @@ export default function CountrySelect({
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
+        aria-label={ariaLabel}
         onClick={() => (open ? close() : setOpen(true))}
         onKeyDown={(e) => {
           if (!open && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
@@ -168,11 +177,20 @@ export default function CountrySelect({
         }}
         className={`${className} flex items-center gap-2 pr-9 text-left`}
       >
+        {leading}
         {selected ? (
           <>
             <Flag iso={selected.iso} />
             <span className="min-w-0 truncate">
-              {selected.name} <span className="text-[#535353]">({selected.dial})</span>
+              {display === "dial" ? (
+                <span className="font-semibold tabular-nums">{selected.dial}</span>
+              ) : display === "name" ? (
+                selected.name
+              ) : (
+                <>
+                  {selected.name} <span className="text-[#535353]">({selected.dial})</span>
+                </>
+              )}
             </span>
           </>
         ) : (

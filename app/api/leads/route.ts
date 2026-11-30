@@ -71,6 +71,8 @@ export async function POST(req: Request) {
     ["fideRating", body.fideRating, 40],
     ["preferredLanguage", body.preferredLanguage, 40],
     ["semester", body.semester, 40],
+    ["city", body.city, 80],
+    ["altWhatsapp", clean(body.altWhatsapp, 40)?.replace(/[^\d+]/g, ""), 20],
     ["plan", body.plan, 80],
     ["page", body.page, 200],
   ];
@@ -90,6 +92,15 @@ export async function POST(req: Request) {
   // question for TeleCRM's phone code) — keep its body exactly as documented.
   const upstreamPayload = { ...payload };
   if (source === "reserve_form") delete upstreamPayload.country;
+  // The sign-up pop-up gained child / city / level questions for the sales
+  // team (TeleCRM); the API still gets exactly the fields it always had.
+  if (source === "founder_modal") {
+    for (const key of Object.keys(upstreamPayload)) {
+      if (!["source", "parentName", "whatsapp", "country", "plan", "page"].includes(key)) delete upstreamPayload[key];
+    }
+  }
+  delete upstreamPayload.city;
+  delete upstreamPayload.altWhatsapp;
 
   let upstream: Response;
   try {

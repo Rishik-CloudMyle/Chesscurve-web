@@ -32,6 +32,8 @@ export type WebsiteLead = {
   fideRating?: string;
   preferredLanguage?: string;
   semester?: string;
+  city?: string;
+  altWhatsapp?: string; // the pop-up's optional second number
   plan?: string; // which button opened the form (e.g. "cheeku-assistant")
   page?: string;
 };
@@ -84,7 +86,9 @@ function summary(lead: WebsiteLead, form: string, country: string | undefined): 
   else if (lead.source === "reserve_form") lines.push("FIDE rating: unrated");
   if (lead.preferredLanguage) lines.push(`Preferred language: ${lead.preferredLanguage}`);
   if (lead.semester) lines.push(`Semester: ${lead.semester}`);
+  if (lead.city) lines.push(`City: ${lead.city}`);
   if (country) lines.push(`Country: ${country}`);
+  if (lead.altWhatsapp) lines.push(`Another number: ${lead.altWhatsapp}`);
   if (lead.plan && lead.plan !== "cheeku-assistant") lines.push(`Button: ${lead.plan}`);
   if (lead.page) lines.push(`Page: ${lead.page}`);
   return lines.join("\n");
