@@ -65,6 +65,8 @@ function leadSource(source: string, plan: string | undefined): string {
  *   location   (Text)      the parent's country
  *   lead_source(Dropdown)  which form — values from leadSource() above
  *   description(Text)      everything else, as a readable summary
+ *   alternate_phone        the pop-up's "Add Another Number" (country code + digits)
+ *   age        (Number)    the child's age in years
  */
 export const TELECRM_FIELDS = {
   name: "name",
@@ -72,6 +74,8 @@ export const TELECRM_FIELDS = {
   location: "location",
   leadSource: "lead_source",
   description: "description",
+  altPhone: "alternate_phone",
+  age: "age",
 } as const;
 
 /** The registration details the sales team needs, one per line, for Description. */
@@ -137,6 +141,8 @@ export async function sendToTelecrm(lead: WebsiteLead): Promise<TelecrmResult> {
   put(F.location, country);
   put(F.leadSource, form);
   put(F.description, summary(lead, form, country));
+  put(F.altPhone, telecrmPhone(lead.altWhatsapp, lead.country));
+  put(F.age, lead.childAge?.match(/\d+/)?.[0]); // "8 years" → "8"
 
   for (let attempt = 1; attempt <= 2; attempt++) {
     let res: Response;
