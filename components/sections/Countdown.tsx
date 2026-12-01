@@ -13,7 +13,7 @@ import { Container } from "../ui";
    Section fills the viewport height; content sits in a 90%-wide column. */
 
 // Pre-registration closes at this instant. Adjust as the launch date firms up.
-const DEADLINE = new Date("2026-11-30T23:59:59+05:30").getTime();
+const DEADLINE = new Date("2026-12-11T23:59:59+05:30").getTime();
 
 type UnitStyle = { label: string; num: string; tint: string; ring: string; grad: string };
 
