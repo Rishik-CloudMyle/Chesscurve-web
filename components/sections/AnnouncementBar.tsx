@@ -43,7 +43,7 @@ function Message({ copy = false }: { copy?: boolean }) {
       <span className="flex items-center gap-2 whitespace-nowrap">
         <Rocket />
         <span>
-          Black Friday sale is live! <span className={ORANGE}>Flat 60% off!</span>
+          Christmas sale is live! <span className={ORANGE}>Flat 60% off!</span>
         </span>
       </span>
       <span aria-hidden className="size-1 shrink-0 rounded-full bg-white/35" />
