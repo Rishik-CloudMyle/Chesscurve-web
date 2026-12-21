@@ -27,7 +27,7 @@ const LEADS_API =
 
 const TIMEOUT_MS = 10_000;
 
-const SOURCES = new Set(["founder_modal", "reserve_form", "newsletter"]);
+const SOURCES = new Set(["founder_modal", "reserve_form", "newsletter", "contact_form"]);
 
 /** Trim, drop empties, and cap length so a bad client can't post junk upstream. */
 function clean(value: unknown, max = 200): string | undefined {
@@ -74,6 +74,9 @@ export async function POST(req: Request) {
     ["city", body.city, 80],
     ["altWhatsapp", clean(body.altWhatsapp, 40)?.replace(/[^\d+]/g, ""), 20],
     ["plan", body.plan, 80],
+    ["enquiryType", body.enquiryType, 60],
+    ["preferredTime", body.preferredTime, 80],
+    ["message", body.message, 1500],
     ["page", body.page, 200],
   ];
   for (const [key, raw, max] of fields) {
@@ -94,12 +97,18 @@ export async function POST(req: Request) {
   if (source === "reserve_form") delete upstreamPayload.country;
   // The sign-up pop-up gained child / city / level questions for the sales
   // team (TeleCRM); the API still gets exactly the fields it always had.
-  if (source === "founder_modal") {
+  // The API has no contact-page contract: it gets the contact as a pop-up lead
+  // (name / WhatsApp / country); the message itself goes to TeleCRM.
+  if (source === "contact_form") upstreamPayload.source = "founder_modal";
+  if (source === "founder_modal" || source === "contact_form") {
     for (const key of Object.keys(upstreamPayload)) {
       if (!["source", "parentName", "whatsapp", "country", "plan", "page"].includes(key)) delete upstreamPayload[key];
     }
   }
   delete upstreamPayload.city;
+  delete upstreamPayload.enquiryType;
+  delete upstreamPayload.preferredTime;
+  delete upstreamPayload.message;
   delete upstreamPayload.altWhatsapp;
 
   let upstream: Response;

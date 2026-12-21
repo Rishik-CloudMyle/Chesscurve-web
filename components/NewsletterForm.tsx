@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { notifySent } from "@/lib/sent";
 
 const ORANGE =
   "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)";
@@ -50,6 +51,7 @@ export default function NewsletterForm() {
                         throw new Error(detail ?? "");
                       }
           setDone(true);
+          notifySent({ title: "You're subscribed!", text: "Thanks for joining — our team will be in touch within 1 day." });
         } catch (err) {
           setError(err instanceof Error && err.message ? err.message : "Could not subscribe. Please try again.");
         } finally {

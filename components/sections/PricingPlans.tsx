@@ -15,7 +15,7 @@ import LeadCTA from "../LeadCTA";
    Buddy / Individual.
 
    Client request: no prices, discounts or "60% off" on the site — the team
-   shares fees personally after the free demo. The heading is the /program
+   shares fees personally after the demo. The heading is the /program
    page's "Choose Your Learning Format" one. */
 
 function GridBackdrop() {

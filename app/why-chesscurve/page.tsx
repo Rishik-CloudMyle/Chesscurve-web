@@ -69,25 +69,25 @@ export default function WhyChessCurvePage() {
       <main className={`${shantellRegular.variable} max-lg:tracking-[-0.013em]`}>
         <WhyHero />
         <SectionSpacer />
-        <ClearPath />
+        <div id="clear-path"><ClearPath /></div>
         <SectionSpacer />
-        <RightBalance />
+        <div id="right-balance"><RightBalance /></div>
         <SectionSpacer />
-        <WorldClassCoaching />
+        <div id="world-class-coaching"><WorldClassCoaching /></div>
         <SectionSpacer />
-        <SeeTheJourney />
+        <div id="see-the-journey"><SeeTheJourney /></div>
         <SectionSpacer />
-        <Ecosystem />
+        <div id="ecosystem"><Ecosystem /></div>
         <SectionSpacer />
-        <EveryChild />
+        <div id="every-child"><EveryChild /></div>
         <SectionSpacer />
         <CSRImpact whyCopy />
         <SectionSpacer />
-        <ParentsJourney />
+        <div id="parents-journey"><ParentsJourney /></div>
         <SectionSpacer />
-        <Rethought />
+        <div id="rethought"><Rethought /></div>
         <SectionSpacer />
-        <MoreThanChess />
+        <div id="more-than-chess"><MoreThanChess /></div>
         <SectionSpacer />
         <FAQ narrowDescription gameZone orangeAccent faqs={WHY_FAQS} />
         <SectionSpacer />

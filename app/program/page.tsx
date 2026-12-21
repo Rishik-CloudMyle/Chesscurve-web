@@ -73,35 +73,35 @@ export default function ProgramPage() {
         <MarqueeStrip />
 
         {/* Our Philosophy with Pedestal Chess Pieces */}
-        <Philosophy />
+        <div id="philosophy"><Philosophy /></div>
         <SectionSpacer />
 
         {/* Choose Your Chess Journey - Graduation & Post Graduation Cards */}
-        <ProgramJourney />
+        <div id="program-journey"><ProgramJourney /></div>
         <SectionSpacer />
 
         {/* How Does a Semester Work? - 24 Chapters & Final Exam Flow */}
-        <SemesterStructure />
+        <div id="semester"><SemesterStructure /></div>
         <SectionSpacer />
 
         {/* What Does Your Child Receive? - Blue & Purple Cards */}
-        <ChildReceives />
+        <div id="benefits"><ChildReceives /></div>
         <SectionSpacer />
 
         {/* Official Academic Milestones, Recognised at Every Stage - 3 Certificates */}
-        <MilestonesCertificates />
+        <div id="certificates"><MilestonesCertificates /></div>
         <SectionSpacer />
 
         {/* Choose Your Learning Format - 1-on-1, Buddy, Group Classes */}
-        <LearningFormats />
+        <div id="formats"><LearningFormats /></div>
         <SectionSpacer />
 
         {/* Smart Start - Start at the Right Level. Not at the Beginning */}
-        <SmartStart />
+        <div id="smart-start"><SmartStart /></div>
         <SectionSpacer />
 
         {/* Need Financial Assistance? - Scholarship panel */}
-        <Scholarship accent="orange" showGuide />
+        <div id="scholarship-program"><Scholarship accent="orange" showGuide /></div>
         <SectionSpacer />
 
         {/* Parent Questions - Everything About How The Programs Work */}
@@ -116,7 +116,7 @@ export default function ProgramPage() {
         <SectionSpacer />
 
         {/* Start Your Child's Chess Journey Today */}
-        <FinalCTA primaryLabel="Book Your Free Demo" teamHref="/#reserve" largeMobileTitle />
+        <FinalCTA primaryLabel="Book Your Demo" teamHref="/#reserve" largeMobileTitle />
         <SectionSpacer />
       </main>
       <Footer />

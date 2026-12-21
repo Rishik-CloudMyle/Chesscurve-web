@@ -35,7 +35,7 @@ export default function SeeClassroom() {
               Explore the Digital Classroom
             </a>
             <LeadCTA plan="technology-classroom" className={BTN_WHITE} style={{ backgroundImage: SHEEN_WHITE }}>
-              Book Your Free Demo
+              Book Your Demo
             </LeadCTA>
           </div>
         </Reveal>

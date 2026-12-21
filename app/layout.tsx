@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import SmoothScroll from "@/lib/SmoothScroll";
 import MascotBot from "@/components/MascotBot";
+import PageMotion from "@/components/motion/PageMotion";
+import SentToast from "@/components/SentToast";
+import ScrollFx from "@/components/motion/ScrollFx";
 import LeadModalProvider from "@/components/LeadModalProvider";
 import "./globals.css";
 
@@ -92,6 +95,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="page-zoom">
             <SmoothScroll>{children}</SmoothScroll>
             <MascotBot />
+            <PageMotion />
+            <SentToast />
+            <ScrollFx />
           </div>
         </LeadModalProvider>
       </body>

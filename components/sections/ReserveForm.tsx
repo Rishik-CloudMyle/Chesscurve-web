@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { notifySent } from "@/lib/sent";
 import Reveal from "@/lib/Reveal";
 import { COUNTRIES } from "@/lib/countries";
 import CountrySelect from "../CountrySelect";
@@ -150,6 +151,7 @@ export default function ReserveForm() {
                       }
                     formEl.reset(); // nothing left behind for the next visitor
                     setSent(true);
+                    notifySent();
                   } catch (err) {
                     setError(err instanceof Error && err.message ? err.message : "Something went wrong. Please try again.");
                   } finally {

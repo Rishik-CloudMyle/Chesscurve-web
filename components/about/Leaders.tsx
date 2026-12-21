@@ -56,7 +56,9 @@ const LEADERS: Leader[] = [
       <>
         5× Commonwealth Chess Champion <span className="font-normal">— A historic World record</span>
       </>,
-      <>Former Indian Champion</>,
+      <>
+        Two-time Indian National Champion <span className="font-normal">(2011 &amp; 2026)</span>
+      </>,
       <>
         Olympiad Silver <span className="font-normal">Medallist</span>
       </>,

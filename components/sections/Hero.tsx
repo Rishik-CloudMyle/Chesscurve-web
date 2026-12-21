@@ -8,8 +8,8 @@ import LeadCTA from "../LeadCTA";
 import MentorModal, { type MentorData } from "../hero/MentorModal";
 
 /* Figma "Hero Section" redesign (node 5317:4444).
-   Top: "Hurry!!" eyebrow + 64px headline w/ 3D "1st" badge + subheading +
-   purple/white buttons + slots line.
+   Top: "New" pill + 64px "From Your First Move to Graduation" headline +
+   subheading + orange/white buttons.
    Bottom: 1280 × 640 chessboard stage with the mentor showcase. */
 
 const SLIDE_MS = 2000;
@@ -187,7 +187,7 @@ const MENTOR_DETAILS: Record<string, MentorData> = {
       { bold: "World Junior Champion", text: "(2008)" },
       { bold: "Arjuna Award Recipient", text: "— India's 2nd Highest Sporting Honour" },
       { bold: "5× Commonwealth Chess Champion", text: "— A historic World record" },
-      { bold: "Former Indian Champion", text: "" },
+      { bold: "Two-time Indian National Champion", text: "(2011 & 2026)" },
       { bold: "Olympiad Silver", text: "Medallist" },
       { bold: "Champion of elite international tournaments", text: "across 5 Continents" },
       { text: "Multiple National & International Tournament Winner" },
@@ -354,79 +354,47 @@ export default function Hero() {
         <div className="mx-auto flex w-full max-w-[768px] flex-col items-center gap-5 py-12 text-center sm:py-16">
           <span className="inline-flex items-center gap-2 rounded-[120px] border border-[#e6e6e6] bg-white py-1.5 pl-1.5 pr-4 drop-shadow-[0px_8px_4px_rgba(0,0,0,0.04),0px_2px_2px_rgba(0,0,0,0.05)]">
             <span
-              className="inline-flex items-center rounded-[120px] border border-white/[0.12] px-1.5 py-0.5 text-[14px] font-medium leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#ec1782] sm:text-[15px]"
-              style={{ backgroundImage: "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ec1380,#ec1380)" }}
+              className="inline-flex items-center rounded-[120px] border border-white/[0.12] px-2 py-0.5 text-[14px] font-medium leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff] sm:text-[15px]"
+              style={{ backgroundImage: "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)" }}
             >
-              Hurry!!
+              New
             </span>
-            <span className="text-[14px] leading-5 text-[#0b0b0b] sm:text-[15px]">Pre-Registration now open</span>
+            <span className="text-[14px] leading-5 text-[#0b0b0b] sm:text-[15px]">World&apos;s First Digital Chess University</span>
           </span>
 
           <div className="flex w-full flex-col items-center gap-4">
-            {/* Figma's mobile frame renders this at 40px/46px over three lines
-               (measured 1:1 on node 5538:12284) — its metadata reports the
-               desktop 64px because the mobile frame is a component instance. */}
             <h1 className="text-[40px] font-medium leading-[46px] tracking-[-1.2px] text-[#0b0b0b] sm:text-[48px] sm:leading-[54px] sm:tracking-[-1.44px] lg:text-[64px] lg:leading-[70px] lg:tracking-[-1.92px]">
-              <span className="lg:whitespace-nowrap">
-                Be Among the{" "}
-                {/* Figma sizes this badge 57px on mobile / 97px on desktop
-                   (node 5538:8395), independent of the headline size, so it
-                   can't come from an `em`. Figma also positions it absolutely,
-                   so the fixed-height slot keeps it from growing the line box
-                   while the art overhangs. */}
-                <span className="relative inline-block h-[46px] w-[57px] align-middle sm:h-[54px] lg:h-[70px] lg:w-[97px]">
-                  {/* animation on the wrapper, filter on the image — together
-                     they force a raster pass every frame */}
-                  <span className="anim-hero-badge absolute left-0 top-1/2 -mt-[28.5px] block size-[57px] lg:-mt-[48.5px] lg:size-[97px]">
-                    <img decoding="async"
-                      src="/assets/hero/badge-1st.png"
-                      alt="1st"
-                      className="size-full max-w-none"
-                      style={{
-                        filter:
-                          "drop-shadow(0px 24px 14px rgba(0,0,0,0.05)) drop-shadow(0px 11px 11px rgba(0,0,0,0.09)) drop-shadow(0px 3px 6px rgba(0,0,0,0.1))",
-                      }}
-                    />
-                  </span>
-                </span>{" "}
-                to Join
-              </span>{" "}
-              {/* the italic serif "y" overhangs the span's box; bg-clip-text
-                 only paints inside it, so the tail rendered transparent (cut).
-                 pr pushes the paint box past the glyph, -mr cancels the space. */}
+              From Your First Move to{" "}
+              {/* the italic serif overhangs the span's box; bg-clip-text only
+                 paints inside it, so pr pushes the paint box past the glyph
+                 and -mr cancels the extra space. */}
               <span
                 className="-mr-[0.15em] inline-block bg-[linear-gradient(135deg,#ff8633_0%,#ff6800_100%)] bg-clip-text pr-[0.15em] italic text-transparent"
                 style={HERO_SERIF}
               >
-                ChessCurve University
+                Graduation
               </span>
             </h1>
             <p className="max-w-[576px] text-[18px] leading-7 tracking-[-0.18px] text-[#535353]">
-              <span className="text-[#404040]">The world&apos;s first Digital Chess University</span> is opening its
-              doors to a limited number of founding students.
+              A structured chess journey built for every student.
             </p>
           </div>
 
-          <div className="flex w-full max-w-[360px] flex-col items-stretch justify-center gap-3 pb-2 pt-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
-            {/* Figma buttons 5538:8398/8401: px-16 py-8 + inner p-4 → 20px / 12px */}
+          <div className="flex w-full max-w-[360px] flex-col items-stretch justify-center gap-3 pt-3 sm:w-auto sm:max-w-none sm:flex-row sm:items-center">
             <LeadCTA
               plan="hero"
-              className="rounded-[10px] border border-white/[0.12] px-5 py-3 text-center text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#9c33ff] transition-transform hover:scale-[1.02] active:scale-[0.99]"
-              style={{ backgroundImage: "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#9c33ff,#9c33ff)" }}
+              className="rounded-[10px] border border-white/[0.12] px-5 py-3 text-center text-[16px] font-semibold leading-6 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#ff6800] transition-transform hover:scale-[1.02] active:scale-[0.99]"
+              style={{ backgroundImage: "linear-gradient(180deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0) 100%),linear-gradient(90deg,#ff6800,#ff6800)" }}
             >
-              Reserve my place
+              Book Your Demo
             </LeadCTA>
             <a
               href="#program"
               className="rounded-[10px] border border-[#d3d3d3] bg-white px-5 py-3 text-center text-[16px] font-semibold leading-6 text-[#0b0b0b] shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24)] transition-colors hover:bg-[#fafafa]"
             >
-              Explore graduation
+              Explore the journey
             </a>
           </div>
-
-          <p className="text-[14px] font-medium text-[#404040]/70">
-            No payment required • No commitment • Limited founding slots
-          </p>
         </div>
       </div>
 

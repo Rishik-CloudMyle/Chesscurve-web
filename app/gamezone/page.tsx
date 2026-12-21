@@ -62,13 +62,13 @@ export default function GameZonePage() {
       <main>
         <GameZoneHero />
         <SectionSpacer />
-        <PracticeAnytime />
+        <div id="practice"><PracticeAnytime /></div>
         <SectionSpacer />
-        <PuzzleZone />
+        <div id="puzzle-zone"><PuzzleZone /></div>
         <SectionSpacer />
-        <DailyPuzzle />
+        <div id="daily-puzzle"><DailyPuzzle /></div>
         <SectionSpacer />
-        <WhyGameZone />
+        <div id="why-gamezone"><WhyGameZone /></div>
         <SectionSpacer />
         <FAQ narrowDescription gameZone faqs={GAMEZONE_FAQS} />
         <SectionSpacer />

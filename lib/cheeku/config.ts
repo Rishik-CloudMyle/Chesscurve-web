@@ -11,10 +11,18 @@
 export const REALTIME_MODEL = "gpt-realtime-2.1";
 export const VOICE = "marin";
 
-/* ---------------- voice questions ----------------
-   Tap the mic → the browser records the whole question locally → the
-   complete recording is transcribed in one pass (/api/cheeku/transcribe) →
-   Cheeku answers that exact text out loud. */
+/* ---------------- voice ----------------
+   Voice CALL (the orb): the mic streams live over WebRTC and OpenAI's
+   semantic turn detection decides when the visitor has finished — see
+   app/api/cheeku/session. DICTATION (the composer mic): the whole question
+   is recorded, then transcribed in one pass (/api/cheeku/transcribe) into the
+   message box. */
+
+/** Voice call turn detection: how quickly Cheeku answers once the visitor
+ *  sounds finished. "high" = snappiest, like ChatGPT voice; a cut-off visitor
+ *  simply keeps talking, which interrupts Cheeku. ("auto" / "medium" / "low"
+ *  wait longer for slow or pausing speakers.) */
+export const VOICE_EAGERNESS = "high";
 
 /** Most accurate OpenAI speech-to-text; strong on Hindi, Telugu and other Indic speech. */
 export const TRANSCRIBE_MODEL = "gpt-4o-transcribe";

@@ -27,10 +27,10 @@ export type SiteTarget = {
 
 export const SITE_TARGETS: Record<string, SiteTarget> = {
   // ---------- Home (/) ----------
+  contact: { page: "/contact", id: "top", label: "Contact Us", about: "Phone +91 81060 68181, WhatsApp, email admin@chesscurve.com, office addresses" },
+  contact_form: { page: "/contact", id: "message", label: "Contact Us – send a message", about: "The contact form: send the team a message; reply within 1 day" },
   home_top: { page: "/", id: "top", label: "Home", about: "Pre-registration is open; GM Abhijit Gupta, Chief Chess Mentor" },
   home_struggle: { page: "/", id: "struggle", label: "Home – the common struggle", about: "Problems parents face with ordinary chess classes" },
-  home_launch: { page: "/", heading: "First 300 Members", label: "Home – launch countdown", about: "Launch countdown for founding members" },
-  home_why_preregister: { page: "/", heading: "Why Pre-Register", label: "Home – Why Pre-Register?", about: "Founding student benefits, welcome kit, priority access" },
   home_programs: { page: "/", id: "program", label: "Home – Programs", about: "Graduation and Post-Graduation programs overview, ages, semesters" },
   home_ai_classroom: { page: "/", id: "ai-classroom", label: "Home – AI Digital Classroom", about: "The AI digital chess classroom features" },
   home_ecosystem: { page: "/", heading: "More than Classes", label: "Home – Complete Chess Ecosystem", about: "Everything around the classes: tournaments, reports, community" },

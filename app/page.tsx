@@ -2,11 +2,13 @@ import Navbar from "@/components/sections/Navbar";
 import Hero from "@/components/sections/Hero";
 import MarqueeStrip from "@/components/sections/MarqueeStrip";
 import PainPoints from "@/components/sections/PainPoints";
-import Countdown from "@/components/sections/Countdown";
-import WhyPreRegister from "@/components/sections/WhyPreRegister";
 import Programs from "@/components/sections/Programs";
+import Promises from "@/components/sections/Promises";
 import PricingPlans from "@/components/sections/PricingPlans";
 import CountryBadges from "@/components/sections/CountryBadges";
+import Faculty from "@/components/trust/Faculty";
+import SuccessStories from "@/components/trust/SuccessStories";
+import StudentsPride from "@/components/trust/StudentsPride";
 import ReserveForm from "@/components/sections/ReserveForm";
 import ComparisonTable from "@/components/sections/ComparisonTable";
 import AIClassroom from "@/components/sections/AIClassroom";
@@ -32,16 +34,21 @@ export default function Home() {
         <Hero />
         <MarqueeStrip />
         <PainPoints />
-        <Countdown />
-        <SectionSpacer />
-        <WhyPreRegister />
         <SectionSpacer />
         <Programs />
+        <SectionSpacer />
+        <Promises />
         <SectionSpacer />
         <AIClassroom />
         <FutureCTA />
         <OffersStrip />
         <PricingPlans />
+        <SectionSpacer />
+        <Faculty />
+        <SectionSpacer />
+        <SuccessStories />
+        <SectionSpacer />
+        <StudentsPride />
         <SectionSpacer />
         <CountryBadges />
         <SectionSpacer />

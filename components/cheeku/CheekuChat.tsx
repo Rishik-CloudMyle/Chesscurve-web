@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLeadModal } from "../LeadModalProvider";
 import { useRouter } from "next/navigation";
 import { showOnSite } from "@/lib/cheeku/siteNav";
 import { useCheeku, type CheekuMessage, type CheekuStatus } from "@/lib/cheeku/useCheeku";
@@ -108,7 +109,13 @@ export default function CheekuChat({ entrance = false }: { entrance?: boolean })
   const listRef = useRef<HTMLDivElement>(null);
   const inCallRef = useRef(false);
 
+  const lead = useLeadModal();
   const c = useCheeku({
+    // open_booking_form: the panel folds away so the form is usable
+    onOpenForm: () => {
+      setOpen(false);
+      lead.open("cheeku-assistant");
+    },
     // show_on_site: open the page and point at the section. During a call, and
     // on phones / tablets (where the panel covers the page), the panel folds
     // into the call bar / pill so the section is actually visible.
@@ -276,7 +283,7 @@ export default function CheekuChat({ entrance = false }: { entrance?: boolean })
                 decoding="async"
                 src="/assets/bot/bot-mascot.webp"
                 alt=""
-                className="h-[76px] w-auto drop-shadow-[0_18px_22px_rgba(0,0,0,0.25)] sm:h-[104px] md:h-[124px]"
+                className="h-[92px] w-auto drop-shadow-[0_18px_22px_rgba(0,0,0,0.25)] sm:h-[124px] md:h-[150px]"
               />
             </span>
           </button>
@@ -481,7 +488,7 @@ export default function CheekuChat({ entrance = false }: { entrance?: boolean })
             </span>
           ) : (
             <p className="max-w-[280px] text-center text-[13px] leading-[18px] text-[#6b7280]">
-              Ask Cheeku about ChessCurve — programs, ages, classes and the free demo. Tap the phone to talk, or send a
+              Ask Cheeku about ChessCurve — programs, ages, classes and the demo. Tap the phone to talk, or send a
               message.
             </p>
           )}

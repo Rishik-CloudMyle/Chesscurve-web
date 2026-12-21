@@ -40,7 +40,7 @@ export default function TechHero() {
               Explore the Digital Classroom
             </a>
             <LeadCTA plan="technology-hero" className={BTN_WHITE} style={{ backgroundImage: SHEEN_WHITE }}>
-              Book Your Free Demo
+              Book Your Demo
             </LeadCTA>
           </div>
 

@@ -31,7 +31,7 @@ function TheirsCell({ value }: { value: false | string }) {
   if (value === false) {
     return <img decoding="async" src="/assets/comparison-table/x-mark.svg" alt="No" className="size-6" />;
   }
-  return <span className="text-[14px] leading-5 text-white">{value}</span>;
+  return <span className="text-[12px] leading-5 text-white sm:text-[14px]">{value}</span>;
 }
 
 export default function ComparisonTable() {
@@ -96,21 +96,21 @@ export default function ComparisonTable() {
               </Reveal>
 
               <Reveal delay={0.1} className="w-full max-w-[821px] overflow-x-auto">
-                <table className="w-full min-w-[560px] border-separate border-spacing-x-0.5 border-spacing-y-0 text-left">
+                <table className="w-full border-separate sm:min-w-[560px] border-spacing-x-0.5 border-spacing-y-0 text-left">
                   <thead>
                     <tr>
-                      <th className="min-h-12 border-b border-white/[0.05] px-4 py-3 align-middle text-[14px] font-medium leading-5 text-white">
+                      <th className="min-h-12 border-b border-white/[0.05] px-2 py-3 align-middle text-[12px] font-medium leading-5 text-white sm:px-4 sm:text-[14px]">
                         FEATURES
                       </th>
-                      <th className="min-h-12 w-[180px] border-b border-white/[0.05] px-4 py-3 text-center align-middle text-[14px] font-medium leading-5 text-white">
+                      <th className="min-h-12 w-[78px] border-b border-white/[0.05] px-1 py-3 text-center align-middle text-[11px] font-medium leading-4 text-white sm:w-[180px] sm:px-4 sm:text-[14px] sm:leading-5">
                         Traditional Academies
                       </th>
-                      <th className="min-h-12 w-[180px] border-b border-white/[0.05] bg-white/[0.05] px-4 py-3 align-middle">
+                      <th className="min-h-12 w-[92px] border-b border-white/[0.05] bg-white/[0.05] px-1.5 py-3 align-middle sm:w-[180px] sm:px-4">
                         <span className="flex justify-center">
                           <img decoding="async"
                             src="/assets/comparison-table/logo-chesscurve-dark.png"
                             alt="ChessCurve"
-                            className="h-8 w-[140px] mix-blend-screen"
+                            className="h-auto w-[80px] mix-blend-screen sm:h-8 sm:w-[140px]"
                           />
                         </span>
                       </th>
@@ -123,15 +123,15 @@ export default function ComparisonTable() {
                            wrap to two lines on mobile and were overflowing the
                            48px row. align-middle keeps the marks centred
                            against the taller rows. */}
-                        <td className="min-h-12 border-b border-white/[0.05] px-4 py-3 align-middle text-[14px] font-normal leading-5 text-white">
+                        <td className="min-h-12 border-b border-white/[0.05] px-2 py-3 align-middle text-[13px] font-normal leading-5 text-white sm:px-4 sm:text-[14px]">
                           {label}
                         </td>
-                        <td className="min-h-12 border-b border-white/[0.05] px-4 py-3 align-middle">
+                        <td className="min-h-12 border-b border-white/[0.05] px-1 py-3 align-middle sm:px-4">
                           <div className="flex justify-center">
                             <TheirsCell value={theirs} />
                           </div>
                         </td>
-                        <td className="min-h-12 border-b border-white/[0.05] bg-white/[0.05] px-4 py-3 align-middle">
+                        <td className="min-h-12 border-b border-white/[0.05] bg-white/[0.05] px-1 py-3 align-middle sm:px-4">
                           <div className="flex justify-center">
                             <img decoding="async" src="/assets/comparison-table/check-mark.svg" alt="Yes" className="size-5" />
                           </div>

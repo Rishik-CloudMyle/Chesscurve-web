@@ -41,7 +41,7 @@ export default function PracticeAnytime() {
 
             <Reveal className="flex w-full max-w-[768px] flex-col items-center gap-5 px-2 text-center lg:px-4">
               <SectionEyebrow tone="blue" className="!px-[11px] !py-[5px] max-lg:!py-1">Play vs AI</SectionEyebrow>
-              <div className="flex w-full max-w-[624px] flex-col items-center gap-2 lg:gap-4">
+              <div className="relative z-10 flex w-full max-w-[624px] flex-col items-center gap-2 lg:gap-4">
                 <h2 className="w-full text-[32px] font-medium leading-[38px] tracking-[-0.03em] text-[#0b0b0b] lg:text-[48px] lg:leading-[54px]">
                   Practice Anytime.
                   <SerifAccent className="pb-[0.14em] -mb-[0.14em] max-lg:bg-none max-lg:text-[#0b0b0b]">

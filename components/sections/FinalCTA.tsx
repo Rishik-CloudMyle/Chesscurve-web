@@ -15,7 +15,7 @@ export default function FinalCTA({
   largeMobileTitle = false,
   titleTop = "Start Your Child's",
   titleAccent = "Chess Journey Today.",
-  subtitle = "Book Your Free Demo. Experience the ChessCurve difference.",
+  subtitle = "Book Your Demo. Experience the ChessCurve difference.",
   secondaryLabel = "Talk to Our Team",
   gameZone = false,
   orangeAccent = false,

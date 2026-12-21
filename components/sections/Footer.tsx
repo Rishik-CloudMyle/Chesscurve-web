@@ -28,6 +28,8 @@ const COLUMNS = [
 
 // Footer links that have a page; the rest stay "#" until theirs exist.
 const LINK_HREFS: Record<string, string> = {
+  Contact: "/contact",
+  "Help center": "/contact",
   "Refund policy": "/refund-policy",
   "Terms & Conditions": "/terms",
   Privacy: "/privacy",

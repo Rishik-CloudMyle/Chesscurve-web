@@ -35,6 +35,9 @@ export type WebsiteLead = {
   city?: string;
   altWhatsapp?: string; // the pop-up's optional second number
   plan?: string; // which button opened the form (e.g. "cheeku-assistant")
+  enquiryType?: string; // contact page / Cheeku: "Book a demo", "Fees & plans", …
+  preferredTime?: string; // Cheeku demo booking: the slot the parent asked for
+  message?: string; // contact page / Cheeku: the visitor's own words
   page?: string;
 };
 
@@ -48,10 +51,11 @@ export type WebsiteLead = {
 function leadSource(source: string, plan: string | undefined): string {
   // These must match options of the "Lead Source" dropdown in TeleCRM exactly
   // (a value that isn't an option is silently dropped by TeleCRM).
-  if (plan === "cheeku-assistant") return "Cheeku Assistant";
+  if (plan === "cheeku-assistant" || plan === "cheeku-demo") return "Cheeku Assistant";
   if (source === "founder_modal") return "Book Your Free Demo";
   if (source === "reserve_form") return "Registration Form";
   if (source === "newsletter") return "Newsletter";
+  // the Contact Us page uses the generic option (the form is named in Description)
   return "Website";
 }
 
@@ -80,7 +84,9 @@ export const TELECRM_FIELDS = {
 
 /** The registration details the sales team needs, one per line, for Description. */
 function summary(lead: WebsiteLead, form: string, country: string | undefined): string {
-  const lines = [`Form: ${form}`];
+  const lines = [`Form: ${lead.source === "contact_form" ? "Contact Us page" : lead.plan === "cheeku-demo" ? "Cheeku — demo booking" : form}`];
+  if (lead.enquiryType) lines.push(`Enquiry: ${lead.enquiryType}`);
+  if (lead.preferredTime) lines.push(`Preferred demo time: ${lead.preferredTime}`);
   const child = [lead.childName, lead.childAge && `${lead.childAge}${/^\d+$/.test(lead.childAge) ? " years" : ""}`]
     .filter(Boolean)
     .join(", ");
@@ -95,6 +101,7 @@ function summary(lead: WebsiteLead, form: string, country: string | undefined): 
   if (lead.altWhatsapp) lines.push(`Another number: ${lead.altWhatsapp}`);
   if (lead.plan && lead.plan !== "cheeku-assistant") lines.push(`Button: ${lead.plan}`);
   if (lead.page) lines.push(`Page: ${lead.page}`);
+  if (lead.message) lines.push(`Message: ${lead.message}`);
   return lines.join("\n");
 }
 

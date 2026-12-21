@@ -6,6 +6,8 @@ import Logo from "../Logo";
 import PageGrid from "../PageGrid";
 import LeadCTA from "../LeadCTA";
 import AnnouncementBar from "./AnnouncementBar";
+import MegaMenu from "../nav/MegaMenu";
+import { MENUS } from "../nav/menus";
 
 // Figma "Navbar" (node 5538:8323) — desktop is a 1328-max pill; mobile
 // (node 5452:1030) is a compact pill: logo left, hamburger right, links behind
@@ -21,24 +23,28 @@ const CTA_BG =
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [sub, setSub] = useState<string | null>(null); // drawer: expanded submenu
   const pathname = usePathname();
   const onLanding = pathname === "/";
 
   const LINKS = [
+    { label: "Home", href: onLanding ? "#top" : "/" },
     { label: "About Us", href: "/about" },
     { label: "Program", href: "/program" },
     { label: "Technologies", href: "/technology" },
     { label: "Game Zone", href: "/gamezone" },
     { label: "Why ChessCurve", href: "/why-chesscurve" },
-    { label: "FAQs", href: `${onLanding ? "" : "/"}#faqs` },
+    { label: "Contact Us", href: "/contact" },
   ];
 
   const isActive = (href: string) => {
+    if (href === "#top" || href === "/") return onLanding;
     if (href === "/program") return pathname === "/program";
     if (href === "/about") return pathname === "/about";
     if (href === "/why-chesscurve") return pathname === "/why-chesscurve";
     if (href === "/technology") return pathname === "/technology";
     if (href === "/gamezone") return pathname === "/gamezone";
+    if (href === "/contact") return pathname === "/contact";
     return false;
   };
 
@@ -83,24 +89,41 @@ export default function Navbar() {
                  It used to be absolutely centred on the pill, which ignores
                  those two and lets the links ride over them once the set grows
                  or the viewport narrows. */}
-              <nav className="hidden min-w-0 flex-1 items-center justify-center px-4 xl:flex">
-                {LINKS.map((l) => (
-                  <a
-                    key={l.label}
-                    href={l.href}
-                    aria-current={isActive(l.href) ? "page" : undefined}
-                    className={`whitespace-nowrap rounded-[8px] px-3 py-1.5 text-[15px] font-normal leading-5 transition-colors hover:text-[#ff6800] ${
-                      isActive(l.href) ? "bg-[#fff8ec] text-[#ff6800]" : "text-[#0b0b0b]"
-                    }`}
-                  >
-                    {l.label}
-                  </a>
-                ))}
+              <nav className="relative hidden min-w-0 flex-1 items-center justify-center px-4 xl:flex">
+                {LINKS.map((l) => {
+                  const menu = MENUS[l.href === "#top" ? "/" : l.href];
+                  const link = (
+                    <a
+                      href={l.href}
+                      aria-current={isActive(l.href) ? "page" : undefined}
+                      aria-haspopup={menu ? "true" : undefined}
+                      className={`nav-link relative inline-flex items-center gap-1 whitespace-nowrap rounded-[8px] px-3 py-1.5 text-[15px] font-normal leading-5 transition-colors hover:text-[#ff6800] ${
+                        isActive(l.href) ? "bg-[#fff8ec] text-[#ff6800]" : "text-[#0b0b0b]"
+                      }`}
+                    >
+                      {l.label}
+                      {menu && (
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden className="transition-transform duration-200 group-hover:rotate-180">
+                          <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      )}
+                    </a>
+                  );
+                  return menu ? (
+                    // static wrapper: the panel positions against the whole nav row
+                    <div key={l.label} className="group">
+                      {link}
+                      <MegaMenu menu={menu} onPage={pathname === menu.page} />
+                    </div>
+                  ) : (
+                    <span key={l.label}>{link}</span>
+                  );
+                })}
               </nav>
 
               {/* Figma Button: px-16 py-8 + inner Text p-2 → 18px / 10px effective */}
               <LeadCTA plan="navbar" className="hidden shrink-0 rounded-[10px] border border-white/[0.12] px-[18px] py-2.5 text-[15px] font-semibold leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316] transition-transform hover:scale-[1.02] active:scale-[0.99] xl:inline-flex" style={{ backgroundImage: CTA_BG }}>
-                Book Your Free Demo
+                Book Your Demo
               </LeadCTA>
 
               <button
@@ -160,20 +183,58 @@ export default function Navbar() {
                   </div>
 
                   <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-6">
-                    <nav className="flex flex-col gap-2">
-                      {LINKS.map((l) => (
-                        <a
-                          key={l.label}
-                          href={l.href}
-                          onClick={() => setOpen(false)}
-                          aria-current={isActive(l.href) ? "page" : undefined}
-                          className={`rounded-[10px] p-3 text-[14px] font-normal leading-[18px] transition-colors active:bg-[#f5f5f5] ${
-                            isActive(l.href) ? "bg-[#fff8ec] text-[#ff6800]" : "text-[#0b0b0b]"
-                          }`}
-                        >
-                          {l.label}
-                        </a>
-                      ))}
+                    <nav className="relative z-10 flex flex-col gap-2">
+                      {LINKS.map((l) => {
+                        const menu = MENUS[l.href === "#top" ? "/" : l.href];
+                        const expanded = sub === l.href;
+                        return (
+                          <div key={l.label}>
+                            <div className="flex items-center">
+                              <a
+                                href={l.href}
+                                onClick={() => setOpen(false)}
+                                aria-current={isActive(l.href) ? "page" : undefined}
+                                className={`flex-1 rounded-[10px] p-3 text-[14px] font-normal leading-[18px] transition-colors active:bg-[#f5f5f5] ${
+                                  isActive(l.href) ? "bg-[#fff8ec] text-[#ff6800]" : "text-[#0b0b0b]"
+                                }`}
+                              >
+                                {l.label}
+                              </a>
+                              {menu && (
+                                <button
+                                  type="button"
+                                  onClick={() => setSub(expanded ? null : l.href)}
+                                  aria-expanded={expanded}
+                                  aria-label={`${expanded ? "Hide" : "Show"} ${l.label} sections`}
+                                  className="flex size-10 items-center justify-center rounded-[10px] text-[#0b0b0b] active:bg-[#f5f5f5]"
+                                >
+                                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden className={`transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}>
+                                    <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                                  </svg>
+                                </button>
+                              )}
+                            </div>
+                            {menu && (
+                              <div className={`grid transition-[grid-template-rows] duration-300 ${expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                                <ul className="overflow-hidden">
+                                  {menu.items.map((it) => (
+                                    <li key={it.id}>
+                                      <a
+                                        href={pathname === menu.page ? `#${it.id}` : `${menu.page}#${it.id}`}
+                                        onClick={() => setOpen(false)}
+                                        className="ml-3 flex items-center gap-2.5 rounded-[10px] border-l-2 border-[#ffe3cc] py-2 pl-3 pr-2 text-[13px] text-[#3a3a3a] active:bg-[#fff6ee]"
+                                      >
+                                        <img src={it.icon} alt="" aria-hidden className="size-4 object-contain" />
+                                        {it.label}
+                                      </a>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </nav>
 
                     <img decoding="async"
@@ -191,7 +252,7 @@ export default function Navbar() {
                       className="flex h-[46px] w-full items-center justify-center rounded-[10px] border border-white/[0.12] text-[15px] font-semibold leading-5 text-white shadow-[0px_1px_2px_0px_rgba(14,18,27,0.24),0px_0px_0px_1px_#f97316]"
                       style={{ backgroundImage: CTA_BG }}
                     >
-                      Book Your Free Demo
+                      Book Your Demo
                     </LeadCTA>
                   </div>
                 </div>

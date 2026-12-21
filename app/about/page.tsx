@@ -28,19 +28,19 @@ export default function AboutPage() {
         {/* Figma "About us" (node 5172:8668). */}
         <AboutHero />
         <SectionSpacer />
-        <VisionMission />
+        <div id="vision"><VisionMission /></div>
         <SectionSpacer />
-        <OurStory />
+        <div id="story"><OurStory /></div>
         <SectionSpacer />
-        <WhyExists />
+        <div id="why-we-exist"><WhyExists /></div>
         <SectionSpacer />
-        <WhoWeServe />
+        <div id="who-we-serve"><WhoWeServe /></div>
         <SectionSpacer />
-        <CoreValues />
+        <div id="values"><CoreValues /></div>
         <SectionSpacer />
-        <Leaders />
+        <div id="leaders"><Leaders /></div>
         <SectionSpacer />
-        <CSRImpact />
+        <div id="csr"><CSRImpact /></div>
         <SectionSpacer />
         <FinalCTA />
         <SectionSpacer />

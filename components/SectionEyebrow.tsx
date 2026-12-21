@@ -45,7 +45,7 @@ export default function SectionEyebrow({
   const t = TONE[tone];
   return (
     <span
-      className={`inline-flex items-center justify-center rounded-[999px] border px-3 py-1.5 text-center text-[15px] font-medium leading-5 text-white ${SHADOW} ${className}`}
+      className={`eyebrow-shine relative inline-flex items-center justify-center overflow-hidden rounded-[999px] border px-3 py-1.5 text-center text-[15px] font-medium leading-5 text-white ${SHADOW} ${className}`}
       style={{
         borderColor: t.border,
         backgroundImage: `linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%), linear-gradient(90deg, ${t.fill}, ${t.fill})`,

@@ -91,3 +91,34 @@ export function replyLanguage(text: string): ReplyLanguage | null {
   }
   return { name: "English", instruction: "The visitor switched to / is using English. Reply ONLY in English, even if earlier messages were in another language." };
 }
+
+/**
+ * Voice calls: the language FAMILY of one transcribed sentence, or null when
+ * the transcript can't be trusted for that. Speech-to-text sometimes writes a
+ * language in the wrong script (Hindi as Urdu, Telugu as Kannada, Hindi in
+ * English letters), so:
+ *  - Hindi and Hinglish are one family ("Hindi"); Telugu and Tenglish too;
+ *  - Arabic script (Urdu) is ignored — for this audience it is almost always
+ *    Hindi misread, and it must never flip the call to Urdu;
+ *  - only reasonably long sentences count (a name or "ok" says nothing).
+ */
+export function callLanguageOf(text: string, minWords = 4): string | null {
+  const t = text.trim();
+  if (t.split(/\s+/).filter(Boolean).length < minWords) return null;
+  if (/\p{Script=Arabic}/u.test(t)) return null;
+  const l = replyLanguage(t);
+  if (!l) return null;
+  if (l.name === "Hinglish" || l.name.startsWith("Hindi")) return "Hindi";
+  if (l.name === "Tenglish") return "Telugu";
+  return l.name;
+}
+
+/** the reply rule for a call language family */
+export function callLanguageRule(family: string): string {
+  if (family === "English") return "Speak ONLY English.";
+  if (family === "Hindi")
+    return "Speak Hindi (the visitor may mix in English words like a Hinglish speaker — mirror that mix, but stay in Hindi/Hinglish).";
+  if (family === "Telugu")
+    return "Speak Telugu (the visitor may mix in English words — mirror that mix, but stay in Telugu).";
+  return `Speak ONLY ${family}.`;
+}

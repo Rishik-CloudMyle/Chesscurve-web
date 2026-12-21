@@ -30,25 +30,25 @@ export default function TechnologyPage() {
       <main>
         <TechHero />
         <SectionSpacer />
-        <TechHub />
+        <div id="tech-hub"><TechHub /></div>
         <SectionSpacer />
-        <SmartClassroom />
+        <div id="smart-classroom"><SmartClassroom /></div>
         <SectionSpacer />
-        <AIInsights />
+        <div id="ai-insights"><AIInsights /></div>
         <SectionSpacer />
-        <BuiltFor />
+        <div id="built-for"><BuiltFor /></div>
         <SectionSpacer />
-        <TournamentZone />
+        <div id="tournament-zone"><TournamentZone /></div>
         <SectionSpacer />
-        <Connected />
+        <div id="connected"><Connected /></div>
         <SectionSpacer />
-        <Purpose />
+        <div id="purpose"><Purpose /></div>
         <SectionSpacer />
         <SeeClassroom />
         <SectionSpacer />
         <FAQ narrowDescription />
         <SectionSpacer />
-        <FinalCTA primaryLabel="Book Your Free Demo" teamHref="/#reserve" />
+        <FinalCTA primaryLabel="Book Your Demo" teamHref="/#reserve" />
         <SectionSpacer />
       </main>
       <Footer />

@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { notifySent } from "@/lib/sent";
 import { createPortal } from "react-dom";
 import Logo from "./Logo";
 import CountrySelect from "./CountrySelect";
 import type { Country } from "@/lib/countries";
 import { lockPageScroll } from "@/lib/scrollLock";
 
-/* The sign-up / "Book Your Free Demo" pop-up — client design "Welcome to New
+/* The sign-up / "Book Your Demo" pop-up — client design "Welcome to New
    world of Chess": child's name, age and city; parent's name, email, WhatsApp
    (with country code), an optional second number and country; the child's
    chess level as four cards; then Continue. The boy-on-books illustration sits
@@ -333,6 +334,7 @@ export default function FounderModal({
                       throw new Error(detail ?? "");
                     }
                     setSent(true);
+                    notifySent();
                   } catch (err) {
                     // Keep the visitor's input on screen so they can retry.
                     setError(err instanceof Error && err.message ? err.message : "Something went wrong. Please try again.");
