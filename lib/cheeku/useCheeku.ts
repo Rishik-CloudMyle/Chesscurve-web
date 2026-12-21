@@ -8,7 +8,7 @@ import {
   NO_SPEECH_TIMEOUT_MS,
   SILENCE_TO_SEND_MS,
 } from "./config";
-import { callLanguageOf, callLanguageRule, chosenLanguage, LANGUAGES, replyLanguage } from "./language";
+import { callLanguageOf, callLanguageRule, chosenLanguage, confusable, explicitLanguageRequest, LANGUAGES, replyLanguage } from "./language";
 import { greetingFor } from "./greetings";
 import { notifySent } from "@/lib/sent";
 
@@ -641,47 +641,72 @@ export function useCheeku(
     return pick ? pick.name : lockedLangRef.current;
   };
 
-  /** Voice call, auto language. The call language is set by the visitor's
-   *  first clear sentence (3+ words) and then changes ONLY when TWO sentences
-   *  in a row (4+ words each) are clearly in the same other language. One
-   *  mis-transcribed sentence (Hindi written as Urdu, Telugu as Kannada, an
-   *  accented English line in an Indian script) can therefore never flip it. */
-  const followLanguage = (text: string) => {
-    if (languageRef.current !== "auto") return; // pinned in the menu
-    const locked = lockedLangRef.current;
-    // even a short sentence in the call language cancels a half-made switch
-    if (locked && callLanguageOf(text, 2) === locked) {
+  /** Voice call: the language for the reply to THIS turn, from what the
+   *  visitor actually said.
+   *   - a language picked in the menu always wins;
+   *   - an explicit request ("speak in Telugu", "Hindi mein bolo") switches now;
+   *   - one clear sentence in another language switches now — except the pairs
+   *     speech-to-text mixes up (Telugu/Kannada, Tamil/Malayalam), which need
+   *     two sentences in a row;
+   *   - short fillers ("ok", "yes", a name) and unclear audio keep the current
+   *     language. */
+  const decideLanguage = (text: string): string => {
+    const pick = LANGUAGES.find((l) => l.code === languageRef.current && l.code !== "auto");
+    if (pick) return pick.name;
+    const current = lockedLangRef.current;
+    const asked = explicitLanguageRequest(text);
+    if (asked) {
+      lockedLangRef.current = asked;
       switchVoteRef.current = null;
-      return;
+      return asked;
     }
-    const fam = callLanguageOf(text, locked ? 4 : 3);
-    if (!fam) return;
-    if (!locked) {
+    const latin = !/[^\u0000-\u024f]/.test(text);
+    const fam = callLanguageOf(text, latin ? 3 : 2);
+    if (!fam) return current ?? "English";
+    if (!current || fam === current) {
       lockedLangRef.current = fam;
       switchVoteRef.current = null;
-      tell(`Call language: ${fam}. ${callLanguageRule(fam)} Keep using it for the whole call; do not change language because of a single word, a name, noise or unclear audio.`);
-      return;
+      return fam;
     }
-    if (fam === locked) {
-      switchVoteRef.current = null; // still the same language: forget any half-switch
-      return;
+    if (confusable(fam, current)) {
+      const vote = switchVoteRef.current;
+      switchVoteRef.current = vote?.fam === fam ? { fam, n: vote.n + 1 } : { fam, n: 1 };
+      if (switchVoteRef.current.n < 2) return current;
     }
-    const vote = switchVoteRef.current;
-    switchVoteRef.current = vote?.fam === fam ? { fam, n: vote.n + 1 } : { fam, n: 1 };
-    if (switchVoteRef.current.n >= 2) {
-      lockedLangRef.current = fam;
-      switchVoteRef.current = null;
-      tell(`The visitor has clearly switched to ${fam} (several sentences). Call language is now ${fam}. ${callLanguageRule(fam)}`);
-    }
+    lockedLangRef.current = fam;
+    switchVoteRef.current = null;
+    return fam;
   };
 
-  /** Cheeku itself drifted into another language: correct it for the next replies. */
-  const checkReplyLanguage = (text: string) => {
-    if (!voiceModeRef.current) return;
-    const want = callLanguage();
-    const got = callLanguageOf(text, 4);
-    if (!want || !got || got === want || switchVoteRef.current) return;
-    tell(`Correction: you just replied in ${got}, but the call language is ${want}. ${callLanguageRule(want)} Continue in ${want} from now on.`);
+  /** Voice call: the visitor's turn is transcribed — reply to it, in the
+   *  language decided from it. Noise / nothing said → no reply at all. */
+  const respondToTurn = (text: string | null) => {
+    if (!voiceModeRef.current || connModeRef.current !== "voice") return;
+    if (text !== null && (!text || isPhantom(text))) {
+      settle();
+      scheduleRelisten();
+      return;
+    }
+    const lang = text === null ? (lockedLangRef.current ?? "English") : decideLanguage(text);
+    send({
+      type: "conversation.item.create",
+      item: {
+        type: "message",
+        role: "system",
+        content: [
+          {
+            type: "input_text",
+            text:
+              `Reply language: ${lang}. ${callLanguageRule(lang)} ` +
+              (text === null
+                ? "The visitor's last words could not be understood — briefly ask them to repeat."
+                : "Answer the visitor's last message."),
+          },
+        ],
+      },
+    });
+    requestResponse("audio");
+    setStatus("thinking");
   };
 
   /* ---------------- server events ---------------- */
@@ -715,7 +740,6 @@ export function useCheeku(
         case "response.output_text.done": {
           const id = ev.item_id ?? "assistant";
           const text = ev.transcript ?? ev.text ?? "";
-          checkReplyLanguage(text);
           setMessages((m) =>
             m.some((x) => x.id === id)
               ? m.map((x) => (x.id === id ? { ...x, text } : x))
@@ -755,7 +779,7 @@ export function useCheeku(
               settle();
               scheduleRelisten();
             }
-          }, 5_000);
+          }, 8_000);
           break;
         case "input_audio_buffer.committed": {
           // placeholder bubble now, so the visitor's words sit ABOVE the reply
@@ -775,15 +799,17 @@ export function useCheeku(
           const text = (ev.transcript ?? "").trim();
           if (!id) break;
           if (!text || isPhantom(text)) {
-            setMessages((m) => m.filter((x) => x.id !== id)); // noise: no bubble
+            setMessages((m) => m.filter((x) => x.id !== id)); // noise: no bubble, no reply
+            respondToTurn("");
             break;
           }
           setMessages((m) => m.map((x) => (x.id === id ? { ...x, text, pending: false } : x)));
-          followLanguage(text);
+          respondToTurn(text);
           break;
         }
         case "conversation.item.input_audio_transcription.failed":
           if (ev.item_id) setMessages((m) => m.filter((x) => x.id !== ev.item_id || !x.pending));
+          respondToTurn(null); // heard something but couldn't transcribe: ask to repeat
           break;
         case "output_audio_buffer.stopped":
         case "output_audio_buffer.cleared":
@@ -1373,7 +1399,10 @@ export function useCheeku(
       silenceStreakRef.current = 0;
       if (!(await connect())) return;
       interrupt();
-      if (voiceModeRef.current) ask(t, "audio"); // typed during a call: answered out loud
+      if (voiceModeRef.current) {
+        decideLanguage(t); // typing in another language switches the call too
+        ask(t, "audio"); // typed during a call: answered out loud
+      }
       else ask(t, "text"); // typed question → written answer, no voice
     },
     [ask, connect, interrupt],
@@ -1536,7 +1565,7 @@ export function useCheeku(
   };
   const languageHint = () =>
     chosenLanguage(languageRef.current)?.instruction ??
-    "Use the language of the visitor's latest message; if there is none yet, English.";
+    (lockedLangRef.current ? `${callLanguageRule(lockedLangRef.current)}` : "Speak English.");
 
   // a new call: the greeting was played from a recording — tell the model
   greetRef.current = () =>

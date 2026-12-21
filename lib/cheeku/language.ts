@@ -122,3 +122,34 @@ export function callLanguageRule(family: string): string {
     return "Speak Telugu (the visitor may mix in English words — mirror that mix, but stay in Telugu).";
   return `Speak ONLY ${family}.`;
 }
+
+/* Explicit requests to change language ("speak in Telugu", "Hindi mein baat
+   karo", "తెలుగులో మాట్లాడండి"). Only phrasings that ASK for the language count —
+   "do you teach in Telugu?" is a question about classes, not a request. */
+const LANG_WORDS: [string, RegExp][] = [
+  ["English", /english|ఇంగ్లీష్|अंग्रेज़ी|अंग्रेजी|ஆங்கில|ಇಂಗ್ಲಿಷ್|ഇംഗ്ലീഷ്/i],
+  ["Hindi", /hindi|हिंदी|हिन्दी|హిందీ|ஹிந்தி|ಹಿಂದಿ|ഹിന്ദി/i],
+  ["Telugu", /telugu|తెలుగు|तेलुगु|தெலுங்கு|ತೆಲುಗು|തെലുങ്ക്/i],
+  ["Tamil", /tamil|தமிழ்|तमिल|తమిళ|ತಮಿಳು|തമിഴ്/i],
+  ["Kannada", /kannada|ಕನ್ನಡ|कन्नड़|కన్నడ|கன்னட|കന്നഡ/i],
+  ["Malayalam", /malayalam|മലയാളം|मलयालम|మలయాళ|மலையாள|ಮಲಯಾಳ/i],
+  ["Marathi", /marathi|मराठी/i],
+  ["Bengali", /bengali|bangla|বাংলা/i],
+  ["Gujarati", /gujarati|ગુજરાતી/i],
+  ["Punjabi", /punjabi|ਪੰਜਾਬੀ/i],
+];
+const ASKS_FOR_LANGUAGE =
+  /\b(speak|talk|reply|respond|answer|say it|explain|tell me|continue|switch|change|use)\b|\b(mein|me|lo|loo|alli|il)\b.*\b(bolo|bolie|boliye|baat|karo|kijiye|matladu|matladandi|maatlaadi|pesu|pesungal|samsaarikku)\b|(में|मे)\s*(बोल|बात)|లో\s*మాట్లాడ|ಲ್ಲಿ\s*ಮಾತನಾಡ|ில்\s*பேசு|ത്തിൽ\s*സംസാരിക്ക/i;
+
+export function explicitLanguageRequest(text: string): string | null {
+  if (!ASKS_FOR_LANGUAGE.test(text)) return null;
+  const hits = LANG_WORDS.filter(([, re]) => re.test(text)).map(([name]) => name);
+  return hits.length === 1 ? hits[0] : null; // "in English or Hindi?" is not a request
+}
+
+/** Speech-to-text sometimes writes one of these in the other's script. */
+const CONFUSABLE = [
+  ["Telugu", "Kannada"],
+  ["Tamil", "Malayalam"],
+];
+export const confusable = (a: string, b: string) => CONFUSABLE.some(([x, y]) => (a === x && b === y) || (a === y && b === x));

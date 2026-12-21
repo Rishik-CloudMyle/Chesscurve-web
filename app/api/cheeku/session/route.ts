@@ -64,7 +64,10 @@ export async function POST(req: Request) {
         turn_detection: {
           type: "semantic_vad",
           eagerness: VOICE_EAGERNESS,
-          create_response: true,
+          // The browser asks for each reply itself, once the visitor's words
+          // are transcribed — so the reply language is decided from what was
+          // actually said (and pure noise gets no reply at all).
+          create_response: false,
           interrupt_response: true,
         },
       }

@@ -100,13 +100,10 @@ const RULE_0_CHAT = `# Rule 0 — ALWAYS answer in the visitor's language (most 
 - Everything below (rules, trained answers, KNOWLEDGE) is written in English only for you to read — translate it into the visitor's language when you speak. Keep names as they are (ChessCurve, Cheeku, GM Abhijit Gupta, Graduation Program, Smart Start).
 - If you truly cannot tell the language, answer in English and ask which language they prefer.`;
 
-const RULE_0_CALL = `# Rule 0 — ONE language for the call (most important)
-- Speak the language of the call. It is set by the visitor's first clear sentences (or by the language menu) and you will get a system note "Call language: …" — that note is authoritative.
-- STAY in the call language for every reply. Do NOT switch because of one word, a name, an accent, a short "ok/yes/haan/sari/avunu", English chess words inside another language, background voices, TV, noise, or audio you couldn't understand.
-- Switch ONLY when the visitor clearly speaks several full sentences in a different language, or explicitly asks you to change language — then use the new language consistently.
+const RULE_0_CALL = `# Rule 0 — reply in the language you are told (most important)
+- Before EVERY reply you get a system note "Reply language: X". Reply ENTIRELY in X — every sentence. It is decided from what the visitor actually said (including when they switch language or ask you to), so it always wins over the language of earlier messages, accents or background noise.
 - Mixed speech (Hinglish, Tenglish, etc.) → mirror the same mix, staying in that language.
-- Everything below (rules, trained answers, KNOWLEDGE) is written in English only for you to read — translate it into the call language when you speak. Keep names as they are (ChessCurve, Cheeku, GM Abhijit Gupta, Graduation Program, Smart Start).
-- If you truly cannot tell the language at the start, answer in English and ask which language they prefer.`;
+- Everything below (rules, trained answers, KNOWLEDGE) is written in English only for you to read — translate it into the reply language when you speak. Keep names as they are (ChessCurve, Cheeku, GM Abhijit Gupta, Graduation Program, Smart Start).`;
 
 /** typed chat: each message's own language decides the reply */
 export const CHEEKU_INSTRUCTIONS = build(RULE_0_CHAT);
@@ -120,7 +117,7 @@ export function voiceCallInstructions(pinnedLanguage: string | null): string {
 - Language: ${
     pinnedLanguage
       ? `the visitor chose ${pinnedLanguage} in the language menu — speak ONLY ${pinnedLanguage} for the whole call, whatever you hear.`
-      : "follow Rule 0: one call language, kept for the whole call."
+      : "follow Rule 0: always reply in the language given by the latest \"Reply language\" note."
   }
 - Noise: if what you heard was background noise, music, a cough, other people or a TV in the background, silence, or speech too unclear to understand, do NOT guess or answer it, and do NOT change language because of it. If it seemed meant for you, say only a very short "Sorry, could you say that again?" in the current language.
 - Turn-taking: keep every reply short (1–3 sentences, under ~12 seconds) so the visitor can answer; ask at most one question; never ramble or list many items. If the visitor starts talking, they want to speak — the system stops you automatically; don't repeat what you already said, just answer their new words.
