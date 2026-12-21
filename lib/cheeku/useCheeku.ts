@@ -235,6 +235,10 @@ export function useCheeku(
   const connModeRef = useRef<"text" | "voice" | null>(null);
   const userSpeakingRef = useRef(false); // voice call: the visitor is mid-sentence
   const thinkingGuard = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** Voice call: a reply already started (in the current call language) before
+   *  the visitor's words were transcribed — kept if the transcript agrees,
+   *  restarted in the right language if not, dropped if it was only noise. */
+  const specRef = useRef<{ item: string; lang: string; respItem?: string } | null>(null);
   /** voice call: the language the visitor has settled on (auto mode) */
   const lockedLangRef = useRef<string | null>(null);
   /** a possible switch: the new family and how many sentences in a row used it */
@@ -678,16 +682,8 @@ export function useCheeku(
     return fam;
   };
 
-  /** Voice call: the visitor's turn is transcribed — reply to it, in the
-   *  language decided from it. Noise / nothing said → no reply at all. */
-  const respondToTurn = (text: string | null) => {
-    if (!voiceModeRef.current || connModeRef.current !== "voice") return;
-    if (text !== null && (!text || isPhantom(text))) {
-      settle();
-      scheduleRelisten();
-      return;
-    }
-    const lang = text === null ? (lockedLangRef.current ?? "English") : decideLanguage(text);
+  /** the per-turn language note, then the spoken reply */
+  const replyIn = (lang: string, unclear: boolean) => {
     send({
       type: "conversation.item.create",
       item: {
@@ -698,15 +694,57 @@ export function useCheeku(
             type: "input_text",
             text:
               `Reply language: ${lang}. ${callLanguageRule(lang)} ` +
-              (text === null
-                ? "The visitor's last words could not be understood — briefly ask them to repeat."
-                : "Answer the visitor's last message."),
+              (unclear ? "The visitor's last words could not be understood — briefly ask them to repeat." : "Answer the visitor's last message."),
           },
         ],
       },
     });
     requestResponse("audio");
     setStatus("thinking");
+  };
+
+  /** the language a reply would use right now, before the transcript is in */
+  const currentCallLanguage = (): string | null =>
+    LANGUAGES.find((l) => l.code === languageRef.current && l.code !== "auto")?.name ?? lockedLangRef.current;
+
+  /** drop a speculative reply (wrong language / only noise) */
+  const cancelSpec = () => {
+    const sp = specRef.current;
+    specRef.current = null;
+    if (!sp) return;
+    pendingCreateRef.current = null;
+    if (responseActiveRef.current) send({ type: "response.cancel" });
+    send({ type: "output_audio_buffer.clear" });
+    speakingRef.current = false;
+    if (sp.respItem) setMessages((m) => m.filter((x) => x.id !== sp.respItem));
+  };
+
+  /** Voice call: the visitor's turn is transcribed — reply to it, in the
+   *  language decided from it (or confirm / redo the reply already started).
+   *  Noise / nothing said → no reply at all. */
+  const respondToTurn = (text: string | null, item?: string) => {
+    if (!voiceModeRef.current || connModeRef.current !== "voice") return;
+    const sp = specRef.current && specRef.current.item === item ? specRef.current : null;
+    if (text !== null && (!text || isPhantom(text))) {
+      if (sp) cancelSpec();
+      settle();
+      scheduleRelisten();
+      return;
+    }
+    if (text === null) {
+      if (sp) specRef.current = null; // keep the reply already under way
+      else replyIn(lockedLangRef.current ?? "English", true);
+      return;
+    }
+    const lang = decideLanguage(text);
+    if (sp) {
+      if (sp.lang === lang) {
+        specRef.current = null; // right language — the reply carries on
+        return;
+      }
+      cancelSpec(); // switched language: restart in the new one
+    }
+    replyIn(lang, false);
   };
 
   /* ---------------- server events ---------------- */
@@ -728,6 +766,7 @@ export function useCheeku(
         case "response.output_audio_transcript.delta":
         case "response.output_text.delta": {
           const id = ev.item_id ?? "assistant";
+          if (specRef.current && !specRef.current.respItem && ev.item_id) specRef.current.respItem = ev.item_id;
           const delta = ev.delta ?? "";
           setMessages((m) =>
             m.some((x) => x.id === id)
@@ -785,6 +824,15 @@ export function useCheeku(
           // placeholder bubble now, so the visitor's words sit ABOVE the reply
           const id = ev.item_id;
           if (id) setMessages((m) => (m.some((x) => x.id === id) ? m : [...m, { id, role: "user", text: "…", pending: true }]));
+          // Speed: once the call language is known, start answering in it right
+          // away instead of waiting ~0.7 s for the transcript (most turns stay
+          // in the same language; the transcript then confirms or redoes it).
+          const lang = currentCallLanguage();
+          if (id && lang && voiceModeRef.current && connModeRef.current === "voice") {
+            if (specRef.current) cancelSpec();
+            specRef.current = { item: id, lang };
+            replyIn(lang, false);
+          }
           break;
         }
         case "conversation.item.input_audio_transcription.delta": {
@@ -800,16 +848,16 @@ export function useCheeku(
           if (!id) break;
           if (!text || isPhantom(text)) {
             setMessages((m) => m.filter((x) => x.id !== id)); // noise: no bubble, no reply
-            respondToTurn("");
+            respondToTurn("", id);
             break;
           }
           setMessages((m) => m.map((x) => (x.id === id ? { ...x, text, pending: false } : x)));
-          respondToTurn(text);
+          respondToTurn(text, id);
           break;
         }
         case "conversation.item.input_audio_transcription.failed":
           if (ev.item_id) setMessages((m) => m.filter((x) => x.id !== ev.item_id || !x.pending));
-          respondToTurn(null); // heard something but couldn't transcribe: ask to repeat
+          respondToTurn(null, ev.item_id); // heard something but couldn't transcribe: ask to repeat
           break;
         case "output_audio_buffer.stopped":
         case "output_audio_buffer.cleared":
@@ -892,6 +940,7 @@ export function useCheeku(
     pcRef.current = null;
     connModeRef.current = null;
     userSpeakingRef.current = false;
+    specRef.current = null;
     outAnalyserRef.current = null;
     if (audioRef.current) audioRef.current.srcObject = null;
     connectingRef.current = null;
