@@ -272,6 +272,9 @@ export default function CheekuChat({ entrance = false }: { entrance?: boolean })
           <button
             type="button"
             onClick={() => setOpen(true)}
+            // start connecting while the pointer is on its way to the click
+            onPointerEnter={() => c.warmUp()}
+            onFocus={() => c.warmUp()}
             aria-label="Open Cheeku assistant"
             aria-haspopup="dialog"
             className={`block transition-transform hover:scale-105 active:scale-95 ${flyIn ? "anim-mascot-fly-in" : ""}`}
