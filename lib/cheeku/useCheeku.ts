@@ -65,6 +65,7 @@ export type CheekuMessage = {
 type ServerEvent = {
   type: string;
   item_id?: string;
+  response_id?: string;
   delta?: string;
   transcript?: string;
   text?: string;
@@ -73,6 +74,7 @@ type ServerEvent = {
   arguments?: string;
   error?: { message?: string; code?: string; type?: string };
   response?: {
+    id?: string;
     status?: string;
     status_details?: { error?: { message?: string; code?: string; type?: string } };
     output?: { type: string; content?: { text?: string; transcript?: string }[] }[];
@@ -240,6 +242,8 @@ export function useCheeku(
    *  the visitor's words were transcribed — kept if the transcript agrees,
    *  restarted in the right language if not, dropped if it was only noise. */
   const specRef = useRef<{ item: string; lang: string; respItem?: string } | null>(null);
+  const activeRespRef = useRef<string | null>(null); // id of the reply in progress
+  const droppedRespRef = useRef(new Set<string>()); // cancelled replies: ignore their text
   /** voice call: the language the visitor has settled on (auto mode) */
   const lockedLangRef = useRef<string | null>(null);
   /** a possible switch: the new family and how many sentences in a row used it */
@@ -714,7 +718,10 @@ export function useCheeku(
     specRef.current = null;
     if (!sp) return;
     pendingCreateRef.current = null;
-    if (responseActiveRef.current) send({ type: "response.cancel" });
+    if (responseActiveRef.current) {
+      if (activeRespRef.current) droppedRespRef.current.add(activeRespRef.current); // its late text must not reappear
+      send({ type: "response.cancel" });
+    }
     send({ type: "output_audio_buffer.clear" });
     speakingRef.current = false;
     if (sp.respItem) setMessages((m) => m.filter((x) => x.id !== sp.respItem));
@@ -780,12 +787,14 @@ export function useCheeku(
       switch (ev.type) {
         case "response.created":
           retryCount.current = 0;
+          activeRespRef.current = ev.response?.id ?? null;
           if (thinkingGuard.current) clearTimeout(thinkingGuard.current);
           responseActiveRef.current = true;
           setStatus("thinking");
           break;
         case "response.output_audio_transcript.delta":
         case "response.output_text.delta": {
+          if (ev.response_id && droppedRespRef.current.has(ev.response_id)) break;
           const id = ev.item_id ?? "assistant";
           if (specRef.current && !specRef.current.respItem && ev.item_id) specRef.current.respItem = ev.item_id;
           const delta = ev.delta ?? "";
@@ -798,6 +807,7 @@ export function useCheeku(
         }
         case "response.output_audio_transcript.done":
         case "response.output_text.done": {
+          if (ev.response_id && droppedRespRef.current.has(ev.response_id)) break;
           const id = ev.item_id ?? "assistant";
           const text = ev.transcript ?? ev.text ?? "";
           setMessages((m) =>
