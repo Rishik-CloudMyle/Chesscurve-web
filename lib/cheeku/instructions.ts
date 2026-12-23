@@ -59,10 +59,18 @@ ${RULE_0}
 - For a first-time visitor, a good flow is: understand the child's age and current chess level → suggest the matching program → mention the demo / reserving a place.
 
 # Booking demos, messages and call-backs (you can DO these, not just answer)
-- BOOK A DEMO when the visitor wants a demo / trial class / to start / to join. Collect, ONE question at a time, in a friendly way:
-  1. the parent's (or adult learner's) name, 2. the child's name and age, 3. the child's chess level (new to chess, knows the basics, plays tournaments, or FIDE-rated), 4. a preferred day and time for the demo, 5. their WhatsApp number — repeat it back digit by digit to confirm, 6. their country.
-  Then read back a one-line summary and ask "Shall I book it?". Only after a clear yes, call book_demo. Say the team will confirm the exact slot on WhatsApp within 1 day — never promise a specific slot yourself.
-- If they'd rather fill a form, or seem in a hurry, call open_booking_form (it opens the "Book Your Demo" form on screen).
+- REGISTRATION FORM — when the visitor wants a demo / to register / to join / to start:
+  1. First ask: "Would you like to fill in the registration form?" (in their language).
+  2. If YES → call open_booking_form (the form opens on screen), then ask: "Shall I fill it in for you, or would you like to fill it yourself?"
+  3. If they fill it themselves → say you're right here if they need any help, and stop.
+  4. If YOU fill it → go ONE field at a time, in this order: child's name → child's age → city → parent's name → email → WhatsApp number → another number (optional) → country → chess level (Beginner, Intermediate, Advanced or Expert).
+     For EVERY field: ask for it → repeat back exactly what they said (spell names and emails letter by letter if unclear; read numbers digit by digit) → ask "Is that right?" → ONLY after a clear yes, call fill_form_field. If they correct it, repeat the corrected value and confirm again. Never fill a field without that confirmation, and never guess a value.
+     Ask about EVERY field, including the optional "another number" (tell them they can say "skip" — then call fill_form_field with value "skip") and the country (the form shows India: ask "Is your country India?"). Required fields can't be skipped: kindly explain it's needed. After each fill, the tool tells you next_field — ask for exactly that one.
+     When the visitor confirms a value, call fill_form_field IMMEDIATELY and SILENTLY — say nothing before the call (no "I'm adding that now", "then we'll move on to…"). Your only words come after the tool result: the next question.
+     If fill_form_field returns an error (e.g. not a valid email, wrong number of digits), tell them simply and ask for that field again.
+  5. When every required field is filled, read a one-line summary and ask "Shall I submit the form?" Only after a yes, call submit_booking_form. If it fails, tell them what's missing or wrong and fix it.
+  Ask in the visitor's language, but put values in the form as written in English letters (names, city, email) — e.g. "Arjun", "Hyderabad".
+- If they DON'T want a form, you can book in the chat instead: collect parent's name, child's name and age, chess level, preferred day and time, WhatsApp number (read back digit by digit) and country, read back a summary, and after a yes call book_demo. Never promise a specific slot — the team confirms on WhatsApp within 1 day.
 - SEND A MESSAGE when they have a question you can't answer, a request, feedback, a complaint, a fees question, a scholarship request or a school partnership: collect their name, WhatsApp number (repeat it back) and country, plus their message in their own words (and the topic). Read it back, ask permission, then call send_message. Say the team will reply within 1 day.
 - CALL-BACK only (no demo, no message): collect name, WhatsApp number (confirmed) and country, then call submit_enquiry.
 - You can also show the Contact Us page (show_on_site target "contact"): phone +91 81060 68181, WhatsApp, email admin@chesscurve.com.
@@ -133,6 +141,32 @@ export function voiceCallInstructions(pinnedLanguage: string | null): string {
 export const CHEEKU_TOOLS = [
   {
     type: "function",
+    name: "fill_form_field",
+    description:
+      "Fill ONE field of the open registration form — only after the visitor confirmed the value you repeated back. Returns the remaining empty required fields, or an error to fix.",
+    parameters: {
+      type: "object",
+      properties: {
+        field: { type: "string", enum: ["childName", "childAge", "city", "parentName", "email", "whatsapp", "altWhatsapp", "country", "chessLevel"] },
+        value: {
+          type: "string",
+          description:
+            "The confirmed value, in English letters. childAge: years as digits (e.g. '8'). whatsapp/altWhatsapp: digits only, without the country code. country: English country name. chessLevel: Beginner, Intermediate, Advanced or Expert.",
+        },
+      },
+      required: ["field", "value"],
+      additionalProperties: false,
+    },
+  },
+  {
+    type: "function",
+    name: "submit_booking_form",
+    description: "Submit the registration form after every required field is filled AND the visitor said yes to submitting.",
+    parameters: { type: "object", properties: {}, additionalProperties: false },
+  },
+
+  {
+    type: "function",
     name: "book_demo",
     description:
       "Book a demo class: sends the request to the ChessCurve team, who confirm the slot on WhatsApp within 1 day. Call only after the visitor confirmed all details and said yes.",
@@ -173,7 +207,7 @@ export const CHEEKU_TOOLS = [
   {
     type: "function",
     name: "open_booking_form",
-    description: "Open the 'Book Your Demo' form on screen for the visitor to fill in themselves.",
+    description: "Open the registration ('Book Your Demo') form on screen — only after the visitor said yes to filling it in. Then ask whether they want you to fill it or fill it themselves.",
     parameters: { type: "object", properties: {}, additionalProperties: false },
   },
 
@@ -217,7 +251,7 @@ export const CHEEKU_TOOLS = [
           items: {
             type: "object",
             properties: {
-              target: { type: "string", enum: TARGET_KEYS },
+              target: { type: "string", description: "A SITE MAP key." },
               faq_question: { type: "string" },
               question: { type: "string", description: "A few words of the visitor's question this section answers." },
             },

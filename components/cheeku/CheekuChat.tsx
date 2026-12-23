@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLeadModal } from "../LeadModalProvider";
+import { formBridge } from "@/lib/formBridge";
 import { useRouter } from "next/navigation";
 import { showOnSite } from "@/lib/cheeku/siteNav";
 import { useCheeku, type CheekuMessage, type CheekuStatus } from "@/lib/cheeku/useCheeku";
@@ -110,10 +111,13 @@ export default function CheekuChat({ entrance = false }: { entrance?: boolean })
   const inCallRef = useRef(false);
 
   const lead = useLeadModal();
+  // while the registration form is open, Cheeku sits above it (z-index)
+  const formOpen = useSyncExternalStore(formBridge.subscribe, formBridge.isOpen, () => false);
   const c = useCheeku({
-    // open_booking_form: the panel folds away so the form is usable
+    // open_booking_form: the form opens and Cheeku stays on top to fill it in
+    // (on phones the panel folds into its pill / call bar so the form shows)
     onOpenForm: () => {
-      setOpen(false);
+      if (window.innerWidth < 1024 && !inCallRef.current) setOpen(false);
       lead.open("cheeku-assistant");
     },
     // show_on_site: open the page and point at the section. During a call, and
@@ -224,7 +228,7 @@ export default function CheekuChat({ entrance = false }: { entrance?: boolean })
   /* ---------------- launcher / call bar ---------------- */
   if (!open) {
     return (
-      <div className="fixed bottom-3 right-3 z-[90] sm:bottom-4 sm:right-4">
+      <div className={`fixed bottom-3 right-3 sm:bottom-4 sm:right-4 ${formOpen ? "z-[116]" : "z-[90]"}`}>
         {inCall ? (
           // during a call: ElevenLabs' compact call bar
           <div
@@ -300,7 +304,7 @@ export default function CheekuChat({ entrance = false }: { entrance?: boolean })
     <div
       role="dialog"
       aria-label="Chat with Cheeku"
-      className={`anim-cheeku-in fixed inset-x-2 bottom-2 z-[95] flex flex-col overflow-hidden rounded-[24px] border border-[#e5e7eb] bg-white text-[#000] shadow-[0_24px_60px_-16px_rgba(0,0,0,0.35)] transition-[width,height] duration-200 sm:inset-x-auto sm:bottom-4 sm:right-4 ${
+      className={`anim-cheeku-in fixed inset-x-2 bottom-2 ${formOpen ? "z-[116]" : "z-[95]"} flex flex-col overflow-hidden rounded-[24px] border border-[#e5e7eb] bg-white text-[#000] shadow-[0_24px_60px_-16px_rgba(0,0,0,0.35)] transition-[width,height] duration-200 sm:inset-x-auto sm:bottom-4 sm:right-4 ${
         expanded
           ? "h-[min(820px,calc(100dvh-16px))] sm:h-[min(820px,calc(100dvh-32px))] sm:w-[min(600px,calc(100vw-32px))]"
           : "h-[min(600px,calc(100dvh-16px))] sm:h-[min(600px,calc(100dvh-32px))] sm:w-[400px]"

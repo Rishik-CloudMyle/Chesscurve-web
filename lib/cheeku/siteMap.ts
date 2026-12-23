@@ -110,5 +110,5 @@ export const TARGET_KEYS = Object.keys(SITE_TARGETS);
 
 /** compact list for Cheeku's instructions */
 export const SITE_MAP_TEXT = Object.entries(SITE_TARGETS)
-  .map(([k, t]) => `- ${k} → ${t.label}: ${t.about}${t.desktopOnly ? " (desktop only)" : ""}`)
+  .map(([k, t]) => `- ${k}: ${t.label}${t.desktopOnly ? " (desktop only)" : ""}`)
   .join("\n");

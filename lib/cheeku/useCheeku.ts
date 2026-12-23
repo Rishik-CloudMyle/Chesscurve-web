@@ -11,6 +11,7 @@ import {
 import { callLanguageOf, callLanguageRule, chosenLanguage, confusable, explicitLanguageRequest, LANGUAGES, replyLanguage } from "./language";
 import { greetingFor } from "./greetings";
 import { notifySent } from "@/lib/sent";
+import { formBridge, FORM_FIELDS, type FormField } from "@/lib/formBridge";
 
 /**
  * Cheeku's brain on the page. Three ways to talk to Cheeku, all of which reach
@@ -71,10 +72,10 @@ type ServerEvent = {
   name?: string;
   call_id?: string;
   arguments?: string;
-  error?: { message?: string; code?: string };
+  error?: { message?: string; code?: string; type?: string };
   response?: {
     status?: string;
-    status_details?: { error?: { message?: string } };
+    status_details?: { error?: { message?: string; code?: string; type?: string } };
     output?: { type: string; content?: { text?: string; transcript?: string }[] }[];
   };
 };
@@ -148,6 +149,7 @@ const FRIENDLY: Record<string, string> = {
   upstream: "Cheeku couldn't connect just now. Please check your internet and try again.",
   dropped: "The connection dropped. Check your internet, then type or tap the mic to reconnect.",
   failed: "Cheeku couldn't answer that one. Please try again.",
+  busy: "Cheeku is talking with a lot of families right now. Please try again in a few seconds.",
   no_speech: "I didn't hear anything. Tap the mic and speak a little closer, or type your question.",
   not_caught: "Sorry, I didn't catch that. Please try again, or type your question.",
   bad_audio: "That recording didn't come through. Please try again.",
@@ -576,8 +578,43 @@ export function useCheeku(
       } else if (ev.name === "open_booking_form") {
         if (onOpenFormRef.current) {
           onOpenFormRef.current();
-          output = { ok: true, note: "The Book Your Demo form is open on screen. Tell the visitor briefly; don't repeat the fields." };
+          output = {
+            ok: true,
+            note: "The registration form is open on screen. Now ask whether they'd like you to fill it in for them, or fill it themselves.",
+            fields: FORM_FIELDS,
+          };
         } else output = { ok: false, error: "form not available here" };
+      } else if (ev.name === "fill_form_field" || ev.name === "submit_booking_form") {
+        const form = formBridge.get();
+        if (!form) {
+          output = { ok: false, error: "The registration form isn't open. Ask if they'd like it opened (open_booking_form)." };
+        } else if (ev.name === "fill_form_field") {
+          let a: { field?: string; value?: string } = {};
+          try {
+            a = JSON.parse(ev.arguments || "{}");
+          } catch {
+            /* malformed — reported back below */
+          }
+          const r = form.fill(a.field as FormField, a.value ?? "");
+          const NEXT_HINT: Record<string, string> = {
+            altWhatsapp: "another WhatsApp/phone number — it's OPTIONAL: tell them they can say \"skip\" (then call fill_form_field with value \"skip\")",
+            country: "the country — the form shows India: ask \"Is your country India?\" and fill it once confirmed",
+          };
+          output = r.ok
+            ? {
+                ok: true,
+                filled: { [a.field as string]: r.value || "(skipped)" },
+                next_field: r.next,
+                remaining_required: r.remaining,
+                note: r.next
+                  ? `Filled. Your reply is ONLY the next question — ask for: ${NEXT_HINT[r.next] ?? r.next}. (Repeat back and confirm before filling it.)`
+                  : "Every field is done. Right away (no filler line), read a one-line summary of the details and ask: shall I submit the form?",
+              }
+            : { ok: false, error: r.error, next_field: r.next, remaining_required: r.remaining };
+        } else {
+          const r = await form.submit();
+          output = r.ok ? { ok: true, note: "Submitted. The form shows a thank-you; the team will contact them within 1 day." } : { ...r, ok: false };
+        }
       } else if (ev.name === "submit_enquiry") {
         let args: Record<string, string> = {};
         try {
@@ -747,6 +784,25 @@ export function useCheeku(
     replyIn(lang, false);
   };
 
+  /** OpenAI said "rate limit — try again in Xms": ask for the same reply again
+   *  after that pause (up to 3 times in a row) instead of showing an error. */
+  const retryCount = useRef(0);
+  const retryLater = (message?: string, code?: string): boolean => {
+    if (!/rate.?limit/i.test(`${code ?? ""} ${message ?? ""}`)) return false;
+    if (retryCount.current >= 3) {
+      retryCount.current = 0;
+      setError(FRIENDLY.busy);
+      if (statusRef.current === "thinking") settle();
+      return true;
+    }
+    retryCount.current++;
+    const m = (message ?? "").match(/try again in ([\d.]+)\s*(ms|s)/i);
+    const wait = m ? parseFloat(m[1]) * (m[2].toLowerCase() === "s" ? 1000 : 1) : 1500;
+    setStatus("thinking");
+    setTimeout(() => requestResponse(lastModeRef.current), Math.min(8000, wait + 250 * retryCount.current));
+    return true;
+  };
+
   /* ---------------- server events ---------------- */
 
   const onEvent = useCallback(
@@ -759,6 +815,7 @@ export function useCheeku(
       }
       switch (ev.type) {
         case "response.created":
+          retryCount.current = 0;
           if (thinkingGuard.current) clearTimeout(thinkingGuard.current);
           responseActiveRef.current = true;
           setStatus("thinking");
@@ -875,7 +932,10 @@ export function useCheeku(
         case "response.done":
           responseActiveRef.current = false;
           if (ev.response?.status === "failed") {
-            setError(ev.response.status_details?.error?.message ?? FRIENDLY.failed);
+            const err = ev.response.status_details?.error;
+            if (retryLater(err?.message, err?.code ?? err?.type)) break; // busy: retried quietly
+            console.warn("[cheeku] reply failed:", err?.code, err?.message);
+            setError(FRIENDLY.failed);
           }
           if (pendingCreateRef.current) {
             const mode = pendingCreateRef.current;
@@ -910,6 +970,7 @@ export function useCheeku(
             pendingCreateRef.current = lastModeRef.current; // retry when the current one ends
             break;
           }
+          if (retryLater(ev.error?.message, code || ev.error?.type)) break; // busy: retried quietly
           console.warn("[cheeku]", code, ev.error?.message);
           setError(FRIENDLY.failed);
           if (statusRef.current === "thinking") settle();
