@@ -5,8 +5,7 @@ import { notifySent } from "@/lib/sent";
 import { createPortal } from "react-dom";
 import Logo from "./Logo";
 import CountrySelect from "./CountrySelect";
-import { COUNTRIES, type Country } from "@/lib/countries";
-import { formBridge, FORM_FIELDS, OPTIONAL_FIELDS, type FormField, type SubmitResult } from "@/lib/formBridge";
+import type { Country } from "@/lib/countries";
 import { lockPageScroll } from "@/lib/scrollLock";
 
 /* The sign-up / "Book Your Demo" pop-up — client design "Welcome to New
@@ -181,130 +180,6 @@ export default function FounderModal({
 
   useEffect(() => setMounted(true), []);
 
-  /* ---- Cheeku can fill this form, one confirmed field at a time ---- */
-  const formRef = useRef(form);
-  formRef.current = form;
-  const isoRef = useRef(iso);
-  isoRef.current = iso;
-  const savingRef = useRef(false);
-  const sentRef = useRef(false);
-  sentRef.current = sent;
-  /** fields Cheeku has filled or the visitor skipped, this opening */
-  const touchedRef = useRef(new Set<FormField>());
-  const nextField = () => FORM_FIELDS.find((k) => !touchedRef.current.has(k)) ?? null;
-  const remaining = (f: typeof EMPTY) =>
-    FORM_FIELDS.filter((k) => !OPTIONAL_FIELDS.includes(k) && !String(f[k as keyof typeof EMPTY] ?? "").trim());
-
-  /** the same save the Continue button does; returns the outcome */
-  const doSubmit = async (): Promise<SubmitResult> => {
-    if (savingRef.current) return { ok: false, error: "already sending" };
-    savingRef.current = true;
-    setSaving(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          source: "founder_modal",
-          ...formRef.current,
-          plan: plan ?? undefined,
-          page: typeof window !== "undefined" ? window.location.pathname : undefined,
-        }),
-      });
-      if (!res.ok) {
-        // the proxy passes the API's validation message through
-        const detail = await res
-          .json()
-          .then((d) => (typeof d?.error === "string" ? d.error : null))
-          .catch(() => null);
-        throw new Error(detail ?? "");
-      }
-      setSent(true);
-      notifySent();
-      return { ok: true };
-    } catch (err) {
-      // Keep the visitor's input on screen so they can retry.
-      const msg = err instanceof Error && err.message ? err.message : "Something went wrong. Please try again.";
-      setError(msg);
-      return { ok: false, error: msg };
-    } finally {
-      savingRef.current = false;
-      setSaving(false);
-    }
-  };
-
-  useEffect(() => {
-    if (!open) return;
-    touchedRef.current = new Set();
-    const flash = (field: FormField) => {
-      const el = document.querySelector<HTMLElement>(`[data-cc-field="${field}"]`);
-      if (!el) return;
-      el.classList.remove("cc-filled");
-      void el.offsetWidth;
-      el.classList.add("cc-filled");
-      setTimeout(() => el.classList.remove("cc-filled"), 1600);
-    };
-    return formBridge.attach({
-      values: () => ({ ...formRef.current }) as Record<FormField, string>,
-      fill: (field, raw) => {
-        if (sentRef.current) return { ok: false as const, error: "the form was already submitted", remaining: [], next: null };
-        const v = String(raw ?? "").trim();
-        const next = { ...formRef.current };
-        let value = v;
-        const fail = (error: string) => ({ ok: false as const, error, remaining: remaining(formRef.current), next: nextField() });
-        if (!FORM_FIELDS.includes(field)) return fail("unknown field");
-        if (!v) return fail("empty value");
-        if (/^(skip|skip it|none|no|n\/a)$/i.test(v)) {
-          if (!OPTIONAL_FIELDS.includes(field)) return fail("this field is required and can't be skipped");
-          touchedRef.current.add(field);
-          const cleared = { ...formRef.current, [field]: "" };
-          formRef.current = cleared;
-          setForm(cleared);
-          return { ok: true as const, value: "", remaining: remaining(cleared), next: nextField() };
-        }
-        if (field === "childAge") {
-          const n = parseInt(v.replace(/[^\d]/g, ""), 10);
-          if (!n) return fail("say the age in years, e.g. 8");
-          if (n < 4) return fail("students must be at least 4 years old");
-          value = n >= 18 ? "18+ years" : `${n} years`;
-        } else if (field === "chessLevel") {
-          const lvl = LEVELS.find((l) => l.name.toLowerCase() === v.toLowerCase());
-          if (!lvl) return fail("level must be Beginner, Intermediate, Advanced or Expert");
-          value = lvl.name;
-        } else if (field === "country") {
-          const q = v.toLowerCase();
-          const c = COUNTRIES.find((x) => x.name.toLowerCase() === q) ?? COUNTRIES.find((x) => x.name.toLowerCase().startsWith(q));
-          if (!c) return fail(`couldn't find the country "${v}" in the list`);
-          value = c.name;
-          setIso(c.iso);
-          isoRef.current = c.iso;
-        } else if (field === "whatsapp" || field === "altWhatsapp") {
-          value = v.replace(/[^\d]/g, "");
-          const india = isoRef.current === "IN";
-          if (india ? value.length !== 10 : value.length < 6 || value.length > 14)
-            return fail(india ? "an Indian number has 10 digits (without +91)" : "the number should be 6–14 digits, without the country code");
-        } else if (field === "email") {
-          value = v.replace(/\s+/g, "").toLowerCase();
-          if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) return fail("that doesn't look like a valid email address");
-        }
-        (next as Record<string, string>)[field] = value;
-        formRef.current = next;
-        setForm(next);
-        touchedRef.current.add(field);
-        requestAnimationFrame(() => flash(field));
-        return { ok: true as const, value, remaining: remaining(next), next: nextField() };
-      },
-      submit: async () => {
-        if (sentRef.current) return { ok: true };
-        const left = remaining(formRef.current);
-        if (left.length) return { ok: false, error: "some required fields are still empty", remaining: left };
-        return doSubmit();
-      },
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- reads refs; re-attach per opening
-  }, [open]);
-
   useEffect(() => {
     if (!open) return;
     setSent(false);
@@ -434,9 +309,38 @@ export default function FounderModal({
                 // no browser autofill of the previous visitor's details
                 autoComplete="off"
                 className="mt-4 flex flex-col gap-3 max-sm:mt-3 max-sm:gap-2"
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
-                  void doSubmit();
+                  if (saving) return;
+                  setSaving(true);
+                  setError(null);
+                  try {
+                    const res = await fetch("/api/leads", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({
+                        source: "founder_modal",
+                        ...form,
+                        plan: plan ?? undefined,
+                        page: typeof window !== "undefined" ? window.location.pathname : undefined,
+                      }),
+                    });
+                    if (!res.ok) {
+                      // the proxy passes the API's validation message through
+                      const detail = await res
+                        .json()
+                        .then((d) => (typeof d?.error === "string" ? d.error : null))
+                        .catch(() => null);
+                      throw new Error(detail ?? "");
+                    }
+                    setSent(true);
+                    notifySent();
+                  } catch (err) {
+                    // Keep the visitor's input on screen so they can retry.
+                    setError(err instanceof Error && err.message ? err.message : "Something went wrong. Please try again.");
+                  } finally {
+                    setSaving(false);
+                  }
                 }}
               >
                 <label className="flex flex-col gap-1.5">
@@ -448,7 +352,6 @@ export default function FounderModal({
                       placeholder="Enter child's full name"
                       required
                       value={form.childName}
-                      data-cc-field="childName"
                       onChange={set("childName")}
                     />
                   </span>
@@ -463,7 +366,6 @@ export default function FounderModal({
                         className={`${INPUT} appearance-none pl-11 max-sm:pl-8 pr-9 max-sm:pr-6 ${form.childAge ? "" : "text-[#6b6b6b]"}`}
                         required
                         value={form.childAge}
-                      data-cc-field="childAge"
                         onChange={set("childAge")}
                       >
                         <option value="" disabled>
@@ -489,7 +391,6 @@ export default function FounderModal({
                         placeholder="Select city"
                         required
                         value={form.city}
-                      data-cc-field="city"
                         onChange={set("city")}
                       />
                       <datalist id="founder-cities">
@@ -514,7 +415,6 @@ export default function FounderModal({
                         placeholder="Enter parent's name"
                         required
                         value={form.parentName}
-                      data-cc-field="parentName"
                         onChange={set("parentName")}
                       />
                     </span>
@@ -529,7 +429,6 @@ export default function FounderModal({
                         placeholder="Enter email address"
                         required
                         value={form.email}
-                      data-cc-field="email"
                         onChange={set("email")}
                       />
                     </span>
@@ -560,7 +459,6 @@ export default function FounderModal({
                         placeholder={india ? "10 digit number" : "WhatsApp number"}
                         required
                         value={form.whatsapp}
-                      data-cc-field="whatsapp"
                         onChange={set("whatsapp")}
                       />
                     </div>
@@ -581,7 +479,6 @@ export default function FounderModal({
                       pattern="[0-9+ ]{6,16}"
                       title="Another phone number (optional)"
                       value={form.altWhatsapp}
-                      data-cc-field="altWhatsapp"
                       onChange={set("altWhatsapp")}
                     />
                   </label>

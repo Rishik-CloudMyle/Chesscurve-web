@@ -11,7 +11,6 @@ import {
 import { callLanguageOf, callLanguageRule, chosenLanguage, confusable, explicitLanguageRequest, LANGUAGES, replyLanguage } from "./language";
 import { greetingFor } from "./greetings";
 import { notifySent } from "@/lib/sent";
-import { formBridge, FORM_FIELDS, type FormField } from "@/lib/formBridge";
 
 /**
  * Cheeku's brain on the page. Three ways to talk to Cheeku, all of which reach
@@ -578,43 +577,8 @@ export function useCheeku(
       } else if (ev.name === "open_booking_form") {
         if (onOpenFormRef.current) {
           onOpenFormRef.current();
-          output = {
-            ok: true,
-            note: "The registration form is open on screen. Now ask whether they'd like you to fill it in for them, or fill it themselves.",
-            fields: FORM_FIELDS,
-          };
+          output = { ok: true, note: "The Book Your Demo form is open on screen. Tell the visitor briefly; don't repeat the fields." };
         } else output = { ok: false, error: "form not available here" };
-      } else if (ev.name === "fill_form_field" || ev.name === "submit_booking_form") {
-        const form = formBridge.get();
-        if (!form) {
-          output = { ok: false, error: "The registration form isn't open. Ask if they'd like it opened (open_booking_form)." };
-        } else if (ev.name === "fill_form_field") {
-          let a: { field?: string; value?: string } = {};
-          try {
-            a = JSON.parse(ev.arguments || "{}");
-          } catch {
-            /* malformed — reported back below */
-          }
-          const r = form.fill(a.field as FormField, a.value ?? "");
-          const NEXT_HINT: Record<string, string> = {
-            altWhatsapp: "another WhatsApp/phone number — it's OPTIONAL: tell them they can say \"skip\" (then call fill_form_field with value \"skip\")",
-            country: "the country — the form shows India: ask \"Is your country India?\" and fill it once confirmed",
-          };
-          output = r.ok
-            ? {
-                ok: true,
-                filled: { [a.field as string]: r.value || "(skipped)" },
-                next_field: r.next,
-                remaining_required: r.remaining,
-                note: r.next
-                  ? `Filled. Your reply is ONLY the next question — ask for: ${NEXT_HINT[r.next] ?? r.next}. (Repeat back and confirm before filling it.)`
-                  : "Every field is done. Right away (no filler line), read a one-line summary of the details and ask: shall I submit the form?",
-              }
-            : { ok: false, error: r.error, next_field: r.next, remaining_required: r.remaining };
-        } else {
-          const r = await form.submit();
-          output = r.ok ? { ok: true, note: "Submitted. The form shows a thank-you; the team will contact them within 1 day." } : { ...r, ok: false };
-        }
       } else if (ev.name === "submit_enquiry") {
         let args: Record<string, string> = {};
         try {
